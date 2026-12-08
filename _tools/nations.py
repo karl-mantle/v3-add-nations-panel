@@ -257,6 +257,8 @@ KINDS = {
 #                which vanilla's dynamic names and flags of WAL test for "United Principalities"
 #   "overlord":  optional tag: the row is only usable while that tag exists, and the nation becomes
 #                its subject when placed ("subject_type", default "protectorate")
+#   "overlord_subject_of": optional tag: the row is also only usable while the overlord is that tag's
+#                direct subject (Upper Peru needs PEU under SPA for its name)
 #   A potential nation always gets the technology its laws need (and every prerequisite), and its
 #   kind's country type (so e.g. a recognised AZB is not named Shirvan).
 #   "capital_state": optional; defaults to the tag's vanilla capital if that is in its territory,
@@ -274,7 +276,7 @@ KINDS = {
 # building (if its kind has Bureaucracy).
 POTENTIAL_NATIONS = [
     # ---- recognised
-    {"id": "GER_RELEASE", "tag": "GER", "name": "Germany", "subtitle": "Frankfurt National Assembly, 1848",
+    {"id": "GER_RELEASE", "tag": "GER", "name": "German Empire", "subtitle": "Frankfurt National Assembly, 1848",
      "description": "The dream of the Frankfurt Parliament: one German nation from the North Sea to the Alps, Austria's Germans included, under liberal law and the black, red and gold.",
      "kind": "recognised", "territory": {"releasable": "GER"},
      "laws": [
@@ -517,7 +519,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_free_trade",                    # trade_policy
      ]},
-    {"id": "BIC_EIC", "tag": "BIC", "name": "East India Company", "subtitle": "Company rule, 1857",
+    {"id": "BIC_EIC", "tag": "BIC", "name": "British East India Company", "subtitle": "Company rule, 1857",
      "description": "A trading company with its own army and civil service, the Honourable East India Company ruled most of the subcontinent for the Crown by 1857, directly or through allied princes, from Sindh and the Punjab to Lower Burma. The Rebellion of that year ended its rule.",
      "flag": "BIC_republic", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "chartered_company",
      "kind": "recognised",
@@ -897,15 +899,15 @@ POTENTIAL_NATIONS = [
          "law_mercantilism",                  # trade_policy
      ]},
     {"id": "UNL_1815", "tag": "UNL", "name": "United Netherlands", "subtitle": "United Kingdom of the Netherlands, 1815",
-     "description": "The Congress of Vienna joined the Dutch Republic's heirs and the old Austrian Netherlands under William I, who ruled as a near-absolute king, founding banks and canals as the 'Merchant King', until the Belgian Revolution of 1830 broke the union.",
-     "flag": "UNL_burgundy", "kind": "recognised",
+     "description": "The Congress of Vienna joined the Dutch Republic's heirs and the old Austrian Netherlands under William I, who ruled with a States General chosen by the provincial estates, founding banks and canals as the 'Merchant King', until the Belgian Revolution of 1830 broke the union.",
+     "flag": "UNL", "kind": "recognised",
      "territory": {"states": ["STATE_HOLLAND", "STATE_FRIESLAND", "STATE_GELRE", "STATE_FLANDERS", "STATE_WALLONIA"]},
      "laws": [
          "law_professional_army",             # army_model
          "law_appointed_bureaucrats",         # bureaucracy
          "law_freedom_of_conscience",         # church_and_state
          "law_national_supremacy",            # citizenship
-         "law_autocracy",                     # distribution_of_power
+         "law_oligarchy",                     # distribution_of_power
          "law_interventionism",               # economic_system
          "law_religious_schools",             # education_system
          "law_censorship",                    # free_speech
@@ -918,6 +920,32 @@ POTENTIAL_NATIONS = [
          "law_slavery_banned",                # slavery
          "law_per_capita_based_taxation",     # taxation
          "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "UNL_BURGUNDY", "tag": "UNL", "fantasy": True, "name": "Burgundy", "subtitle": "Charles the Bold's kingdom",
+     "description": "In 1473 Charles the Bold met Emperor Frederick III at Trier to be crowned King of Burgundy, but the Emperor slipped away by night and Charles fell at Nancy four years later. Here the crown came: a feudal kingdom of the Low Countries, its lords holding their peasants as serfs, that still claims the duchy, the Franche-Comté, the Somme towns and Lorraine.",
+     "flag": "UNL_burgundy", "kind": "recognised", "capital_state": "STATE_FLANDERS",   # Brussels
+     "territory": {"states": ["STATE_HOLLAND", "STATE_FRIESLAND", "STATE_GELRE", "STATE_FLANDERS", "STATE_WALLONIA"]},
+     # the Valois dukes' lands beyond the Low Countries: the duchy, the county, the Somme towns,
+     # Lorraine (conquered 1475) and Upper Alsace (pledged 1469)
+     "claims": ["STATE_BURGUNDY", "STATE_FRANCHE_COMTE", "STATE_PICARDY", "STATE_LORRAINE", "STATE_ALSACE_LORRAINE"],
+     "laws": [                                # an absolute monarchy, which vanilla's Burgundy name needs
+         "law_peasant_levies",                # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_cultural_exclusion",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_outlawed_dissent",              # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_serfdom",                       # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
      ]},
     {"id": "PAP_ROMAN_REPUBLIC", "tag": "PAP", "name": "Roman Republic", "subtitle": "Triumvirate of Mazzini, 1849",
      "description": "After Pius IX fled Rome, an assembly elected by universal male suffrage proclaimed the Roman Republic in February 1849, ended the Pope's temporal power and granted freedom of worship. Led by Mazzini and defended by Garibaldi, it fell to a French army that July.",
@@ -1315,9 +1343,33 @@ POTENTIAL_NATIONS = [
          "law_per_capita_based_taxation",     # taxation
          "law_mercantilism",                  # trade_policy
      ]},
+    {"id": "PEU_VICEROYALTY", "tag": "PEU", "name": "Peru", "subtitle": "Viceroyalty of Peru, 1784",
+     "description": "Shorn of New Granada in 1739 and of Charcas and the River Plate in 1776, the viceroyalty kept Lima, the old capital of Spanish South America. After Túpac Amaru II's great rising of 1780 was crushed, the Bourbon reforms of 1784 divided it into intendancies under the viceroy.",
+     "flag": "PEU_subject_SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised",
+     "capital_state": "STATE_LIMA", "territory": {"releasable": "PEU"},
+     "laws": [
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_racial_segregation",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_agrarianism",                   # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_colonial_administration",       # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_serfdom",                       # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_legacy_slavery",                # slavery
+         "law_per_capita_based_taxation",     # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
     {"id": "BOL_UPPER_PERU", "tag": "BOL", "name": "Upper Peru", "subtitle": "Highlands under Lima",
      "description": "The Spanish called the highlands of Charcas Upper Peru, ruled from Lima until 1776 and again during the wars of independence, when royalist armies from Peru held La Paz and Potosí until Sucre's victory in 1825.",
-     "flag": "BOL_subject", "flag_canton": "PEU", "overlord": "PEU", "subject_type": "colony", "kind": "recognised",
+     "flag": "BOL_subject", "flag_canton": "PEU", "overlord": "PEU", "subject_type": "colony",
+     "kind": "recognised",
+     "overlord_subject_of": "SPA",   # vanilla's Upper Peru name needs PEU to be SPA's direct subject
      "territory": {"vanilla_1836": "BOL"},
      "laws": [
          "law_peasant_levies",                # army_model
@@ -1401,7 +1453,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_free_trade",                    # trade_policy
      ]},
-    {"id": "ALK_RAC", "tag": "ALK", "name": "Russian-American Company", "subtitle": "Russian America, 1799",
+    {"id": "ALK_RAC", "tag": "ALK", "name": "Russian American Company", "subtitle": "Russian America, 1799",
      "description": "Chartered by Paul I in 1799, the Russian-American Company ran the fur trade of Alaska from Novo-Arkhangelsk, forcing Aleut hunters into its service, until Russia sold Alaska to the United States in 1867.",
      "flag": "ALK_russian_company", "overlord": "RUS", "subject_type": "chartered_company", "kind": "recognised",
      "territory": {"states": ["STATE_ALASKA"]},
@@ -1980,7 +2032,7 @@ POTENTIAL_NATIONS = [
 # give "kind" to override it.
 SINGLES = [
     {"id": "GBR_single", "tag": "GBR", "name": "Great Britain"},
-    {"id": "USA_single", "tag": "USA", "name": "United States"},
+    {"id": "USA_single", "tag": "USA", "name": "United States of America"},
     {"id": "NET_single", "tag": "NET", "name": "Netherlands"},
     {"id": "FRA_single", "tag": "FRA", "name": "France"},
     {"id": "RUS_single", "tag": "RUS", "name": "Russia", "capital_state": "STATE_MOSCOW"},
@@ -2000,7 +2052,7 @@ SINGLES = [
     {"id": "DRA_single", "tag": "DRA", "name": "Dravida Nadu"},
     {"id": "KUK_single", "tag": "KUK", "name": "Danubian State"},
     {"id": "ETH_single", "tag": "ETH", "name": "Ethiopia"},
-    {"id": "GER_single", "tag": "GER", "name": "Germany"},
+    {"id": "GER_single", "tag": "GER", "name": "German Empire"},
     {"id": "GCO_single", "tag": "GCO", "name": "Gran Colombia"},
     {"id": "TPG_single", "tag": "TPG", "name": "Heavenly Kingdom"},
     {"id": "IBE_single", "tag": "IBE", "name": "Iberian Union"},

@@ -1,6 +1,6 @@
 Add Nations Panel - generation report
 
-Placed from the panel: 70 potential nations, 61 singles
+Placed from the panel: 72 potential nations, 61 singles
 
 Panel rows (id, tab, tag, kind, capital, capital province, states, provinces, ~pops, claims);
 All Tags rows twice: on one province (decentralised_world set), then on their releasable land (rel):
@@ -30,6 +30,7 @@ All Tags rows twice: on one province (decentralised_world set), then on their re
   LAT_COURLAND       hist LAT  recognised   STATE_COURLAND           xF4B54B    1 states   13 provinces  468k  0 claims
   NEJ_SAUDI          hist NEJ  recognised   STATE_NEJD               xEB66C8    3 states  463 provinces  705k  0 claims
   UNL_1815           hist UNL  recognised   STATE_HOLLAND            x777732    5 states   28 provinces  7.0M  0 claims
+  UNL_BURGUNDY       fant UNL  recognised   STATE_FLANDERS           x018061    5 states   28 provinces  7.0M  5 claims
   PAP_ROMAN_REPUBLIC hist PAP  recognised   STATE_LAZIO              xB5726E    3 states   14 provinces  2.6M  0 claims
   SCH_1848           hist SCH  recognised   STATE_SCHLESWIG_HOLSTEIN x64824C    1 states    8 provinces  825k  0 claims
   SAF_UNION          hist SAF  recognised   STATE_CAPE_COLONY        x826376    8 states  461 provinces  2.6M  0 claims
@@ -47,6 +48,7 @@ All Tags rows twice: on one province (decentralised_world set), then on their re
   URU_CISPLATINA     hist URU  recognised   STATE_URUGUAY            x302DDA    1 states   44 provinces  140k  0 claims
   URU_BANDA_ORIENTAL hist URU  recognised   STATE_URUGUAY            x302DDA    2 states   51 provinces  164k  0 claims
   BOL_CHARCAS        hist BOL  recognised   STATE_LA_PAZ             xDE2B7D    9 states  436 provinces  1.5M  0 claims
+  PEU_VICEROYALTY    hist PEU  recognised   STATE_LIMA               x928ED8    6 states  257 provinces  1.6M  0 claims
   BOL_UPPER_PERU     hist BOL  recognised   STATE_LA_PAZ             xDE2B7D    8 states  353 provinces  1.4M  0 claims
   VNZ_KLEIN_VENEDIG  hist VNZ  recognised   STATE_ZULIA              xEA1264    2 states   72 provinces  790k  0 claims
   ALK_ALYASKA        fant ALK  recognised   STATE_ALASKA             xD82BF2    1 states 1028 provinces  58k  0 claims

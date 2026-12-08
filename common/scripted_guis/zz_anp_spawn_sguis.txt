@@ -354,6 +354,19 @@ anp_spawn_UNL_1815 = {
 	}
 }
 
+anp_spawn_UNL_BURGUNDY = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:UNL }
+	}
+	is_valid = {
+		NOT = { exists = c:UNL }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.27 }
+	}
+}
+
 anp_spawn_PAP_ROMAN_REPUBLIC = {
 	scope = country
 	is_shown = {
@@ -363,7 +376,7 @@ anp_spawn_PAP_ROMAN_REPUBLIC = {
 		NOT = { exists = c:PAP }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.27 }
+		trigger_event = { id = anp_panel.28 }
 	}
 }
 
@@ -376,7 +389,7 @@ anp_spawn_SCH_1848 = {
 		NOT = { exists = c:SCH }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.28 }
+		trigger_event = { id = anp_panel.29 }
 	}
 }
 
@@ -390,7 +403,7 @@ anp_spawn_SAF_UNION = {
 		exists = c:GBR
 	}
 	effect = {
-		trigger_event = { id = anp_panel.29 }
+		trigger_event = { id = anp_panel.30 }
 	}
 }
 
@@ -404,7 +417,7 @@ anp_spawn_TRN_COLONY = {
 		exists = c:GBR
 	}
 	effect = {
-		trigger_event = { id = anp_panel.30 }
+		trigger_event = { id = anp_panel.31 }
 	}
 }
 
@@ -418,7 +431,7 @@ anp_spawn_TAS_VDL = {
 		exists = c:GBR
 	}
 	effect = {
-		trigger_event = { id = anp_panel.31 }
+		trigger_event = { id = anp_panel.32 }
 	}
 }
 
@@ -432,7 +445,7 @@ anp_spawn_TUS_ETRURIA = {
 		exists = c:FRA
 	}
 	effect = {
-		trigger_event = { id = anp_panel.32 }
+		trigger_event = { id = anp_panel.33 }
 	}
 }
 
@@ -445,7 +458,7 @@ anp_spawn_UKR_FREE_TERRITORY = {
 		NOT = { exists = c:UKR }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.33 }
+		trigger_event = { id = anp_panel.34 }
 	}
 }
 
@@ -459,7 +472,7 @@ anp_spawn_SCA_KALMAR = {
 		NOT = { exists = c:DEN }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.34 }
+		trigger_event = { id = anp_panel.35 }
 	}
 }
 
@@ -472,7 +485,7 @@ anp_spawn_SAV_LYON = {
 		NOT = { exists = c:SAV }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.35 }
+		trigger_event = { id = anp_panel.36 }
 	}
 }
 
@@ -485,7 +498,7 @@ anp_spawn_SAV_ROMANDY = {
 		NOT = { exists = c:SAV }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.36 }
+		trigger_event = { id = anp_panel.37 }
 	}
 }
 
@@ -498,7 +511,7 @@ anp_spawn_PNI_RIOGRANDENSE = {
 		NOT = { exists = c:PNI }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.37 }
+		trigger_event = { id = anp_panel.38 }
 	}
 }
 
@@ -511,7 +524,7 @@ anp_spawn_CTR_JULIANA = {
 		NOT = { exists = c:CTR }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.38 }
+		trigger_event = { id = anp_panel.39 }
 	}
 }
 
@@ -525,7 +538,7 @@ anp_spawn_ARG_RIVER_PLATE = {
 		exists = c:GBR
 	}
 	effect = {
-		trigger_event = { id = anp_panel.39 }
+		trigger_event = { id = anp_panel.40 }
 	}
 }
 
@@ -539,7 +552,7 @@ anp_spawn_ECU_QUITO = {
 		exists = c:SPA
 	}
 	effect = {
-		trigger_event = { id = anp_panel.40 }
+		trigger_event = { id = anp_panel.41 }
 	}
 }
 
@@ -553,7 +566,7 @@ anp_spawn_URU_CISPLATINA = {
 		exists = c:BRZ
 	}
 	effect = {
-		trigger_event = { id = anp_panel.41 }
+		trigger_event = { id = anp_panel.42 }
 	}
 }
 
@@ -567,7 +580,7 @@ anp_spawn_URU_BANDA_ORIENTAL = {
 		exists = c:SPA
 	}
 	effect = {
-		trigger_event = { id = anp_panel.42 }
+		trigger_event = { id = anp_panel.43 }
 	}
 }
 
@@ -581,7 +594,21 @@ anp_spawn_BOL_CHARCAS = {
 		exists = c:SPA
 	}
 	effect = {
-		trigger_event = { id = anp_panel.43 }
+		trigger_event = { id = anp_panel.44 }
+	}
+}
+
+anp_spawn_PEU_VICEROYALTY = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PEU }
+	}
+	is_valid = {
+		NOT = { exists = c:PEU }
+		exists = c:SPA
+	}
+	effect = {
+		trigger_event = { id = anp_panel.45 }
 	}
 }
 
@@ -593,9 +620,10 @@ anp_spawn_BOL_UPPER_PERU = {
 	is_valid = {
 		NOT = { exists = c:BOL }
 		exists = c:PEU
+		c:PEU ?= { is_direct_subject_of = c:SPA }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.44 }
+		trigger_event = { id = anp_panel.46 }
 	}
 }
 
@@ -609,7 +637,7 @@ anp_spawn_VNZ_KLEIN_VENEDIG = {
 		exists = c:AUS
 	}
 	effect = {
-		trigger_event = { id = anp_panel.45 }
+		trigger_event = { id = anp_panel.47 }
 	}
 }
 
@@ -622,7 +650,7 @@ anp_spawn_ALK_ALYASKA = {
 		NOT = { exists = c:ALK }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.46 }
+		trigger_event = { id = anp_panel.48 }
 	}
 }
 
@@ -635,7 +663,7 @@ anp_spawn_ALK_YANKEE = {
 		NOT = { exists = c:ALK }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.47 }
+		trigger_event = { id = anp_panel.49 }
 	}
 }
 
@@ -649,7 +677,7 @@ anp_spawn_ALK_RAC = {
 		exists = c:RUS
 	}
 	effect = {
-		trigger_event = { id = anp_panel.48 }
+		trigger_event = { id = anp_panel.50 }
 	}
 }
 
@@ -663,7 +691,7 @@ anp_spawn_CRO_SLAVONIA = {
 		exists = c:AUS
 	}
 	effect = {
-		trigger_event = { id = anp_panel.49 }
+		trigger_event = { id = anp_panel.51 }
 	}
 }
 
@@ -677,7 +705,7 @@ anp_spawn_YUG_ILLYRIA = {
 		exists = c:FRA
 	}
 	effect = {
-		trigger_event = { id = anp_panel.50 }
+		trigger_event = { id = anp_panel.52 }
 	}
 }
 
@@ -690,7 +718,7 @@ anp_spawn_AZB_SHIRVAN = {
 		NOT = { exists = c:AZB }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.51 }
+		trigger_event = { id = anp_panel.53 }
 	}
 }
 
@@ -703,7 +731,7 @@ anp_spawn_MSH_ROZVI = {
 		NOT = { exists = c:MSH }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.52 }
+		trigger_event = { id = anp_panel.54 }
 	}
 }
 
@@ -716,7 +744,7 @@ anp_spawn_MSH_1836 = {
 		NOT = { exists = c:MSH }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.53 }
+		trigger_event = { id = anp_panel.55 }
 	}
 }
 
@@ -729,7 +757,7 @@ anp_spawn_TPG_1853 = {
 		NOT = { exists = c:TPG }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.54 }
+		trigger_event = { id = anp_panel.56 }
 	}
 }
 
@@ -742,7 +770,7 @@ anp_spawn_TRN_POTCHEFSTROOM = {
 		NOT = { exists = c:TRN }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.55 }
+		trigger_event = { id = anp_panel.57 }
 	}
 }
 
@@ -755,7 +783,7 @@ anp_spawn_ORA_WINBURG = {
 		NOT = { exists = c:ORA }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.56 }
+		trigger_event = { id = anp_panel.58 }
 	}
 }
 
@@ -768,7 +796,7 @@ anp_spawn_LAN_BONI = {
 		NOT = { exists = c:LAN }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.57 }
+		trigger_event = { id = anp_panel.59 }
 	}
 }
 
@@ -781,7 +809,7 @@ anp_spawn_PAN_SIKH = {
 		NOT = { exists = c:PAN }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.58 }
+		trigger_event = { id = anp_panel.60 }
 	}
 }
 
@@ -794,7 +822,7 @@ anp_spawn_SUD_MAHDIST = {
 		NOT = { exists = c:SUD }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.59 }
+		trigger_event = { id = anp_panel.61 }
 	}
 }
 
@@ -807,7 +835,7 @@ anp_spawn_SUD_FUNJ = {
 		NOT = { exists = c:SUD }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.60 }
+		trigger_event = { id = anp_panel.62 }
 	}
 }
 
@@ -820,7 +848,7 @@ anp_spawn_ZAI_QASIMID = {
 		NOT = { exists = c:ZAI }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.61 }
+		trigger_event = { id = anp_panel.63 }
 	}
 }
 
@@ -833,7 +861,7 @@ anp_spawn_ALD_BARBARY = {
 		NOT = { exists = c:ALD }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.62 }
+		trigger_event = { id = anp_panel.64 }
 	}
 }
 
@@ -847,7 +875,7 @@ anp_spawn_AFG_DURRANI = {
 		NOT = { exists = c:HER }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.63 }
+		trigger_event = { id = anp_panel.65 }
 	}
 }
 
@@ -861,7 +889,7 @@ anp_spawn_AFG_PERISTAN = {
 		NOT = { exists = c:KAF }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.64 }
+		trigger_event = { id = anp_panel.66 }
 	}
 }
 
@@ -874,7 +902,7 @@ anp_spawn_KAF_NURISTAN = {
 		NOT = { exists = c:KAF }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.65 }
+		trigger_event = { id = anp_panel.67 }
 	}
 }
 
@@ -888,7 +916,7 @@ anp_spawn_KAS_JAMMU = {
 		exists = c:GBR
 	}
 	effect = {
-		trigger_event = { id = anp_panel.66 }
+		trigger_event = { id = anp_panel.68 }
 	}
 }
 
@@ -902,7 +930,7 @@ anp_spawn_SHS_FEDERATED = {
 		exists = c:GBR
 	}
 	effect = {
-		trigger_event = { id = anp_panel.67 }
+		trigger_event = { id = anp_panel.69 }
 	}
 }
 
@@ -915,7 +943,7 @@ anp_spawn_MTB_MTHWAKAZI = {
 		NOT = { exists = c:MTB }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.68 }
+		trigger_event = { id = anp_panel.70 }
 	}
 }
 
@@ -928,7 +956,7 @@ anp_spawn_SAK_SUMATRA = {
 		NOT = { exists = c:SAK }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.69 }
+		trigger_event = { id = anp_panel.71 }
 	}
 }
 
@@ -941,7 +969,7 @@ anp_spawn_KLT_KALIMANTAN = {
 		NOT = { exists = c:KLT }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.70 }
+		trigger_event = { id = anp_panel.72 }
 	}
 }
 
@@ -954,7 +982,7 @@ anp_spawn_GBR_single = {
 		NOT = { exists = c:GBR }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.71 }
+		trigger_event = { id = anp_panel.73 }
 	}
 }
 
@@ -967,7 +995,7 @@ anp_spawn_USA_single = {
 		NOT = { exists = c:USA }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.72 }
+		trigger_event = { id = anp_panel.74 }
 	}
 }
 
@@ -980,7 +1008,7 @@ anp_spawn_NET_single = {
 		NOT = { exists = c:NET }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.73 }
+		trigger_event = { id = anp_panel.75 }
 	}
 }
 
@@ -993,7 +1021,7 @@ anp_spawn_FRA_single = {
 		NOT = { exists = c:FRA }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.74 }
+		trigger_event = { id = anp_panel.76 }
 	}
 }
 
@@ -1006,7 +1034,7 @@ anp_spawn_RUS_single = {
 		NOT = { exists = c:RUS }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.75 }
+		trigger_event = { id = anp_panel.77 }
 	}
 }
 
@@ -1019,7 +1047,7 @@ anp_spawn_UKR_single = {
 		NOT = { exists = c:UKR }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.76 }
+		trigger_event = { id = anp_panel.78 }
 	}
 }
 
@@ -1032,7 +1060,7 @@ anp_spawn_CHI_single = {
 		NOT = { exists = c:CHI }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.77 }
+		trigger_event = { id = anp_panel.79 }
 	}
 }
 
@@ -1045,7 +1073,7 @@ anp_spawn_PER_single = {
 		NOT = { exists = c:PER }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.78 }
+		trigger_event = { id = anp_panel.80 }
 	}
 }
 
@@ -1058,7 +1086,7 @@ anp_spawn_MUG_single = {
 		NOT = { exists = c:MUG }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.79 }
+		trigger_event = { id = anp_panel.81 }
 	}
 }
 
@@ -1071,7 +1099,7 @@ anp_spawn_SIA_single = {
 		NOT = { exists = c:SIA }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.80 }
+		trigger_event = { id = anp_panel.82 }
 	}
 }
 
@@ -1084,7 +1112,7 @@ anp_spawn_HRE_single = {
 		NOT = { exists = c:HRE }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.81 }
+		trigger_event = { id = anp_panel.83 }
 	}
 }
 
@@ -1097,7 +1125,7 @@ anp_spawn_FND_single = {
 		NOT = { exists = c:FND }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.82 }
+		trigger_event = { id = anp_panel.84 }
 	}
 }
 
@@ -1110,7 +1138,7 @@ anp_spawn_BHT_single = {
 		NOT = { exists = c:BHT }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.83 }
+		trigger_event = { id = anp_panel.85 }
 	}
 }
 
@@ -1123,7 +1151,7 @@ anp_spawn_ARA_single = {
 		NOT = { exists = c:ARA }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.84 }
+		trigger_event = { id = anp_panel.86 }
 	}
 }
 
@@ -1136,7 +1164,7 @@ anp_spawn_AUS_single = {
 		NOT = { exists = c:AUS }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.85 }
+		trigger_event = { id = anp_panel.87 }
 	}
 }
 
@@ -1149,7 +1177,7 @@ anp_spawn_BRZ_single = {
 		NOT = { exists = c:BRZ }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.86 }
+		trigger_event = { id = anp_panel.88 }
 	}
 }
 
@@ -1162,7 +1190,7 @@ anp_spawn_BYZ_single = {
 		NOT = { exists = c:BYZ }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.87 }
+		trigger_event = { id = anp_panel.89 }
 	}
 }
 
@@ -1175,7 +1203,7 @@ anp_spawn_RHN_single = {
 		NOT = { exists = c:RHN }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.88 }
+		trigger_event = { id = anp_panel.90 }
 	}
 }
 
@@ -1188,7 +1216,7 @@ anp_spawn_DRA_single = {
 		NOT = { exists = c:DRA }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.89 }
+		trigger_event = { id = anp_panel.91 }
 	}
 }
 
@@ -1201,7 +1229,7 @@ anp_spawn_KUK_single = {
 		NOT = { exists = c:KUK }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.90 }
+		trigger_event = { id = anp_panel.92 }
 	}
 }
 
@@ -1214,7 +1242,7 @@ anp_spawn_ETH_single = {
 		NOT = { exists = c:ETH }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.91 }
+		trigger_event = { id = anp_panel.93 }
 	}
 }
 
@@ -1227,7 +1255,7 @@ anp_spawn_GER_single = {
 		NOT = { exists = c:GER }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.92 }
+		trigger_event = { id = anp_panel.94 }
 	}
 }
 
@@ -1240,7 +1268,7 @@ anp_spawn_GCO_single = {
 		NOT = { exists = c:GCO }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.93 }
+		trigger_event = { id = anp_panel.95 }
 	}
 }
 
@@ -1253,7 +1281,7 @@ anp_spawn_TPG_single = {
 		NOT = { exists = c:TPG }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.94 }
+		trigger_event = { id = anp_panel.96 }
 	}
 }
 
@@ -1266,7 +1294,7 @@ anp_spawn_IBE_single = {
 		NOT = { exists = c:IBE }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.95 }
+		trigger_event = { id = anp_panel.97 }
 	}
 }
 
@@ -1279,7 +1307,7 @@ anp_spawn_HND_single = {
 		NOT = { exists = c:HND }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.96 }
+		trigger_event = { id = anp_panel.98 }
 	}
 }
 
@@ -1292,7 +1320,7 @@ anp_spawn_IDN_single = {
 		NOT = { exists = c:IDN }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.97 }
+		trigger_event = { id = anp_panel.99 }
 	}
 }
 
@@ -1305,7 +1333,7 @@ anp_spawn_ITA_single = {
 		NOT = { exists = c:ITA }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.98 }
+		trigger_event = { id = anp_panel.100 }
 	}
 }
 
@@ -1318,7 +1346,7 @@ anp_spawn_JAP_single = {
 		NOT = { exists = c:JAP }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.99 }
+		trigger_event = { id = anp_panel.101 }
 	}
 }
 
@@ -1331,7 +1359,7 @@ anp_spawn_MGB_single = {
 		NOT = { exists = c:MGB }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.100 }
+		trigger_event = { id = anp_panel.102 }
 	}
 }
 
@@ -1344,7 +1372,7 @@ anp_spawn_MHR_single = {
 		NOT = { exists = c:MHR }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.101 }
+		trigger_event = { id = anp_panel.103 }
 	}
 }
 
@@ -1357,7 +1385,7 @@ anp_spawn_PAK_single = {
 		NOT = { exists = c:PAK }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.102 }
+		trigger_event = { id = anp_panel.104 }
 	}
 }
 
@@ -1370,7 +1398,7 @@ anp_spawn_PBC_single = {
 		NOT = { exists = c:PBC }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.103 }
+		trigger_event = { id = anp_panel.105 }
 	}
 }
 
@@ -1383,7 +1411,7 @@ anp_spawn_PLC_single = {
 		NOT = { exists = c:PLC }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.104 }
+		trigger_event = { id = anp_panel.106 }
 	}
 }
 
@@ -1396,7 +1424,7 @@ anp_spawn_PNS_single = {
 		NOT = { exists = c:PNS }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.105 }
+		trigger_event = { id = anp_panel.107 }
 	}
 }
 
@@ -1409,7 +1437,7 @@ anp_spawn_PLT_single = {
 		NOT = { exists = c:PLT }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.106 }
+		trigger_event = { id = anp_panel.108 }
 	}
 }
 
@@ -1422,7 +1450,7 @@ anp_spawn_SCA_single = {
 		NOT = { exists = c:SCA }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.107 }
+		trigger_event = { id = anp_panel.109 }
 	}
 }
 
@@ -1435,7 +1463,7 @@ anp_spawn_CAU_single = {
 		NOT = { exists = c:CAU }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.108 }
+		trigger_event = { id = anp_panel.110 }
 	}
 }
 
@@ -1448,7 +1476,7 @@ anp_spawn_TRH_single = {
 		NOT = { exists = c:TRH }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.109 }
+		trigger_event = { id = anp_panel.111 }
 	}
 }
 
@@ -1461,7 +1489,7 @@ anp_spawn_TUR_single = {
 		NOT = { exists = c:TUR }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.110 }
+		trigger_event = { id = anp_panel.112 }
 	}
 }
 
@@ -1474,7 +1502,7 @@ anp_spawn_TIS_single = {
 		NOT = { exists = c:TIS }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.111 }
+		trigger_event = { id = anp_panel.113 }
 	}
 }
 
@@ -1487,7 +1515,7 @@ anp_spawn_UNL_single = {
 		NOT = { exists = c:UNL }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.112 }
+		trigger_event = { id = anp_panel.114 }
 	}
 }
 
@@ -1500,7 +1528,7 @@ anp_spawn_YUG_single = {
 		NOT = { exists = c:YUG }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.113 }
+		trigger_event = { id = anp_panel.115 }
 	}
 }
 
@@ -1513,7 +1541,7 @@ anp_spawn_ATL_single = {
 		NOT = { exists = c:ATL }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.114 }
+		trigger_event = { id = anp_panel.116 }
 	}
 }
 
@@ -1526,7 +1554,7 @@ anp_spawn_AOT_single = {
 		NOT = { exists = c:AOT }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.115 }
+		trigger_event = { id = anp_panel.117 }
 	}
 }
 
@@ -1539,7 +1567,7 @@ anp_spawn_ARM_single = {
 		NOT = { exists = c:ARM }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.116 }
+		trigger_event = { id = anp_panel.118 }
 	}
 }
 
@@ -1552,7 +1580,7 @@ anp_spawn_ASS_single = {
 		NOT = { exists = c:ASS }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.117 }
+		trigger_event = { id = anp_panel.119 }
 	}
 }
 
@@ -1565,7 +1593,7 @@ anp_spawn_AST_single = {
 		NOT = { exists = c:AST }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.118 }
+		trigger_event = { id = anp_panel.120 }
 	}
 }
 
@@ -1578,7 +1606,7 @@ anp_spawn_CSA_single = {
 		NOT = { exists = c:CSA }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.119 }
+		trigger_event = { id = anp_panel.121 }
 	}
 }
 
@@ -1591,7 +1619,7 @@ anp_spawn_FSA_single = {
 		NOT = { exists = c:FSA }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.120 }
+		trigger_event = { id = anp_panel.122 }
 	}
 }
 
@@ -1604,7 +1632,7 @@ anp_spawn_GEO_single = {
 		NOT = { exists = c:GEO }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.121 }
+		trigger_event = { id = anp_panel.123 }
 	}
 }
 
@@ -1617,7 +1645,7 @@ anp_spawn_IDS_single = {
 		NOT = { exists = c:IDS }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.122 }
+		trigger_event = { id = anp_panel.124 }
 	}
 }
 
@@ -1630,7 +1658,7 @@ anp_spawn_KAZ_single = {
 		NOT = { exists = c:KAZ }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.123 }
+		trigger_event = { id = anp_panel.125 }
 	}
 }
 
@@ -1643,7 +1671,7 @@ anp_spawn_KUR_single = {
 		NOT = { exists = c:KUR }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.124 }
+		trigger_event = { id = anp_panel.126 }
 	}
 }
 
@@ -1656,7 +1684,7 @@ anp_spawn_MEX_single = {
 		NOT = { exists = c:MEX }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.125 }
+		trigger_event = { id = anp_panel.127 }
 	}
 }
 
@@ -1669,7 +1697,7 @@ anp_spawn_POR_single = {
 		NOT = { exists = c:POR }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.126 }
+		trigger_event = { id = anp_panel.128 }
 	}
 }
 
@@ -1682,7 +1710,7 @@ anp_spawn_ROM_single = {
 		NOT = { exists = c:ROM }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.127 }
+		trigger_event = { id = anp_panel.129 }
 	}
 }
 
@@ -1695,7 +1723,7 @@ anp_spawn_PAP_single = {
 		NOT = { exists = c:PAP }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.128 }
+		trigger_event = { id = anp_panel.130 }
 	}
 }
 
@@ -1708,7 +1736,7 @@ anp_spawn_RAJ_single = {
 		NOT = { exists = c:RAJ }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.129 }
+		trigger_event = { id = anp_panel.131 }
 	}
 }
 
@@ -1721,7 +1749,7 @@ anp_spawn_PAN_single = {
 		NOT = { exists = c:PAN }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.130 }
+		trigger_event = { id = anp_panel.132 }
 	}
 }
 
@@ -1734,6 +1762,6 @@ anp_spawn_PRU_single = {
 		NOT = { exists = c:PRU }
 	}
 	effect = {
-		trigger_event = { id = anp_panel.131 }
+		trigger_event = { id = anp_panel.133 }
 	}
 }

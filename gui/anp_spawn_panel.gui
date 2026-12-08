@@ -3849,6 +3849,154 @@ types anp_spawn_panel_types {
 		}
 	}
 
+	type anp_row_UNL_BURGUNDY = widget {
+		size = { 530 56 }
+		button = {
+			using = clean_button
+			size = { 100% 100% }
+			visible = "[Not(GetMetaPlayer.IsObserver)]"
+			enabled = "[GetScriptedGui('anp_spawn_UNL_BURGUNDY').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			onclick = "[GetScriptedGui('anp_spawn_UNL_BURGUNDY').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			tooltipwidget = {
+				anp_tooltip_UNL_BURGUNDY = {}
+			}
+		}
+		button = {
+			using = clean_button
+			size = { 100% 100% }
+			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
+			enabled = "[GetScriptedGui('anp_spawn_UNL_BURGUNDY').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.27;event anp_panel.27 GBR;event anp_panel.27 FRA;event anp_panel.27 RUS;event anp_panel.27 AUS;event anp_panel.27 PRU;event anp_panel.27 USA;event anp_panel.27 CHI;event anp_panel.27 TUR;event anp_panel.27 SPA;event anp_panel.27 JAP')]"
+			tooltipwidget = {
+				anp_tooltip_UNL_BURGUNDY = {}
+			}
+		}
+		widget = {
+			position = { 10 0 }
+			parentanchor = vcenter
+			size = { 57 38 }
+			alwaystransparent = yes
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/anp_flags/UNL_BURGUNDY.dds"
+				using = flag_overlay
+				alwaystransparent = yes
+			}
+			button = {
+					texture = "gfx/interface/flag/flag_power_small.dds"
+					size = { 74 55 }
+					framesize = { 124 92 }
+					frame = 0
+					parentanchor = center
+					alwaystransparent = yes
+				}
+		}
+		textbox = {
+			position = { 80 6 }
+			size = { 360 24 }
+			align = nobaseline
+			elide = right
+			using = fontsize_large
+			default_format = "#bold"
+			alwaystransparent = yes
+			text = "anp_pn_UNL_BURGUNDY"
+		}
+		textbox = {
+			position = { 80 29 }
+			size = { 360 20 }
+			align = nobaseline
+			elide = right
+			default_format = "#weak"
+			
+			alwaystransparent = yes
+			text = "anp_pn_UNL_BURGUNDY_sub"
+		}
+		textbox = {
+			position = { -12 6 }
+			parentanchor = right
+			size = { 80 24 }
+			align = right|nobaseline
+			using = fontsize_large
+			default_format = "#bold"
+			
+			alwaystransparent = yes
+			raw_text = "5"
+			tooltip = "ANP_STATES_TT"
+		}
+		widget = {
+			position = { -12 29 }
+			parentanchor = right
+			size = { 80 20 }
+			visible = "[GetMetaPlayer.GetPlayedOrObservedCountry.IsValid]"
+			alwaystransparent = yes
+			textbox = {
+				size = { 100% 100% }
+				align = right|nobaseline
+				alwaystransparent = yes
+				visible = "[Not(GetScriptedGui('anp_spawn_UNL_BURGUNDY').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
+				text = "ANP_STATUS_ON_MAP"
+			}
+		}
+	}
+
+	type anp_tooltip_UNL_BURGUNDY = FancyTooltipWidgetType {
+		blockoverride "name" {
+			text = "anp_pn_UNL_BURGUNDY"
+		}
+		blockoverride "type" {
+			text = "anp_pn_UNL_BURGUNDY_tag"
+		}
+		blockoverride "color" {
+			color = { 1.000 0.463 0.110 1 }
+		}
+		blockoverride "icon_background_texture" {}
+		blockoverride "icon_frame" {}
+		blockoverride "tooltip_icon_position" {
+			position = { 11 3 }
+		}
+		blockoverride "header_text_margin_left" {
+			margin_left = 72
+		}
+		blockoverride "replace_icon" {
+			icon = {
+				size = { 48 32 }
+				parentanchor = center
+				texture = "gfx/interface/anp_flags/UNL_BURGUNDY.dds"
+				using = flag_overlay
+				button = {
+					texture = "gfx/interface/flag/flag_power_small.dds"
+					size = { 62 46 }
+					framesize = { 124 92 }
+					frame = 0
+					parentanchor = center
+					alwaystransparent = yes
+				}
+			}
+		}
+		blockoverride "tooltip_content_before" {}
+		blockoverride "text" {
+			text = "anp_pn_UNL_BURGUNDY_tt"
+		}
+		blockoverride "tooltip_content_after" {
+			tooltip_divider = {}
+			textbox = {
+				autoresize = yes
+				align = left|nobaseline
+				using = fontsize_large
+				default_format = "#bold"
+				text = "anp_pn_UNL_BURGUNDY_sub"
+			}
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				maximumsize = { 400 -1 }
+				margin_top = 4
+				align = left|nobaseline
+				text = "anp_pn_UNL_BURGUNDY_desc"
+			}
+		}
+	}
+
 	type anp_row_PAP_ROMAN_REPUBLIC = widget {
 		size = { 530 56 }
 		button = {
@@ -3866,7 +4014,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_PAP_ROMAN_REPUBLIC').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.27;event anp_panel.27 GBR;event anp_panel.27 FRA;event anp_panel.27 RUS;event anp_panel.27 AUS;event anp_panel.27 PRU;event anp_panel.27 USA;event anp_panel.27 CHI;event anp_panel.27 TUR;event anp_panel.27 SPA;event anp_panel.27 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.28;event anp_panel.28 GBR;event anp_panel.28 FRA;event anp_panel.28 RUS;event anp_panel.28 AUS;event anp_panel.28 PRU;event anp_panel.28 USA;event anp_panel.28 CHI;event anp_panel.28 TUR;event anp_panel.28 SPA;event anp_panel.28 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PAP_ROMAN_REPUBLIC = {}
 			}
@@ -4014,7 +4162,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_SCH_1848').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.28;event anp_panel.28 GBR;event anp_panel.28 FRA;event anp_panel.28 RUS;event anp_panel.28 AUS;event anp_panel.28 PRU;event anp_panel.28 USA;event anp_panel.28 CHI;event anp_panel.28 TUR;event anp_panel.28 SPA;event anp_panel.28 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.29;event anp_panel.29 GBR;event anp_panel.29 FRA;event anp_panel.29 RUS;event anp_panel.29 AUS;event anp_panel.29 PRU;event anp_panel.29 USA;event anp_panel.29 CHI;event anp_panel.29 TUR;event anp_panel.29 SPA;event anp_panel.29 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SCH_1848 = {}
 			}
@@ -4162,7 +4310,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_SAF_UNION').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.29;event anp_panel.29 GBR;event anp_panel.29 FRA;event anp_panel.29 RUS;event anp_panel.29 AUS;event anp_panel.29 PRU;event anp_panel.29 USA;event anp_panel.29 CHI;event anp_panel.29 TUR;event anp_panel.29 SPA;event anp_panel.29 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.30;event anp_panel.30 GBR;event anp_panel.30 FRA;event anp_panel.30 RUS;event anp_panel.30 AUS;event anp_panel.30 PRU;event anp_panel.30 USA;event anp_panel.30 CHI;event anp_panel.30 TUR;event anp_panel.30 SPA;event anp_panel.30 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SAF_UNION = {}
 			}
@@ -4310,7 +4458,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_TRN_COLONY').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.30;event anp_panel.30 GBR;event anp_panel.30 FRA;event anp_panel.30 RUS;event anp_panel.30 AUS;event anp_panel.30 PRU;event anp_panel.30 USA;event anp_panel.30 CHI;event anp_panel.30 TUR;event anp_panel.30 SPA;event anp_panel.30 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.31;event anp_panel.31 GBR;event anp_panel.31 FRA;event anp_panel.31 RUS;event anp_panel.31 AUS;event anp_panel.31 PRU;event anp_panel.31 USA;event anp_panel.31 CHI;event anp_panel.31 TUR;event anp_panel.31 SPA;event anp_panel.31 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TRN_COLONY = {}
 			}
@@ -4458,7 +4606,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_TAS_VDL').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.31;event anp_panel.31 GBR;event anp_panel.31 FRA;event anp_panel.31 RUS;event anp_panel.31 AUS;event anp_panel.31 PRU;event anp_panel.31 USA;event anp_panel.31 CHI;event anp_panel.31 TUR;event anp_panel.31 SPA;event anp_panel.31 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.32;event anp_panel.32 GBR;event anp_panel.32 FRA;event anp_panel.32 RUS;event anp_panel.32 AUS;event anp_panel.32 PRU;event anp_panel.32 USA;event anp_panel.32 CHI;event anp_panel.32 TUR;event anp_panel.32 SPA;event anp_panel.32 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TAS_VDL = {}
 			}
@@ -4606,7 +4754,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_TUS_ETRURIA').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.32;event anp_panel.32 GBR;event anp_panel.32 FRA;event anp_panel.32 RUS;event anp_panel.32 AUS;event anp_panel.32 PRU;event anp_panel.32 USA;event anp_panel.32 CHI;event anp_panel.32 TUR;event anp_panel.32 SPA;event anp_panel.32 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.33;event anp_panel.33 GBR;event anp_panel.33 FRA;event anp_panel.33 RUS;event anp_panel.33 AUS;event anp_panel.33 PRU;event anp_panel.33 USA;event anp_panel.33 CHI;event anp_panel.33 TUR;event anp_panel.33 SPA;event anp_panel.33 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TUS_ETRURIA = {}
 			}
@@ -4754,7 +4902,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_UKR_FREE_TERRITORY').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.33;event anp_panel.33 GBR;event anp_panel.33 FRA;event anp_panel.33 RUS;event anp_panel.33 AUS;event anp_panel.33 PRU;event anp_panel.33 USA;event anp_panel.33 CHI;event anp_panel.33 TUR;event anp_panel.33 SPA;event anp_panel.33 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.34;event anp_panel.34 GBR;event anp_panel.34 FRA;event anp_panel.34 RUS;event anp_panel.34 AUS;event anp_panel.34 PRU;event anp_panel.34 USA;event anp_panel.34 CHI;event anp_panel.34 TUR;event anp_panel.34 SPA;event anp_panel.34 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_UKR_FREE_TERRITORY = {}
 			}
@@ -4902,7 +5050,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_SCA_KALMAR').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.34;event anp_panel.34 GBR;event anp_panel.34 FRA;event anp_panel.34 RUS;event anp_panel.34 AUS;event anp_panel.34 PRU;event anp_panel.34 USA;event anp_panel.34 CHI;event anp_panel.34 TUR;event anp_panel.34 SPA;event anp_panel.34 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.35;event anp_panel.35 GBR;event anp_panel.35 FRA;event anp_panel.35 RUS;event anp_panel.35 AUS;event anp_panel.35 PRU;event anp_panel.35 USA;event anp_panel.35 CHI;event anp_panel.35 TUR;event anp_panel.35 SPA;event anp_panel.35 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SCA_KALMAR = {}
 			}
@@ -5050,7 +5198,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_SAV_LYON').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.35;event anp_panel.35 GBR;event anp_panel.35 FRA;event anp_panel.35 RUS;event anp_panel.35 AUS;event anp_panel.35 PRU;event anp_panel.35 USA;event anp_panel.35 CHI;event anp_panel.35 TUR;event anp_panel.35 SPA;event anp_panel.35 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.36;event anp_panel.36 GBR;event anp_panel.36 FRA;event anp_panel.36 RUS;event anp_panel.36 AUS;event anp_panel.36 PRU;event anp_panel.36 USA;event anp_panel.36 CHI;event anp_panel.36 TUR;event anp_panel.36 SPA;event anp_panel.36 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SAV_LYON = {}
 			}
@@ -5198,7 +5346,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_SAV_ROMANDY').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.36;event anp_panel.36 GBR;event anp_panel.36 FRA;event anp_panel.36 RUS;event anp_panel.36 AUS;event anp_panel.36 PRU;event anp_panel.36 USA;event anp_panel.36 CHI;event anp_panel.36 TUR;event anp_panel.36 SPA;event anp_panel.36 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.37;event anp_panel.37 GBR;event anp_panel.37 FRA;event anp_panel.37 RUS;event anp_panel.37 AUS;event anp_panel.37 PRU;event anp_panel.37 USA;event anp_panel.37 CHI;event anp_panel.37 TUR;event anp_panel.37 SPA;event anp_panel.37 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SAV_ROMANDY = {}
 			}
@@ -5346,7 +5494,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_PNI_RIOGRANDENSE').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.37;event anp_panel.37 GBR;event anp_panel.37 FRA;event anp_panel.37 RUS;event anp_panel.37 AUS;event anp_panel.37 PRU;event anp_panel.37 USA;event anp_panel.37 CHI;event anp_panel.37 TUR;event anp_panel.37 SPA;event anp_panel.37 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.38;event anp_panel.38 GBR;event anp_panel.38 FRA;event anp_panel.38 RUS;event anp_panel.38 AUS;event anp_panel.38 PRU;event anp_panel.38 USA;event anp_panel.38 CHI;event anp_panel.38 TUR;event anp_panel.38 SPA;event anp_panel.38 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PNI_RIOGRANDENSE = {}
 			}
@@ -5494,7 +5642,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_CTR_JULIANA').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.38;event anp_panel.38 GBR;event anp_panel.38 FRA;event anp_panel.38 RUS;event anp_panel.38 AUS;event anp_panel.38 PRU;event anp_panel.38 USA;event anp_panel.38 CHI;event anp_panel.38 TUR;event anp_panel.38 SPA;event anp_panel.38 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.39;event anp_panel.39 GBR;event anp_panel.39 FRA;event anp_panel.39 RUS;event anp_panel.39 AUS;event anp_panel.39 PRU;event anp_panel.39 USA;event anp_panel.39 CHI;event anp_panel.39 TUR;event anp_panel.39 SPA;event anp_panel.39 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_CTR_JULIANA = {}
 			}
@@ -5642,7 +5790,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_ARG_RIVER_PLATE').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.39;event anp_panel.39 GBR;event anp_panel.39 FRA;event anp_panel.39 RUS;event anp_panel.39 AUS;event anp_panel.39 PRU;event anp_panel.39 USA;event anp_panel.39 CHI;event anp_panel.39 TUR;event anp_panel.39 SPA;event anp_panel.39 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.40;event anp_panel.40 GBR;event anp_panel.40 FRA;event anp_panel.40 RUS;event anp_panel.40 AUS;event anp_panel.40 PRU;event anp_panel.40 USA;event anp_panel.40 CHI;event anp_panel.40 TUR;event anp_panel.40 SPA;event anp_panel.40 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ARG_RIVER_PLATE = {}
 			}
@@ -5790,7 +5938,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_ECU_QUITO').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.40;event anp_panel.40 GBR;event anp_panel.40 FRA;event anp_panel.40 RUS;event anp_panel.40 AUS;event anp_panel.40 PRU;event anp_panel.40 USA;event anp_panel.40 CHI;event anp_panel.40 TUR;event anp_panel.40 SPA;event anp_panel.40 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.41;event anp_panel.41 GBR;event anp_panel.41 FRA;event anp_panel.41 RUS;event anp_panel.41 AUS;event anp_panel.41 PRU;event anp_panel.41 USA;event anp_panel.41 CHI;event anp_panel.41 TUR;event anp_panel.41 SPA;event anp_panel.41 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ECU_QUITO = {}
 			}
@@ -5938,7 +6086,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_URU_CISPLATINA').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.41;event anp_panel.41 GBR;event anp_panel.41 FRA;event anp_panel.41 RUS;event anp_panel.41 AUS;event anp_panel.41 PRU;event anp_panel.41 USA;event anp_panel.41 CHI;event anp_panel.41 TUR;event anp_panel.41 SPA;event anp_panel.41 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.42;event anp_panel.42 GBR;event anp_panel.42 FRA;event anp_panel.42 RUS;event anp_panel.42 AUS;event anp_panel.42 PRU;event anp_panel.42 USA;event anp_panel.42 CHI;event anp_panel.42 TUR;event anp_panel.42 SPA;event anp_panel.42 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_URU_CISPLATINA = {}
 			}
@@ -6086,7 +6234,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_URU_BANDA_ORIENTAL').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.42;event anp_panel.42 GBR;event anp_panel.42 FRA;event anp_panel.42 RUS;event anp_panel.42 AUS;event anp_panel.42 PRU;event anp_panel.42 USA;event anp_panel.42 CHI;event anp_panel.42 TUR;event anp_panel.42 SPA;event anp_panel.42 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.43;event anp_panel.43 GBR;event anp_panel.43 FRA;event anp_panel.43 RUS;event anp_panel.43 AUS;event anp_panel.43 PRU;event anp_panel.43 USA;event anp_panel.43 CHI;event anp_panel.43 TUR;event anp_panel.43 SPA;event anp_panel.43 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_URU_BANDA_ORIENTAL = {}
 			}
@@ -6234,7 +6382,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_BOL_CHARCAS').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.43;event anp_panel.43 GBR;event anp_panel.43 FRA;event anp_panel.43 RUS;event anp_panel.43 AUS;event anp_panel.43 PRU;event anp_panel.43 USA;event anp_panel.43 CHI;event anp_panel.43 TUR;event anp_panel.43 SPA;event anp_panel.43 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.44;event anp_panel.44 GBR;event anp_panel.44 FRA;event anp_panel.44 RUS;event anp_panel.44 AUS;event anp_panel.44 PRU;event anp_panel.44 USA;event anp_panel.44 CHI;event anp_panel.44 TUR;event anp_panel.44 SPA;event anp_panel.44 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_BOL_CHARCAS = {}
 			}
@@ -6365,6 +6513,154 @@ types anp_spawn_panel_types {
 		}
 	}
 
+	type anp_row_PEU_VICEROYALTY = widget {
+		size = { 530 56 }
+		button = {
+			using = clean_button
+			size = { 100% 100% }
+			visible = "[Not(GetMetaPlayer.IsObserver)]"
+			enabled = "[GetScriptedGui('anp_spawn_PEU_VICEROYALTY').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			onclick = "[GetScriptedGui('anp_spawn_PEU_VICEROYALTY').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			tooltipwidget = {
+				anp_tooltip_PEU_VICEROYALTY = {}
+			}
+		}
+		button = {
+			using = clean_button
+			size = { 100% 100% }
+			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
+			enabled = "[GetScriptedGui('anp_spawn_PEU_VICEROYALTY').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.45;event anp_panel.45 GBR;event anp_panel.45 FRA;event anp_panel.45 RUS;event anp_panel.45 AUS;event anp_panel.45 PRU;event anp_panel.45 USA;event anp_panel.45 CHI;event anp_panel.45 TUR;event anp_panel.45 SPA;event anp_panel.45 JAP')]"
+			tooltipwidget = {
+				anp_tooltip_PEU_VICEROYALTY = {}
+			}
+		}
+		widget = {
+			position = { 10 0 }
+			parentanchor = vcenter
+			size = { 57 38 }
+			alwaystransparent = yes
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/anp_flags/PEU_VICEROYALTY.dds"
+				using = flag_overlay
+				alwaystransparent = yes
+			}
+			button = {
+					texture = "gfx/interface/flag/flag_power_small.dds"
+					size = { 74 55 }
+					framesize = { 124 92 }
+					frame = 0
+					parentanchor = center
+					alwaystransparent = yes
+				}
+		}
+		textbox = {
+			position = { 80 6 }
+			size = { 360 24 }
+			align = nobaseline
+			elide = right
+			using = fontsize_large
+			default_format = "#bold"
+			alwaystransparent = yes
+			text = "anp_pn_PEU_VICEROYALTY"
+		}
+		textbox = {
+			position = { 80 29 }
+			size = { 360 20 }
+			align = nobaseline
+			elide = right
+			default_format = "#weak"
+			
+			alwaystransparent = yes
+			text = "anp_pn_PEU_VICEROYALTY_sub"
+		}
+		textbox = {
+			position = { -12 6 }
+			parentanchor = right
+			size = { 80 24 }
+			align = right|nobaseline
+			using = fontsize_large
+			default_format = "#bold"
+			
+			alwaystransparent = yes
+			raw_text = "6"
+			tooltip = "ANP_STATES_TT"
+		}
+		widget = {
+			position = { -12 29 }
+			parentanchor = right
+			size = { 80 20 }
+			visible = "[GetMetaPlayer.GetPlayedOrObservedCountry.IsValid]"
+			alwaystransparent = yes
+			textbox = {
+				size = { 100% 100% }
+				align = right|nobaseline
+				alwaystransparent = yes
+				visible = "[Not(GetScriptedGui('anp_spawn_PEU_VICEROYALTY').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
+				text = "ANP_STATUS_ON_MAP"
+			}
+		}
+	}
+
+	type anp_tooltip_PEU_VICEROYALTY = FancyTooltipWidgetType {
+		blockoverride "name" {
+			text = "anp_pn_PEU_VICEROYALTY"
+		}
+		blockoverride "type" {
+			text = "anp_pn_PEU_VICEROYALTY_tag"
+		}
+		blockoverride "color" {
+			color = { 0.486 0.549 0.635 1 }
+		}
+		blockoverride "icon_background_texture" {}
+		blockoverride "icon_frame" {}
+		blockoverride "tooltip_icon_position" {
+			position = { 11 3 }
+		}
+		blockoverride "header_text_margin_left" {
+			margin_left = 72
+		}
+		blockoverride "replace_icon" {
+			icon = {
+				size = { 48 32 }
+				parentanchor = center
+				texture = "gfx/interface/anp_flags/PEU_VICEROYALTY.dds"
+				using = flag_overlay
+				button = {
+					texture = "gfx/interface/flag/flag_power_small.dds"
+					size = { 62 46 }
+					framesize = { 124 92 }
+					frame = 0
+					parentanchor = center
+					alwaystransparent = yes
+				}
+			}
+		}
+		blockoverride "tooltip_content_before" {}
+		blockoverride "text" {
+			text = "anp_pn_PEU_VICEROYALTY_tt"
+		}
+		blockoverride "tooltip_content_after" {
+			tooltip_divider = {}
+			textbox = {
+				autoresize = yes
+				align = left|nobaseline
+				using = fontsize_large
+				default_format = "#bold"
+				text = "anp_pn_PEU_VICEROYALTY_sub"
+			}
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				maximumsize = { 400 -1 }
+				margin_top = 4
+				align = left|nobaseline
+				text = "anp_pn_PEU_VICEROYALTY_desc"
+			}
+		}
+	}
+
 	type anp_row_BOL_UPPER_PERU = widget {
 		size = { 530 56 }
 		button = {
@@ -6382,7 +6678,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_BOL_UPPER_PERU').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.44;event anp_panel.44 GBR;event anp_panel.44 FRA;event anp_panel.44 RUS;event anp_panel.44 AUS;event anp_panel.44 PRU;event anp_panel.44 USA;event anp_panel.44 CHI;event anp_panel.44 TUR;event anp_panel.44 SPA;event anp_panel.44 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.46;event anp_panel.46 GBR;event anp_panel.46 FRA;event anp_panel.46 RUS;event anp_panel.46 AUS;event anp_panel.46 PRU;event anp_panel.46 USA;event anp_panel.46 CHI;event anp_panel.46 TUR;event anp_panel.46 SPA;event anp_panel.46 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_BOL_UPPER_PERU = {}
 			}
@@ -6530,7 +6826,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_VNZ_KLEIN_VENEDIG').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.45;event anp_panel.45 GBR;event anp_panel.45 FRA;event anp_panel.45 RUS;event anp_panel.45 AUS;event anp_panel.45 PRU;event anp_panel.45 USA;event anp_panel.45 CHI;event anp_panel.45 TUR;event anp_panel.45 SPA;event anp_panel.45 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.47;event anp_panel.47 GBR;event anp_panel.47 FRA;event anp_panel.47 RUS;event anp_panel.47 AUS;event anp_panel.47 PRU;event anp_panel.47 USA;event anp_panel.47 CHI;event anp_panel.47 TUR;event anp_panel.47 SPA;event anp_panel.47 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_VNZ_KLEIN_VENEDIG = {}
 			}
@@ -6678,7 +6974,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_ALK_ALYASKA').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.46;event anp_panel.46 GBR;event anp_panel.46 FRA;event anp_panel.46 RUS;event anp_panel.46 AUS;event anp_panel.46 PRU;event anp_panel.46 USA;event anp_panel.46 CHI;event anp_panel.46 TUR;event anp_panel.46 SPA;event anp_panel.46 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.48;event anp_panel.48 GBR;event anp_panel.48 FRA;event anp_panel.48 RUS;event anp_panel.48 AUS;event anp_panel.48 PRU;event anp_panel.48 USA;event anp_panel.48 CHI;event anp_panel.48 TUR;event anp_panel.48 SPA;event anp_panel.48 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ALK_ALYASKA = {}
 			}
@@ -6826,7 +7122,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_ALK_YANKEE').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.47;event anp_panel.47 GBR;event anp_panel.47 FRA;event anp_panel.47 RUS;event anp_panel.47 AUS;event anp_panel.47 PRU;event anp_panel.47 USA;event anp_panel.47 CHI;event anp_panel.47 TUR;event anp_panel.47 SPA;event anp_panel.47 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.49;event anp_panel.49 GBR;event anp_panel.49 FRA;event anp_panel.49 RUS;event anp_panel.49 AUS;event anp_panel.49 PRU;event anp_panel.49 USA;event anp_panel.49 CHI;event anp_panel.49 TUR;event anp_panel.49 SPA;event anp_panel.49 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ALK_YANKEE = {}
 			}
@@ -6974,7 +7270,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_ALK_RAC').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.48;event anp_panel.48 GBR;event anp_panel.48 FRA;event anp_panel.48 RUS;event anp_panel.48 AUS;event anp_panel.48 PRU;event anp_panel.48 USA;event anp_panel.48 CHI;event anp_panel.48 TUR;event anp_panel.48 SPA;event anp_panel.48 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.50;event anp_panel.50 GBR;event anp_panel.50 FRA;event anp_panel.50 RUS;event anp_panel.50 AUS;event anp_panel.50 PRU;event anp_panel.50 USA;event anp_panel.50 CHI;event anp_panel.50 TUR;event anp_panel.50 SPA;event anp_panel.50 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ALK_RAC = {}
 			}
@@ -7122,7 +7418,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_CRO_SLAVONIA').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.49;event anp_panel.49 GBR;event anp_panel.49 FRA;event anp_panel.49 RUS;event anp_panel.49 AUS;event anp_panel.49 PRU;event anp_panel.49 USA;event anp_panel.49 CHI;event anp_panel.49 TUR;event anp_panel.49 SPA;event anp_panel.49 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.51;event anp_panel.51 GBR;event anp_panel.51 FRA;event anp_panel.51 RUS;event anp_panel.51 AUS;event anp_panel.51 PRU;event anp_panel.51 USA;event anp_panel.51 CHI;event anp_panel.51 TUR;event anp_panel.51 SPA;event anp_panel.51 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_CRO_SLAVONIA = {}
 			}
@@ -7270,7 +7566,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_YUG_ILLYRIA').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.50;event anp_panel.50 GBR;event anp_panel.50 FRA;event anp_panel.50 RUS;event anp_panel.50 AUS;event anp_panel.50 PRU;event anp_panel.50 USA;event anp_panel.50 CHI;event anp_panel.50 TUR;event anp_panel.50 SPA;event anp_panel.50 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.52;event anp_panel.52 GBR;event anp_panel.52 FRA;event anp_panel.52 RUS;event anp_panel.52 AUS;event anp_panel.52 PRU;event anp_panel.52 USA;event anp_panel.52 CHI;event anp_panel.52 TUR;event anp_panel.52 SPA;event anp_panel.52 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_YUG_ILLYRIA = {}
 			}
@@ -7418,7 +7714,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_AZB_SHIRVAN').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.51;event anp_panel.51 GBR;event anp_panel.51 FRA;event anp_panel.51 RUS;event anp_panel.51 AUS;event anp_panel.51 PRU;event anp_panel.51 USA;event anp_panel.51 CHI;event anp_panel.51 TUR;event anp_panel.51 SPA;event anp_panel.51 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.53;event anp_panel.53 GBR;event anp_panel.53 FRA;event anp_panel.53 RUS;event anp_panel.53 AUS;event anp_panel.53 PRU;event anp_panel.53 USA;event anp_panel.53 CHI;event anp_panel.53 TUR;event anp_panel.53 SPA;event anp_panel.53 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_AZB_SHIRVAN = {}
 			}
@@ -7566,7 +7862,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_MSH_ROZVI').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.52;event anp_panel.52 GBR;event anp_panel.52 FRA;event anp_panel.52 RUS;event anp_panel.52 AUS;event anp_panel.52 PRU;event anp_panel.52 USA;event anp_panel.52 CHI;event anp_panel.52 TUR;event anp_panel.52 SPA;event anp_panel.52 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.54;event anp_panel.54 GBR;event anp_panel.54 FRA;event anp_panel.54 RUS;event anp_panel.54 AUS;event anp_panel.54 PRU;event anp_panel.54 USA;event anp_panel.54 CHI;event anp_panel.54 TUR;event anp_panel.54 SPA;event anp_panel.54 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_MSH_ROZVI = {}
 			}
@@ -7714,7 +8010,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_MSH_1836').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.53;event anp_panel.53 GBR;event anp_panel.53 FRA;event anp_panel.53 RUS;event anp_panel.53 AUS;event anp_panel.53 PRU;event anp_panel.53 USA;event anp_panel.53 CHI;event anp_panel.53 TUR;event anp_panel.53 SPA;event anp_panel.53 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.55;event anp_panel.55 GBR;event anp_panel.55 FRA;event anp_panel.55 RUS;event anp_panel.55 AUS;event anp_panel.55 PRU;event anp_panel.55 USA;event anp_panel.55 CHI;event anp_panel.55 TUR;event anp_panel.55 SPA;event anp_panel.55 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_MSH_1836 = {}
 			}
@@ -7862,7 +8158,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_TPG_1853').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.54;event anp_panel.54 GBR;event anp_panel.54 FRA;event anp_panel.54 RUS;event anp_panel.54 AUS;event anp_panel.54 PRU;event anp_panel.54 USA;event anp_panel.54 CHI;event anp_panel.54 TUR;event anp_panel.54 SPA;event anp_panel.54 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.56;event anp_panel.56 GBR;event anp_panel.56 FRA;event anp_panel.56 RUS;event anp_panel.56 AUS;event anp_panel.56 PRU;event anp_panel.56 USA;event anp_panel.56 CHI;event anp_panel.56 TUR;event anp_panel.56 SPA;event anp_panel.56 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TPG_1853 = {}
 			}
@@ -8010,7 +8306,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_TRN_POTCHEFSTROOM').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.55;event anp_panel.55 GBR;event anp_panel.55 FRA;event anp_panel.55 RUS;event anp_panel.55 AUS;event anp_panel.55 PRU;event anp_panel.55 USA;event anp_panel.55 CHI;event anp_panel.55 TUR;event anp_panel.55 SPA;event anp_panel.55 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.57;event anp_panel.57 GBR;event anp_panel.57 FRA;event anp_panel.57 RUS;event anp_panel.57 AUS;event anp_panel.57 PRU;event anp_panel.57 USA;event anp_panel.57 CHI;event anp_panel.57 TUR;event anp_panel.57 SPA;event anp_panel.57 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TRN_POTCHEFSTROOM = {}
 			}
@@ -8158,7 +8454,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_ORA_WINBURG').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.56;event anp_panel.56 GBR;event anp_panel.56 FRA;event anp_panel.56 RUS;event anp_panel.56 AUS;event anp_panel.56 PRU;event anp_panel.56 USA;event anp_panel.56 CHI;event anp_panel.56 TUR;event anp_panel.56 SPA;event anp_panel.56 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.58;event anp_panel.58 GBR;event anp_panel.58 FRA;event anp_panel.58 RUS;event anp_panel.58 AUS;event anp_panel.58 PRU;event anp_panel.58 USA;event anp_panel.58 CHI;event anp_panel.58 TUR;event anp_panel.58 SPA;event anp_panel.58 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ORA_WINBURG = {}
 			}
@@ -8306,7 +8602,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_LAN_BONI').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.57;event anp_panel.57 GBR;event anp_panel.57 FRA;event anp_panel.57 RUS;event anp_panel.57 AUS;event anp_panel.57 PRU;event anp_panel.57 USA;event anp_panel.57 CHI;event anp_panel.57 TUR;event anp_panel.57 SPA;event anp_panel.57 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.59;event anp_panel.59 GBR;event anp_panel.59 FRA;event anp_panel.59 RUS;event anp_panel.59 AUS;event anp_panel.59 PRU;event anp_panel.59 USA;event anp_panel.59 CHI;event anp_panel.59 TUR;event anp_panel.59 SPA;event anp_panel.59 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_LAN_BONI = {}
 			}
@@ -8454,7 +8750,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_PAN_SIKH').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.58;event anp_panel.58 GBR;event anp_panel.58 FRA;event anp_panel.58 RUS;event anp_panel.58 AUS;event anp_panel.58 PRU;event anp_panel.58 USA;event anp_panel.58 CHI;event anp_panel.58 TUR;event anp_panel.58 SPA;event anp_panel.58 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.60;event anp_panel.60 GBR;event anp_panel.60 FRA;event anp_panel.60 RUS;event anp_panel.60 AUS;event anp_panel.60 PRU;event anp_panel.60 USA;event anp_panel.60 CHI;event anp_panel.60 TUR;event anp_panel.60 SPA;event anp_panel.60 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PAN_SIKH = {}
 			}
@@ -8602,7 +8898,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_SUD_MAHDIST').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.59;event anp_panel.59 GBR;event anp_panel.59 FRA;event anp_panel.59 RUS;event anp_panel.59 AUS;event anp_panel.59 PRU;event anp_panel.59 USA;event anp_panel.59 CHI;event anp_panel.59 TUR;event anp_panel.59 SPA;event anp_panel.59 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.61;event anp_panel.61 GBR;event anp_panel.61 FRA;event anp_panel.61 RUS;event anp_panel.61 AUS;event anp_panel.61 PRU;event anp_panel.61 USA;event anp_panel.61 CHI;event anp_panel.61 TUR;event anp_panel.61 SPA;event anp_panel.61 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SUD_MAHDIST = {}
 			}
@@ -8750,7 +9046,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_SUD_FUNJ').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.60;event anp_panel.60 GBR;event anp_panel.60 FRA;event anp_panel.60 RUS;event anp_panel.60 AUS;event anp_panel.60 PRU;event anp_panel.60 USA;event anp_panel.60 CHI;event anp_panel.60 TUR;event anp_panel.60 SPA;event anp_panel.60 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.62;event anp_panel.62 GBR;event anp_panel.62 FRA;event anp_panel.62 RUS;event anp_panel.62 AUS;event anp_panel.62 PRU;event anp_panel.62 USA;event anp_panel.62 CHI;event anp_panel.62 TUR;event anp_panel.62 SPA;event anp_panel.62 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SUD_FUNJ = {}
 			}
@@ -8898,7 +9194,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_ZAI_QASIMID').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.61;event anp_panel.61 GBR;event anp_panel.61 FRA;event anp_panel.61 RUS;event anp_panel.61 AUS;event anp_panel.61 PRU;event anp_panel.61 USA;event anp_panel.61 CHI;event anp_panel.61 TUR;event anp_panel.61 SPA;event anp_panel.61 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.63;event anp_panel.63 GBR;event anp_panel.63 FRA;event anp_panel.63 RUS;event anp_panel.63 AUS;event anp_panel.63 PRU;event anp_panel.63 USA;event anp_panel.63 CHI;event anp_panel.63 TUR;event anp_panel.63 SPA;event anp_panel.63 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ZAI_QASIMID = {}
 			}
@@ -9046,7 +9342,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_ALD_BARBARY').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.62;event anp_panel.62 GBR;event anp_panel.62 FRA;event anp_panel.62 RUS;event anp_panel.62 AUS;event anp_panel.62 PRU;event anp_panel.62 USA;event anp_panel.62 CHI;event anp_panel.62 TUR;event anp_panel.62 SPA;event anp_panel.62 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.64;event anp_panel.64 GBR;event anp_panel.64 FRA;event anp_panel.64 RUS;event anp_panel.64 AUS;event anp_panel.64 PRU;event anp_panel.64 USA;event anp_panel.64 CHI;event anp_panel.64 TUR;event anp_panel.64 SPA;event anp_panel.64 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ALD_BARBARY = {}
 			}
@@ -9194,7 +9490,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_AFG_DURRANI').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.63;event anp_panel.63 GBR;event anp_panel.63 FRA;event anp_panel.63 RUS;event anp_panel.63 AUS;event anp_panel.63 PRU;event anp_panel.63 USA;event anp_panel.63 CHI;event anp_panel.63 TUR;event anp_panel.63 SPA;event anp_panel.63 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.65;event anp_panel.65 GBR;event anp_panel.65 FRA;event anp_panel.65 RUS;event anp_panel.65 AUS;event anp_panel.65 PRU;event anp_panel.65 USA;event anp_panel.65 CHI;event anp_panel.65 TUR;event anp_panel.65 SPA;event anp_panel.65 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_AFG_DURRANI = {}
 			}
@@ -9342,7 +9638,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_AFG_PERISTAN').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.64;event anp_panel.64 GBR;event anp_panel.64 FRA;event anp_panel.64 RUS;event anp_panel.64 AUS;event anp_panel.64 PRU;event anp_panel.64 USA;event anp_panel.64 CHI;event anp_panel.64 TUR;event anp_panel.64 SPA;event anp_panel.64 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.66;event anp_panel.66 GBR;event anp_panel.66 FRA;event anp_panel.66 RUS;event anp_panel.66 AUS;event anp_panel.66 PRU;event anp_panel.66 USA;event anp_panel.66 CHI;event anp_panel.66 TUR;event anp_panel.66 SPA;event anp_panel.66 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_AFG_PERISTAN = {}
 			}
@@ -9490,7 +9786,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_KAF_NURISTAN').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.65;event anp_panel.65 GBR;event anp_panel.65 FRA;event anp_panel.65 RUS;event anp_panel.65 AUS;event anp_panel.65 PRU;event anp_panel.65 USA;event anp_panel.65 CHI;event anp_panel.65 TUR;event anp_panel.65 SPA;event anp_panel.65 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.67;event anp_panel.67 GBR;event anp_panel.67 FRA;event anp_panel.67 RUS;event anp_panel.67 AUS;event anp_panel.67 PRU;event anp_panel.67 USA;event anp_panel.67 CHI;event anp_panel.67 TUR;event anp_panel.67 SPA;event anp_panel.67 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_KAF_NURISTAN = {}
 			}
@@ -9638,7 +9934,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_KAS_JAMMU').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.66;event anp_panel.66 GBR;event anp_panel.66 FRA;event anp_panel.66 RUS;event anp_panel.66 AUS;event anp_panel.66 PRU;event anp_panel.66 USA;event anp_panel.66 CHI;event anp_panel.66 TUR;event anp_panel.66 SPA;event anp_panel.66 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.68;event anp_panel.68 GBR;event anp_panel.68 FRA;event anp_panel.68 RUS;event anp_panel.68 AUS;event anp_panel.68 PRU;event anp_panel.68 USA;event anp_panel.68 CHI;event anp_panel.68 TUR;event anp_panel.68 SPA;event anp_panel.68 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_KAS_JAMMU = {}
 			}
@@ -9786,7 +10082,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_SHS_FEDERATED').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.67;event anp_panel.67 GBR;event anp_panel.67 FRA;event anp_panel.67 RUS;event anp_panel.67 AUS;event anp_panel.67 PRU;event anp_panel.67 USA;event anp_panel.67 CHI;event anp_panel.67 TUR;event anp_panel.67 SPA;event anp_panel.67 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.69;event anp_panel.69 GBR;event anp_panel.69 FRA;event anp_panel.69 RUS;event anp_panel.69 AUS;event anp_panel.69 PRU;event anp_panel.69 USA;event anp_panel.69 CHI;event anp_panel.69 TUR;event anp_panel.69 SPA;event anp_panel.69 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SHS_FEDERATED = {}
 			}
@@ -9934,7 +10230,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_MTB_MTHWAKAZI').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.68;event anp_panel.68 GBR;event anp_panel.68 FRA;event anp_panel.68 RUS;event anp_panel.68 AUS;event anp_panel.68 PRU;event anp_panel.68 USA;event anp_panel.68 CHI;event anp_panel.68 TUR;event anp_panel.68 SPA;event anp_panel.68 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.70;event anp_panel.70 GBR;event anp_panel.70 FRA;event anp_panel.70 RUS;event anp_panel.70 AUS;event anp_panel.70 PRU;event anp_panel.70 USA;event anp_panel.70 CHI;event anp_panel.70 TUR;event anp_panel.70 SPA;event anp_panel.70 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_MTB_MTHWAKAZI = {}
 			}
@@ -10082,7 +10378,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_SAK_SUMATRA').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.69;event anp_panel.69 GBR;event anp_panel.69 FRA;event anp_panel.69 RUS;event anp_panel.69 AUS;event anp_panel.69 PRU;event anp_panel.69 USA;event anp_panel.69 CHI;event anp_panel.69 TUR;event anp_panel.69 SPA;event anp_panel.69 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.71;event anp_panel.71 GBR;event anp_panel.71 FRA;event anp_panel.71 RUS;event anp_panel.71 AUS;event anp_panel.71 PRU;event anp_panel.71 USA;event anp_panel.71 CHI;event anp_panel.71 TUR;event anp_panel.71 SPA;event anp_panel.71 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SAK_SUMATRA = {}
 			}
@@ -10230,7 +10526,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 			enabled = "[GetScriptedGui('anp_spawn_KLT_KALIMANTAN').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.70;event anp_panel.70 GBR;event anp_panel.70 FRA;event anp_panel.70 RUS;event anp_panel.70 AUS;event anp_panel.70 PRU;event anp_panel.70 USA;event anp_panel.70 CHI;event anp_panel.70 TUR;event anp_panel.70 SPA;event anp_panel.70 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.72;event anp_panel.72 GBR;event anp_panel.72 FRA;event anp_panel.72 RUS;event anp_panel.72 AUS;event anp_panel.72 PRU;event anp_panel.72 USA;event anp_panel.72 CHI;event anp_panel.72 TUR;event anp_panel.72 SPA;event anp_panel.72 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_KLT_KALIMANTAN = {}
 			}
@@ -10378,7 +10674,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_GBR_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.71;event anp_panel.71 GBR;event anp_panel.71 FRA;event anp_panel.71 RUS;event anp_panel.71 AUS;event anp_panel.71 PRU;event anp_panel.71 USA;event anp_panel.71 CHI;event anp_panel.71 TUR;event anp_panel.71 SPA;event anp_panel.71 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.73;event anp_panel.73 GBR;event anp_panel.73 FRA;event anp_panel.73 RUS;event anp_panel.73 AUS;event anp_panel.73 PRU;event anp_panel.73 USA;event anp_panel.73 CHI;event anp_panel.73 TUR;event anp_panel.73 SPA;event anp_panel.73 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_GBR_single = {}
 			}
@@ -10398,7 +10694,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_GBR_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.71;event anp_panel.71 GBR;event anp_panel.71 FRA;event anp_panel.71 RUS;event anp_panel.71 AUS;event anp_panel.71 PRU;event anp_panel.71 USA;event anp_panel.71 CHI;event anp_panel.71 TUR;event anp_panel.71 SPA;event anp_panel.71 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.73;event anp_panel.73 GBR;event anp_panel.73 FRA;event anp_panel.73 RUS;event anp_panel.73 AUS;event anp_panel.73 PRU;event anp_panel.73 USA;event anp_panel.73 CHI;event anp_panel.73 TUR;event anp_panel.73 SPA;event anp_panel.73 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_GBR_single_rel = {}
 			}
@@ -10592,7 +10888,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_USA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.72;event anp_panel.72 GBR;event anp_panel.72 FRA;event anp_panel.72 RUS;event anp_panel.72 AUS;event anp_panel.72 PRU;event anp_panel.72 USA;event anp_panel.72 CHI;event anp_panel.72 TUR;event anp_panel.72 SPA;event anp_panel.72 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.74;event anp_panel.74 GBR;event anp_panel.74 FRA;event anp_panel.74 RUS;event anp_panel.74 AUS;event anp_panel.74 PRU;event anp_panel.74 USA;event anp_panel.74 CHI;event anp_panel.74 TUR;event anp_panel.74 SPA;event anp_panel.74 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_USA_single = {}
 			}
@@ -10612,7 +10908,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_USA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.72;event anp_panel.72 GBR;event anp_panel.72 FRA;event anp_panel.72 RUS;event anp_panel.72 AUS;event anp_panel.72 PRU;event anp_panel.72 USA;event anp_panel.72 CHI;event anp_panel.72 TUR;event anp_panel.72 SPA;event anp_panel.72 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.74;event anp_panel.74 GBR;event anp_panel.74 FRA;event anp_panel.74 RUS;event anp_panel.74 AUS;event anp_panel.74 PRU;event anp_panel.74 USA;event anp_panel.74 CHI;event anp_panel.74 TUR;event anp_panel.74 SPA;event anp_panel.74 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_USA_single_rel = {}
 			}
@@ -10806,7 +11102,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_NET_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.73;event anp_panel.73 GBR;event anp_panel.73 FRA;event anp_panel.73 RUS;event anp_panel.73 AUS;event anp_panel.73 PRU;event anp_panel.73 USA;event anp_panel.73 CHI;event anp_panel.73 TUR;event anp_panel.73 SPA;event anp_panel.73 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.75;event anp_panel.75 GBR;event anp_panel.75 FRA;event anp_panel.75 RUS;event anp_panel.75 AUS;event anp_panel.75 PRU;event anp_panel.75 USA;event anp_panel.75 CHI;event anp_panel.75 TUR;event anp_panel.75 SPA;event anp_panel.75 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_NET_single = {}
 			}
@@ -10826,7 +11122,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_NET_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.73;event anp_panel.73 GBR;event anp_panel.73 FRA;event anp_panel.73 RUS;event anp_panel.73 AUS;event anp_panel.73 PRU;event anp_panel.73 USA;event anp_panel.73 CHI;event anp_panel.73 TUR;event anp_panel.73 SPA;event anp_panel.73 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.75;event anp_panel.75 GBR;event anp_panel.75 FRA;event anp_panel.75 RUS;event anp_panel.75 AUS;event anp_panel.75 PRU;event anp_panel.75 USA;event anp_panel.75 CHI;event anp_panel.75 TUR;event anp_panel.75 SPA;event anp_panel.75 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_NET_single_rel = {}
 			}
@@ -11020,7 +11316,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_FRA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.74;event anp_panel.74 GBR;event anp_panel.74 FRA;event anp_panel.74 RUS;event anp_panel.74 AUS;event anp_panel.74 PRU;event anp_panel.74 USA;event anp_panel.74 CHI;event anp_panel.74 TUR;event anp_panel.74 SPA;event anp_panel.74 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.76;event anp_panel.76 GBR;event anp_panel.76 FRA;event anp_panel.76 RUS;event anp_panel.76 AUS;event anp_panel.76 PRU;event anp_panel.76 USA;event anp_panel.76 CHI;event anp_panel.76 TUR;event anp_panel.76 SPA;event anp_panel.76 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_FRA_single = {}
 			}
@@ -11040,7 +11336,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_FRA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.74;event anp_panel.74 GBR;event anp_panel.74 FRA;event anp_panel.74 RUS;event anp_panel.74 AUS;event anp_panel.74 PRU;event anp_panel.74 USA;event anp_panel.74 CHI;event anp_panel.74 TUR;event anp_panel.74 SPA;event anp_panel.74 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.76;event anp_panel.76 GBR;event anp_panel.76 FRA;event anp_panel.76 RUS;event anp_panel.76 AUS;event anp_panel.76 PRU;event anp_panel.76 USA;event anp_panel.76 CHI;event anp_panel.76 TUR;event anp_panel.76 SPA;event anp_panel.76 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_FRA_single_rel = {}
 			}
@@ -11234,7 +11530,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_RUS_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.75;event anp_panel.75 GBR;event anp_panel.75 FRA;event anp_panel.75 RUS;event anp_panel.75 AUS;event anp_panel.75 PRU;event anp_panel.75 USA;event anp_panel.75 CHI;event anp_panel.75 TUR;event anp_panel.75 SPA;event anp_panel.75 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.77;event anp_panel.77 GBR;event anp_panel.77 FRA;event anp_panel.77 RUS;event anp_panel.77 AUS;event anp_panel.77 PRU;event anp_panel.77 USA;event anp_panel.77 CHI;event anp_panel.77 TUR;event anp_panel.77 SPA;event anp_panel.77 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_RUS_single = {}
 			}
@@ -11254,7 +11550,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_RUS_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.75;event anp_panel.75 GBR;event anp_panel.75 FRA;event anp_panel.75 RUS;event anp_panel.75 AUS;event anp_panel.75 PRU;event anp_panel.75 USA;event anp_panel.75 CHI;event anp_panel.75 TUR;event anp_panel.75 SPA;event anp_panel.75 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.77;event anp_panel.77 GBR;event anp_panel.77 FRA;event anp_panel.77 RUS;event anp_panel.77 AUS;event anp_panel.77 PRU;event anp_panel.77 USA;event anp_panel.77 CHI;event anp_panel.77 TUR;event anp_panel.77 SPA;event anp_panel.77 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_RUS_single_rel = {}
 			}
@@ -11448,7 +11744,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_UKR_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.76;event anp_panel.76 GBR;event anp_panel.76 FRA;event anp_panel.76 RUS;event anp_panel.76 AUS;event anp_panel.76 PRU;event anp_panel.76 USA;event anp_panel.76 CHI;event anp_panel.76 TUR;event anp_panel.76 SPA;event anp_panel.76 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.78;event anp_panel.78 GBR;event anp_panel.78 FRA;event anp_panel.78 RUS;event anp_panel.78 AUS;event anp_panel.78 PRU;event anp_panel.78 USA;event anp_panel.78 CHI;event anp_panel.78 TUR;event anp_panel.78 SPA;event anp_panel.78 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_UKR_single = {}
 			}
@@ -11468,7 +11764,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_UKR_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.76;event anp_panel.76 GBR;event anp_panel.76 FRA;event anp_panel.76 RUS;event anp_panel.76 AUS;event anp_panel.76 PRU;event anp_panel.76 USA;event anp_panel.76 CHI;event anp_panel.76 TUR;event anp_panel.76 SPA;event anp_panel.76 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.78;event anp_panel.78 GBR;event anp_panel.78 FRA;event anp_panel.78 RUS;event anp_panel.78 AUS;event anp_panel.78 PRU;event anp_panel.78 USA;event anp_panel.78 CHI;event anp_panel.78 TUR;event anp_panel.78 SPA;event anp_panel.78 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_UKR_single_rel = {}
 			}
@@ -11662,7 +11958,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_CHI_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.77;event anp_panel.77 GBR;event anp_panel.77 FRA;event anp_panel.77 RUS;event anp_panel.77 AUS;event anp_panel.77 PRU;event anp_panel.77 USA;event anp_panel.77 CHI;event anp_panel.77 TUR;event anp_panel.77 SPA;event anp_panel.77 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.79;event anp_panel.79 GBR;event anp_panel.79 FRA;event anp_panel.79 RUS;event anp_panel.79 AUS;event anp_panel.79 PRU;event anp_panel.79 USA;event anp_panel.79 CHI;event anp_panel.79 TUR;event anp_panel.79 SPA;event anp_panel.79 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_CHI_single = {}
 			}
@@ -11682,7 +11978,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_CHI_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.77;event anp_panel.77 GBR;event anp_panel.77 FRA;event anp_panel.77 RUS;event anp_panel.77 AUS;event anp_panel.77 PRU;event anp_panel.77 USA;event anp_panel.77 CHI;event anp_panel.77 TUR;event anp_panel.77 SPA;event anp_panel.77 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.79;event anp_panel.79 GBR;event anp_panel.79 FRA;event anp_panel.79 RUS;event anp_panel.79 AUS;event anp_panel.79 PRU;event anp_panel.79 USA;event anp_panel.79 CHI;event anp_panel.79 TUR;event anp_panel.79 SPA;event anp_panel.79 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_CHI_single_rel = {}
 			}
@@ -11876,7 +12172,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_PER_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.78;event anp_panel.78 GBR;event anp_panel.78 FRA;event anp_panel.78 RUS;event anp_panel.78 AUS;event anp_panel.78 PRU;event anp_panel.78 USA;event anp_panel.78 CHI;event anp_panel.78 TUR;event anp_panel.78 SPA;event anp_panel.78 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.80;event anp_panel.80 GBR;event anp_panel.80 FRA;event anp_panel.80 RUS;event anp_panel.80 AUS;event anp_panel.80 PRU;event anp_panel.80 USA;event anp_panel.80 CHI;event anp_panel.80 TUR;event anp_panel.80 SPA;event anp_panel.80 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PER_single = {}
 			}
@@ -11896,7 +12192,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_PER_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.78;event anp_panel.78 GBR;event anp_panel.78 FRA;event anp_panel.78 RUS;event anp_panel.78 AUS;event anp_panel.78 PRU;event anp_panel.78 USA;event anp_panel.78 CHI;event anp_panel.78 TUR;event anp_panel.78 SPA;event anp_panel.78 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.80;event anp_panel.80 GBR;event anp_panel.80 FRA;event anp_panel.80 RUS;event anp_panel.80 AUS;event anp_panel.80 PRU;event anp_panel.80 USA;event anp_panel.80 CHI;event anp_panel.80 TUR;event anp_panel.80 SPA;event anp_panel.80 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PER_single_rel = {}
 			}
@@ -12090,7 +12386,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_MUG_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.79;event anp_panel.79 GBR;event anp_panel.79 FRA;event anp_panel.79 RUS;event anp_panel.79 AUS;event anp_panel.79 PRU;event anp_panel.79 USA;event anp_panel.79 CHI;event anp_panel.79 TUR;event anp_panel.79 SPA;event anp_panel.79 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.81;event anp_panel.81 GBR;event anp_panel.81 FRA;event anp_panel.81 RUS;event anp_panel.81 AUS;event anp_panel.81 PRU;event anp_panel.81 USA;event anp_panel.81 CHI;event anp_panel.81 TUR;event anp_panel.81 SPA;event anp_panel.81 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_MUG_single = {}
 			}
@@ -12110,7 +12406,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_MUG_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.79;event anp_panel.79 GBR;event anp_panel.79 FRA;event anp_panel.79 RUS;event anp_panel.79 AUS;event anp_panel.79 PRU;event anp_panel.79 USA;event anp_panel.79 CHI;event anp_panel.79 TUR;event anp_panel.79 SPA;event anp_panel.79 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.81;event anp_panel.81 GBR;event anp_panel.81 FRA;event anp_panel.81 RUS;event anp_panel.81 AUS;event anp_panel.81 PRU;event anp_panel.81 USA;event anp_panel.81 CHI;event anp_panel.81 TUR;event anp_panel.81 SPA;event anp_panel.81 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_MUG_single_rel = {}
 			}
@@ -12304,7 +12600,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_SIA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.80;event anp_panel.80 GBR;event anp_panel.80 FRA;event anp_panel.80 RUS;event anp_panel.80 AUS;event anp_panel.80 PRU;event anp_panel.80 USA;event anp_panel.80 CHI;event anp_panel.80 TUR;event anp_panel.80 SPA;event anp_panel.80 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.82;event anp_panel.82 GBR;event anp_panel.82 FRA;event anp_panel.82 RUS;event anp_panel.82 AUS;event anp_panel.82 PRU;event anp_panel.82 USA;event anp_panel.82 CHI;event anp_panel.82 TUR;event anp_panel.82 SPA;event anp_panel.82 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SIA_single = {}
 			}
@@ -12324,7 +12620,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_SIA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.80;event anp_panel.80 GBR;event anp_panel.80 FRA;event anp_panel.80 RUS;event anp_panel.80 AUS;event anp_panel.80 PRU;event anp_panel.80 USA;event anp_panel.80 CHI;event anp_panel.80 TUR;event anp_panel.80 SPA;event anp_panel.80 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.82;event anp_panel.82 GBR;event anp_panel.82 FRA;event anp_panel.82 RUS;event anp_panel.82 AUS;event anp_panel.82 PRU;event anp_panel.82 USA;event anp_panel.82 CHI;event anp_panel.82 TUR;event anp_panel.82 SPA;event anp_panel.82 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SIA_single_rel = {}
 			}
@@ -12518,7 +12814,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_HRE_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.81;event anp_panel.81 GBR;event anp_panel.81 FRA;event anp_panel.81 RUS;event anp_panel.81 AUS;event anp_panel.81 PRU;event anp_panel.81 USA;event anp_panel.81 CHI;event anp_panel.81 TUR;event anp_panel.81 SPA;event anp_panel.81 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.83;event anp_panel.83 GBR;event anp_panel.83 FRA;event anp_panel.83 RUS;event anp_panel.83 AUS;event anp_panel.83 PRU;event anp_panel.83 USA;event anp_panel.83 CHI;event anp_panel.83 TUR;event anp_panel.83 SPA;event anp_panel.83 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_HRE_single = {}
 			}
@@ -12538,7 +12834,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_HRE_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.81;event anp_panel.81 GBR;event anp_panel.81 FRA;event anp_panel.81 RUS;event anp_panel.81 AUS;event anp_panel.81 PRU;event anp_panel.81 USA;event anp_panel.81 CHI;event anp_panel.81 TUR;event anp_panel.81 SPA;event anp_panel.81 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.83;event anp_panel.83 GBR;event anp_panel.83 FRA;event anp_panel.83 RUS;event anp_panel.83 AUS;event anp_panel.83 PRU;event anp_panel.83 USA;event anp_panel.83 CHI;event anp_panel.83 TUR;event anp_panel.83 SPA;event anp_panel.83 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_HRE_single_rel = {}
 			}
@@ -12732,7 +13028,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_FND_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.82;event anp_panel.82 GBR;event anp_panel.82 FRA;event anp_panel.82 RUS;event anp_panel.82 AUS;event anp_panel.82 PRU;event anp_panel.82 USA;event anp_panel.82 CHI;event anp_panel.82 TUR;event anp_panel.82 SPA;event anp_panel.82 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.84;event anp_panel.84 GBR;event anp_panel.84 FRA;event anp_panel.84 RUS;event anp_panel.84 AUS;event anp_panel.84 PRU;event anp_panel.84 USA;event anp_panel.84 CHI;event anp_panel.84 TUR;event anp_panel.84 SPA;event anp_panel.84 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_FND_single = {}
 			}
@@ -12752,7 +13048,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_FND_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.82;event anp_panel.82 GBR;event anp_panel.82 FRA;event anp_panel.82 RUS;event anp_panel.82 AUS;event anp_panel.82 PRU;event anp_panel.82 USA;event anp_panel.82 CHI;event anp_panel.82 TUR;event anp_panel.82 SPA;event anp_panel.82 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.84;event anp_panel.84 GBR;event anp_panel.84 FRA;event anp_panel.84 RUS;event anp_panel.84 AUS;event anp_panel.84 PRU;event anp_panel.84 USA;event anp_panel.84 CHI;event anp_panel.84 TUR;event anp_panel.84 SPA;event anp_panel.84 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_FND_single_rel = {}
 			}
@@ -12946,7 +13242,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_BHT_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.83;event anp_panel.83 GBR;event anp_panel.83 FRA;event anp_panel.83 RUS;event anp_panel.83 AUS;event anp_panel.83 PRU;event anp_panel.83 USA;event anp_panel.83 CHI;event anp_panel.83 TUR;event anp_panel.83 SPA;event anp_panel.83 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.85;event anp_panel.85 GBR;event anp_panel.85 FRA;event anp_panel.85 RUS;event anp_panel.85 AUS;event anp_panel.85 PRU;event anp_panel.85 USA;event anp_panel.85 CHI;event anp_panel.85 TUR;event anp_panel.85 SPA;event anp_panel.85 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_BHT_single = {}
 			}
@@ -12966,7 +13262,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_BHT_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.83;event anp_panel.83 GBR;event anp_panel.83 FRA;event anp_panel.83 RUS;event anp_panel.83 AUS;event anp_panel.83 PRU;event anp_panel.83 USA;event anp_panel.83 CHI;event anp_panel.83 TUR;event anp_panel.83 SPA;event anp_panel.83 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.85;event anp_panel.85 GBR;event anp_panel.85 FRA;event anp_panel.85 RUS;event anp_panel.85 AUS;event anp_panel.85 PRU;event anp_panel.85 USA;event anp_panel.85 CHI;event anp_panel.85 TUR;event anp_panel.85 SPA;event anp_panel.85 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_BHT_single_rel = {}
 			}
@@ -13160,7 +13456,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_ARA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.84;event anp_panel.84 GBR;event anp_panel.84 FRA;event anp_panel.84 RUS;event anp_panel.84 AUS;event anp_panel.84 PRU;event anp_panel.84 USA;event anp_panel.84 CHI;event anp_panel.84 TUR;event anp_panel.84 SPA;event anp_panel.84 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.86;event anp_panel.86 GBR;event anp_panel.86 FRA;event anp_panel.86 RUS;event anp_panel.86 AUS;event anp_panel.86 PRU;event anp_panel.86 USA;event anp_panel.86 CHI;event anp_panel.86 TUR;event anp_panel.86 SPA;event anp_panel.86 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ARA_single = {}
 			}
@@ -13180,7 +13476,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_ARA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.84;event anp_panel.84 GBR;event anp_panel.84 FRA;event anp_panel.84 RUS;event anp_panel.84 AUS;event anp_panel.84 PRU;event anp_panel.84 USA;event anp_panel.84 CHI;event anp_panel.84 TUR;event anp_panel.84 SPA;event anp_panel.84 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.86;event anp_panel.86 GBR;event anp_panel.86 FRA;event anp_panel.86 RUS;event anp_panel.86 AUS;event anp_panel.86 PRU;event anp_panel.86 USA;event anp_panel.86 CHI;event anp_panel.86 TUR;event anp_panel.86 SPA;event anp_panel.86 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ARA_single_rel = {}
 			}
@@ -13374,7 +13670,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_AUS_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.85;event anp_panel.85 GBR;event anp_panel.85 FRA;event anp_panel.85 RUS;event anp_panel.85 AUS;event anp_panel.85 PRU;event anp_panel.85 USA;event anp_panel.85 CHI;event anp_panel.85 TUR;event anp_panel.85 SPA;event anp_panel.85 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.87;event anp_panel.87 GBR;event anp_panel.87 FRA;event anp_panel.87 RUS;event anp_panel.87 AUS;event anp_panel.87 PRU;event anp_panel.87 USA;event anp_panel.87 CHI;event anp_panel.87 TUR;event anp_panel.87 SPA;event anp_panel.87 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_AUS_single = {}
 			}
@@ -13394,7 +13690,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_AUS_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.85;event anp_panel.85 GBR;event anp_panel.85 FRA;event anp_panel.85 RUS;event anp_panel.85 AUS;event anp_panel.85 PRU;event anp_panel.85 USA;event anp_panel.85 CHI;event anp_panel.85 TUR;event anp_panel.85 SPA;event anp_panel.85 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.87;event anp_panel.87 GBR;event anp_panel.87 FRA;event anp_panel.87 RUS;event anp_panel.87 AUS;event anp_panel.87 PRU;event anp_panel.87 USA;event anp_panel.87 CHI;event anp_panel.87 TUR;event anp_panel.87 SPA;event anp_panel.87 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_AUS_single_rel = {}
 			}
@@ -13588,7 +13884,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_BRZ_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.86;event anp_panel.86 GBR;event anp_panel.86 FRA;event anp_panel.86 RUS;event anp_panel.86 AUS;event anp_panel.86 PRU;event anp_panel.86 USA;event anp_panel.86 CHI;event anp_panel.86 TUR;event anp_panel.86 SPA;event anp_panel.86 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.88;event anp_panel.88 GBR;event anp_panel.88 FRA;event anp_panel.88 RUS;event anp_panel.88 AUS;event anp_panel.88 PRU;event anp_panel.88 USA;event anp_panel.88 CHI;event anp_panel.88 TUR;event anp_panel.88 SPA;event anp_panel.88 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_BRZ_single = {}
 			}
@@ -13608,7 +13904,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_BRZ_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.86;event anp_panel.86 GBR;event anp_panel.86 FRA;event anp_panel.86 RUS;event anp_panel.86 AUS;event anp_panel.86 PRU;event anp_panel.86 USA;event anp_panel.86 CHI;event anp_panel.86 TUR;event anp_panel.86 SPA;event anp_panel.86 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.88;event anp_panel.88 GBR;event anp_panel.88 FRA;event anp_panel.88 RUS;event anp_panel.88 AUS;event anp_panel.88 PRU;event anp_panel.88 USA;event anp_panel.88 CHI;event anp_panel.88 TUR;event anp_panel.88 SPA;event anp_panel.88 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_BRZ_single_rel = {}
 			}
@@ -13802,7 +14098,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_BYZ_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.87;event anp_panel.87 GBR;event anp_panel.87 FRA;event anp_panel.87 RUS;event anp_panel.87 AUS;event anp_panel.87 PRU;event anp_panel.87 USA;event anp_panel.87 CHI;event anp_panel.87 TUR;event anp_panel.87 SPA;event anp_panel.87 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.89;event anp_panel.89 GBR;event anp_panel.89 FRA;event anp_panel.89 RUS;event anp_panel.89 AUS;event anp_panel.89 PRU;event anp_panel.89 USA;event anp_panel.89 CHI;event anp_panel.89 TUR;event anp_panel.89 SPA;event anp_panel.89 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_BYZ_single = {}
 			}
@@ -13822,7 +14118,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_BYZ_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.87;event anp_panel.87 GBR;event anp_panel.87 FRA;event anp_panel.87 RUS;event anp_panel.87 AUS;event anp_panel.87 PRU;event anp_panel.87 USA;event anp_panel.87 CHI;event anp_panel.87 TUR;event anp_panel.87 SPA;event anp_panel.87 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.89;event anp_panel.89 GBR;event anp_panel.89 FRA;event anp_panel.89 RUS;event anp_panel.89 AUS;event anp_panel.89 PRU;event anp_panel.89 USA;event anp_panel.89 CHI;event anp_panel.89 TUR;event anp_panel.89 SPA;event anp_panel.89 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_BYZ_single_rel = {}
 			}
@@ -14016,7 +14312,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_RHN_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.88;event anp_panel.88 GBR;event anp_panel.88 FRA;event anp_panel.88 RUS;event anp_panel.88 AUS;event anp_panel.88 PRU;event anp_panel.88 USA;event anp_panel.88 CHI;event anp_panel.88 TUR;event anp_panel.88 SPA;event anp_panel.88 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.90;event anp_panel.90 GBR;event anp_panel.90 FRA;event anp_panel.90 RUS;event anp_panel.90 AUS;event anp_panel.90 PRU;event anp_panel.90 USA;event anp_panel.90 CHI;event anp_panel.90 TUR;event anp_panel.90 SPA;event anp_panel.90 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_RHN_single = {}
 			}
@@ -14036,7 +14332,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_RHN_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.88;event anp_panel.88 GBR;event anp_panel.88 FRA;event anp_panel.88 RUS;event anp_panel.88 AUS;event anp_panel.88 PRU;event anp_panel.88 USA;event anp_panel.88 CHI;event anp_panel.88 TUR;event anp_panel.88 SPA;event anp_panel.88 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.90;event anp_panel.90 GBR;event anp_panel.90 FRA;event anp_panel.90 RUS;event anp_panel.90 AUS;event anp_panel.90 PRU;event anp_panel.90 USA;event anp_panel.90 CHI;event anp_panel.90 TUR;event anp_panel.90 SPA;event anp_panel.90 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_RHN_single_rel = {}
 			}
@@ -14230,7 +14526,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_DRA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.89;event anp_panel.89 GBR;event anp_panel.89 FRA;event anp_panel.89 RUS;event anp_panel.89 AUS;event anp_panel.89 PRU;event anp_panel.89 USA;event anp_panel.89 CHI;event anp_panel.89 TUR;event anp_panel.89 SPA;event anp_panel.89 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.91;event anp_panel.91 GBR;event anp_panel.91 FRA;event anp_panel.91 RUS;event anp_panel.91 AUS;event anp_panel.91 PRU;event anp_panel.91 USA;event anp_panel.91 CHI;event anp_panel.91 TUR;event anp_panel.91 SPA;event anp_panel.91 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_DRA_single = {}
 			}
@@ -14250,7 +14546,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_DRA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.89;event anp_panel.89 GBR;event anp_panel.89 FRA;event anp_panel.89 RUS;event anp_panel.89 AUS;event anp_panel.89 PRU;event anp_panel.89 USA;event anp_panel.89 CHI;event anp_panel.89 TUR;event anp_panel.89 SPA;event anp_panel.89 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.91;event anp_panel.91 GBR;event anp_panel.91 FRA;event anp_panel.91 RUS;event anp_panel.91 AUS;event anp_panel.91 PRU;event anp_panel.91 USA;event anp_panel.91 CHI;event anp_panel.91 TUR;event anp_panel.91 SPA;event anp_panel.91 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_DRA_single_rel = {}
 			}
@@ -14444,7 +14740,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_KUK_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.90;event anp_panel.90 GBR;event anp_panel.90 FRA;event anp_panel.90 RUS;event anp_panel.90 AUS;event anp_panel.90 PRU;event anp_panel.90 USA;event anp_panel.90 CHI;event anp_panel.90 TUR;event anp_panel.90 SPA;event anp_panel.90 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.92;event anp_panel.92 GBR;event anp_panel.92 FRA;event anp_panel.92 RUS;event anp_panel.92 AUS;event anp_panel.92 PRU;event anp_panel.92 USA;event anp_panel.92 CHI;event anp_panel.92 TUR;event anp_panel.92 SPA;event anp_panel.92 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_KUK_single = {}
 			}
@@ -14464,7 +14760,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_KUK_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.90;event anp_panel.90 GBR;event anp_panel.90 FRA;event anp_panel.90 RUS;event anp_panel.90 AUS;event anp_panel.90 PRU;event anp_panel.90 USA;event anp_panel.90 CHI;event anp_panel.90 TUR;event anp_panel.90 SPA;event anp_panel.90 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.92;event anp_panel.92 GBR;event anp_panel.92 FRA;event anp_panel.92 RUS;event anp_panel.92 AUS;event anp_panel.92 PRU;event anp_panel.92 USA;event anp_panel.92 CHI;event anp_panel.92 TUR;event anp_panel.92 SPA;event anp_panel.92 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_KUK_single_rel = {}
 			}
@@ -14658,7 +14954,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_ETH_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.91;event anp_panel.91 GBR;event anp_panel.91 FRA;event anp_panel.91 RUS;event anp_panel.91 AUS;event anp_panel.91 PRU;event anp_panel.91 USA;event anp_panel.91 CHI;event anp_panel.91 TUR;event anp_panel.91 SPA;event anp_panel.91 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.93;event anp_panel.93 GBR;event anp_panel.93 FRA;event anp_panel.93 RUS;event anp_panel.93 AUS;event anp_panel.93 PRU;event anp_panel.93 USA;event anp_panel.93 CHI;event anp_panel.93 TUR;event anp_panel.93 SPA;event anp_panel.93 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ETH_single = {}
 			}
@@ -14678,7 +14974,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_ETH_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.91;event anp_panel.91 GBR;event anp_panel.91 FRA;event anp_panel.91 RUS;event anp_panel.91 AUS;event anp_panel.91 PRU;event anp_panel.91 USA;event anp_panel.91 CHI;event anp_panel.91 TUR;event anp_panel.91 SPA;event anp_panel.91 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.93;event anp_panel.93 GBR;event anp_panel.93 FRA;event anp_panel.93 RUS;event anp_panel.93 AUS;event anp_panel.93 PRU;event anp_panel.93 USA;event anp_panel.93 CHI;event anp_panel.93 TUR;event anp_panel.93 SPA;event anp_panel.93 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ETH_single_rel = {}
 			}
@@ -14872,7 +15168,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_GER_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.92;event anp_panel.92 GBR;event anp_panel.92 FRA;event anp_panel.92 RUS;event anp_panel.92 AUS;event anp_panel.92 PRU;event anp_panel.92 USA;event anp_panel.92 CHI;event anp_panel.92 TUR;event anp_panel.92 SPA;event anp_panel.92 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.94;event anp_panel.94 GBR;event anp_panel.94 FRA;event anp_panel.94 RUS;event anp_panel.94 AUS;event anp_panel.94 PRU;event anp_panel.94 USA;event anp_panel.94 CHI;event anp_panel.94 TUR;event anp_panel.94 SPA;event anp_panel.94 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_GER_single = {}
 			}
@@ -14892,7 +15188,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_GER_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.92;event anp_panel.92 GBR;event anp_panel.92 FRA;event anp_panel.92 RUS;event anp_panel.92 AUS;event anp_panel.92 PRU;event anp_panel.92 USA;event anp_panel.92 CHI;event anp_panel.92 TUR;event anp_panel.92 SPA;event anp_panel.92 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.94;event anp_panel.94 GBR;event anp_panel.94 FRA;event anp_panel.94 RUS;event anp_panel.94 AUS;event anp_panel.94 PRU;event anp_panel.94 USA;event anp_panel.94 CHI;event anp_panel.94 TUR;event anp_panel.94 SPA;event anp_panel.94 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_GER_single_rel = {}
 			}
@@ -15086,7 +15382,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_GCO_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.93;event anp_panel.93 GBR;event anp_panel.93 FRA;event anp_panel.93 RUS;event anp_panel.93 AUS;event anp_panel.93 PRU;event anp_panel.93 USA;event anp_panel.93 CHI;event anp_panel.93 TUR;event anp_panel.93 SPA;event anp_panel.93 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.95;event anp_panel.95 GBR;event anp_panel.95 FRA;event anp_panel.95 RUS;event anp_panel.95 AUS;event anp_panel.95 PRU;event anp_panel.95 USA;event anp_panel.95 CHI;event anp_panel.95 TUR;event anp_panel.95 SPA;event anp_panel.95 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_GCO_single = {}
 			}
@@ -15106,7 +15402,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_GCO_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.93;event anp_panel.93 GBR;event anp_panel.93 FRA;event anp_panel.93 RUS;event anp_panel.93 AUS;event anp_panel.93 PRU;event anp_panel.93 USA;event anp_panel.93 CHI;event anp_panel.93 TUR;event anp_panel.93 SPA;event anp_panel.93 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.95;event anp_panel.95 GBR;event anp_panel.95 FRA;event anp_panel.95 RUS;event anp_panel.95 AUS;event anp_panel.95 PRU;event anp_panel.95 USA;event anp_panel.95 CHI;event anp_panel.95 TUR;event anp_panel.95 SPA;event anp_panel.95 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_GCO_single_rel = {}
 			}
@@ -15300,7 +15596,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_TPG_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.94;event anp_panel.94 GBR;event anp_panel.94 FRA;event anp_panel.94 RUS;event anp_panel.94 AUS;event anp_panel.94 PRU;event anp_panel.94 USA;event anp_panel.94 CHI;event anp_panel.94 TUR;event anp_panel.94 SPA;event anp_panel.94 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.96;event anp_panel.96 GBR;event anp_panel.96 FRA;event anp_panel.96 RUS;event anp_panel.96 AUS;event anp_panel.96 PRU;event anp_panel.96 USA;event anp_panel.96 CHI;event anp_panel.96 TUR;event anp_panel.96 SPA;event anp_panel.96 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TPG_single = {}
 			}
@@ -15320,7 +15616,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_TPG_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.94;event anp_panel.94 GBR;event anp_panel.94 FRA;event anp_panel.94 RUS;event anp_panel.94 AUS;event anp_panel.94 PRU;event anp_panel.94 USA;event anp_panel.94 CHI;event anp_panel.94 TUR;event anp_panel.94 SPA;event anp_panel.94 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.96;event anp_panel.96 GBR;event anp_panel.96 FRA;event anp_panel.96 RUS;event anp_panel.96 AUS;event anp_panel.96 PRU;event anp_panel.96 USA;event anp_panel.96 CHI;event anp_panel.96 TUR;event anp_panel.96 SPA;event anp_panel.96 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TPG_single_rel = {}
 			}
@@ -15514,7 +15810,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_IBE_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.95;event anp_panel.95 GBR;event anp_panel.95 FRA;event anp_panel.95 RUS;event anp_panel.95 AUS;event anp_panel.95 PRU;event anp_panel.95 USA;event anp_panel.95 CHI;event anp_panel.95 TUR;event anp_panel.95 SPA;event anp_panel.95 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.97;event anp_panel.97 GBR;event anp_panel.97 FRA;event anp_panel.97 RUS;event anp_panel.97 AUS;event anp_panel.97 PRU;event anp_panel.97 USA;event anp_panel.97 CHI;event anp_panel.97 TUR;event anp_panel.97 SPA;event anp_panel.97 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_IBE_single = {}
 			}
@@ -15534,7 +15830,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_IBE_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.95;event anp_panel.95 GBR;event anp_panel.95 FRA;event anp_panel.95 RUS;event anp_panel.95 AUS;event anp_panel.95 PRU;event anp_panel.95 USA;event anp_panel.95 CHI;event anp_panel.95 TUR;event anp_panel.95 SPA;event anp_panel.95 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.97;event anp_panel.97 GBR;event anp_panel.97 FRA;event anp_panel.97 RUS;event anp_panel.97 AUS;event anp_panel.97 PRU;event anp_panel.97 USA;event anp_panel.97 CHI;event anp_panel.97 TUR;event anp_panel.97 SPA;event anp_panel.97 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_IBE_single_rel = {}
 			}
@@ -15728,7 +16024,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_HND_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.96;event anp_panel.96 GBR;event anp_panel.96 FRA;event anp_panel.96 RUS;event anp_panel.96 AUS;event anp_panel.96 PRU;event anp_panel.96 USA;event anp_panel.96 CHI;event anp_panel.96 TUR;event anp_panel.96 SPA;event anp_panel.96 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.98;event anp_panel.98 GBR;event anp_panel.98 FRA;event anp_panel.98 RUS;event anp_panel.98 AUS;event anp_panel.98 PRU;event anp_panel.98 USA;event anp_panel.98 CHI;event anp_panel.98 TUR;event anp_panel.98 SPA;event anp_panel.98 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_HND_single = {}
 			}
@@ -15748,7 +16044,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_HND_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.96;event anp_panel.96 GBR;event anp_panel.96 FRA;event anp_panel.96 RUS;event anp_panel.96 AUS;event anp_panel.96 PRU;event anp_panel.96 USA;event anp_panel.96 CHI;event anp_panel.96 TUR;event anp_panel.96 SPA;event anp_panel.96 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.98;event anp_panel.98 GBR;event anp_panel.98 FRA;event anp_panel.98 RUS;event anp_panel.98 AUS;event anp_panel.98 PRU;event anp_panel.98 USA;event anp_panel.98 CHI;event anp_panel.98 TUR;event anp_panel.98 SPA;event anp_panel.98 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_HND_single_rel = {}
 			}
@@ -15942,7 +16238,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_IDN_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.97;event anp_panel.97 GBR;event anp_panel.97 FRA;event anp_panel.97 RUS;event anp_panel.97 AUS;event anp_panel.97 PRU;event anp_panel.97 USA;event anp_panel.97 CHI;event anp_panel.97 TUR;event anp_panel.97 SPA;event anp_panel.97 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.99;event anp_panel.99 GBR;event anp_panel.99 FRA;event anp_panel.99 RUS;event anp_panel.99 AUS;event anp_panel.99 PRU;event anp_panel.99 USA;event anp_panel.99 CHI;event anp_panel.99 TUR;event anp_panel.99 SPA;event anp_panel.99 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_IDN_single = {}
 			}
@@ -15962,7 +16258,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_IDN_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.97;event anp_panel.97 GBR;event anp_panel.97 FRA;event anp_panel.97 RUS;event anp_panel.97 AUS;event anp_panel.97 PRU;event anp_panel.97 USA;event anp_panel.97 CHI;event anp_panel.97 TUR;event anp_panel.97 SPA;event anp_panel.97 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.99;event anp_panel.99 GBR;event anp_panel.99 FRA;event anp_panel.99 RUS;event anp_panel.99 AUS;event anp_panel.99 PRU;event anp_panel.99 USA;event anp_panel.99 CHI;event anp_panel.99 TUR;event anp_panel.99 SPA;event anp_panel.99 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_IDN_single_rel = {}
 			}
@@ -16156,7 +16452,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_ITA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.98;event anp_panel.98 GBR;event anp_panel.98 FRA;event anp_panel.98 RUS;event anp_panel.98 AUS;event anp_panel.98 PRU;event anp_panel.98 USA;event anp_panel.98 CHI;event anp_panel.98 TUR;event anp_panel.98 SPA;event anp_panel.98 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.100;event anp_panel.100 GBR;event anp_panel.100 FRA;event anp_panel.100 RUS;event anp_panel.100 AUS;event anp_panel.100 PRU;event anp_panel.100 USA;event anp_panel.100 CHI;event anp_panel.100 TUR;event anp_panel.100 SPA;event anp_panel.100 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ITA_single = {}
 			}
@@ -16176,7 +16472,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_ITA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.98;event anp_panel.98 GBR;event anp_panel.98 FRA;event anp_panel.98 RUS;event anp_panel.98 AUS;event anp_panel.98 PRU;event anp_panel.98 USA;event anp_panel.98 CHI;event anp_panel.98 TUR;event anp_panel.98 SPA;event anp_panel.98 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.100;event anp_panel.100 GBR;event anp_panel.100 FRA;event anp_panel.100 RUS;event anp_panel.100 AUS;event anp_panel.100 PRU;event anp_panel.100 USA;event anp_panel.100 CHI;event anp_panel.100 TUR;event anp_panel.100 SPA;event anp_panel.100 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ITA_single_rel = {}
 			}
@@ -16370,7 +16666,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_JAP_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.99;event anp_panel.99 GBR;event anp_panel.99 FRA;event anp_panel.99 RUS;event anp_panel.99 AUS;event anp_panel.99 PRU;event anp_panel.99 USA;event anp_panel.99 CHI;event anp_panel.99 TUR;event anp_panel.99 SPA;event anp_panel.99 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.101;event anp_panel.101 GBR;event anp_panel.101 FRA;event anp_panel.101 RUS;event anp_panel.101 AUS;event anp_panel.101 PRU;event anp_panel.101 USA;event anp_panel.101 CHI;event anp_panel.101 TUR;event anp_panel.101 SPA;event anp_panel.101 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_JAP_single = {}
 			}
@@ -16390,7 +16686,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_JAP_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.99;event anp_panel.99 GBR;event anp_panel.99 FRA;event anp_panel.99 RUS;event anp_panel.99 AUS;event anp_panel.99 PRU;event anp_panel.99 USA;event anp_panel.99 CHI;event anp_panel.99 TUR;event anp_panel.99 SPA;event anp_panel.99 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.101;event anp_panel.101 GBR;event anp_panel.101 FRA;event anp_panel.101 RUS;event anp_panel.101 AUS;event anp_panel.101 PRU;event anp_panel.101 USA;event anp_panel.101 CHI;event anp_panel.101 TUR;event anp_panel.101 SPA;event anp_panel.101 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_JAP_single_rel = {}
 			}
@@ -16584,7 +16880,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_MGB_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.100;event anp_panel.100 GBR;event anp_panel.100 FRA;event anp_panel.100 RUS;event anp_panel.100 AUS;event anp_panel.100 PRU;event anp_panel.100 USA;event anp_panel.100 CHI;event anp_panel.100 TUR;event anp_panel.100 SPA;event anp_panel.100 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.102;event anp_panel.102 GBR;event anp_panel.102 FRA;event anp_panel.102 RUS;event anp_panel.102 AUS;event anp_panel.102 PRU;event anp_panel.102 USA;event anp_panel.102 CHI;event anp_panel.102 TUR;event anp_panel.102 SPA;event anp_panel.102 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_MGB_single = {}
 			}
@@ -16604,7 +16900,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_MGB_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.100;event anp_panel.100 GBR;event anp_panel.100 FRA;event anp_panel.100 RUS;event anp_panel.100 AUS;event anp_panel.100 PRU;event anp_panel.100 USA;event anp_panel.100 CHI;event anp_panel.100 TUR;event anp_panel.100 SPA;event anp_panel.100 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.102;event anp_panel.102 GBR;event anp_panel.102 FRA;event anp_panel.102 RUS;event anp_panel.102 AUS;event anp_panel.102 PRU;event anp_panel.102 USA;event anp_panel.102 CHI;event anp_panel.102 TUR;event anp_panel.102 SPA;event anp_panel.102 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_MGB_single_rel = {}
 			}
@@ -16798,7 +17094,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_MHR_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.101;event anp_panel.101 GBR;event anp_panel.101 FRA;event anp_panel.101 RUS;event anp_panel.101 AUS;event anp_panel.101 PRU;event anp_panel.101 USA;event anp_panel.101 CHI;event anp_panel.101 TUR;event anp_panel.101 SPA;event anp_panel.101 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.103;event anp_panel.103 GBR;event anp_panel.103 FRA;event anp_panel.103 RUS;event anp_panel.103 AUS;event anp_panel.103 PRU;event anp_panel.103 USA;event anp_panel.103 CHI;event anp_panel.103 TUR;event anp_panel.103 SPA;event anp_panel.103 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_MHR_single = {}
 			}
@@ -16818,7 +17114,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_MHR_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.101;event anp_panel.101 GBR;event anp_panel.101 FRA;event anp_panel.101 RUS;event anp_panel.101 AUS;event anp_panel.101 PRU;event anp_panel.101 USA;event anp_panel.101 CHI;event anp_panel.101 TUR;event anp_panel.101 SPA;event anp_panel.101 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.103;event anp_panel.103 GBR;event anp_panel.103 FRA;event anp_panel.103 RUS;event anp_panel.103 AUS;event anp_panel.103 PRU;event anp_panel.103 USA;event anp_panel.103 CHI;event anp_panel.103 TUR;event anp_panel.103 SPA;event anp_panel.103 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_MHR_single_rel = {}
 			}
@@ -17012,7 +17308,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_PAK_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.102;event anp_panel.102 GBR;event anp_panel.102 FRA;event anp_panel.102 RUS;event anp_panel.102 AUS;event anp_panel.102 PRU;event anp_panel.102 USA;event anp_panel.102 CHI;event anp_panel.102 TUR;event anp_panel.102 SPA;event anp_panel.102 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.104;event anp_panel.104 GBR;event anp_panel.104 FRA;event anp_panel.104 RUS;event anp_panel.104 AUS;event anp_panel.104 PRU;event anp_panel.104 USA;event anp_panel.104 CHI;event anp_panel.104 TUR;event anp_panel.104 SPA;event anp_panel.104 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PAK_single = {}
 			}
@@ -17032,7 +17328,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_PAK_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.102;event anp_panel.102 GBR;event anp_panel.102 FRA;event anp_panel.102 RUS;event anp_panel.102 AUS;event anp_panel.102 PRU;event anp_panel.102 USA;event anp_panel.102 CHI;event anp_panel.102 TUR;event anp_panel.102 SPA;event anp_panel.102 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.104;event anp_panel.104 GBR;event anp_panel.104 FRA;event anp_panel.104 RUS;event anp_panel.104 AUS;event anp_panel.104 PRU;event anp_panel.104 USA;event anp_panel.104 CHI;event anp_panel.104 TUR;event anp_panel.104 SPA;event anp_panel.104 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PAK_single_rel = {}
 			}
@@ -17226,7 +17522,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_PBC_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.103;event anp_panel.103 GBR;event anp_panel.103 FRA;event anp_panel.103 RUS;event anp_panel.103 AUS;event anp_panel.103 PRU;event anp_panel.103 USA;event anp_panel.103 CHI;event anp_panel.103 TUR;event anp_panel.103 SPA;event anp_panel.103 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.105;event anp_panel.105 GBR;event anp_panel.105 FRA;event anp_panel.105 RUS;event anp_panel.105 AUS;event anp_panel.105 PRU;event anp_panel.105 USA;event anp_panel.105 CHI;event anp_panel.105 TUR;event anp_panel.105 SPA;event anp_panel.105 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PBC_single = {}
 			}
@@ -17246,7 +17542,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_PBC_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.103;event anp_panel.103 GBR;event anp_panel.103 FRA;event anp_panel.103 RUS;event anp_panel.103 AUS;event anp_panel.103 PRU;event anp_panel.103 USA;event anp_panel.103 CHI;event anp_panel.103 TUR;event anp_panel.103 SPA;event anp_panel.103 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.105;event anp_panel.105 GBR;event anp_panel.105 FRA;event anp_panel.105 RUS;event anp_panel.105 AUS;event anp_panel.105 PRU;event anp_panel.105 USA;event anp_panel.105 CHI;event anp_panel.105 TUR;event anp_panel.105 SPA;event anp_panel.105 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PBC_single_rel = {}
 			}
@@ -17440,7 +17736,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_PLC_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.104;event anp_panel.104 GBR;event anp_panel.104 FRA;event anp_panel.104 RUS;event anp_panel.104 AUS;event anp_panel.104 PRU;event anp_panel.104 USA;event anp_panel.104 CHI;event anp_panel.104 TUR;event anp_panel.104 SPA;event anp_panel.104 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.106;event anp_panel.106 GBR;event anp_panel.106 FRA;event anp_panel.106 RUS;event anp_panel.106 AUS;event anp_panel.106 PRU;event anp_panel.106 USA;event anp_panel.106 CHI;event anp_panel.106 TUR;event anp_panel.106 SPA;event anp_panel.106 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PLC_single = {}
 			}
@@ -17460,7 +17756,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_PLC_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.104;event anp_panel.104 GBR;event anp_panel.104 FRA;event anp_panel.104 RUS;event anp_panel.104 AUS;event anp_panel.104 PRU;event anp_panel.104 USA;event anp_panel.104 CHI;event anp_panel.104 TUR;event anp_panel.104 SPA;event anp_panel.104 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.106;event anp_panel.106 GBR;event anp_panel.106 FRA;event anp_panel.106 RUS;event anp_panel.106 AUS;event anp_panel.106 PRU;event anp_panel.106 USA;event anp_panel.106 CHI;event anp_panel.106 TUR;event anp_panel.106 SPA;event anp_panel.106 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PLC_single_rel = {}
 			}
@@ -17654,7 +17950,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_PNS_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.105;event anp_panel.105 GBR;event anp_panel.105 FRA;event anp_panel.105 RUS;event anp_panel.105 AUS;event anp_panel.105 PRU;event anp_panel.105 USA;event anp_panel.105 CHI;event anp_panel.105 TUR;event anp_panel.105 SPA;event anp_panel.105 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.107;event anp_panel.107 GBR;event anp_panel.107 FRA;event anp_panel.107 RUS;event anp_panel.107 AUS;event anp_panel.107 PRU;event anp_panel.107 USA;event anp_panel.107 CHI;event anp_panel.107 TUR;event anp_panel.107 SPA;event anp_panel.107 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PNS_single = {}
 			}
@@ -17674,7 +17970,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_PNS_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.105;event anp_panel.105 GBR;event anp_panel.105 FRA;event anp_panel.105 RUS;event anp_panel.105 AUS;event anp_panel.105 PRU;event anp_panel.105 USA;event anp_panel.105 CHI;event anp_panel.105 TUR;event anp_panel.105 SPA;event anp_panel.105 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.107;event anp_panel.107 GBR;event anp_panel.107 FRA;event anp_panel.107 RUS;event anp_panel.107 AUS;event anp_panel.107 PRU;event anp_panel.107 USA;event anp_panel.107 CHI;event anp_panel.107 TUR;event anp_panel.107 SPA;event anp_panel.107 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PNS_single_rel = {}
 			}
@@ -17868,7 +18164,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_PLT_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.106;event anp_panel.106 GBR;event anp_panel.106 FRA;event anp_panel.106 RUS;event anp_panel.106 AUS;event anp_panel.106 PRU;event anp_panel.106 USA;event anp_panel.106 CHI;event anp_panel.106 TUR;event anp_panel.106 SPA;event anp_panel.106 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.108;event anp_panel.108 GBR;event anp_panel.108 FRA;event anp_panel.108 RUS;event anp_panel.108 AUS;event anp_panel.108 PRU;event anp_panel.108 USA;event anp_panel.108 CHI;event anp_panel.108 TUR;event anp_panel.108 SPA;event anp_panel.108 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PLT_single = {}
 			}
@@ -17888,7 +18184,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_PLT_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.106;event anp_panel.106 GBR;event anp_panel.106 FRA;event anp_panel.106 RUS;event anp_panel.106 AUS;event anp_panel.106 PRU;event anp_panel.106 USA;event anp_panel.106 CHI;event anp_panel.106 TUR;event anp_panel.106 SPA;event anp_panel.106 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.108;event anp_panel.108 GBR;event anp_panel.108 FRA;event anp_panel.108 RUS;event anp_panel.108 AUS;event anp_panel.108 PRU;event anp_panel.108 USA;event anp_panel.108 CHI;event anp_panel.108 TUR;event anp_panel.108 SPA;event anp_panel.108 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PLT_single_rel = {}
 			}
@@ -18082,7 +18378,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_SCA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.107;event anp_panel.107 GBR;event anp_panel.107 FRA;event anp_panel.107 RUS;event anp_panel.107 AUS;event anp_panel.107 PRU;event anp_panel.107 USA;event anp_panel.107 CHI;event anp_panel.107 TUR;event anp_panel.107 SPA;event anp_panel.107 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.109;event anp_panel.109 GBR;event anp_panel.109 FRA;event anp_panel.109 RUS;event anp_panel.109 AUS;event anp_panel.109 PRU;event anp_panel.109 USA;event anp_panel.109 CHI;event anp_panel.109 TUR;event anp_panel.109 SPA;event anp_panel.109 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SCA_single = {}
 			}
@@ -18102,7 +18398,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_SCA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.107;event anp_panel.107 GBR;event anp_panel.107 FRA;event anp_panel.107 RUS;event anp_panel.107 AUS;event anp_panel.107 PRU;event anp_panel.107 USA;event anp_panel.107 CHI;event anp_panel.107 TUR;event anp_panel.107 SPA;event anp_panel.107 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.109;event anp_panel.109 GBR;event anp_panel.109 FRA;event anp_panel.109 RUS;event anp_panel.109 AUS;event anp_panel.109 PRU;event anp_panel.109 USA;event anp_panel.109 CHI;event anp_panel.109 TUR;event anp_panel.109 SPA;event anp_panel.109 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_SCA_single_rel = {}
 			}
@@ -18296,7 +18592,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_CAU_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.108;event anp_panel.108 GBR;event anp_panel.108 FRA;event anp_panel.108 RUS;event anp_panel.108 AUS;event anp_panel.108 PRU;event anp_panel.108 USA;event anp_panel.108 CHI;event anp_panel.108 TUR;event anp_panel.108 SPA;event anp_panel.108 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.110;event anp_panel.110 GBR;event anp_panel.110 FRA;event anp_panel.110 RUS;event anp_panel.110 AUS;event anp_panel.110 PRU;event anp_panel.110 USA;event anp_panel.110 CHI;event anp_panel.110 TUR;event anp_panel.110 SPA;event anp_panel.110 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_CAU_single = {}
 			}
@@ -18316,7 +18612,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_CAU_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.108;event anp_panel.108 GBR;event anp_panel.108 FRA;event anp_panel.108 RUS;event anp_panel.108 AUS;event anp_panel.108 PRU;event anp_panel.108 USA;event anp_panel.108 CHI;event anp_panel.108 TUR;event anp_panel.108 SPA;event anp_panel.108 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.110;event anp_panel.110 GBR;event anp_panel.110 FRA;event anp_panel.110 RUS;event anp_panel.110 AUS;event anp_panel.110 PRU;event anp_panel.110 USA;event anp_panel.110 CHI;event anp_panel.110 TUR;event anp_panel.110 SPA;event anp_panel.110 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_CAU_single_rel = {}
 			}
@@ -18510,7 +18806,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_TRH_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.109;event anp_panel.109 GBR;event anp_panel.109 FRA;event anp_panel.109 RUS;event anp_panel.109 AUS;event anp_panel.109 PRU;event anp_panel.109 USA;event anp_panel.109 CHI;event anp_panel.109 TUR;event anp_panel.109 SPA;event anp_panel.109 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.111;event anp_panel.111 GBR;event anp_panel.111 FRA;event anp_panel.111 RUS;event anp_panel.111 AUS;event anp_panel.111 PRU;event anp_panel.111 USA;event anp_panel.111 CHI;event anp_panel.111 TUR;event anp_panel.111 SPA;event anp_panel.111 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TRH_single = {}
 			}
@@ -18530,7 +18826,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_TRH_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.109;event anp_panel.109 GBR;event anp_panel.109 FRA;event anp_panel.109 RUS;event anp_panel.109 AUS;event anp_panel.109 PRU;event anp_panel.109 USA;event anp_panel.109 CHI;event anp_panel.109 TUR;event anp_panel.109 SPA;event anp_panel.109 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.111;event anp_panel.111 GBR;event anp_panel.111 FRA;event anp_panel.111 RUS;event anp_panel.111 AUS;event anp_panel.111 PRU;event anp_panel.111 USA;event anp_panel.111 CHI;event anp_panel.111 TUR;event anp_panel.111 SPA;event anp_panel.111 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TRH_single_rel = {}
 			}
@@ -18724,7 +19020,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_TUR_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.110;event anp_panel.110 GBR;event anp_panel.110 FRA;event anp_panel.110 RUS;event anp_panel.110 AUS;event anp_panel.110 PRU;event anp_panel.110 USA;event anp_panel.110 CHI;event anp_panel.110 TUR;event anp_panel.110 SPA;event anp_panel.110 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.112;event anp_panel.112 GBR;event anp_panel.112 FRA;event anp_panel.112 RUS;event anp_panel.112 AUS;event anp_panel.112 PRU;event anp_panel.112 USA;event anp_panel.112 CHI;event anp_panel.112 TUR;event anp_panel.112 SPA;event anp_panel.112 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TUR_single = {}
 			}
@@ -18744,7 +19040,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_TUR_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.110;event anp_panel.110 GBR;event anp_panel.110 FRA;event anp_panel.110 RUS;event anp_panel.110 AUS;event anp_panel.110 PRU;event anp_panel.110 USA;event anp_panel.110 CHI;event anp_panel.110 TUR;event anp_panel.110 SPA;event anp_panel.110 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.112;event anp_panel.112 GBR;event anp_panel.112 FRA;event anp_panel.112 RUS;event anp_panel.112 AUS;event anp_panel.112 PRU;event anp_panel.112 USA;event anp_panel.112 CHI;event anp_panel.112 TUR;event anp_panel.112 SPA;event anp_panel.112 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TUR_single_rel = {}
 			}
@@ -18938,7 +19234,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_TIS_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.111;event anp_panel.111 GBR;event anp_panel.111 FRA;event anp_panel.111 RUS;event anp_panel.111 AUS;event anp_panel.111 PRU;event anp_panel.111 USA;event anp_panel.111 CHI;event anp_panel.111 TUR;event anp_panel.111 SPA;event anp_panel.111 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.113;event anp_panel.113 GBR;event anp_panel.113 FRA;event anp_panel.113 RUS;event anp_panel.113 AUS;event anp_panel.113 PRU;event anp_panel.113 USA;event anp_panel.113 CHI;event anp_panel.113 TUR;event anp_panel.113 SPA;event anp_panel.113 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TIS_single = {}
 			}
@@ -18958,7 +19254,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_TIS_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.111;event anp_panel.111 GBR;event anp_panel.111 FRA;event anp_panel.111 RUS;event anp_panel.111 AUS;event anp_panel.111 PRU;event anp_panel.111 USA;event anp_panel.111 CHI;event anp_panel.111 TUR;event anp_panel.111 SPA;event anp_panel.111 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.113;event anp_panel.113 GBR;event anp_panel.113 FRA;event anp_panel.113 RUS;event anp_panel.113 AUS;event anp_panel.113 PRU;event anp_panel.113 USA;event anp_panel.113 CHI;event anp_panel.113 TUR;event anp_panel.113 SPA;event anp_panel.113 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_TIS_single_rel = {}
 			}
@@ -19152,7 +19448,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_UNL_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.112;event anp_panel.112 GBR;event anp_panel.112 FRA;event anp_panel.112 RUS;event anp_panel.112 AUS;event anp_panel.112 PRU;event anp_panel.112 USA;event anp_panel.112 CHI;event anp_panel.112 TUR;event anp_panel.112 SPA;event anp_panel.112 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.114;event anp_panel.114 GBR;event anp_panel.114 FRA;event anp_panel.114 RUS;event anp_panel.114 AUS;event anp_panel.114 PRU;event anp_panel.114 USA;event anp_panel.114 CHI;event anp_panel.114 TUR;event anp_panel.114 SPA;event anp_panel.114 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_UNL_single = {}
 			}
@@ -19172,7 +19468,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_UNL_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.112;event anp_panel.112 GBR;event anp_panel.112 FRA;event anp_panel.112 RUS;event anp_panel.112 AUS;event anp_panel.112 PRU;event anp_panel.112 USA;event anp_panel.112 CHI;event anp_panel.112 TUR;event anp_panel.112 SPA;event anp_panel.112 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.114;event anp_panel.114 GBR;event anp_panel.114 FRA;event anp_panel.114 RUS;event anp_panel.114 AUS;event anp_panel.114 PRU;event anp_panel.114 USA;event anp_panel.114 CHI;event anp_panel.114 TUR;event anp_panel.114 SPA;event anp_panel.114 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_UNL_single_rel = {}
 			}
@@ -19366,7 +19662,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_YUG_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.113;event anp_panel.113 GBR;event anp_panel.113 FRA;event anp_panel.113 RUS;event anp_panel.113 AUS;event anp_panel.113 PRU;event anp_panel.113 USA;event anp_panel.113 CHI;event anp_panel.113 TUR;event anp_panel.113 SPA;event anp_panel.113 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.115;event anp_panel.115 GBR;event anp_panel.115 FRA;event anp_panel.115 RUS;event anp_panel.115 AUS;event anp_panel.115 PRU;event anp_panel.115 USA;event anp_panel.115 CHI;event anp_panel.115 TUR;event anp_panel.115 SPA;event anp_panel.115 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_YUG_single = {}
 			}
@@ -19386,7 +19682,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_YUG_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.113;event anp_panel.113 GBR;event anp_panel.113 FRA;event anp_panel.113 RUS;event anp_panel.113 AUS;event anp_panel.113 PRU;event anp_panel.113 USA;event anp_panel.113 CHI;event anp_panel.113 TUR;event anp_panel.113 SPA;event anp_panel.113 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.115;event anp_panel.115 GBR;event anp_panel.115 FRA;event anp_panel.115 RUS;event anp_panel.115 AUS;event anp_panel.115 PRU;event anp_panel.115 USA;event anp_panel.115 CHI;event anp_panel.115 TUR;event anp_panel.115 SPA;event anp_panel.115 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_YUG_single_rel = {}
 			}
@@ -19580,7 +19876,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_ATL_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.114;event anp_panel.114 GBR;event anp_panel.114 FRA;event anp_panel.114 RUS;event anp_panel.114 AUS;event anp_panel.114 PRU;event anp_panel.114 USA;event anp_panel.114 CHI;event anp_panel.114 TUR;event anp_panel.114 SPA;event anp_panel.114 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.116;event anp_panel.116 GBR;event anp_panel.116 FRA;event anp_panel.116 RUS;event anp_panel.116 AUS;event anp_panel.116 PRU;event anp_panel.116 USA;event anp_panel.116 CHI;event anp_panel.116 TUR;event anp_panel.116 SPA;event anp_panel.116 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ATL_single = {}
 			}
@@ -19600,7 +19896,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_ATL_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.114;event anp_panel.114 GBR;event anp_panel.114 FRA;event anp_panel.114 RUS;event anp_panel.114 AUS;event anp_panel.114 PRU;event anp_panel.114 USA;event anp_panel.114 CHI;event anp_panel.114 TUR;event anp_panel.114 SPA;event anp_panel.114 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.116;event anp_panel.116 GBR;event anp_panel.116 FRA;event anp_panel.116 RUS;event anp_panel.116 AUS;event anp_panel.116 PRU;event anp_panel.116 USA;event anp_panel.116 CHI;event anp_panel.116 TUR;event anp_panel.116 SPA;event anp_panel.116 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ATL_single_rel = {}
 			}
@@ -19794,7 +20090,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_AOT_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.115;event anp_panel.115 GBR;event anp_panel.115 FRA;event anp_panel.115 RUS;event anp_panel.115 AUS;event anp_panel.115 PRU;event anp_panel.115 USA;event anp_panel.115 CHI;event anp_panel.115 TUR;event anp_panel.115 SPA;event anp_panel.115 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.117;event anp_panel.117 GBR;event anp_panel.117 FRA;event anp_panel.117 RUS;event anp_panel.117 AUS;event anp_panel.117 PRU;event anp_panel.117 USA;event anp_panel.117 CHI;event anp_panel.117 TUR;event anp_panel.117 SPA;event anp_panel.117 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_AOT_single = {}
 			}
@@ -19814,7 +20110,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_AOT_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.115;event anp_panel.115 GBR;event anp_panel.115 FRA;event anp_panel.115 RUS;event anp_panel.115 AUS;event anp_panel.115 PRU;event anp_panel.115 USA;event anp_panel.115 CHI;event anp_panel.115 TUR;event anp_panel.115 SPA;event anp_panel.115 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.117;event anp_panel.117 GBR;event anp_panel.117 FRA;event anp_panel.117 RUS;event anp_panel.117 AUS;event anp_panel.117 PRU;event anp_panel.117 USA;event anp_panel.117 CHI;event anp_panel.117 TUR;event anp_panel.117 SPA;event anp_panel.117 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_AOT_single_rel = {}
 			}
@@ -20008,7 +20304,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_ARM_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.116;event anp_panel.116 GBR;event anp_panel.116 FRA;event anp_panel.116 RUS;event anp_panel.116 AUS;event anp_panel.116 PRU;event anp_panel.116 USA;event anp_panel.116 CHI;event anp_panel.116 TUR;event anp_panel.116 SPA;event anp_panel.116 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.118;event anp_panel.118 GBR;event anp_panel.118 FRA;event anp_panel.118 RUS;event anp_panel.118 AUS;event anp_panel.118 PRU;event anp_panel.118 USA;event anp_panel.118 CHI;event anp_panel.118 TUR;event anp_panel.118 SPA;event anp_panel.118 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ARM_single = {}
 			}
@@ -20028,7 +20324,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_ARM_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.116;event anp_panel.116 GBR;event anp_panel.116 FRA;event anp_panel.116 RUS;event anp_panel.116 AUS;event anp_panel.116 PRU;event anp_panel.116 USA;event anp_panel.116 CHI;event anp_panel.116 TUR;event anp_panel.116 SPA;event anp_panel.116 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.118;event anp_panel.118 GBR;event anp_panel.118 FRA;event anp_panel.118 RUS;event anp_panel.118 AUS;event anp_panel.118 PRU;event anp_panel.118 USA;event anp_panel.118 CHI;event anp_panel.118 TUR;event anp_panel.118 SPA;event anp_panel.118 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ARM_single_rel = {}
 			}
@@ -20222,7 +20518,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_ASS_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.117;event anp_panel.117 GBR;event anp_panel.117 FRA;event anp_panel.117 RUS;event anp_panel.117 AUS;event anp_panel.117 PRU;event anp_panel.117 USA;event anp_panel.117 CHI;event anp_panel.117 TUR;event anp_panel.117 SPA;event anp_panel.117 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.119;event anp_panel.119 GBR;event anp_panel.119 FRA;event anp_panel.119 RUS;event anp_panel.119 AUS;event anp_panel.119 PRU;event anp_panel.119 USA;event anp_panel.119 CHI;event anp_panel.119 TUR;event anp_panel.119 SPA;event anp_panel.119 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ASS_single = {}
 			}
@@ -20242,7 +20538,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_ASS_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.117;event anp_panel.117 GBR;event anp_panel.117 FRA;event anp_panel.117 RUS;event anp_panel.117 AUS;event anp_panel.117 PRU;event anp_panel.117 USA;event anp_panel.117 CHI;event anp_panel.117 TUR;event anp_panel.117 SPA;event anp_panel.117 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.119;event anp_panel.119 GBR;event anp_panel.119 FRA;event anp_panel.119 RUS;event anp_panel.119 AUS;event anp_panel.119 PRU;event anp_panel.119 USA;event anp_panel.119 CHI;event anp_panel.119 TUR;event anp_panel.119 SPA;event anp_panel.119 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ASS_single_rel = {}
 			}
@@ -20436,7 +20732,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_AST_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.118;event anp_panel.118 GBR;event anp_panel.118 FRA;event anp_panel.118 RUS;event anp_panel.118 AUS;event anp_panel.118 PRU;event anp_panel.118 USA;event anp_panel.118 CHI;event anp_panel.118 TUR;event anp_panel.118 SPA;event anp_panel.118 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.120;event anp_panel.120 GBR;event anp_panel.120 FRA;event anp_panel.120 RUS;event anp_panel.120 AUS;event anp_panel.120 PRU;event anp_panel.120 USA;event anp_panel.120 CHI;event anp_panel.120 TUR;event anp_panel.120 SPA;event anp_panel.120 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_AST_single = {}
 			}
@@ -20456,7 +20752,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_AST_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.118;event anp_panel.118 GBR;event anp_panel.118 FRA;event anp_panel.118 RUS;event anp_panel.118 AUS;event anp_panel.118 PRU;event anp_panel.118 USA;event anp_panel.118 CHI;event anp_panel.118 TUR;event anp_panel.118 SPA;event anp_panel.118 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.120;event anp_panel.120 GBR;event anp_panel.120 FRA;event anp_panel.120 RUS;event anp_panel.120 AUS;event anp_panel.120 PRU;event anp_panel.120 USA;event anp_panel.120 CHI;event anp_panel.120 TUR;event anp_panel.120 SPA;event anp_panel.120 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_AST_single_rel = {}
 			}
@@ -20650,7 +20946,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_CSA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.119;event anp_panel.119 GBR;event anp_panel.119 FRA;event anp_panel.119 RUS;event anp_panel.119 AUS;event anp_panel.119 PRU;event anp_panel.119 USA;event anp_panel.119 CHI;event anp_panel.119 TUR;event anp_panel.119 SPA;event anp_panel.119 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.121;event anp_panel.121 GBR;event anp_panel.121 FRA;event anp_panel.121 RUS;event anp_panel.121 AUS;event anp_panel.121 PRU;event anp_panel.121 USA;event anp_panel.121 CHI;event anp_panel.121 TUR;event anp_panel.121 SPA;event anp_panel.121 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_CSA_single = {}
 			}
@@ -20670,7 +20966,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_CSA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.119;event anp_panel.119 GBR;event anp_panel.119 FRA;event anp_panel.119 RUS;event anp_panel.119 AUS;event anp_panel.119 PRU;event anp_panel.119 USA;event anp_panel.119 CHI;event anp_panel.119 TUR;event anp_panel.119 SPA;event anp_panel.119 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.121;event anp_panel.121 GBR;event anp_panel.121 FRA;event anp_panel.121 RUS;event anp_panel.121 AUS;event anp_panel.121 PRU;event anp_panel.121 USA;event anp_panel.121 CHI;event anp_panel.121 TUR;event anp_panel.121 SPA;event anp_panel.121 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_CSA_single_rel = {}
 			}
@@ -20864,7 +21160,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_FSA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.120;event anp_panel.120 GBR;event anp_panel.120 FRA;event anp_panel.120 RUS;event anp_panel.120 AUS;event anp_panel.120 PRU;event anp_panel.120 USA;event anp_panel.120 CHI;event anp_panel.120 TUR;event anp_panel.120 SPA;event anp_panel.120 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.122;event anp_panel.122 GBR;event anp_panel.122 FRA;event anp_panel.122 RUS;event anp_panel.122 AUS;event anp_panel.122 PRU;event anp_panel.122 USA;event anp_panel.122 CHI;event anp_panel.122 TUR;event anp_panel.122 SPA;event anp_panel.122 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_FSA_single = {}
 			}
@@ -20884,7 +21180,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_FSA_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.120;event anp_panel.120 GBR;event anp_panel.120 FRA;event anp_panel.120 RUS;event anp_panel.120 AUS;event anp_panel.120 PRU;event anp_panel.120 USA;event anp_panel.120 CHI;event anp_panel.120 TUR;event anp_panel.120 SPA;event anp_panel.120 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.122;event anp_panel.122 GBR;event anp_panel.122 FRA;event anp_panel.122 RUS;event anp_panel.122 AUS;event anp_panel.122 PRU;event anp_panel.122 USA;event anp_panel.122 CHI;event anp_panel.122 TUR;event anp_panel.122 SPA;event anp_panel.122 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_FSA_single_rel = {}
 			}
@@ -21078,7 +21374,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_GEO_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.121;event anp_panel.121 GBR;event anp_panel.121 FRA;event anp_panel.121 RUS;event anp_panel.121 AUS;event anp_panel.121 PRU;event anp_panel.121 USA;event anp_panel.121 CHI;event anp_panel.121 TUR;event anp_panel.121 SPA;event anp_panel.121 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.123;event anp_panel.123 GBR;event anp_panel.123 FRA;event anp_panel.123 RUS;event anp_panel.123 AUS;event anp_panel.123 PRU;event anp_panel.123 USA;event anp_panel.123 CHI;event anp_panel.123 TUR;event anp_panel.123 SPA;event anp_panel.123 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_GEO_single = {}
 			}
@@ -21098,7 +21394,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_GEO_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.121;event anp_panel.121 GBR;event anp_panel.121 FRA;event anp_panel.121 RUS;event anp_panel.121 AUS;event anp_panel.121 PRU;event anp_panel.121 USA;event anp_panel.121 CHI;event anp_panel.121 TUR;event anp_panel.121 SPA;event anp_panel.121 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.123;event anp_panel.123 GBR;event anp_panel.123 FRA;event anp_panel.123 RUS;event anp_panel.123 AUS;event anp_panel.123 PRU;event anp_panel.123 USA;event anp_panel.123 CHI;event anp_panel.123 TUR;event anp_panel.123 SPA;event anp_panel.123 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_GEO_single_rel = {}
 			}
@@ -21292,7 +21588,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_IDS_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.122;event anp_panel.122 GBR;event anp_panel.122 FRA;event anp_panel.122 RUS;event anp_panel.122 AUS;event anp_panel.122 PRU;event anp_panel.122 USA;event anp_panel.122 CHI;event anp_panel.122 TUR;event anp_panel.122 SPA;event anp_panel.122 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.124;event anp_panel.124 GBR;event anp_panel.124 FRA;event anp_panel.124 RUS;event anp_panel.124 AUS;event anp_panel.124 PRU;event anp_panel.124 USA;event anp_panel.124 CHI;event anp_panel.124 TUR;event anp_panel.124 SPA;event anp_panel.124 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_IDS_single = {}
 			}
@@ -21312,7 +21608,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_IDS_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.122;event anp_panel.122 GBR;event anp_panel.122 FRA;event anp_panel.122 RUS;event anp_panel.122 AUS;event anp_panel.122 PRU;event anp_panel.122 USA;event anp_panel.122 CHI;event anp_panel.122 TUR;event anp_panel.122 SPA;event anp_panel.122 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.124;event anp_panel.124 GBR;event anp_panel.124 FRA;event anp_panel.124 RUS;event anp_panel.124 AUS;event anp_panel.124 PRU;event anp_panel.124 USA;event anp_panel.124 CHI;event anp_panel.124 TUR;event anp_panel.124 SPA;event anp_panel.124 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_IDS_single_rel = {}
 			}
@@ -21506,7 +21802,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_KAZ_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.123;event anp_panel.123 GBR;event anp_panel.123 FRA;event anp_panel.123 RUS;event anp_panel.123 AUS;event anp_panel.123 PRU;event anp_panel.123 USA;event anp_panel.123 CHI;event anp_panel.123 TUR;event anp_panel.123 SPA;event anp_panel.123 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.125;event anp_panel.125 GBR;event anp_panel.125 FRA;event anp_panel.125 RUS;event anp_panel.125 AUS;event anp_panel.125 PRU;event anp_panel.125 USA;event anp_panel.125 CHI;event anp_panel.125 TUR;event anp_panel.125 SPA;event anp_panel.125 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_KAZ_single = {}
 			}
@@ -21526,7 +21822,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_KAZ_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.123;event anp_panel.123 GBR;event anp_panel.123 FRA;event anp_panel.123 RUS;event anp_panel.123 AUS;event anp_panel.123 PRU;event anp_panel.123 USA;event anp_panel.123 CHI;event anp_panel.123 TUR;event anp_panel.123 SPA;event anp_panel.123 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.125;event anp_panel.125 GBR;event anp_panel.125 FRA;event anp_panel.125 RUS;event anp_panel.125 AUS;event anp_panel.125 PRU;event anp_panel.125 USA;event anp_panel.125 CHI;event anp_panel.125 TUR;event anp_panel.125 SPA;event anp_panel.125 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_KAZ_single_rel = {}
 			}
@@ -21720,7 +22016,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_KUR_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.124;event anp_panel.124 GBR;event anp_panel.124 FRA;event anp_panel.124 RUS;event anp_panel.124 AUS;event anp_panel.124 PRU;event anp_panel.124 USA;event anp_panel.124 CHI;event anp_panel.124 TUR;event anp_panel.124 SPA;event anp_panel.124 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.126;event anp_panel.126 GBR;event anp_panel.126 FRA;event anp_panel.126 RUS;event anp_panel.126 AUS;event anp_panel.126 PRU;event anp_panel.126 USA;event anp_panel.126 CHI;event anp_panel.126 TUR;event anp_panel.126 SPA;event anp_panel.126 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_KUR_single = {}
 			}
@@ -21740,7 +22036,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_KUR_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.124;event anp_panel.124 GBR;event anp_panel.124 FRA;event anp_panel.124 RUS;event anp_panel.124 AUS;event anp_panel.124 PRU;event anp_panel.124 USA;event anp_panel.124 CHI;event anp_panel.124 TUR;event anp_panel.124 SPA;event anp_panel.124 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.126;event anp_panel.126 GBR;event anp_panel.126 FRA;event anp_panel.126 RUS;event anp_panel.126 AUS;event anp_panel.126 PRU;event anp_panel.126 USA;event anp_panel.126 CHI;event anp_panel.126 TUR;event anp_panel.126 SPA;event anp_panel.126 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_KUR_single_rel = {}
 			}
@@ -21934,7 +22230,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_MEX_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.125;event anp_panel.125 GBR;event anp_panel.125 FRA;event anp_panel.125 RUS;event anp_panel.125 AUS;event anp_panel.125 PRU;event anp_panel.125 USA;event anp_panel.125 CHI;event anp_panel.125 TUR;event anp_panel.125 SPA;event anp_panel.125 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.127;event anp_panel.127 GBR;event anp_panel.127 FRA;event anp_panel.127 RUS;event anp_panel.127 AUS;event anp_panel.127 PRU;event anp_panel.127 USA;event anp_panel.127 CHI;event anp_panel.127 TUR;event anp_panel.127 SPA;event anp_panel.127 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_MEX_single = {}
 			}
@@ -21954,7 +22250,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_MEX_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.125;event anp_panel.125 GBR;event anp_panel.125 FRA;event anp_panel.125 RUS;event anp_panel.125 AUS;event anp_panel.125 PRU;event anp_panel.125 USA;event anp_panel.125 CHI;event anp_panel.125 TUR;event anp_panel.125 SPA;event anp_panel.125 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.127;event anp_panel.127 GBR;event anp_panel.127 FRA;event anp_panel.127 RUS;event anp_panel.127 AUS;event anp_panel.127 PRU;event anp_panel.127 USA;event anp_panel.127 CHI;event anp_panel.127 TUR;event anp_panel.127 SPA;event anp_panel.127 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_MEX_single_rel = {}
 			}
@@ -22148,7 +22444,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_POR_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.126;event anp_panel.126 GBR;event anp_panel.126 FRA;event anp_panel.126 RUS;event anp_panel.126 AUS;event anp_panel.126 PRU;event anp_panel.126 USA;event anp_panel.126 CHI;event anp_panel.126 TUR;event anp_panel.126 SPA;event anp_panel.126 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.128;event anp_panel.128 GBR;event anp_panel.128 FRA;event anp_panel.128 RUS;event anp_panel.128 AUS;event anp_panel.128 PRU;event anp_panel.128 USA;event anp_panel.128 CHI;event anp_panel.128 TUR;event anp_panel.128 SPA;event anp_panel.128 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_POR_single = {}
 			}
@@ -22168,7 +22464,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_POR_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.126;event anp_panel.126 GBR;event anp_panel.126 FRA;event anp_panel.126 RUS;event anp_panel.126 AUS;event anp_panel.126 PRU;event anp_panel.126 USA;event anp_panel.126 CHI;event anp_panel.126 TUR;event anp_panel.126 SPA;event anp_panel.126 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.128;event anp_panel.128 GBR;event anp_panel.128 FRA;event anp_panel.128 RUS;event anp_panel.128 AUS;event anp_panel.128 PRU;event anp_panel.128 USA;event anp_panel.128 CHI;event anp_panel.128 TUR;event anp_panel.128 SPA;event anp_panel.128 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_POR_single_rel = {}
 			}
@@ -22362,7 +22658,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_ROM_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.127;event anp_panel.127 GBR;event anp_panel.127 FRA;event anp_panel.127 RUS;event anp_panel.127 AUS;event anp_panel.127 PRU;event anp_panel.127 USA;event anp_panel.127 CHI;event anp_panel.127 TUR;event anp_panel.127 SPA;event anp_panel.127 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.129;event anp_panel.129 GBR;event anp_panel.129 FRA;event anp_panel.129 RUS;event anp_panel.129 AUS;event anp_panel.129 PRU;event anp_panel.129 USA;event anp_panel.129 CHI;event anp_panel.129 TUR;event anp_panel.129 SPA;event anp_panel.129 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ROM_single = {}
 			}
@@ -22382,7 +22678,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_ROM_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.127;event anp_panel.127 GBR;event anp_panel.127 FRA;event anp_panel.127 RUS;event anp_panel.127 AUS;event anp_panel.127 PRU;event anp_panel.127 USA;event anp_panel.127 CHI;event anp_panel.127 TUR;event anp_panel.127 SPA;event anp_panel.127 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.129;event anp_panel.129 GBR;event anp_panel.129 FRA;event anp_panel.129 RUS;event anp_panel.129 AUS;event anp_panel.129 PRU;event anp_panel.129 USA;event anp_panel.129 CHI;event anp_panel.129 TUR;event anp_panel.129 SPA;event anp_panel.129 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_ROM_single_rel = {}
 			}
@@ -22576,7 +22872,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_PAP_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.128;event anp_panel.128 GBR;event anp_panel.128 FRA;event anp_panel.128 RUS;event anp_panel.128 AUS;event anp_panel.128 PRU;event anp_panel.128 USA;event anp_panel.128 CHI;event anp_panel.128 TUR;event anp_panel.128 SPA;event anp_panel.128 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.130;event anp_panel.130 GBR;event anp_panel.130 FRA;event anp_panel.130 RUS;event anp_panel.130 AUS;event anp_panel.130 PRU;event anp_panel.130 USA;event anp_panel.130 CHI;event anp_panel.130 TUR;event anp_panel.130 SPA;event anp_panel.130 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PAP_single = {}
 			}
@@ -22596,7 +22892,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_PAP_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.128;event anp_panel.128 GBR;event anp_panel.128 FRA;event anp_panel.128 RUS;event anp_panel.128 AUS;event anp_panel.128 PRU;event anp_panel.128 USA;event anp_panel.128 CHI;event anp_panel.128 TUR;event anp_panel.128 SPA;event anp_panel.128 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.130;event anp_panel.130 GBR;event anp_panel.130 FRA;event anp_panel.130 RUS;event anp_panel.130 AUS;event anp_panel.130 PRU;event anp_panel.130 USA;event anp_panel.130 CHI;event anp_panel.130 TUR;event anp_panel.130 SPA;event anp_panel.130 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PAP_single_rel = {}
 			}
@@ -22790,7 +23086,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_RAJ_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.129;event anp_panel.129 GBR;event anp_panel.129 FRA;event anp_panel.129 RUS;event anp_panel.129 AUS;event anp_panel.129 PRU;event anp_panel.129 USA;event anp_panel.129 CHI;event anp_panel.129 TUR;event anp_panel.129 SPA;event anp_panel.129 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.131;event anp_panel.131 GBR;event anp_panel.131 FRA;event anp_panel.131 RUS;event anp_panel.131 AUS;event anp_panel.131 PRU;event anp_panel.131 USA;event anp_panel.131 CHI;event anp_panel.131 TUR;event anp_panel.131 SPA;event anp_panel.131 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_RAJ_single = {}
 			}
@@ -22810,7 +23106,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_RAJ_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.129;event anp_panel.129 GBR;event anp_panel.129 FRA;event anp_panel.129 RUS;event anp_panel.129 AUS;event anp_panel.129 PRU;event anp_panel.129 USA;event anp_panel.129 CHI;event anp_panel.129 TUR;event anp_panel.129 SPA;event anp_panel.129 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.131;event anp_panel.131 GBR;event anp_panel.131 FRA;event anp_panel.131 RUS;event anp_panel.131 AUS;event anp_panel.131 PRU;event anp_panel.131 USA;event anp_panel.131 CHI;event anp_panel.131 TUR;event anp_panel.131 SPA;event anp_panel.131 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_RAJ_single_rel = {}
 			}
@@ -23004,7 +23300,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_PAN_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.130;event anp_panel.130 GBR;event anp_panel.130 FRA;event anp_panel.130 RUS;event anp_panel.130 AUS;event anp_panel.130 PRU;event anp_panel.130 USA;event anp_panel.130 CHI;event anp_panel.130 TUR;event anp_panel.130 SPA;event anp_panel.130 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.132;event anp_panel.132 GBR;event anp_panel.132 FRA;event anp_panel.132 RUS;event anp_panel.132 AUS;event anp_panel.132 PRU;event anp_panel.132 USA;event anp_panel.132 CHI;event anp_panel.132 TUR;event anp_panel.132 SPA;event anp_panel.132 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PAN_single = {}
 			}
@@ -23024,7 +23320,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_PAN_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.130;event anp_panel.130 GBR;event anp_panel.130 FRA;event anp_panel.130 RUS;event anp_panel.130 AUS;event anp_panel.130 PRU;event anp_panel.130 USA;event anp_panel.130 CHI;event anp_panel.130 TUR;event anp_panel.130 SPA;event anp_panel.130 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.132;event anp_panel.132 GBR;event anp_panel.132 FRA;event anp_panel.132 RUS;event anp_panel.132 AUS;event anp_panel.132 PRU;event anp_panel.132 USA;event anp_panel.132 CHI;event anp_panel.132 TUR;event anp_panel.132 SPA;event anp_panel.132 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PAN_single_rel = {}
 			}
@@ -23218,7 +23514,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 			enabled = "[GetScriptedGui('anp_spawn_PRU_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.131;event anp_panel.131 GBR;event anp_panel.131 FRA;event anp_panel.131 RUS;event anp_panel.131 AUS;event anp_panel.131 PRU;event anp_panel.131 USA;event anp_panel.131 CHI;event anp_panel.131 TUR;event anp_panel.131 SPA;event anp_panel.131 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.133;event anp_panel.133 GBR;event anp_panel.133 FRA;event anp_panel.133 RUS;event anp_panel.133 AUS;event anp_panel.133 PRU;event anp_panel.133 USA;event anp_panel.133 CHI;event anp_panel.133 TUR;event anp_panel.133 SPA;event anp_panel.133 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PRU_single = {}
 			}
@@ -23238,7 +23534,7 @@ types anp_spawn_panel_types {
 			size = { 100% 100% }
 			visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )))]"
 			enabled = "[GetScriptedGui('anp_spawn_PRU_single').IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-			onclick = "[ExecuteConsoleCommands('event anp_panel.131;event anp_panel.131 GBR;event anp_panel.131 FRA;event anp_panel.131 RUS;event anp_panel.131 AUS;event anp_panel.131 PRU;event anp_panel.131 USA;event anp_panel.131 CHI;event anp_panel.131 TUR;event anp_panel.131 SPA;event anp_panel.131 JAP')]"
+			onclick = "[ExecuteConsoleCommands('event anp_panel.133;event anp_panel.133 GBR;event anp_panel.133 FRA;event anp_panel.133 RUS;event anp_panel.133 AUS;event anp_panel.133 PRU;event anp_panel.133 USA;event anp_panel.133 CHI;event anp_panel.133 TUR;event anp_panel.133 SPA;event anp_panel.133 JAP')]"
 			tooltipwidget = {
 				anp_tooltip_PRU_single_rel = {}
 			}
@@ -23861,6 +24157,7 @@ types anp_spawn_panel_types {
 						anp_row_AZB_ADR = {}
 						anp_row_AZB_COMMUNE = {}
 						anp_row_URU_BANDA_ORIENTAL = {}
+						anp_row_BIC_EIC = {}
 						anp_row_BIC_RAJ = {}
 						anp_row_SAF_CAPE = {}
 						anp_row_CTR_JULIANA = {}
@@ -23873,7 +24170,6 @@ types anp_spawn_panel_types {
 						anp_row_LAT_COURLAND = {}
 						anp_row_CRO_SLAVONIA = {}
 						anp_row_AFG_DURRANI = {}
-						anp_row_BIC_EIC = {}
 						anp_row_TUS_ETRURIA = {}
 						anp_row_SHS_FEDERATED = {}
 						anp_row_UKR_FREE_TERRITORY = {}
@@ -23894,6 +24190,7 @@ types anp_spawn_panel_types {
 						anp_row_MTB_MTHWAKAZI = {}
 						anp_row_KAF_NURISTAN = {}
 						anp_row_ORA_SOVEREIGNTY = {}
+						anp_row_PEU_VICEROYALTY = {}
 						anp_row_TRN_POTCHEFSTROOM = {}
 						anp_row_ZAI_QASIMID = {}
 						anp_row_ECU_QUITO = {}
@@ -23947,6 +24244,7 @@ types anp_spawn_panel_types {
 						anp_row_ECU_QUITO = {}
 						anp_row_ZAI_QASIMID = {}
 						anp_row_TRN_POTCHEFSTROOM = {}
+						anp_row_PEU_VICEROYALTY = {}
 						anp_row_ORA_SOVEREIGNTY = {}
 						anp_row_KAF_NURISTAN = {}
 						anp_row_MTB_MTHWAKAZI = {}
@@ -23967,7 +24265,6 @@ types anp_spawn_panel_types {
 						anp_row_UKR_FREE_TERRITORY = {}
 						anp_row_SHS_FEDERATED = {}
 						anp_row_TUS_ETRURIA = {}
-						anp_row_BIC_EIC = {}
 						anp_row_AFG_DURRANI = {}
 						anp_row_CRO_SLAVONIA = {}
 						anp_row_LAT_COURLAND = {}
@@ -23980,6 +24277,7 @@ types anp_spawn_panel_types {
 						anp_row_CTR_JULIANA = {}
 						anp_row_SAF_CAPE = {}
 						anp_row_BIC_RAJ = {}
+						anp_row_BIC_EIC = {}
 						anp_row_URU_BANDA_ORIENTAL = {}
 						anp_row_AZB_COMMUNE = {}
 						anp_row_AZB_ADR = {}
@@ -23996,8 +24294,8 @@ types anp_spawn_panel_types {
 						anp_row_AZB_COMMUNE = {}
 						anp_row_AZB_CENTROCASPIAN = {}
 						anp_row_AZB_SHIRVAN = {}
-						anp_row_BIC_RAJ = {}
 						anp_row_BIC_EIC = {}
+						anp_row_BIC_RAJ = {}
 						anp_row_BNT_VOIVODESHIP = {}
 						anp_row_BOL_CHARCAS = {}
 						anp_row_BOL_UPPER_PERU = {}
@@ -24022,6 +24320,7 @@ types anp_spawn_panel_types {
 						anp_row_ORG_COLUMBIA = {}
 						anp_row_PAN_SIKH = {}
 						anp_row_PAP_ROMAN_REPUBLIC = {}
+						anp_row_PEU_VICEROYALTY = {}
 						anp_row_PNI_RIOGRANDENSE = {}
 						anp_row_RHN_1806 = {}
 						anp_row_SAF_CAPE = {}
@@ -24079,6 +24378,7 @@ types anp_spawn_panel_types {
 						anp_row_SAF_UNION = {}
 						anp_row_RHN_1806 = {}
 						anp_row_PNI_RIOGRANDENSE = {}
+						anp_row_PEU_VICEROYALTY = {}
 						anp_row_PAP_ROMAN_REPUBLIC = {}
 						anp_row_PAN_SIKH = {}
 						anp_row_ORG_COLUMBIA = {}
@@ -24103,8 +24403,8 @@ types anp_spawn_panel_types {
 						anp_row_BOL_CHARCAS = {}
 						anp_row_BOL_UPPER_PERU = {}
 						anp_row_BNT_VOIVODESHIP = {}
-						anp_row_BIC_RAJ = {}
 						anp_row_BIC_EIC = {}
+						anp_row_BIC_RAJ = {}
 						anp_row_AZB_ADR = {}
 						anp_row_AZB_COMMUNE = {}
 						anp_row_AZB_CENTROCASPIAN = {}
@@ -24137,9 +24437,9 @@ types anp_spawn_panel_types {
 						anp_row_CRO_SLAVONIA = {}
 						anp_row_UNL_1815 = {}
 						anp_row_LAT_COURLAND = {}
+						anp_row_BIC_EIC = {}
 						anp_row_BIC_RAJ = {}
 						anp_row_SAF_CAPE = {}
-						anp_row_BIC_EIC = {}
 						anp_row_SAF_UNION = {}
 						anp_row_SAV_ROMANDY = {}
 						anp_row_TPG_1853 = {}
@@ -24165,6 +24465,7 @@ types anp_spawn_panel_types {
 						anp_row_MSH_1836 = {}
 						anp_row_MSH_ROZVI = {}
 						anp_row_BOL_CHARCAS = {}
+						anp_row_PEU_VICEROYALTY = {}
 						anp_row_BOL_UPPER_PERU = {}
 						anp_row_BNT_VOIVODESHIP = {}
 						anp_row_SIC_REPUBLIC = {}
@@ -24196,6 +24497,7 @@ types anp_spawn_panel_types {
 						anp_row_SIC_TWO_SICILIES = {}
 						anp_row_BNT_VOIVODESHIP = {}
 						anp_row_BOL_CHARCAS = {}
+						anp_row_PEU_VICEROYALTY = {}
 						anp_row_BOL_UPPER_PERU = {}
 						anp_row_MSH_1836 = {}
 						anp_row_MSH_ROZVI = {}
@@ -24220,9 +24522,9 @@ types anp_spawn_panel_types {
 						anp_row_KAS_JAMMU = {}
 						anp_row_TPG_1853 = {}
 						anp_row_SAV_ROMANDY = {}
+						anp_row_BIC_EIC = {}
 						anp_row_BIC_RAJ = {}
 						anp_row_SAF_CAPE = {}
-						anp_row_BIC_EIC = {}
 						anp_row_SAF_UNION = {}
 						anp_row_LAT_COURLAND = {}
 						anp_row_UNL_1815 = {}
@@ -24261,6 +24563,7 @@ types anp_spawn_panel_types {
 						anp_row_YUG_ILLYRIA = {}
 						anp_row_VNZ_KLEIN_VENEDIG = {}
 						anp_row_VEN_REPUBLIC = {}
+						anp_row_PEU_VICEROYALTY = {}
 						anp_row_ECU_QUITO = {}
 						anp_row_PNI_RIOGRANDENSE = {}
 						anp_row_ARG_RIVER_PLATE = {}
@@ -24275,12 +24578,12 @@ types anp_spawn_panel_types {
 						anp_row_UKR_FREE_TERRITORY = {}
 						anp_row_ALK_RAC = {}
 						anp_row_WAL_1859 = {}
+						anp_row_BIC_EIC = {}
 						anp_row_BIC_RAJ = {}
 						anp_row_SAF_CAPE = {}
 						anp_row_ORG_COLUMBIA = {}
 						anp_row_RHN_1806 = {}
 						anp_row_LAT_COURLAND = {}
-						anp_row_BIC_EIC = {}
 						anp_row_GER_RELEASE = {}
 						anp_row_TPG_1853 = {}
 						anp_row_HBC_COMPANY = {}
@@ -24328,12 +24631,12 @@ types anp_spawn_panel_types {
 						anp_row_ZAI_QASIMID = {}
 						anp_row_AZB_SHIRVAN = {}
 						anp_row_CAU_1918 = {}
+						anp_row_BIC_EIC = {}
 						anp_row_BIC_RAJ = {}
 						anp_row_SAF_CAPE = {}
 						anp_row_ORG_COLUMBIA = {}
 						anp_row_RHN_1806 = {}
 						anp_row_LAT_COURLAND = {}
-						anp_row_BIC_EIC = {}
 						anp_row_GER_RELEASE = {}
 						anp_row_TPG_1853 = {}
 						anp_row_HBC_COMPANY = {}
@@ -24360,6 +24663,7 @@ types anp_spawn_panel_types {
 						anp_row_YUG_ILLYRIA = {}
 						anp_row_VNZ_KLEIN_VENEDIG = {}
 						anp_row_VEN_REPUBLIC = {}
+						anp_row_PEU_VICEROYALTY = {}
 						anp_row_ECU_QUITO = {}
 						anp_row_PNI_RIOGRANDENSE = {}
 						anp_row_ARG_RIVER_PLATE = {}
@@ -24388,6 +24692,7 @@ types anp_spawn_panel_types {
 						anp_row_ALD_BARBARY = {}
 						anp_row_BIC_BENGAL = {}
 						anp_row_LAN_BONI = {}
+						anp_row_UNL_BURGUNDY = {}
 						anp_row_KLT_KALIMANTAN = {}
 						anp_row_SAV_LYON = {}
 						anp_row_AFG_PERISTAN = {}
@@ -24403,6 +24708,7 @@ types anp_spawn_panel_types {
 						anp_row_AFG_PERISTAN = {}
 						anp_row_SAV_LYON = {}
 						anp_row_KLT_KALIMANTAN = {}
+						anp_row_UNL_BURGUNDY = {}
 						anp_row_LAN_BONI = {}
 						anp_row_BIC_BENGAL = {}
 						anp_row_ALD_BARBARY = {}
@@ -24423,11 +24729,13 @@ types anp_spawn_panel_types {
 						anp_row_SAK_SUMATRA = {}
 						anp_row_SAV_LYON = {}
 						anp_row_TRN_SUID_AFRIKA = {}
+						anp_row_UNL_BURGUNDY = {}
 					}
 					flowcontainer = {
 						direction = vertical
 						visible = "[GetVariableSystem.HasValue('anp_fant_sort', 'tag_desc')]"
 						spacing = 2
+						anp_row_UNL_BURGUNDY = {}
 						anp_row_TRN_SUID_AFRIKA = {}
 						anp_row_SAV_LYON = {}
 						anp_row_SAK_SUMATRA = {}
@@ -24447,6 +24755,7 @@ types anp_spawn_panel_types {
 						anp_row_TRN_SUID_AFRIKA = {}
 						anp_row_KLT_KALIMANTAN = {}
 						anp_row_AFG_PERISTAN = {}
+						anp_row_UNL_BURGUNDY = {}
 						anp_row_BIC_BENGAL = {}
 						anp_row_SAV_LYON = {}
 						anp_row_LAN_BONI = {}
@@ -24464,6 +24773,7 @@ types anp_spawn_panel_types {
 						anp_row_LAN_BONI = {}
 						anp_row_SAV_LYON = {}
 						anp_row_BIC_BENGAL = {}
+						anp_row_UNL_BURGUNDY = {}
 						anp_row_AFG_PERISTAN = {}
 						anp_row_KLT_KALIMANTAN = {}
 						anp_row_TRN_SUID_AFRIKA = {}
@@ -24479,6 +24789,7 @@ types anp_spawn_panel_types {
 						anp_row_ALK_ALYASKA = {}
 						anp_row_ALK_YANKEE = {}
 						anp_row_BIC_BENGAL = {}
+						anp_row_UNL_BURGUNDY = {}
 						anp_row_TRN_SUID_AFRIKA = {}
 						anp_row_ALD_BARBARY = {}
 						anp_row_KLT_KALIMANTAN = {}
@@ -24493,6 +24804,7 @@ types anp_spawn_panel_types {
 						anp_row_SAK_SUMATRA = {}
 						anp_row_ALK_YANKEE = {}
 						anp_row_BIC_BENGAL = {}
+						anp_row_UNL_BURGUNDY = {}
 						anp_row_TRN_SUID_AFRIKA = {}
 						anp_row_ALK_ALYASKA = {}
 						anp_row_AFG_PERISTAN = {}

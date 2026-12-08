@@ -603,6 +603,9 @@ for group, entries in (("potential", POTENTIAL_NATIONS), ("single", SINGLES)):
         check_laws(vid, setup["laws"])
         if v.get("overlord"):
             assert v["overlord"] in defs, "%s: overlord %s is not a vanilla tag" % (vid, v["overlord"])
+        if v.get("overlord_subject_of"):
+            assert v.get("overlord"), "%s: overlord_subject_of needs an overlord" % vid
+            assert v["overlord_subject_of"] in defs, "%s: %s is not a vanilla tag" % (vid, v["overlord_subject_of"])
         if single:
             assert tag in all_tags_land, "%s: %s is not in v3-all-tags-releasable" % (vid, tag)
             one = single_province(v)
@@ -650,9 +653,12 @@ for vid, e in panel_rows.items():
     if e["group"] == "potential":     # which entry placed it, e.g. anp_nation_azb_commune, for AI tuning
         on.append("set_variable = anp_nation_%s" % vid.lower())
     # "overlord": placed only while that tag exists, and made its subject ("subject_type", default
-    # protectorate) when created
+    # protectorate) when created; "overlord_subject_of": also only while the overlord is that tag's
+    # direct subject (Upper Peru needs PEU under SPA for its name)
     ov = e["v"].get("overlord")
     need = "\n\t\texists = c:%s" % ov if ov else ""
+    if e["v"].get("overlord_subject_of"):
+        need += "\n\t\tc:%s ?= { is_direct_subject_of = c:%s }" % (ov, e["v"]["overlord_subject_of"])
     if src:
         need += "\n\t\tNOT = { exists = c:%s }" % src
     if ov:
@@ -951,8 +957,10 @@ for vid, e in panel_rows.items():
                concept("concept_capital_state", "Capital"), "[GetStateRegion('%s').GetName]" % ld["cap"],
                concept("concept_state", "States"), len(ld["by_state"]),
                concept("concept_province", "Provinces"), len(ld["provs"]),
-               ("\\n\\n#r Needs $%s$ on the map#!, and becomes its %s." % (
-                   e["v"]["overlord"], concept("concept_subject", e["v"].get("subject_type", "protectorate").replace("_", " "))))
+               ("\\n\\n#r Needs $%s$ on the map%s#!, and becomes its %s." % (
+                   e["v"]["overlord"],
+                   (" as $%s$'s subject" % e["v"]["overlord_subject_of"]) if e["v"].get("overlord_subject_of") else "",
+                   concept("concept_subject", e["v"].get("subject_type", "protectorate").replace("_", " "))))
                if e["v"].get("overlord") else ""),
         ]
 
