@@ -23460,10 +23460,10 @@ types anp_spawn_panel_types {
 					onclick = "[GetVariableSystem.Set( 'anp_spawn_tab', 'hist' )]"
 				}
 				blockoverride "first_button_visibility" {
-					visible = "[Not(Or(GetVariableSystem.HasValue('anp_spawn_tab', 'fant'), GetVariableSystem.HasValue('anp_spawn_tab', 'emp'), GetVariableSystem.HasValue('anp_spawn_tab', 'all')))]"
+					visible = "[Not(Or(GetVariableSystem.HasValue('anp_spawn_tab', 'fant'), Or(GetVariableSystem.HasValue('anp_spawn_tab', 'emp'), GetVariableSystem.HasValue('anp_spawn_tab', 'all'))))]"
 				}
 				blockoverride "first_button_visibility_checked" {
-					visible = "[Not(Not(Or(GetVariableSystem.HasValue('anp_spawn_tab', 'fant'), GetVariableSystem.HasValue('anp_spawn_tab', 'emp'), GetVariableSystem.HasValue('anp_spawn_tab', 'all'))))]"
+					visible = "[Not(Not(Or(GetVariableSystem.HasValue('anp_spawn_tab', 'fant'), Or(GetVariableSystem.HasValue('anp_spawn_tab', 'emp'), GetVariableSystem.HasValue('anp_spawn_tab', 'all')))))]"
 				}
 				blockoverride "first_button_selected" {
 					text = "ANP_TAB_HISTORICAL"
@@ -23524,7 +23524,7 @@ types anp_spawn_panel_types {
 				}
 			}
 			hbox = {
-				visible = "[Not(Or(GetVariableSystem.HasValue('anp_spawn_tab', 'fant'), GetVariableSystem.HasValue('anp_spawn_tab', 'emp'), GetVariableSystem.HasValue('anp_spawn_tab', 'all')))]"
+				visible = "[Not(Or(GetVariableSystem.HasValue('anp_spawn_tab', 'fant'), Or(GetVariableSystem.HasValue('anp_spawn_tab', 'emp'), GetVariableSystem.HasValue('anp_spawn_tab', 'all'))))]"
 				layoutpolicy_horizontal = expanding
 				margin = { 4 4 }
 				margin_left = 22
@@ -23852,7 +23852,7 @@ types anp_spawn_panel_types {
 							margin_top = 4
 				flowcontainer = {
 					direction = vertical
-					visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_spawn_tab', 'fant'), GetVariableSystem.HasValue('anp_spawn_tab', 'emp'), GetVariableSystem.HasValue('anp_spawn_tab', 'all'))), GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
+					visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_spawn_tab', 'fant'), Or(GetVariableSystem.HasValue('anp_spawn_tab', 'emp'), GetVariableSystem.HasValue('anp_spawn_tab', 'all')))), GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
 					ignoreinvisible = yes
 					flowcontainer = {
 						direction = vertical

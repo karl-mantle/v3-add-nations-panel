@@ -970,7 +970,12 @@ TABS = [("hist", "ANP_TAB_HISTORICAL"), ("fant", "ANP_TAB_FANTASY"), ("emp", "AN
 
 def tab_visible(t):
     if t == TABS[0][0]:
-        return "Not(Or(%s))" % ", ".join("GetVariableSystem.HasValue('anp_spawn_tab', '%s')" % o for o, _ in TABS[1:])
+        # the GUI's Or takes exactly two arguments, so the others are nested: Or(a, Or(b, c))
+        others = ["GetVariableSystem.HasValue('anp_spawn_tab', '%s')" % o for o, _ in TABS[1:]]
+        cond = others[-1]
+        for c in reversed(others[:-1]):
+            cond = "Or(%s, %s)" % (c, cond)
+        return "Not(%s)" % cond
     return "GetVariableSystem.HasValue('anp_spawn_tab', '%s')" % t
 
 

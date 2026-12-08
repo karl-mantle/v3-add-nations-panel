@@ -23,6 +23,8 @@ The generator needs only the standard library. The flag renderer (`render_flags.
 
 After regenerating, check the diff of the output and the report.
 
+GUI expressions: `And` and `Or` take exactly two arguments (vanilla nests them, `Or(Or(a, b), c)`, or uses `Or6` and the like). A third argument breaks the expression silently: with four tabs, `Not(Or(a, b, c))` hid the Historical tab and showed its sort header on every tab.
+
 ## Country kinds (the only terms used from now on)
 - The panel is meant for **observers**: the player places recognised and unrecognised nations from the panel (see Design rules), then watches. On Decentralised World only decentralised tags are on the map at start; on vanilla the usual 1836 countries are there, so a row whose tag already exists shows as placed.
 
