@@ -1,0 +1,12 @@
+{
+  "name": "Add Nations Panel",
+  "id": "",
+  "version": "1.0.0",
+  "supported_game_version": "1.15.*",
+  "short_description": "A Nations button under the Ledger opens a panel to place recognised and unrecognised nations, with their own borders or on a single province with Frontier Colonisation. Meant for observers.",
+  "tags": [],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

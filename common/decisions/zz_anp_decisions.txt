@@ -1,0 +1,57 @@
+﻿# Embrace Prosperity: once per country, PROSPERITY_YEARS years of fading bonuses
+anp_embrace_prosperity_decision = {
+	is_shown = {
+		has_variable = anp_placed
+		NOT = { has_variable = anp_prosperity_taken }
+	}
+	possible = {
+		has_variable = anp_placed
+	}
+	when_taken = {
+		set_variable = anp_prosperity_taken
+		set_variable = { name = anp_prosperity_active years = 15 }
+		set_variable = { name = anp_prosperity_year value = 1 }
+		add_modifier = { name = anp_prosperity_1 days = 400 }
+		trigger_event = { on_action = anp_prosperity_step years = 1 }
+	}
+	ai_chance = { value = 1000 }
+}
+
+# While prosperous: incorporate every owned state at once
+anp_incorporate_states_decision = {
+	is_shown = {
+		has_variable = anp_prosperity_active
+	}
+	possible = {
+		any_scope_state = { is_incorporated = no }
+	}
+	when_taken = {
+		every_scope_state = {
+			limit = { is_incorporated = no }
+			set_state_type = incorporated
+		}
+	}
+	ai_chance = { value = 1000 }
+}
+
+# Once per country: claim every state region that is a homeland of our primary cultures
+anp_homeland_claims_decision = {
+	is_shown = {
+		has_variable = anp_placed
+		NOT = { has_variable = anp_homeland_claims_taken }
+	}
+	possible = {
+		has_variable = anp_placed
+	}
+	when_taken = {
+		set_variable = anp_homeland_claims_taken
+		every_state = {
+			limit = {
+				is_homeland_of_country_cultures = ROOT
+				NOT = { owner = ROOT }
+			}
+			state_region = { add_claim = ROOT }
+		}
+	}
+	ai_chance = { value = 1000 }
+}

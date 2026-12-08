@@ -1,0 +1,79 @@
+﻿on_country_released_as_independent = {
+	on_actions = { anp_on_country_released }
+}
+on_country_released_as_own_subject = {
+	on_actions = { anp_on_country_released }
+}
+on_country_released_as_overlord_subject = {
+	on_actions = { anp_on_country_released }
+}
+on_country_released_as_company_subject = {
+	on_actions = { anp_on_country_released }
+}
+
+# Root = releasing country, scope:target = released country.
+# A country released by a placed (recognised or unrecognised) country, or one descended from it,
+# gets the anp decisions and, if the releaser has one, its Frontier Charter. It starts with its own
+# unused decisions.
+anp_on_country_released = {
+	effect = {
+		if = {
+			limit = { has_variable = anp_placed }
+			scope:target ?= { set_variable = anp_placed }
+		}
+		if = {
+			limit = {
+				has_modifier = anp_frontier_charter
+				scope:target ?= { NOT = { has_modifier = anp_frontier_charter } }
+			}
+			scope:target ?= { add_modifier = { name = anp_frontier_charter } }
+		}
+		if = {
+			limit = {
+				has_modifier = anp_frontier_charter_unrecognised
+				scope:target ?= { NOT = { has_modifier = anp_frontier_charter_unrecognised } }
+			}
+			scope:target ?= { add_modifier = { name = anp_frontier_charter_unrecognised } }
+		}
+	}
+}
+
+anp_prosperity_step = {
+	effect = {
+		change_variable = { name = anp_prosperity_year add = 1 }
+		if = { limit = { has_modifier = anp_prosperity_1 } remove_modifier = anp_prosperity_1 }
+		if = { limit = { has_modifier = anp_prosperity_2 } remove_modifier = anp_prosperity_2 }
+		if = { limit = { has_modifier = anp_prosperity_3 } remove_modifier = anp_prosperity_3 }
+		if = { limit = { has_modifier = anp_prosperity_4 } remove_modifier = anp_prosperity_4 }
+		if = { limit = { has_modifier = anp_prosperity_5 } remove_modifier = anp_prosperity_5 }
+		if = { limit = { has_modifier = anp_prosperity_6 } remove_modifier = anp_prosperity_6 }
+		if = { limit = { has_modifier = anp_prosperity_7 } remove_modifier = anp_prosperity_7 }
+		if = { limit = { has_modifier = anp_prosperity_8 } remove_modifier = anp_prosperity_8 }
+		if = { limit = { has_modifier = anp_prosperity_9 } remove_modifier = anp_prosperity_9 }
+		if = { limit = { has_modifier = anp_prosperity_10 } remove_modifier = anp_prosperity_10 }
+		if = { limit = { has_modifier = anp_prosperity_11 } remove_modifier = anp_prosperity_11 }
+		if = { limit = { has_modifier = anp_prosperity_12 } remove_modifier = anp_prosperity_12 }
+		if = { limit = { has_modifier = anp_prosperity_13 } remove_modifier = anp_prosperity_13 }
+		if = { limit = { has_modifier = anp_prosperity_14 } remove_modifier = anp_prosperity_14 }
+		if = { limit = { has_modifier = anp_prosperity_15 } remove_modifier = anp_prosperity_15 }
+		if = { limit = { var:anp_prosperity_year = 2 } add_modifier = { name = anp_prosperity_2 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 3 } add_modifier = { name = anp_prosperity_3 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 4 } add_modifier = { name = anp_prosperity_4 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 5 } add_modifier = { name = anp_prosperity_5 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 6 } add_modifier = { name = anp_prosperity_6 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 7 } add_modifier = { name = anp_prosperity_7 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 8 } add_modifier = { name = anp_prosperity_8 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 9 } add_modifier = { name = anp_prosperity_9 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 10 } add_modifier = { name = anp_prosperity_10 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 11 } add_modifier = { name = anp_prosperity_11 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 12 } add_modifier = { name = anp_prosperity_12 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 13 } add_modifier = { name = anp_prosperity_13 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 14 } add_modifier = { name = anp_prosperity_14 days = 400 } }
+		if = { limit = { var:anp_prosperity_year = 15 } add_modifier = { name = anp_prosperity_15 days = 400 } }
+		if = {
+			limit = { var:anp_prosperity_year <= 15 }
+			trigger_event = { on_action = anp_prosperity_step years = 1 }
+		}
+		else = { remove_variable = anp_prosperity_year }
+	}
+}

@@ -1,0 +1,117 @@
+﻿anp_frontier_charter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_creation_factor = 0.2
+	state_colony_growth_speed_mult = 1.0
+	country_institution_cost_institution_colonial_affairs_mult = -1.0
+}
+anp_frontier_charter_unrecognised = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_creation_factor = 0.4
+	state_colony_growth_speed_mult = 3.0
+	country_institution_cost_institution_colonial_affairs_mult = -1.0
+}
+
+anp_prosperity_1 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 1.5
+	state_standard_of_living_add = 10.0
+	country_minting_add = 1000.0
+}
+
+anp_prosperity_2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 1.35
+	state_standard_of_living_add = 9.0
+	country_minting_add = 900.0
+}
+
+anp_prosperity_3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 1.215
+	state_standard_of_living_add = 8.1
+	country_minting_add = 810.0
+}
+
+anp_prosperity_4 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 1.094
+	state_standard_of_living_add = 7.29
+	country_minting_add = 729.0
+}
+
+anp_prosperity_5 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 0.984
+	state_standard_of_living_add = 6.561
+	country_minting_add = 656.1
+}
+
+anp_prosperity_6 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 0.886
+	state_standard_of_living_add = 5.905
+	country_minting_add = 590.49
+}
+
+anp_prosperity_7 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 0.797
+	state_standard_of_living_add = 5.314
+	country_minting_add = 531.441
+}
+
+anp_prosperity_8 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 0.717
+	state_standard_of_living_add = 4.783
+	country_minting_add = 478.297
+}
+
+anp_prosperity_9 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 0.646
+	state_standard_of_living_add = 4.305
+	country_minting_add = 430.467
+}
+
+anp_prosperity_10 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 0.581
+	state_standard_of_living_add = 3.874
+	country_minting_add = 387.42
+}
+
+anp_prosperity_11 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 0.523
+	state_standard_of_living_add = 3.487
+	country_minting_add = 348.678
+}
+
+anp_prosperity_12 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 0.471
+	state_standard_of_living_add = 3.138
+	country_minting_add = 313.811
+}
+
+anp_prosperity_13 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 0.424
+	state_standard_of_living_add = 2.824
+	country_minting_add = 282.43
+}
+
+anp_prosperity_14 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 0.381
+	state_standard_of_living_add = 2.542
+	country_minting_add = 254.187
+}
+
+anp_prosperity_15 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 0.343
+	state_standard_of_living_add = 2.288
+	country_minting_add = 228.768
+}

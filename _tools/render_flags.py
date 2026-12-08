@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""
+Draws the flags shown in the Nations panel (POTENTIAL_NATIONS and SINGLES in nations.py).
+
+The game's UI can only draw the flag of a country that exists, so this draws each entry's vanilla
+coat of arms (common/coat_of_arms) into gfx/interface/anp_flags/<id>.dds, which the panel shows.
+An entry's "flag" names the coat of arms (e.g. "GER_monarchy"); without one it is the tag's default
+from common/flag_definitions (a definition with no trigger), else the coat of arms named after the tag.
+A single gets the flag its laws give it: the highest-priority definition whose trigger its laws, religion
+and cultures meet (anything else a trigger tests, such as an overlord or a dynasty, counts as false).
+
+It reproduces the coat of arms format closely enough for a small flag: patterns (red = colour 1,
+green = colour 2, blue = colour 3), coloured emblems (alpha = shape, green blends colour 1 into
+colour 2, red into colour 3, blue = shading), textured emblems, instances (position, scale,
+rotation, mirroring), masks, sub coats of arms and @ variables.
+
+Usage (needs Pillow and numpy, from the venv):
+    _tools/.venv/Scripts/python.exe _tools/render_flags.py "<game>" . [--sheet]
+--sheet also writes _previews/flags.png with every flag and its name, to check them by eye.
+"""
+import os, re, sys, glob, colorsys, math
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nations import POTENTIAL_NATIONS, SINGLES, SINGLE_LAWS, SINGLE_REPUBLICS   # noqa: E402
+
+W, H = 144, 96                       # 3:2 like vanilla flags; a multiple of 4 for DXT5
+FALLBACK_COA = "SPA_anarchist"       # drawn for entries with no coat of arms: a black and red diagonal
+OUT_DIR = "gfx/interface/anp_flags"
+
+GAME, MOD = sys.argv[1], sys.argv[2]
+C = os.path.join(GAME, "common")
+GFX = os.path.join(GAME, "gfx", "coat_of_arms")
+
+
+# ---------------------------------------------------------------- a small Paradox script parser
+TOKEN = re.compile(r'@\[[^\]]*\]|"[^"]*"|[{}=]|[^\s{}="]+')     # @[ expressions ] may hold spaces
+
+
+def tokens(text):
+    text = re.sub(r"#[^\n]*", "", text)
+    return TOKEN.findall(text)
+
+
+def parse(toks, i=0):
+    """-> ([(key, value)], next index). A value is a string, a list of pairs (a block), a list of
+    bare values (e.g. { 0.5 0.5 }), or ("color", kind, [n, n, n])."""
+    out = []
+    while i < len(toks):
+        t = toks[i]
+        if t == "}":
+            return out, i + 1
+        if i + 1 < len(toks) and toks[i + 1] == "=":
+            key, i = t.strip('"'), i + 2
+            v = toks[i]
+            if v == "{":
+                val, i = block(toks, i + 1)
+            elif v in ("rgb", "hsv", "hsv360") and toks[i + 1] == "{":
+                j = toks.index("}", i)
+                val, i = ("color", v, [float(x) for x in toks[i + 2:j]]), j + 1
+            else:
+                val, i = v.strip('"'), i + 1
+            out.append((key, val))
+        else:
+            out.append((None, t.strip('"')))
+            i += 1
+    return out, i
+
+
+def block(toks, i):
+    items, i = parse(toks, i)
+    if items and all(k is None for k, _ in items):
+        return [v for _, v in items], i          # a list of bare values
+    return items, i
+
+
+def get(items, key, default=None):
+    for k, v in items:
+        if k == key:
+            return v
+    return default
+
+
+def get_all(items, key):
+    return [v for k, v in items if k == key]
+
+
+# ---------------------------------------------------------------- vanilla data
+variables = {}
+coas = {}
+for f in sorted(glob.glob(os.path.join(C, "coat_of_arms", "coat_of_arms", "*.txt"))):
+    text = open(f, encoding="utf-8-sig").read()
+    # @variables, at the top of a file or inside a coat of arms (treated as global: names are unique)
+    for name, val in re.findall(r"@(\w+)\s*=\s*(@\[[^\]]*\]|[^\s{}#]+)", re.sub(r"#[^\n]*", "", text)):
+        variables[name] = val
+    items, _ = parse(tokens(text))
+    for k, v in items:
+        if k and not k.startswith("@") and isinstance(v, list):
+            coas[k] = v
+
+
+def number(v):
+    """A number, an @variable or an @[expression]."""
+    if isinstance(v, (int, float)):
+        return float(v)
+    v = v.strip()
+    if v.startswith("@["):
+        expr = re.sub(r"[A-Za-z_]\w*", lambda m: repr(number("@" + m.group(0))), v[2:-1])
+        assert re.match(r"^[\d\s.+\-*/()e']+$", expr), expr
+        return float(eval(expr.replace("'", "")))
+    if v.startswith("@"):
+        return number(variables[v[1:]])
+    return float(v)
+
+
+named = {}
+for f in glob.glob(os.path.join(C, "named_colors", "*.txt")):
+    items, _ = parse(tokens(open(f, encoding="utf-8-sig").read()))
+    for k, v in items:
+        if k == "colors":
+            named.update(dict(v))
+
+
+def rgb(c):
+    """A colour value (a name, or ("color", kind, values)) as an array of three 0-1 floats."""
+    if isinstance(c, str):
+        c = named.get(c, ("color", "rgb", [1, 0, 1]))       # unknown names show as magenta
+    _, kind, v = c
+    v = [float(x) for x in v]                                # some named colours parse as text
+    if kind == "hsv360":
+        r = colorsys.hsv_to_rgb(v[0] / 360.0, min(v[1] / 100.0, 1), min(v[2] / 100.0, 1))
+    elif kind == "hsv":
+        r = colorsys.hsv_to_rgb(*v)
+    else:
+        r = [x / 255.0 for x in v] if any(x > 1 for x in v) else v
+    return np.array(r, dtype=float)
+
+
+def script(f):
+    """A trigger file's items; comparisons (?=, >=, <, ...) read as '=', which the evaluator ignores."""
+    return parse(tokens(re.sub(r"[?!<>]=|[<>]", "=", open(f, encoding="utf-8-sig").read())))[0]
+
+
+flag_defs = {}       # tag -> [(priority, trigger or None, coa)]
+subject_cantons = {}  # coa -> the canton a country with that flag puts on its subjects' flags
+for f in glob.glob(os.path.join(C, "flag_definitions", "*.txt")):
+    for k, v in script(f):
+        if k and isinstance(v, list):
+            defs = [d for d in get_all(v, "flag_definition") if isinstance(d, list)]
+            flag_defs[k] = [(number(get(d, "priority", 0)), get(d, "trigger"), get(d, "coa")) for d in defs]
+            for d in defs:
+                subject_cantons.setdefault(get(d, "coa"), get(d, "subject_canton") or get(d, "coa"))
+
+# What a placed nation's flag trigger can see: its laws (and their variants' parents), its tag,
+# religion and cultures. Anything else (dynasties, overlords, land, wars) counts as false, so a
+# flag needing it is not picked; "x = no" on such a thing holds.
+scripted = {}
+for f in glob.glob(os.path.join(C, "scripted_triggers", "*.txt")):
+    for k, v in script(f):
+        if k and isinstance(v, list):
+            scripted[k] = v
+law_parent, law_group = {}, {}
+for f in glob.glob(os.path.join(C, "laws", "*.txt")):
+    for k, v in script(f):
+        if k and isinstance(v, list):
+            law_group[k] = get(v, "group")
+            if get(v, "parent"):
+                law_parent[k] = get(v, "parent")
+country_def = {}
+for f in glob.glob(os.path.join(C, "country_definitions", "*.txt")):
+    for k, v in script(f):
+        if k and isinstance(v, list):
+            country_def[k] = v
+
+
+def holds(items, ctx):
+    """Whether every item of a trigger block holds for ctx (dict: tag, laws, religion, cultures)."""
+    return all(leaf(k, v, ctx) for k, v in items if k)
+
+
+def leaf(k, v, ctx):
+    if k in ("AND", "scope:actor", "root", "this"):
+        return holds(v, ctx) if isinstance(v, list) else True
+    if k == "OR":
+        return any(leaf(a, b, ctx) for a, b in v if a)
+    if k in ("NOT", "NOR"):
+        return not any(leaf(a, b, ctx) for a, b in v if a)
+    if k == "NAND":
+        return not holds(v, ctx)
+    if k == "exists":
+        return v in ("scope:actor", "root", "this")
+    if k in ("has_law", "has_law_or_variant") and isinstance(v, str):
+        law = v.split(":")[-1]
+        return any(l == law or (k == "has_law_or_variant" and law_parent.get(l) == law) for l in ctx["laws"])
+    if k == "religion" or k == "has_state_religion":
+        return isinstance(v, str) and v.split(":")[-1] == ctx["religion"]
+    if k in ("country_has_primary_culture", "has_primary_culture"):
+        return isinstance(v, str) and v.split(":")[-1] in ctx["cultures"]
+    if k == "is_country_type":
+        return v == ctx["country_type"]
+    if k in scripted and v in ("yes", "no"):
+        return holds(scripted[k], ctx) == (v == "yes")
+    return v == "no"                             # something the panel cannot know: false
+
+
+def single_laws(v, kind):
+    """A single's laws, as the generator's single_setup gives them (but for slavery, which no flag tests)."""
+    laws = list(SINGLE_LAWS[kind]["laws"])
+    if v["tag"] in SINGLE_REPUBLICS:
+        laws = [l for l in laws if law_group.get(l) != "lawgroup_governance_principles"] + [SINGLE_REPUBLICS[v["tag"]]]
+        laws = ["law_national_supremacy" if l == "law_subjecthood" else l for l in laws]
+    return laws
+
+_textures = {}
+
+
+def texture(folder, name):
+    p = os.path.join(GFX, folder, name)
+    if p not in _textures:
+        if not os.path.exists(p):
+            p2 = os.path.splitext(p)[0] + (".tga" if p.endswith(".dds") else ".dds")
+            p = p2 if os.path.exists(p2) else p
+        _textures[p] = np.array(Image.open(p).convert("RGBA"), dtype=float) / 255.0
+    return _textures[p]
+
+
+# ---------------------------------------------------------------- drawing
+def place(canvas, layer, instance, w, h):
+    """Composite an RGBA float layer onto canvas (h, w, 4) as an instance: scaled to scale * the
+    flag size, centred on position, mirrored by negative scales and rotated (degrees, clockwise)."""
+    pos = [number(x) for x in get(instance, "position", [0.5, 0.5])] if instance else [0.5, 0.5]
+    scl = [number(x) for x in get(instance, "scale", [1, 1])] if instance else [1, 1]
+    rot = number(get(instance, "rotation", 0)) if instance else 0
+    tw, th = max(1, round(abs(scl[0]) * w)), max(1, round(abs(scl[1]) * h))
+    im = Image.fromarray((np.clip(layer, 0, 1) * 255).astype(np.uint8), "RGBA").resize((tw, th), Image.LANCZOS)
+    if scl[0] < 0:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    if scl[1] < 0:
+        im = im.transpose(Image.FLIP_TOP_BOTTOM)
+    if rot:
+        im = im.rotate(-rot, resample=Image.BICUBIC, expand=True)
+    x0, y0 = round(pos[0] * w - im.width / 2), round(pos[1] * h - im.height / 2)
+    alpha_over(canvas, np.array(im, dtype=float) / 255.0, x0, y0)
+
+
+def alpha_over(canvas, src, x0, y0, mask=None):
+    h, w = canvas.shape[:2]
+    sx0, sy0 = max(0, -x0), max(0, -y0)
+    x1, y1 = min(w, x0 + src.shape[1]), min(h, y0 + src.shape[0])
+    if x1 <= max(0, x0) or y1 <= max(0, y0):
+        return
+    s = src[sy0:sy0 + y1 - max(0, y0), sx0:sx0 + x1 - max(0, x0)]
+    d = canvas[max(0, y0):y1, max(0, x0):x1]
+    a = s[..., 3:4]
+    if mask is not None:
+        a = a * mask[max(0, y0):y1, max(0, x0):x1, None]
+    d[..., :3] = s[..., :3] * a + d[..., :3] * (1 - a)
+    d[..., 3:4] = a + d[..., 3:4] * (1 - a)
+
+
+def render(key, w, h, overrides=None, is_sub=False):
+    """A coat of arms as an (h, w, 4) float array. A sub coat of arms without a pattern has no
+    background (only its emblems are drawn)."""
+    coa = coas[key]
+    cols = {"color1": "red", "color2": "yellow", "color3": "black", "color4": "white", "color5": "blue"}
+    cols.update({k: v for k, v in coa if k and re.match(r"^color\d$", k)})
+    cols.update(overrides or {})
+    col = lambda c: rgb(cols[c] if isinstance(c, str) and c in cols else c)
+
+    canvas = np.zeros((h, w, 4))
+    pat = get(coa, "pattern")
+    if pat or not (is_sub or get_all(coa, "sub")):
+        p = texture("patterns", pat or "pattern_solid.tga")
+        p = np.array(Image.fromarray((p * 255).astype(np.uint8), "RGBA").resize((w, h), Image.BILINEAR),
+                     dtype=float) / 255.0
+        g, b = p[..., 1:2], p[..., 2:3]
+        canvas[..., :3] = col("color1") * (1 - g) + col("color2") * g
+        canvas[..., :3] = canvas[..., :3] * (1 - b) + col("color3") * b
+        canvas[..., 3] = 1
+        masks = {1: np.clip(1 - np.maximum(g, b)[..., 0], 0, 1), 2: g[..., 0], 3: b[..., 0]}
+    else:
+        masks = {}
+    # emblems first, then sub coats of arms on top of them, as the game draws them
+    for k, v in [x for x in coa if x[0] != "sub"] + [x for x in coa if x[0] == "sub"]:
+        if k == "colored_emblem":
+            t = texture("colored_emblems", get(v, "texture"))
+            c1, c2, c3 = (col(get(v, "color%d" % n, d)) for n, d in ((1, "yellow"), (2, "red"), (3, "red")))
+            g, r, shade = t[..., 1:2], t[..., 0:1], t[..., 2:3]
+            layer = np.zeros_like(t)
+            layer[..., :3] = (c1 * (1 - g) + c2 * g) * (1 - r) + c3 * r
+            layer[..., :3] *= np.clip(shade / 0.5, 0, 2)
+            layer[..., 3] = t[..., 3]
+            m = get(v, "mask")
+            mask = sum(masks[int(number(x))] for x in m if int(number(x)) in masks) if m and masks else None
+            for inst in get_all(v, "instance") or [None]:
+                if mask is None:
+                    place(canvas, layer, inst, w, h)
+                else:     # masks apply to the flag area: draw on a blank sheet, then mask it in
+                    sheet = np.zeros((h, w, 4))
+                    place(sheet, layer, inst, w, h)
+                    alpha_over(canvas, sheet, 0, 0, np.clip(mask, 0, 1))
+        elif k == "textured_emblem":
+            t = texture("textured_emblems", get(v, "texture"))
+            for inst in get_all(v, "instance") or [None]:
+                place(canvas, t, inst, w, h)
+        elif k == "sub":
+            parent = get(v, "parent")
+            if parent not in coas:
+                continue
+            sub_cols = {kk: cols.get(vv, vv) if isinstance(vv, str) else vv
+                        for kk, vv in v if kk and re.match(r"^color\d$", kk)}
+            for inst in get_all(v, "instance") or [None]:
+                off = [number(x) for x in get(inst, "offset", [0, 0])] if inst else [0, 0]
+                scl = [number(x) for x in get(inst, "scale", [1, 1])] if inst else [1, 1]
+                sw, sh = max(1, round(scl[0] * w)), max(1, round(scl[1] * h))
+                alpha_over(canvas, render(parent, sw, sh, sub_cols, True), round(off[0] * w), round(off[1] * h))
+    return canvas
+
+
+def overlord_canton(tag):
+    """The canton an overlord puts on its subjects' flags: its own flag's subject_canton, its flag
+    being the one its single entry shows, else its default."""
+    single = next((s for s in SINGLES if s["tag"] == tag), None)
+    coa = flag_key(single) if single else flag_key({"tag": tag})
+    return subject_cantons.get(coa, coa)
+
+
+def flag_key(v):
+    if v.get("flag"):
+        return v["flag"]
+    tag = v["tag"]
+    d = country_def.get(tag, [])
+    if v in SINGLES:            # the flag its laws give it: the highest-priority definition whose trigger holds
+        ctype = get(d, "country_type", "recognized")
+        kind = v.get("kind") or ("recognised" if ctype in ("recognized", "colonial") else "unrecognised")
+        ctx = {"laws": single_laws(v, kind), "religion": get(d, "religion"), "country_type": ctype,
+               "cultures": get(d, "cultures") or []}
+        ok = [(p, coa) for p, trig, coa in flag_defs.get(tag, [])
+              if coa in coas and (trig is None or holds(trig, ctx))]
+        return max(ok, key=lambda x: x[0])[1] if ok else tag
+    plain = sorted((p, coa) for p, trig, coa in flag_defs.get(tag, []) if not trig and coa in coas)
+    return plain[0][1] if plain else tag
+
+
+# ---------------------------------------------------------------- output
+out_dir = os.path.join(MOD, OUT_DIR)
+os.makedirs(out_dir, exist_ok=True)
+for f in glob.glob(os.path.join(out_dir, "*.dds")):
+    os.remove(f)
+done = []
+for v in POTENTIAL_NATIONS + SINGLES:
+    key = flag_key(v)
+    if key not in coas:     # no coat of arms: vanilla's black and red anarchist flag (pattern_per_bend)
+        print("%s: no coat of arms %s; drawing %s instead" % (v["id"], key, FALLBACK_COA))
+        key = FALLBACK_COA
+    canvas = render(key, W, H)
+    if v.get("flag_canton"):    # the overlord's canton in the top-left corner, as the game draws it
+        sx, sy = (number(x) for x in v.get("flag_canton_scale", [0.5, 0.5]))
+        cw, ch = round(sx * W), round(sy * H)
+        alpha_over(canvas, render(overlord_canton(v["flag_canton"]), cw, ch), 0, 0)
+    img = Image.fromarray((np.clip(canvas, 0, 1) * 255).astype(np.uint8), "RGBA")
+    img.save(os.path.join(out_dir, "%s.dds" % v["id"]), pixel_format="DXT5")
+    done.append((v, key, img))
+print("drew %d flags into %s" % (len(done), OUT_DIR))
+
+if "--sheet" in sys.argv:
+    cols_n = 4
+    rows_n = math.ceil(len(done) / cols_n)
+    sheet = Image.new("RGBA", (cols_n * (W + 140), rows_n * (H + 30)), (40, 50, 45, 255))
+    d = ImageDraw.Draw(sheet)
+    for i, (v, key, img) in enumerate(done):
+        x, y = (i % cols_n) * (W + 140) + 10, (i // cols_n) * (H + 30) + 5
+        sheet.alpha_composite(img, (x, y))
+        d.text((x, y + H + 2), "%s  (%s)" % (v["name"], key), fill=(230, 230, 230, 255))
+    os.makedirs(os.path.join(MOD, "_previews"), exist_ok=True)
+    sheet.save(os.path.join(MOD, "_previews", "flags.png"))
+    print("wrote _previews/flags.png")

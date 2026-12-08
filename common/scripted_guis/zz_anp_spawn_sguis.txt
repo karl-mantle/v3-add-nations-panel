@@ -1,0 +1,1732 @@
+﻿anp_spawn_GER_RELEASE = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:GER }
+	}
+	is_valid = {
+		NOT = { exists = c:GER }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.1 }
+	}
+}
+
+anp_spawn_WAL_1859 = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:WAL }
+	}
+	is_valid = {
+		NOT = { exists = c:WAL }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.2 }
+	}
+}
+
+anp_spawn_AZB_COMMUNE = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:AZB }
+	}
+	is_valid = {
+		NOT = { exists = c:AZB }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.3 }
+	}
+}
+
+anp_spawn_AZB_CENTROCASPIAN = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:AZB }
+	}
+	is_valid = {
+		NOT = { exists = c:AZB }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.4 }
+	}
+}
+
+anp_spawn_AZB_ADR = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:AZB }
+	}
+	is_valid = {
+		NOT = { exists = c:AZB }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.5 }
+	}
+}
+
+anp_spawn_RHN_1806 = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:RHN }
+	}
+	is_valid = {
+		NOT = { exists = c:RHN }
+		exists = c:FRA
+	}
+	effect = {
+		trigger_event = { id = anp_panel.6 }
+	}
+}
+
+anp_spawn_CAU_1918 = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:CAU }
+	}
+	is_valid = {
+		NOT = { exists = c:CAU }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.7 }
+	}
+}
+
+anp_spawn_AFS_CONGO = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:AFS }
+	}
+	is_valid = {
+		NOT = { exists = c:AFS }
+		exists = c:BEL
+	}
+	effect = {
+		trigger_event = { id = anp_panel.8 }
+	}
+}
+
+anp_spawn_BIC_RAJ = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:BIC }
+	}
+	is_valid = {
+		NOT = { exists = c:BIC }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.9 }
+	}
+}
+
+anp_spawn_BIC_EIC = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:BIC }
+	}
+	is_valid = {
+		NOT = { exists = c:BIC }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.10 }
+	}
+}
+
+anp_spawn_BIC_BENGAL = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:BIC }
+	}
+	is_valid = {
+		NOT = { exists = c:BIC }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.11 }
+	}
+}
+
+anp_spawn_BNT_VOIVODESHIP = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:BNT }
+	}
+	is_valid = {
+		NOT = { exists = c:BNT }
+		exists = c:AUS
+	}
+	effect = {
+		trigger_event = { id = anp_panel.12 }
+	}
+}
+
+anp_spawn_CAM_KHMER = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:CAM }
+	}
+	is_valid = {
+		NOT = { exists = c:CAM }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.13 }
+	}
+}
+
+anp_spawn_SIC_REPUBLIC = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SIC }
+	}
+	is_valid = {
+		NOT = { exists = c:SIC }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.14 }
+	}
+}
+
+anp_spawn_SIC_TWO_SICILIES = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SIC }
+	}
+	is_valid = {
+		NOT = { exists = c:SIC }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.15 }
+	}
+}
+
+anp_spawn_VEN_REPUBLIC = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:VEN }
+	}
+	is_valid = {
+		NOT = { exists = c:VEN }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.16 }
+	}
+}
+
+anp_spawn_HBC_COMPANY = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:HBC }
+	}
+	is_valid = {
+		NOT = { exists = c:HBC }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.17 }
+	}
+}
+
+anp_spawn_SAF_CAPE = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SAF }
+	}
+	is_valid = {
+		NOT = { exists = c:SAF }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.18 }
+	}
+}
+
+anp_spawn_TRN_SUID_AFRIKA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:TRN }
+	}
+	is_valid = {
+		NOT = { exists = c:TRN }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.19 }
+	}
+}
+
+anp_spawn_ORA_SOVEREIGNTY = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ORA }
+	}
+	is_valid = {
+		NOT = { exists = c:ORA }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.20 }
+	}
+}
+
+anp_spawn_ORG_COLUMBIA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ORG }
+	}
+	is_valid = {
+		NOT = { exists = c:ORG }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.21 }
+	}
+}
+
+anp_spawn_IDN_MAJAPAHIT = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:IDN }
+	}
+	is_valid = {
+		NOT = { exists = c:IDN }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.22 }
+	}
+}
+
+anp_spawn_IDN_SRIVIJAYA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:IDN }
+	}
+	is_valid = {
+		NOT = { exists = c:IDN }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.23 }
+	}
+}
+
+anp_spawn_LAT_COURLAND = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:LAT }
+	}
+	is_valid = {
+		NOT = { exists = c:LAT }
+		exists = c:GER
+	}
+	effect = {
+		trigger_event = { id = anp_panel.24 }
+	}
+}
+
+anp_spawn_NEJ_SAUDI = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:NEJ }
+	}
+	is_valid = {
+		NOT = { exists = c:NEJ }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.25 }
+	}
+}
+
+anp_spawn_UNL_1815 = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:UNL }
+	}
+	is_valid = {
+		NOT = { exists = c:UNL }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.26 }
+	}
+}
+
+anp_spawn_PAP_ROMAN_REPUBLIC = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PAP }
+	}
+	is_valid = {
+		NOT = { exists = c:PAP }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.27 }
+	}
+}
+
+anp_spawn_SCH_1848 = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SCH }
+	}
+	is_valid = {
+		NOT = { exists = c:SCH }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.28 }
+	}
+}
+
+anp_spawn_SAF_UNION = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SAF }
+	}
+	is_valid = {
+		NOT = { exists = c:SAF }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.29 }
+	}
+}
+
+anp_spawn_TRN_COLONY = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:TRN }
+	}
+	is_valid = {
+		NOT = { exists = c:TRN }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.30 }
+	}
+}
+
+anp_spawn_TAS_VDL = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:TAS }
+	}
+	is_valid = {
+		NOT = { exists = c:TAS }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.31 }
+	}
+}
+
+anp_spawn_TUS_ETRURIA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:TUS }
+	}
+	is_valid = {
+		NOT = { exists = c:TUS }
+		exists = c:FRA
+	}
+	effect = {
+		trigger_event = { id = anp_panel.32 }
+	}
+}
+
+anp_spawn_UKR_FREE_TERRITORY = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:UKR }
+	}
+	is_valid = {
+		NOT = { exists = c:UKR }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.33 }
+	}
+}
+
+anp_spawn_SCA_KALMAR = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SCA }
+	}
+	is_valid = {
+		NOT = { exists = c:SCA }
+		NOT = { exists = c:DEN }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.34 }
+	}
+}
+
+anp_spawn_SAV_LYON = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SAV }
+	}
+	is_valid = {
+		NOT = { exists = c:SAV }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.35 }
+	}
+}
+
+anp_spawn_SAV_ROMANDY = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SAV }
+	}
+	is_valid = {
+		NOT = { exists = c:SAV }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.36 }
+	}
+}
+
+anp_spawn_PNI_RIOGRANDENSE = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PNI }
+	}
+	is_valid = {
+		NOT = { exists = c:PNI }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.37 }
+	}
+}
+
+anp_spawn_CTR_JULIANA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:CTR }
+	}
+	is_valid = {
+		NOT = { exists = c:CTR }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.38 }
+	}
+}
+
+anp_spawn_ARG_RIVER_PLATE = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ARG }
+	}
+	is_valid = {
+		NOT = { exists = c:ARG }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.39 }
+	}
+}
+
+anp_spawn_ECU_QUITO = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ECU }
+	}
+	is_valid = {
+		NOT = { exists = c:ECU }
+		exists = c:SPA
+	}
+	effect = {
+		trigger_event = { id = anp_panel.40 }
+	}
+}
+
+anp_spawn_URU_CISPLATINA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:URU }
+	}
+	is_valid = {
+		NOT = { exists = c:URU }
+		exists = c:BRZ
+	}
+	effect = {
+		trigger_event = { id = anp_panel.41 }
+	}
+}
+
+anp_spawn_URU_BANDA_ORIENTAL = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:URU }
+	}
+	is_valid = {
+		NOT = { exists = c:URU }
+		exists = c:SPA
+	}
+	effect = {
+		trigger_event = { id = anp_panel.42 }
+	}
+}
+
+anp_spawn_BOL_CHARCAS = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:BOL }
+	}
+	is_valid = {
+		NOT = { exists = c:BOL }
+		exists = c:SPA
+	}
+	effect = {
+		trigger_event = { id = anp_panel.43 }
+	}
+}
+
+anp_spawn_BOL_UPPER_PERU = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:BOL }
+	}
+	is_valid = {
+		NOT = { exists = c:BOL }
+		exists = c:PEU
+	}
+	effect = {
+		trigger_event = { id = anp_panel.44 }
+	}
+}
+
+anp_spawn_VNZ_KLEIN_VENEDIG = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:VNZ }
+	}
+	is_valid = {
+		NOT = { exists = c:VNZ }
+		exists = c:AUS
+	}
+	effect = {
+		trigger_event = { id = anp_panel.45 }
+	}
+}
+
+anp_spawn_ALK_ALYASKA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ALK }
+	}
+	is_valid = {
+		NOT = { exists = c:ALK }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.46 }
+	}
+}
+
+anp_spawn_ALK_YANKEE = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ALK }
+	}
+	is_valid = {
+		NOT = { exists = c:ALK }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.47 }
+	}
+}
+
+anp_spawn_ALK_RAC = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ALK }
+	}
+	is_valid = {
+		NOT = { exists = c:ALK }
+		exists = c:RUS
+	}
+	effect = {
+		trigger_event = { id = anp_panel.48 }
+	}
+}
+
+anp_spawn_CRO_SLAVONIA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:CRO }
+	}
+	is_valid = {
+		NOT = { exists = c:CRO }
+		exists = c:AUS
+	}
+	effect = {
+		trigger_event = { id = anp_panel.49 }
+	}
+}
+
+anp_spawn_YUG_ILLYRIA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:YUG }
+	}
+	is_valid = {
+		NOT = { exists = c:YUG }
+		exists = c:FRA
+	}
+	effect = {
+		trigger_event = { id = anp_panel.50 }
+	}
+}
+
+anp_spawn_AZB_SHIRVAN = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:AZB }
+	}
+	is_valid = {
+		NOT = { exists = c:AZB }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.51 }
+	}
+}
+
+anp_spawn_MSH_ROZVI = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:MSH }
+	}
+	is_valid = {
+		NOT = { exists = c:MSH }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.52 }
+	}
+}
+
+anp_spawn_MSH_1836 = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:MSH }
+	}
+	is_valid = {
+		NOT = { exists = c:MSH }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.53 }
+	}
+}
+
+anp_spawn_TPG_1853 = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:TPG }
+	}
+	is_valid = {
+		NOT = { exists = c:TPG }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.54 }
+	}
+}
+
+anp_spawn_TRN_POTCHEFSTROOM = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:TRN }
+	}
+	is_valid = {
+		NOT = { exists = c:TRN }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.55 }
+	}
+}
+
+anp_spawn_ORA_WINBURG = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ORA }
+	}
+	is_valid = {
+		NOT = { exists = c:ORA }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.56 }
+	}
+}
+
+anp_spawn_LAN_BONI = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:LAN }
+	}
+	is_valid = {
+		NOT = { exists = c:LAN }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.57 }
+	}
+}
+
+anp_spawn_PAN_SIKH = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PAN }
+	}
+	is_valid = {
+		NOT = { exists = c:PAN }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.58 }
+	}
+}
+
+anp_spawn_SUD_MAHDIST = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SUD }
+	}
+	is_valid = {
+		NOT = { exists = c:SUD }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.59 }
+	}
+}
+
+anp_spawn_SUD_FUNJ = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SUD }
+	}
+	is_valid = {
+		NOT = { exists = c:SUD }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.60 }
+	}
+}
+
+anp_spawn_ZAI_QASIMID = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ZAI }
+	}
+	is_valid = {
+		NOT = { exists = c:ZAI }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.61 }
+	}
+}
+
+anp_spawn_ALD_BARBARY = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ALD }
+	}
+	is_valid = {
+		NOT = { exists = c:ALD }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.62 }
+	}
+}
+
+anp_spawn_AFG_DURRANI = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:AFG }
+	}
+	is_valid = {
+		NOT = { exists = c:AFG }
+		NOT = { exists = c:HER }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.63 }
+	}
+}
+
+anp_spawn_AFG_PERISTAN = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:AFG }
+	}
+	is_valid = {
+		NOT = { exists = c:AFG }
+		NOT = { exists = c:KAF }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.64 }
+	}
+}
+
+anp_spawn_KAF_NURISTAN = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:KAF }
+	}
+	is_valid = {
+		NOT = { exists = c:KAF }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.65 }
+	}
+}
+
+anp_spawn_KAS_JAMMU = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:KAS }
+	}
+	is_valid = {
+		NOT = { exists = c:KAS }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.66 }
+	}
+}
+
+anp_spawn_SHS_FEDERATED = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SHS }
+	}
+	is_valid = {
+		NOT = { exists = c:SHS }
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_panel.67 }
+	}
+}
+
+anp_spawn_MTB_MTHWAKAZI = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:MTB }
+	}
+	is_valid = {
+		NOT = { exists = c:MTB }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.68 }
+	}
+}
+
+anp_spawn_SAK_SUMATRA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SAK }
+	}
+	is_valid = {
+		NOT = { exists = c:SAK }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.69 }
+	}
+}
+
+anp_spawn_KLT_KALIMANTAN = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:KLT }
+	}
+	is_valid = {
+		NOT = { exists = c:KLT }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.70 }
+	}
+}
+
+anp_spawn_GBR_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:GBR }
+	}
+	is_valid = {
+		NOT = { exists = c:GBR }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.71 }
+	}
+}
+
+anp_spawn_USA_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:USA }
+	}
+	is_valid = {
+		NOT = { exists = c:USA }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.72 }
+	}
+}
+
+anp_spawn_NET_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:NET }
+	}
+	is_valid = {
+		NOT = { exists = c:NET }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.73 }
+	}
+}
+
+anp_spawn_FRA_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:FRA }
+	}
+	is_valid = {
+		NOT = { exists = c:FRA }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.74 }
+	}
+}
+
+anp_spawn_RUS_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:RUS }
+	}
+	is_valid = {
+		NOT = { exists = c:RUS }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.75 }
+	}
+}
+
+anp_spawn_UKR_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:UKR }
+	}
+	is_valid = {
+		NOT = { exists = c:UKR }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.76 }
+	}
+}
+
+anp_spawn_CHI_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:CHI }
+	}
+	is_valid = {
+		NOT = { exists = c:CHI }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.77 }
+	}
+}
+
+anp_spawn_PER_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PER }
+	}
+	is_valid = {
+		NOT = { exists = c:PER }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.78 }
+	}
+}
+
+anp_spawn_MUG_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:MUG }
+	}
+	is_valid = {
+		NOT = { exists = c:MUG }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.79 }
+	}
+}
+
+anp_spawn_SIA_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SIA }
+	}
+	is_valid = {
+		NOT = { exists = c:SIA }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.80 }
+	}
+}
+
+anp_spawn_HRE_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:HRE }
+	}
+	is_valid = {
+		NOT = { exists = c:HRE }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.81 }
+	}
+}
+
+anp_spawn_FND_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:FND }
+	}
+	is_valid = {
+		NOT = { exists = c:FND }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.82 }
+	}
+}
+
+anp_spawn_BHT_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:BHT }
+	}
+	is_valid = {
+		NOT = { exists = c:BHT }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.83 }
+	}
+}
+
+anp_spawn_ARA_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ARA }
+	}
+	is_valid = {
+		NOT = { exists = c:ARA }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.84 }
+	}
+}
+
+anp_spawn_AUS_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:AUS }
+	}
+	is_valid = {
+		NOT = { exists = c:AUS }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.85 }
+	}
+}
+
+anp_spawn_BRZ_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:BRZ }
+	}
+	is_valid = {
+		NOT = { exists = c:BRZ }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.86 }
+	}
+}
+
+anp_spawn_BYZ_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:BYZ }
+	}
+	is_valid = {
+		NOT = { exists = c:BYZ }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.87 }
+	}
+}
+
+anp_spawn_RHN_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:RHN }
+	}
+	is_valid = {
+		NOT = { exists = c:RHN }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.88 }
+	}
+}
+
+anp_spawn_DRA_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:DRA }
+	}
+	is_valid = {
+		NOT = { exists = c:DRA }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.89 }
+	}
+}
+
+anp_spawn_KUK_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:KUK }
+	}
+	is_valid = {
+		NOT = { exists = c:KUK }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.90 }
+	}
+}
+
+anp_spawn_ETH_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ETH }
+	}
+	is_valid = {
+		NOT = { exists = c:ETH }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.91 }
+	}
+}
+
+anp_spawn_GER_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:GER }
+	}
+	is_valid = {
+		NOT = { exists = c:GER }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.92 }
+	}
+}
+
+anp_spawn_GCO_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:GCO }
+	}
+	is_valid = {
+		NOT = { exists = c:GCO }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.93 }
+	}
+}
+
+anp_spawn_TPG_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:TPG }
+	}
+	is_valid = {
+		NOT = { exists = c:TPG }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.94 }
+	}
+}
+
+anp_spawn_IBE_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:IBE }
+	}
+	is_valid = {
+		NOT = { exists = c:IBE }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.95 }
+	}
+}
+
+anp_spawn_HND_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:HND }
+	}
+	is_valid = {
+		NOT = { exists = c:HND }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.96 }
+	}
+}
+
+anp_spawn_IDN_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:IDN }
+	}
+	is_valid = {
+		NOT = { exists = c:IDN }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.97 }
+	}
+}
+
+anp_spawn_ITA_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ITA }
+	}
+	is_valid = {
+		NOT = { exists = c:ITA }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.98 }
+	}
+}
+
+anp_spawn_JAP_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:JAP }
+	}
+	is_valid = {
+		NOT = { exists = c:JAP }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.99 }
+	}
+}
+
+anp_spawn_MGB_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:MGB }
+	}
+	is_valid = {
+		NOT = { exists = c:MGB }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.100 }
+	}
+}
+
+anp_spawn_MHR_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:MHR }
+	}
+	is_valid = {
+		NOT = { exists = c:MHR }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.101 }
+	}
+}
+
+anp_spawn_PAK_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PAK }
+	}
+	is_valid = {
+		NOT = { exists = c:PAK }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.102 }
+	}
+}
+
+anp_spawn_PBC_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PBC }
+	}
+	is_valid = {
+		NOT = { exists = c:PBC }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.103 }
+	}
+}
+
+anp_spawn_PLC_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PLC }
+	}
+	is_valid = {
+		NOT = { exists = c:PLC }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.104 }
+	}
+}
+
+anp_spawn_PNS_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PNS }
+	}
+	is_valid = {
+		NOT = { exists = c:PNS }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.105 }
+	}
+}
+
+anp_spawn_PLT_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PLT }
+	}
+	is_valid = {
+		NOT = { exists = c:PLT }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.106 }
+	}
+}
+
+anp_spawn_SCA_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SCA }
+	}
+	is_valid = {
+		NOT = { exists = c:SCA }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.107 }
+	}
+}
+
+anp_spawn_CAU_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:CAU }
+	}
+	is_valid = {
+		NOT = { exists = c:CAU }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.108 }
+	}
+}
+
+anp_spawn_TRH_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:TRH }
+	}
+	is_valid = {
+		NOT = { exists = c:TRH }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.109 }
+	}
+}
+
+anp_spawn_TUR_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:TUR }
+	}
+	is_valid = {
+		NOT = { exists = c:TUR }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.110 }
+	}
+}
+
+anp_spawn_TIS_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:TIS }
+	}
+	is_valid = {
+		NOT = { exists = c:TIS }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.111 }
+	}
+}
+
+anp_spawn_UNL_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:UNL }
+	}
+	is_valid = {
+		NOT = { exists = c:UNL }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.112 }
+	}
+}
+
+anp_spawn_YUG_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:YUG }
+	}
+	is_valid = {
+		NOT = { exists = c:YUG }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.113 }
+	}
+}
+
+anp_spawn_ATL_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ATL }
+	}
+	is_valid = {
+		NOT = { exists = c:ATL }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.114 }
+	}
+}
+
+anp_spawn_AOT_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:AOT }
+	}
+	is_valid = {
+		NOT = { exists = c:AOT }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.115 }
+	}
+}
+
+anp_spawn_ARM_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ARM }
+	}
+	is_valid = {
+		NOT = { exists = c:ARM }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.116 }
+	}
+}
+
+anp_spawn_ASS_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ASS }
+	}
+	is_valid = {
+		NOT = { exists = c:ASS }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.117 }
+	}
+}
+
+anp_spawn_AST_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:AST }
+	}
+	is_valid = {
+		NOT = { exists = c:AST }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.118 }
+	}
+}
+
+anp_spawn_CSA_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:CSA }
+	}
+	is_valid = {
+		NOT = { exists = c:CSA }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.119 }
+	}
+}
+
+anp_spawn_FSA_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:FSA }
+	}
+	is_valid = {
+		NOT = { exists = c:FSA }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.120 }
+	}
+}
+
+anp_spawn_GEO_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:GEO }
+	}
+	is_valid = {
+		NOT = { exists = c:GEO }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.121 }
+	}
+}
+
+anp_spawn_IDS_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:IDS }
+	}
+	is_valid = {
+		NOT = { exists = c:IDS }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.122 }
+	}
+}
+
+anp_spawn_KAZ_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:KAZ }
+	}
+	is_valid = {
+		NOT = { exists = c:KAZ }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.123 }
+	}
+}
+
+anp_spawn_KUR_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:KUR }
+	}
+	is_valid = {
+		NOT = { exists = c:KUR }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.124 }
+	}
+}
+
+anp_spawn_MEX_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:MEX }
+	}
+	is_valid = {
+		NOT = { exists = c:MEX }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.125 }
+	}
+}
+
+anp_spawn_POR_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:POR }
+	}
+	is_valid = {
+		NOT = { exists = c:POR }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.126 }
+	}
+}
+
+anp_spawn_ROM_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:ROM }
+	}
+	is_valid = {
+		NOT = { exists = c:ROM }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.127 }
+	}
+}
+
+anp_spawn_PAP_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PAP }
+	}
+	is_valid = {
+		NOT = { exists = c:PAP }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.128 }
+	}
+}
+
+anp_spawn_RAJ_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:RAJ }
+	}
+	is_valid = {
+		NOT = { exists = c:RAJ }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.129 }
+	}
+}
+
+anp_spawn_PAN_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PAN }
+	}
+	is_valid = {
+		NOT = { exists = c:PAN }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.130 }
+	}
+}
+
+anp_spawn_PRU_single = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PRU }
+	}
+	is_valid = {
+		NOT = { exists = c:PRU }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.131 }
+	}
+}
