@@ -10,28 +10,32 @@ Usage:
 Adds a "Nations" button under the Ledger that opens a side panel for placing nations, meant for
 observers. Placed nations come in two kinds, recognised and unrecognised (their country type).
 Potential nations get one of vanilla's starting technology tiers ("tech_tier") plus their own
-"extra_technologies"; singles get their kind's technology (KINDS). Both are in nations.py.
-It only places nations: their land, laws and technology. It adds no decisions.
+"extra_technologies"; All Tags nations get their kind's technology (KINDS). Both are in nations.py.
+It only places nations: their land, laws and technology. It adds no decisions or buildings.
 The panel lists POTENTIAL_NATIONS, placed with their own borders (taking that land whoever holds
-it), and SINGLES, placed on one province with Frontier Colonisation to colonise from. It works on the vanilla map and on map mods that keep vanilla's states and provinces.
+it), and ALL_TAGS, placed on their releasable land. It works on the vanilla map and on map mods that
+keep vanilla's states and provinces. The one thing it knows of Decentralised World is the global
+variable that mod sets (ONE_PROVINCE_GLOBAL_VARIABLE): while it is set, All Tags nations are placed on one
+province, and every placed nation gets Frontier Colonisation, to colonise the decentralised world.
 """
 import os, re, sys, glob, colorsys, hashlib, collections, shutil
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nations import (KINDS, SINGLE_LAWS, SINGLE_REPUBLICS, SINGLE_SLAVERY_FROM_VANILLA,   # noqa: E402
-                     SLAVERY_OVERRIDES, POTENTIAL_NATIONS, SINGLES)
+from nations import (KINDS, ALL_TAGS_LAWS, ALL_TAGS_REPUBLICS, ALL_TAGS_SLAVERY_FROM_VANILLA,   # noqa: E402
+                     SLAVERY_OVERRIDES, POTENTIAL_NATIONS, ALL_TAGS)
 
 # ----------------------------------------------------------------- settings
-GOV_ADMIN_LEVEL = 1               # admin building for placed nations that get Bureaucracy
 # An observer's scripted GUI commands are ignored, so for observers a row runs its spawn event from
 # the console instead: first with no target (the console's own country), then on these tags in case
 # that fails. The event ignores its target and checks the tag is still absent, so only one places it.
 CONSOLE_FALLBACK_TAGS = ["GBR", "FRA", "RUS", "AUS", "PRU", "USA", "CHI", "TUR", "SPA", "JAP"]
-# All Tags (SINGLES): while this global variable is set (Decentralised World sets it at game start) a
-# single is placed on one province, to colonise from; otherwise on its land from the
-# v3-all-tags-releasable mod's country_creation, read from this file (relative to the mod folder)
-# when generating
+# While this global variable is set (Decentralised World sets it at game start), an All Tags nation
+# is placed on one province, to colonise from, and every placed nation gets DW_COLONIAL_LAW (and the
+# technology it needs). Otherwise All Tags nations get their land from the v3-all-tags-releasable mod's
+# country_creation, read from this file (relative to the mod folder) when generating, and placed
+# nations keep their own colonial law.
 ONE_PROVINCE_GLOBAL_VARIABLE = "decentralised_world"
+DW_COLONIAL_LAW = "law_frontier_colonization"
 ALL_TAGS_RELEASABLE_FILE = "../v3-all-tags-releasable/common/country_creation/00_releasable_countries.txt"
 MOD_NAME = "Add Nations Panel"
 SUPPORTED_VERSION = "1.15.*"
@@ -204,24 +208,11 @@ for f in glob.glob(os.path.join(GAME, "common", "history", "states", "*.txt")):
         for tag, provs in re.findall(r"country\s*=\s*c:(\w+)\s*owned_provinces\s*=\s*\{([^}]*)\}", parts[i + 1]):
             vanilla_1836[(parts[i], tag)] += [norm(x) for x in provs.split()]
 
-# ---------------------------------------------------------------- claims (singles, added on spawn)
-# Potential nations get only their entry's "claims". Singles claim their capital state, plus:
-#  - culture-state releasables (no defined state list) and unions (major formables): every
-#    homeland state of every primary culture;
-#  - formables with a defined state list (e.g. England): those states.
+# ---------------------------------------------------------------- homelands
+# the land of a culture-state releasable or union (see territory)
 def homeland_states(t):
     cults = set(defs[t]["cultures"])
     return [s for s, v in states.items() if cults & set(v["homeland"])]
-
-
-def claim_targets(t, capital):
-    """(the states tag t claims when it spawns, how they were chosen)"""
-    fm = formation.get(t)
-    if fm and fm["states"] and not fm["major"]:
-        targets, basis = fm["states"], "defined formation states"
-    else:
-        targets, basis = homeland_states(t), "homelands of " + ", ".join(defs[t]["cultures"])
-    return sorted(s for s in set(targets) | {capital} if s in states), basis
 
 # ---------------------------------------------------------------- colours and cultures
 def color_for(tag):
@@ -296,7 +287,7 @@ def check_laws(who, laws):
 
 def entry_techs(kind, setup):
     """A placed nation's own technology: its vanilla tier ("tech_tier") plus "extra_technologies" (a
-    POTENTIAL_NATIONS entry), else its kind's list (singles)"""
+    POTENTIAL_NATIONS entry), else its kind's list (All Tags nations)"""
     if setup.get("tech_tier"):
         return list(dict.fromkeys(TECH_TIERS[setup["tech_tier"]] + setup.get("extra_technologies", [])))
     return list(KINDS[kind]["technologies"])
@@ -306,18 +297,22 @@ def kind_lines(kind, setup):
     """Effect lines giving a placed nation its country type, technology (entry_techs), laws, effects
     and tax level. setup: a dict with "laws" and optionally "tax_level", "tech_tier" and
     "extra_technologies", e.g. a POTENTIAL_NATIONS entry. It also gets the technology its laws need,
-    with every prerequisite."""
+    with every prerequisite. While ONE_PROVINCE_GLOBAL_VARIABLE is set (Decentralised World), it
+    also gets Frontier Colonisation (DW_COLONIAL_LAW) and the technology it needs, to colonise the
+    decentralised world; otherwise it keeps its own colonial law (or the game's default)."""
     c = KINDS[kind]
     techs = entry_techs(kind, setup)
-    laws = [l for l in setup["laws"] if l not in ("law_colonial_resettlement", "law_colonial_exploitation",
-                                                  "law_no_colonial_affairs")]
-    if "law_frontier_colonization" not in laws:
-        laws.append("law_frontier_colonization")
+    laws = list(setup["laws"])
     # the first technology unlocking each law, unless one of them is already there
     techs += [law_techs[l][0] for l in laws if law_techs.get(l) and not set(law_techs[l]) & set(techs)]
     techs = with_prereqs(techs)
     lines = ["set_country_type = %s" % COUNTRY_TYPE[kind]] + ["add_technology_researched = %s" % x for x in techs]
     lines += ["activate_law = law_type:%s" % l for l in laws]
+    dw_techs = [] if set(law_techs[DW_COLONIAL_LAW]) & set(techs) else \
+        [x for x in with_prereqs(law_techs[DW_COLONIAL_LAW][:1]) if x not in techs]
+    lines += ["if = {", "\tlimit = { has_global_variable = %s }" % ONE_PROVINCE_GLOBAL_VARIABLE] + \
+        ["\tadd_technology_researched = %s" % x for x in dw_techs] + \
+        ["\tactivate_law = law_type:%s" % DW_COLONIAL_LAW, "}"]
     lines += ["%s = yes" % e for e in c["effects"]]
     tax = setup.get("tax_level", c.get("tax_level"))
     if tax:
@@ -345,9 +340,10 @@ for f in glob.glob(os.path.join(GAME, "localization", "english", "**", "*.yml"),
 
 # ---------------------------------------------------------------- the spawn panel
 # A button under the Ledger opens a panel with three tabs: Recognised and Unrecognised
-# (POTENTIAL_NATIONS in nations.py, by kind) and Singles (SINGLES). Clicking a row runs that
+# (POTENTIAL_NATIONS in nations.py) and All Tags (ALL_TAGS). Clicking a row runs that
 # entry's scripted GUI, which fires a hidden event that creates the tag on its capital province and
-# gives it the rest of its territory, whoever holds it (singles get just the one province). The GUI
+# gives it the rest of its territory, whoever holds it (an All Tags nation on Decentralised World gets just one
+# province). The GUI
 # cannot sort a hand-made list, so each tab gets one pre-sorted copy of its rows per sort and
 # direction, and the sort buttons choose which is shown.
 vanilla_owned = collections.defaultdict(list)     # vanilla tag -> provinces held in 1836
@@ -370,8 +366,8 @@ def loc_text(key):
     return re.sub(r"\$(\w+)\$", lambda m: vanilla_loc.get(m.group(1), m.group(1)), v)
 
 
-# Singles' laws: SINGLE_LAWS by kind, with SINGLE_REPUBLICS' republic law instead of the governance
-# law, and the slavery law from SLAVERY_OVERRIDES, else (SINGLE_SLAVERY_FROM_VANILLA) the tag's
+# All Tags nations' laws: ALL_TAGS_LAWS by kind, with ALL_TAGS_REPUBLICS' republic law instead of the governance
+# law, and the slavery law from SLAVERY_OVERRIDES, else (ALL_TAGS_SLAVERY_FROM_VANILLA) the tag's
 # vanilla 1836 slavery law, else the law set's.
 SLAVERY_LAWS = set(l for l, g in law_group.items() if g == "lawgroup_slavery")
 vanilla_slavery = {}                              # tag -> its vanilla 1836 slavery law
@@ -383,25 +379,25 @@ for f in glob.glob(os.path.join(H, "countries", "*.txt")):
         sl = [l for l in re.findall(r"law_type:(\w+)", body) if l in SLAVERY_LAWS]
         if sl:
             vanilla_slavery[m.group(1)] = sl[0]
-for _t, _l in list(SINGLE_REPUBLICS.items()) + list(SLAVERY_OVERRIDES.items()):
+for _t, _l in list(ALL_TAGS_REPUBLICS.items()) + list(SLAVERY_OVERRIDES.items()):
     assert _l in law_group, "nations.py: %s for %s is not a law" % (_l, _t)
 
 
-def single_setup(tag, kind):
-    s = SINGLE_LAWS[kind]
+def all_tags_setup(tag, kind):
+    s = ALL_TAGS_LAWS[kind]
     laws = list(s["laws"])
-    if tag in SINGLE_REPUBLICS:
-        laws = [l for l in laws if l not in GOVERNANCE_LAWS] + [SINGLE_REPUBLICS[tag]]
+    if tag in ALL_TAGS_REPUBLICS:
+        laws = [l for l in laws if l not in GOVERNANCE_LAWS] + [ALL_TAGS_REPUBLICS[tag]]
         # subjecthood needs a monarchy: an unrecognised republic gets the recognised set's law instead
         laws = ["law_national_supremacy" if l == "law_subjecthood" else l for l in laws]
-    slavery = SLAVERY_OVERRIDES.get(tag) or (SINGLE_SLAVERY_FROM_VANILLA and vanilla_slavery.get(tag))
+    slavery = SLAVERY_OVERRIDES.get(tag) or (ALL_TAGS_SLAVERY_FROM_VANILLA and vanilla_slavery.get(tag))
     if slavery:
         laws = [l for l in laws if l not in SLAVERY_LAWS] + [slavery]
     return dict(s, laws=laws)
 
 
-def single_province(v):
-    """A single's one province: the given "province", else its own 1836 province in its capital state
+def dw_province(v):
+    """An All Tags nation's one province: the given "province", else its own 1836 province in its capital state
     ("capital_state" or the vanilla capital), city hub first, else that state's first hub."""
     if v.get("province"):
         return [norm(v["province"])]
@@ -458,7 +454,7 @@ for k, b in blocks(strip_comments(read(all_tags_path))):
         all_tags_land[k] = [p for s in homeland_states(k) for p in regions[s]["provinces"]]
 
 
-def land(vid, v, tag, provs, single):
+def land(vid, v, tag, provs, is_tag):
     """The land of one way of placing an entry: its provinces by state, capital state and province,
     rough 1836 population and the claims it gets"""
     provs = [p for p in dict.fromkeys(provs) if p in prov_state]
@@ -468,43 +464,43 @@ def land(vid, v, tag, provs, single):
         by_state.setdefault(prov_state[p], []).append(p)
     cap = v.get("capital_state") or defs[tag]["capital"]
     if cap not in by_state:
-        assert single or not v.get("capital_state"), "%s: capital_state %s is outside its territory" % (vid, cap)
+        assert is_tag or not v.get("capital_state"), "%s: capital_state %s is outside its territory" % (vid, cap)
         cap = max(by_state, key=lambda s: len(by_state[s]))
     cap_p = next(p for p in regions[cap]["hubs"] + by_state[cap] if p in by_state[cap])
     if v.get("capital_province"):           # e.g. Venice instead of its state's city hub, Verona
         cap_p = norm(v["capital_province"])
         assert cap_p in by_state[cap], "%s: capital_province is not in its capital state" % vid
-    if single and len(provs) == 1:
+    if is_tag and len(provs) == 1:
         cap_p = provs[0]
     pop = sum(sum(state_culture_pops[s].values()) * len(ps) / len(regions[s]["provinces"])
               for s, ps in by_state.items())
-    # singles claim their capital and homelands; potential nations only their own historical
-    # claims ("claims": [state, ...])
-    claims = claim_targets(tag, cap)[0] if single else sorted(v.get("claims", []))
+    # only potential nations' own historical claims ("claims": [state, ...]); All Tags nations get none (on
+    # Decentralised World, its Claim Our Homelands decision gives them their homelands)
+    claims = [] if is_tag else sorted(v.get("claims", []))
     bad = [s for s in claims if s not in states]
     assert not bad, "%s: no such claimed state %s" % (vid, bad)
     return dict(provs=provs, by_state=by_state, cap=cap, cap_p=cap_p, pop=pop, claims=claims)
 
 
 # tabs: Historical and Fantasy (POTENTIAL_NATIONS, by "fantasy"), Empires (nothing yet) and All Tags
-# (SINGLES). A row has one way of being placed ("lands"), except an All Tags row, which has two: on
+# (ALL_TAGS). A row has one way of being placed ("lands"), except an All Tags row, which has two: on
 # one province while ONE_PROVINCE_GLOBAL_VARIABLE is set ("" ), else on its releasable land ("_rel").
 panel_rows = collections.OrderedDict()     # id -> row data
-for group, entries in (("potential", POTENTIAL_NATIONS), ("single", SINGLES)):
+for group, entries in (("potential", POTENTIAL_NATIONS), ("tag", ALL_TAGS)):
     for v in entries:
         vid, tag, kind = v["id"], v["tag"], v.get("kind")
-        single = group == "single"
+        is_tag = group == "tag"
         assert re.match(r"^\w+$", vid) and vid not in panel_rows, "panel id %r is bad or used twice" % vid
         assert tag in defs, "%s: %s is not a vanilla tag" % (vid, tag)
-        if single and not kind:      # singles are what vanilla makes them (country_type)
+        if is_tag and not kind:      # All Tags nations are what vanilla makes them (country_type)
             kind = "recognised" if defs[tag]["type"] in ("recognized", "colonial") else "unrecognised"
         assert kind in ("recognised", "unrecognised"), "%s: kind must be recognised or unrecognised" % vid
-        assert v.get("subtitle") or single, "%s: give a subtitle" % vid   # singles show their state
-        tab = "all" if single else ("fant" if v.get("fantasy") else "hist")
-        setup = single_setup(tag, kind) if single else v
+        assert v.get("subtitle") or is_tag, "%s: give a subtitle" % vid   # All Tags nations show their state
+        tab = "all" if is_tag else ("fant" if v.get("fantasy") else "hist")
+        setup = all_tags_setup(tag, kind) if is_tag else v
         assert setup.get("laws"), "%s: give its laws" % vid
         check_laws(vid, setup["laws"])
-        if not single:      # potential nations: a vanilla technology tier and their own extras
+        if not is_tag:      # potential nations: a vanilla technology tier and their own extras
             assert v.get("tech_tier") in TECH_TIERS, "%s: give a tech_tier (%s)" % (vid, sorted(TECH_TIERS))
             bad = [t for t in v.get("extra_technologies", []) if t not in tech_prereqs]
             assert not bad, "%s: unknown technologies %s" % (vid, bad)
@@ -514,9 +510,9 @@ for group, entries in (("potential", POTENTIAL_NATIONS), ("single", SINGLES)):
         if v.get("overlord_subject_of"):
             assert v.get("overlord"), "%s: overlord_subject_of needs an overlord" % vid
             assert v["overlord_subject_of"] in defs, "%s: %s is not a vanilla tag" % (vid, v["overlord_subject_of"])
-        if single:
+        if is_tag:
             assert tag in all_tags_land, "%s: %s is not in v3-all-tags-releasable" % (vid, tag)
-            one = single_province(v)
+            one = dw_province(v)
             lands = collections.OrderedDict([("", land(vid, v, tag, one, True)),
                                              ("_rel", land(vid, v, tag, all_tags_land[tag], True))])
         else:
@@ -543,9 +539,6 @@ sgui, panel_events = ["""anp_one_province = {
 """ % ONE_PROVINCE_GLOBAL_VARIABLE], ["namespace = anp_panel", ""]
 for vid, e in panel_rows.items():
     on = kind_lines(e["kind"], e["setup"])
-    if "add_technology_researched = tech_bureaucracy" in on:
-        on.append("capital = { create_building = { building = building_government_administration level = %d } }"
-                  % GOV_ADMIN_LEVEL)
     on += ["set_variable = %s" % x for x in e["v"].get("variables", [])]   # e.g. for a dynamic name
     src = e["v"].get("formed_from")
     if src:      # spawned as that tag, then changed to its own, for names testing was_formed_from
@@ -715,7 +708,7 @@ for vid, e in panel_rows.items():
 		}
 """ % dict(id=vid, sfx=sfx, valid=valid, exe=exe, console=console,
            vp=vis(c, "Not(GetMetaPlayer.IsObserver)"), vo=vis(c, "And(GetMetaPlayer.IsObserver, %s)" % HAS_ROOT))))
-    # singles show their state like the rank under a name in Diplomacy's Release Subject tab (plain
+    # All Tags nations show their state like the rank under a name in Diplomacy's Release Subject tab (plain
     # text); potential nations their subtitle, in the weak style
     subs = "".join(per_land(e, lambda sfx, ld, c: """		textbox = {
 			position = { 80 29 }
@@ -727,7 +720,7 @@ for vid, e in panel_rows.items():
 			alwaystransparent = yes
 			text = "anp_pn_%(id)s_sub%(sfx)s"
 		}
-""" % dict(id=vid, sfx=sfx, v=vis(c), style="" if e["group"] == "single" else 'default_format = "#weak"')))
+""" % dict(id=vid, sfx=sfx, v=vis(c), style="" if e["group"] == "tag" else 'default_format = "#weak"')))
     counts = "".join(per_land(e, lambda sfx, ld, c: """		textbox = {
 			position = { -12 6 }
 			parentanchor = right
@@ -829,7 +822,7 @@ for vid, e in panel_rows.items():
 		blockoverride "tooltip_content_after" {%(after)s}
 	}
 """ % dict(id=vid, sfx=sfx, r=r, g=g, b=b, flag=tt_flag,
-           after="" if e["group"] == "single" else """
+           after="" if e["group"] == "tag" else """
 			tooltip_divider = {}
 			textbox = {
 				autoresize = yes
@@ -848,7 +841,7 @@ for vid, e in panel_rows.items():
 			}
 		""" % dict(id=vid)))
         panel_loc += [
-            ' anp_pn_%s_sub%s: "%s"' % (vid, sfx, "$%s$" % ld["cap"] if e["group"] == "single"   # singles: their state
+            ' anp_pn_%s_sub%s: "%s"' % (vid, sfx, "$%s$" % ld["cap"] if e["group"] == "tag"   # All Tags nations: their state
                                         else e["v"]["subtitle"].replace('"', "'")),
             # laws, cultures, religion (with its icon) and capital as the game's own objects, so each is
             # hoverable like in vanilla tooltips; "Government" shows its governance law with its
@@ -857,7 +850,7 @@ for vid, e in panel_rows.items():
             ' anp_pn_%s_tt%s: "%s%s: #v %s#!%s\\n%s: #v %s#!\\n%s: #v %s#!\\n%s: #v %s#!\\n%s: #v %d#!\\n%s: #v %d#!%s"'
             % (vid, sfx,
                # potential nations' expected rank on top, written like vanilla's country tooltip
-               "" if e["group"] == "single" else "[concept_rank]: #variable $%s$#!\\n\\n" % expected_rank(e),
+               "" if e["group"] == "tag" else "[concept_rank]: #variable $%s$#!\\n\\n" % expected_rank(e),
                concept("concept_government_type", "Government"), "[GetLawType('%s').GetName]" % gov,
                " (#v [GetLawType('%s').GetName]#!)" % power if power else "",
                concept("concept_culture", "Cultures"), ", ".join("[GetCulture('%s').GetName]" % c for c in e["cults"]),
@@ -879,7 +872,7 @@ def sort_var_is(var, val, default):
 
 
 # tabs: Historical (POTENTIAL_NATIONS, the default), Fantasy (those with "fantasy"), Empires
-# (nothing yet: it shows ANP_EMPIRES_SOON) and All Tags (SINGLES)
+# (nothing yet: it shows ANP_EMPIRES_SOON) and All Tags (ALL_TAGS)
 TABS = [("hist", "ANP_TAB_HISTORICAL"), ("fant", "ANP_TAB_FANTASY"), ("emp", "ANP_TAB_EMPIRES"),
         ("all", "ANP_TAB_ALL_TAGS")]
 
@@ -1153,7 +1146,7 @@ write(".metadata/metadata.json", """{
   "id": "",
   "version": "1.0.0",
   "supported_game_version": "%s",
-  "short_description": "A Nations button under the Ledger opens a panel to place recognised and unrecognised nations, with their own borders or on a single province with Frontier Colonisation. Meant for observers.",
+  "short_description": "A Nations button under the Ledger opens a panel to place recognised and unrecognised nations, with their own historical borders or their releasable land (one province on Decentralised World). Meant for observers.",
   "tags": [],
   "relationships": [],
   "game_custom_data": {
@@ -1164,7 +1157,7 @@ write(".metadata/metadata.json", """{
 
 # ---------------------------------------------------------------- report
 rep = ["Add Nations Panel - generation report", ""]
-rep.append("Placed from the panel: %d potential nations, %d singles" % (len(POTENTIAL_NATIONS), len(SINGLES)))
+rep.append("Placed from the panel: %d potential nations, %d All Tags nations" % (len(POTENTIAL_NATIONS), len(ALL_TAGS)))
 rep.append("")
 rep.append("Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,")
 rep.append("states, provinces, ~pops, claims); All Tags rows twice: on one province (%s set),"

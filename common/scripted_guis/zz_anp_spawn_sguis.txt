@@ -973,7 +973,7 @@ anp_spawn_KLT_KALIMANTAN = {
 	}
 }
 
-anp_spawn_GBR_single = {
+anp_spawn_GBR = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:GBR }
@@ -986,7 +986,7 @@ anp_spawn_GBR_single = {
 	}
 }
 
-anp_spawn_USA_single = {
+anp_spawn_USA = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:USA }
@@ -999,7 +999,7 @@ anp_spawn_USA_single = {
 	}
 }
 
-anp_spawn_NET_single = {
+anp_spawn_NET = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:NET }
@@ -1012,7 +1012,7 @@ anp_spawn_NET_single = {
 	}
 }
 
-anp_spawn_FRA_single = {
+anp_spawn_FRA = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:FRA }
@@ -1025,7 +1025,7 @@ anp_spawn_FRA_single = {
 	}
 }
 
-anp_spawn_RUS_single = {
+anp_spawn_RUS = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:RUS }
@@ -1038,7 +1038,7 @@ anp_spawn_RUS_single = {
 	}
 }
 
-anp_spawn_UKR_single = {
+anp_spawn_UKR = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:UKR }
@@ -1051,7 +1051,7 @@ anp_spawn_UKR_single = {
 	}
 }
 
-anp_spawn_CHI_single = {
+anp_spawn_CHI = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:CHI }
@@ -1064,7 +1064,7 @@ anp_spawn_CHI_single = {
 	}
 }
 
-anp_spawn_PER_single = {
+anp_spawn_PER = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:PER }
@@ -1077,7 +1077,7 @@ anp_spawn_PER_single = {
 	}
 }
 
-anp_spawn_MUG_single = {
+anp_spawn_MUG = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:MUG }
@@ -1090,7 +1090,7 @@ anp_spawn_MUG_single = {
 	}
 }
 
-anp_spawn_SIA_single = {
+anp_spawn_SIA = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:SIA }
@@ -1103,7 +1103,7 @@ anp_spawn_SIA_single = {
 	}
 }
 
-anp_spawn_HRE_single = {
+anp_spawn_HRE = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:HRE }
@@ -1116,7 +1116,7 @@ anp_spawn_HRE_single = {
 	}
 }
 
-anp_spawn_FND_single = {
+anp_spawn_FND = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:FND }
@@ -1129,7 +1129,7 @@ anp_spawn_FND_single = {
 	}
 }
 
-anp_spawn_BHT_single = {
+anp_spawn_BHT = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:BHT }
@@ -1142,7 +1142,7 @@ anp_spawn_BHT_single = {
 	}
 }
 
-anp_spawn_ARA_single = {
+anp_spawn_ARA = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:ARA }
@@ -1155,7 +1155,7 @@ anp_spawn_ARA_single = {
 	}
 }
 
-anp_spawn_AUS_single = {
+anp_spawn_AUS = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:AUS }
@@ -1168,7 +1168,7 @@ anp_spawn_AUS_single = {
 	}
 }
 
-anp_spawn_BRZ_single = {
+anp_spawn_BRZ = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:BRZ }
@@ -1181,7 +1181,7 @@ anp_spawn_BRZ_single = {
 	}
 }
 
-anp_spawn_BYZ_single = {
+anp_spawn_BYZ = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:BYZ }
@@ -1194,7 +1194,7 @@ anp_spawn_BYZ_single = {
 	}
 }
 
-anp_spawn_RHN_single = {
+anp_spawn_RHN = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:RHN }
@@ -1207,7 +1207,7 @@ anp_spawn_RHN_single = {
 	}
 }
 
-anp_spawn_DRA_single = {
+anp_spawn_DRA = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:DRA }
@@ -1220,7 +1220,7 @@ anp_spawn_DRA_single = {
 	}
 }
 
-anp_spawn_KUK_single = {
+anp_spawn_KUK = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:KUK }
@@ -1233,7 +1233,7 @@ anp_spawn_KUK_single = {
 	}
 }
 
-anp_spawn_ETH_single = {
+anp_spawn_ETH = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:ETH }
@@ -1246,7 +1246,7 @@ anp_spawn_ETH_single = {
 	}
 }
 
-anp_spawn_GER_single = {
+anp_spawn_GER = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:GER }
@@ -1259,7 +1259,7 @@ anp_spawn_GER_single = {
 	}
 }
 
-anp_spawn_GCO_single = {
+anp_spawn_GCO = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:GCO }
@@ -1272,7 +1272,7 @@ anp_spawn_GCO_single = {
 	}
 }
 
-anp_spawn_TPG_single = {
+anp_spawn_TPG = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:TPG }
@@ -1285,7 +1285,7 @@ anp_spawn_TPG_single = {
 	}
 }
 
-anp_spawn_IBE_single = {
+anp_spawn_IBE = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:IBE }
@@ -1298,7 +1298,7 @@ anp_spawn_IBE_single = {
 	}
 }
 
-anp_spawn_HND_single = {
+anp_spawn_HND = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:HND }
@@ -1311,7 +1311,7 @@ anp_spawn_HND_single = {
 	}
 }
 
-anp_spawn_IDN_single = {
+anp_spawn_IDN = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:IDN }
@@ -1324,7 +1324,7 @@ anp_spawn_IDN_single = {
 	}
 }
 
-anp_spawn_ITA_single = {
+anp_spawn_ITA = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:ITA }
@@ -1337,7 +1337,7 @@ anp_spawn_ITA_single = {
 	}
 }
 
-anp_spawn_JAP_single = {
+anp_spawn_JAP = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:JAP }
@@ -1350,7 +1350,7 @@ anp_spawn_JAP_single = {
 	}
 }
 
-anp_spawn_MGB_single = {
+anp_spawn_MGB = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:MGB }
@@ -1363,7 +1363,7 @@ anp_spawn_MGB_single = {
 	}
 }
 
-anp_spawn_MHR_single = {
+anp_spawn_MHR = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:MHR }
@@ -1376,7 +1376,7 @@ anp_spawn_MHR_single = {
 	}
 }
 
-anp_spawn_PAK_single = {
+anp_spawn_PAK = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:PAK }
@@ -1389,7 +1389,7 @@ anp_spawn_PAK_single = {
 	}
 }
 
-anp_spawn_PBC_single = {
+anp_spawn_PBC = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:PBC }
@@ -1402,7 +1402,7 @@ anp_spawn_PBC_single = {
 	}
 }
 
-anp_spawn_PLC_single = {
+anp_spawn_PLC = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:PLC }
@@ -1415,7 +1415,7 @@ anp_spawn_PLC_single = {
 	}
 }
 
-anp_spawn_PNS_single = {
+anp_spawn_PNS = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:PNS }
@@ -1428,7 +1428,7 @@ anp_spawn_PNS_single = {
 	}
 }
 
-anp_spawn_PLT_single = {
+anp_spawn_PLT = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:PLT }
@@ -1441,7 +1441,7 @@ anp_spawn_PLT_single = {
 	}
 }
 
-anp_spawn_SCA_single = {
+anp_spawn_SCA = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:SCA }
@@ -1454,7 +1454,7 @@ anp_spawn_SCA_single = {
 	}
 }
 
-anp_spawn_CAU_single = {
+anp_spawn_CAU = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:CAU }
@@ -1467,7 +1467,7 @@ anp_spawn_CAU_single = {
 	}
 }
 
-anp_spawn_TRH_single = {
+anp_spawn_TRH = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:TRH }
@@ -1480,7 +1480,7 @@ anp_spawn_TRH_single = {
 	}
 }
 
-anp_spawn_TUR_single = {
+anp_spawn_TUR = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:TUR }
@@ -1493,7 +1493,7 @@ anp_spawn_TUR_single = {
 	}
 }
 
-anp_spawn_TIS_single = {
+anp_spawn_TIS = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:TIS }
@@ -1506,7 +1506,7 @@ anp_spawn_TIS_single = {
 	}
 }
 
-anp_spawn_UNL_single = {
+anp_spawn_UNL = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:UNL }
@@ -1519,7 +1519,7 @@ anp_spawn_UNL_single = {
 	}
 }
 
-anp_spawn_YUG_single = {
+anp_spawn_YUG = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:YUG }
@@ -1532,7 +1532,7 @@ anp_spawn_YUG_single = {
 	}
 }
 
-anp_spawn_ATL_single = {
+anp_spawn_ATL = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:ATL }
@@ -1545,7 +1545,7 @@ anp_spawn_ATL_single = {
 	}
 }
 
-anp_spawn_AOT_single = {
+anp_spawn_AOT = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:AOT }
@@ -1558,7 +1558,7 @@ anp_spawn_AOT_single = {
 	}
 }
 
-anp_spawn_ARM_single = {
+anp_spawn_ARM = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:ARM }
@@ -1571,7 +1571,7 @@ anp_spawn_ARM_single = {
 	}
 }
 
-anp_spawn_ASS_single = {
+anp_spawn_ASS = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:ASS }
@@ -1584,7 +1584,7 @@ anp_spawn_ASS_single = {
 	}
 }
 
-anp_spawn_AST_single = {
+anp_spawn_AST = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:AST }
@@ -1597,7 +1597,7 @@ anp_spawn_AST_single = {
 	}
 }
 
-anp_spawn_CSA_single = {
+anp_spawn_CSA = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:CSA }
@@ -1610,7 +1610,7 @@ anp_spawn_CSA_single = {
 	}
 }
 
-anp_spawn_FSA_single = {
+anp_spawn_FSA = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:FSA }
@@ -1623,7 +1623,7 @@ anp_spawn_FSA_single = {
 	}
 }
 
-anp_spawn_GEO_single = {
+anp_spawn_GEO = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:GEO }
@@ -1636,7 +1636,7 @@ anp_spawn_GEO_single = {
 	}
 }
 
-anp_spawn_IDS_single = {
+anp_spawn_IDS = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:IDS }
@@ -1649,7 +1649,7 @@ anp_spawn_IDS_single = {
 	}
 }
 
-anp_spawn_KAZ_single = {
+anp_spawn_KAZ = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:KAZ }
@@ -1662,7 +1662,7 @@ anp_spawn_KAZ_single = {
 	}
 }
 
-anp_spawn_KUR_single = {
+anp_spawn_KUR = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:KUR }
@@ -1675,7 +1675,7 @@ anp_spawn_KUR_single = {
 	}
 }
 
-anp_spawn_MEX_single = {
+anp_spawn_MEX = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:MEX }
@@ -1688,7 +1688,7 @@ anp_spawn_MEX_single = {
 	}
 }
 
-anp_spawn_POR_single = {
+anp_spawn_POR = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:POR }
@@ -1701,7 +1701,7 @@ anp_spawn_POR_single = {
 	}
 }
 
-anp_spawn_ROM_single = {
+anp_spawn_ROM = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:ROM }
@@ -1714,7 +1714,7 @@ anp_spawn_ROM_single = {
 	}
 }
 
-anp_spawn_PAP_single = {
+anp_spawn_PAP = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:PAP }
@@ -1727,7 +1727,7 @@ anp_spawn_PAP_single = {
 	}
 }
 
-anp_spawn_RAJ_single = {
+anp_spawn_RAJ = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:RAJ }
@@ -1740,7 +1740,7 @@ anp_spawn_RAJ_single = {
 	}
 }
 
-anp_spawn_PAN_single = {
+anp_spawn_PAN = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:PAN }
@@ -1753,7 +1753,7 @@ anp_spawn_PAN_single = {
 	}
 }
 
-anp_spawn_PRU_single = {
+anp_spawn_PRU = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:PRU }

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Draws the flags shown in the Nations panel (POTENTIAL_NATIONS and SINGLES in nations.py).
+Draws the flags shown in the Nations panel (POTENTIAL_NATIONS and ALL_TAGS in nations.py).
 
 The game's UI can only draw the flag of a country that exists, so this draws each entry's vanilla
 coat of arms (common/coat_of_arms) into gfx/interface/anp_flags/<id>.dds, which the panel shows.
 An entry's "flag" names the coat of arms (e.g. "GER_monarchy"); without one it is the tag's default
 from common/flag_definitions (a definition with no trigger), else the coat of arms named after the tag.
-A single gets the flag its laws give it: the highest-priority definition whose trigger its laws, religion
+An All Tags nation gets the flag its laws give it: the highest-priority definition whose trigger its laws, religion
 and cultures meet (anything else a trigger tests, such as an overlord or a dynasty, counts as false).
 
 It reproduces the coat of arms format closely enough for a small flag: patterns (red = colour 1,
@@ -24,7 +24,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nations import POTENTIAL_NATIONS, SINGLES, SINGLE_LAWS, SINGLE_REPUBLICS   # noqa: E402
+from nations import POTENTIAL_NATIONS, ALL_TAGS, ALL_TAGS_LAWS, ALL_TAGS_REPUBLICS   # noqa: E402
 
 W, H = 144, 96                       # 3:2 like vanilla flags; a multiple of 4 for DXT5
 FALLBACK_COA = "SPA_anarchist"       # drawn for entries with no coat of arms: a black and red diagonal
@@ -205,11 +205,11 @@ def leaf(k, v, ctx):
     return v == "no"                             # something the panel cannot know: false
 
 
-def single_laws(v, kind):
-    """A single's laws, as the generator's single_setup gives them (but for slavery, which no flag tests)."""
-    laws = list(SINGLE_LAWS[kind]["laws"])
-    if v["tag"] in SINGLE_REPUBLICS:
-        laws = [l for l in laws if law_group.get(l) != "lawgroup_governance_principles"] + [SINGLE_REPUBLICS[v["tag"]]]
+def all_tags_laws(v, kind):
+    """An All Tags nation's laws, as the generator's all_tags_setup gives them (but for slavery, which no flag tests)."""
+    laws = list(ALL_TAGS_LAWS[kind]["laws"])
+    if v["tag"] in ALL_TAGS_REPUBLICS:
+        laws = [l for l in laws if law_group.get(l) != "lawgroup_governance_principles"] + [ALL_TAGS_REPUBLICS[v["tag"]]]
         laws = ["law_national_supremacy" if l == "law_subjecthood" else l for l in laws]
     return laws
 
@@ -321,9 +321,9 @@ def render(key, w, h, overrides=None, is_sub=False):
 
 def overlord_canton(tag):
     """The canton an overlord puts on its subjects' flags: its own flag's subject_canton, its flag
-    being the one its single entry shows, else its default."""
-    single = next((s for s in SINGLES if s["tag"] == tag), None)
-    coa = flag_key(single) if single else flag_key({"tag": tag})
+    being the one its All Tags entry shows, else its default."""
+    entry = next((s for s in ALL_TAGS if s["tag"] == tag), None)
+    coa = flag_key(entry) if entry else flag_key({"tag": tag})
     return subject_cantons.get(coa, coa)
 
 
@@ -332,10 +332,10 @@ def flag_key(v):
         return v["flag"]
     tag = v["tag"]
     d = country_def.get(tag, [])
-    if v in SINGLES:            # the flag its laws give it: the highest-priority definition whose trigger holds
+    if v in ALL_TAGS:            # the flag its laws give it: the highest-priority definition whose trigger holds
         ctype = get(d, "country_type", "recognized")
         kind = v.get("kind") or ("recognised" if ctype in ("recognized", "colonial") else "unrecognised")
-        ctx = {"laws": single_laws(v, kind), "religion": get(d, "religion"), "country_type": ctype,
+        ctx = {"laws": all_tags_laws(v, kind), "religion": get(d, "religion"), "country_type": ctype,
                "cultures": get(d, "cultures") or []}
         ok = [(p, coa) for p, trig, coa in flag_defs.get(tag, [])
               if coa in coas and (trig is None or holds(trig, ctx))]
@@ -350,7 +350,7 @@ os.makedirs(out_dir, exist_ok=True)
 for f in glob.glob(os.path.join(out_dir, "*.dds")):
     os.remove(f)
 done = []
-for v in POTENTIAL_NATIONS + SINGLES:
+for v in POTENTIAL_NATIONS + ALL_TAGS:
     key = flag_key(v)
     if key not in coas:     # no coat of arms: vanilla's black and red anarchist flag (pattern_per_bend)
         print("%s: no coat of arms %s; drawing %s instead" % (v["id"], key, FALLBACK_COA))

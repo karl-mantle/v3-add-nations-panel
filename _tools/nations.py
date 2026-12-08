@@ -2,24 +2,25 @@
 The nations the panel can place, and each kind's technology and laws.
 Edit these lists, then rerun _tools/render_flags.py (if panel entries changed) and the generator.
 
-  recognised    - recognised centralised states (singles' technology based on vanilla Great Britain)
-  unrecognised  - unrecognised centralised states (singles' technology based on vanilla Great Qing,
+  recognised    - recognised centralised states (All Tags nations' technology based on vanilla Great Britain)
+  unrecognised  - unrecognised centralised states (All Tags nations' technology based on vanilla Great Qing,
                   about half as much)
 
 The panel, opened by the button under the Ledger, is meant for observers. It places the
-POTENTIAL_NATIONS (with their own borders) and the SINGLES (one province, to colonise the world).
+POTENTIAL_NATIONS (with their own borders) and the ALL_TAGS (on their releasable land from the
+v3-all-tags-releasable mod, or on one province to colonise from when Decentralised World is loaded).
 
-"technologies": every technology a single of that kind gets when it is placed. Potential nations
+"technologies": every technology an All Tags nation of that kind gets when it is placed. Potential nations
         give a vanilla tier instead ("tech_tier", below).
 "laws": the law in each law group (one per group; the comment names the group). A group left out
-        keeps the game's default. Potential nations give their own laws; singles use SINGLE_LAWS.
+        keeps the game's default. Potential nations give their own laws; All Tags nations use ALL_TAGS_LAWS.
 "effects": extra vanilla scripted effects run when placed.
 "tax_level": very_low / low / medium / high / very_high, or None for the game default.
 """
 
-# Laws of singles, by kind (potential nations give their own laws). SINGLE_REPUBLICS and the slavery
+# Laws of All Tags nations, by kind (potential nations give their own laws). ALL_TAGS_REPUBLICS and the slavery
 # rules below adjust them per tag.
-SINGLE_LAWS = {
+ALL_TAGS_LAWS = {
     "recognised": {"laws": [
         "law_professional_army",             # army_model
         "law_appointed_bureaucrats",         # bureaucracy
@@ -57,9 +58,9 @@ SINGLE_LAWS = {
     ]},
 }
 
-# Singles of these tags are republics, not monarchies: the law replaces their law set's governance law.
+# All Tags nations of these tags are republics, not monarchies: the law replaces their law set's governance law.
 # Seeded with every vanilla 1836 republic; add any tag a monarchy makes no sense for.
-SINGLE_REPUBLICS = {
+ALL_TAGS_REPUBLICS = {
     "ARG": "law_presidential_republic",
     "ATL": "law_presidential_republic",
     "BHT": "law_parliamentary_republic",
@@ -109,10 +110,10 @@ SINGLE_REPUBLICS = {
     "VNZ": "law_presidential_republic",
 }
 
-# Singles' slavery law: their tag's vanilla 1836 slavery law when vanilla sets one (about 250 tags,
+# All Tags nations' slavery law: their tag's vanilla 1836 slavery law when vanilla sets one (about 250 tags,
 # from slave trade to banned), else their law set's. SLAVERY_OVERRIDES wins over both
 # (tag -> law_slave_trade / law_legacy_slavery / law_debt_slavery / law_slavery_banned).
-SINGLE_SLAVERY_FROM_VANILLA = True
+ALL_TAGS_SLAVERY_FROM_VANILLA = True
 SLAVERY_OVERRIDES = {
 }
 
@@ -215,7 +216,7 @@ KINDS = {
 
 # ---------------------------------------------------------------- the spawn panel
 # The panel opened by the button under the Ledger lists these; clicking a row places it. Tabs:
-# Historical and Fantasy (POTENTIAL_NATIONS, by "fantasy"), Empires (nothing yet) and All Tags (SINGLES).
+# Historical and Fantasy (POTENTIAL_NATIONS, by "fantasy"), Empires (nothing yet) and All Tags (ALL_TAGS).
 # One entry per variant, so a tag can be listed more than once (1836 Russia and the USSR). A row is
 # greyed out while its tag exists.
 #   "id":        unique key (letters, digits and _). A placed potential nation gets the variable
@@ -233,12 +234,12 @@ KINDS = {
 #   "fantasy":   (POTENTIAL_NATIONS) True for a nation that never existed in this form (Fantasy tab);
 #                the others are listed under Historical
 #   "subtitle":  (POTENTIAL_NATIONS) any text shown under the name, and as the heading in its
-#                tooltip (e.g. "Meiji Restoration, 1868"). Singles show their capital state instead.
+#                tooltip (e.g. "Meiji Restoration, 1868"). All Tags nations show their capital state instead.
 #   "description": (POTENTIAL_NATIONS) a few sentences on its context, shown under that heading in
-#                its tooltip (singles' tooltips have no heading or description)
+#                its tooltip (All Tags nations' tooltips have no heading or description)
 #   "rank":      (POTENTIAL_NATIONS) optional: the rank shown in its tooltip, a common/country_ranks key;
 #                by default estimated from the 1836 population of its land
-#   "kind":      "recognised" or "unrecognised": its country type. Singles take vanilla's by default.
+#   "kind":      "recognised" or "unrecognised": its country type. All Tags nations take vanilla's by default.
 #   "laws", "tax_level": (POTENTIAL_NATIONS) its own laws and tax level, for its situation
 #   "tech_tier": (POTENTIAL_NATIONS) one of vanilla's starting technology tiers
 #                (effect_starting_technology_tier_N_tech): 1 the leading Western powers (GBR, FRA,
@@ -250,7 +251,7 @@ KINDS = {
 #   "extra_technologies": (POTENTIAL_NATIONS) optional: notable technologies beyond its tier (Germany's
 #                railways in 1848, Napoleonic Warfare for France's puppets, the Sikh army's line
 #                infantry)
-#                Singles take their kind's technology and SINGLE_LAWS, adjusted by SINGLE_REPUBLICS
+#                All Tags nations take their kind's technology and ALL_TAGS_LAWS, adjusted by ALL_TAGS_REPUBLICS
 #                and the slavery rules.
 #   "territory": (POTENTIAL_NATIONS) the land it gets, whoever holds it. Any of:
 #       "vanilla_1836": tag      the provinces that vanilla tag held in 1836
@@ -259,7 +260,7 @@ KINDS = {
 #       "states":   [...]        whole state regions
 #       "provinces": [...]       single provinces ("x1A2B3C"), e.g. one culture's part of a state
 #       "exclude_states": [...], "exclude_provinces": [...]
-#                Singles get one province instead when Decentralised World is loaded: their own 1836
+#                All Tags nations get one province instead when Decentralised World is loaded: their own 1836
 #                province in their capital state, city hub first (or "province": "x1A2B3C"); otherwise
 #                their land in the v3-all-tags-releasable mod.
 #   "variables": optional country variables set when placed, e.g. ["ROM_united_principality"],
@@ -279,10 +280,10 @@ KINDS = {
 #   "religion":  optional, its own state religion (Nuristan's Sunni Islam)
 #   "formed_from": optional (untested in game): spawned as that tag, then change_tag to its own, for
 #                names that test was_formed_from (the Durrani Empire from HER); needs that tag absent
-#   "claims":    optional, its historical claims (state regions). Potential nations get no others;
-#                singles claim their capital and homelands.
-# It gets its kind's technology, these laws, Frontier Colonisation and an admin
-# building (if its kind has Bureaucracy).
+#   "claims":    optional, its historical claims (state regions). Potential nations get no others,
+#                and All Tags nations get none.
+# It gets its tier's technology, these laws and the technology they need; on Decentralised World also
+# Frontier Colonisation.
 POTENTIAL_NATIONS = [
     # ---- recognised
     {"id": "GER_RELEASE", "tag": "GER", "name": "German Empire", "subtitle": "Frankfurt National Assembly, 1848",
@@ -2036,69 +2037,70 @@ POTENTIAL_NATIONS = [
      ]},
 ]
 
-# Singles: one-province nations placed to colonise the world, in the same format (no territory).
+# All Tags nations: the All Tags tab, in the same format (no territory): placed on their releasable land from
+# v3-all-tags-releasable, or on one province to colonise from when Decentralised World is loaded.
 # Their kind is vanilla's (country_type: recognized or colonial -> recognised, else unrecognised);
 # give "kind" to override it.
-SINGLES = [
-    {"id": "GBR_single", "tag": "GBR", "name": "Great Britain"},
-    {"id": "USA_single", "tag": "USA", "name": "United States of America"},
-    {"id": "NET_single", "tag": "NET", "name": "Netherlands"},
-    {"id": "FRA_single", "tag": "FRA", "name": "France"},
-    {"id": "RUS_single", "tag": "RUS", "name": "Russia", "capital_state": "STATE_MOSCOW"},
-    {"id": "UKR_single", "tag": "UKR", "name": "Ukraine"},
-    {"id": "CHI_single", "tag": "CHI", "name": "Great Qing"},
-    {"id": "PER_single", "tag": "PER", "name": "Persia"},
-    {"id": "MUG_single", "tag": "MUG", "name": "Hindustan"},
-    {"id": "SIA_single", "tag": "SIA", "name": "Siam"},
-    {"id": "HRE_single", "tag": "HRE", "name": "Holy Roman Empire"},
-    {"id": "FND_single", "tag": "FND", "name": "Federation of the Andes"},
-    {"id": "BHT_single", "tag": "BHT", "name": "India"},
-    {"id": "ARA_single", "tag": "ARA", "name": "Arabia"},
-    {"id": "AUS_single", "tag": "AUS", "name": "Austria"},
-    {"id": "BRZ_single", "tag": "BRZ", "name": "Brazil"},
-    {"id": "BYZ_single", "tag": "BYZ", "name": "Byzantium"},
-    {"id": "RHN_single", "tag": "RHN", "name": "Confederation of the Rhine"},
-    {"id": "DRA_single", "tag": "DRA", "name": "Dravida Nadu"},
-    {"id": "KUK_single", "tag": "KUK", "name": "Danubian State"},
-    {"id": "ETH_single", "tag": "ETH", "name": "Ethiopia"},
-    {"id": "GER_single", "tag": "GER", "name": "German Empire"},
-    {"id": "GCO_single", "tag": "GCO", "name": "Gran Colombia"},
-    {"id": "TPG_single", "tag": "TPG", "name": "Heavenly Kingdom"},
-    {"id": "IBE_single", "tag": "IBE", "name": "Iberian Union"},
-    {"id": "HND_single", "tag": "HND", "name": "India"},
-    {"id": "IDN_single", "tag": "IDN", "name": "Indonesia"},
-    {"id": "ITA_single", "tag": "ITA", "name": "Italy"},
-    {"id": "JAP_single", "tag": "JAP", "name": "Empire of Japan"},
-    {"id": "MGB_single", "tag": "MGB", "name": "Maghreb"},
-    {"id": "MHR_single", "tag": "MHR", "name": "Maharashtra"},
-    {"id": "PAK_single", "tag": "PAK", "name": "Pakistan"},
-    {"id": "PBC_single", "tag": "PBC", "name": "Peru-Bolivia"},
-    {"id": "PLC_single", "tag": "PLC", "name": "Poland-Lithuania"},
-    {"id": "PNS_single", "tag": "PNS", "name": "Polynesia"},
-    {"id": "PLT_single", "tag": "PLT", "name": "Rio de la Plata"},
-    {"id": "SCA_single", "tag": "SCA", "name": "Scandinavia"},
-    {"id": "CAU_single", "tag": "CAU", "name": "Transcaucasia"},
-    {"id": "TRH_single", "tag": "TRH", "name": "Turkestan"},
-    {"id": "TUR_single", "tag": "TUR", "name": "Ottoman Empire"},
-    {"id": "TIS_single", "tag": "TIS", "name": "Turtle Island"},
-    {"id": "UNL_single", "tag": "UNL", "name": "United Netherlands"},
-    {"id": "YUG_single", "tag": "YUG", "name": "Yugoslavia"},
-    {"id": "ATL_single", "tag": "ATL", "name": "Antillean Confederation"},
-    {"id": "AOT_single", "tag": "AOT", "name": "Aotearoa"},
-    {"id": "ARM_single", "tag": "ARM", "name": "Armenia"},
-    {"id": "ASS_single", "tag": "ASS", "name": "Assyria"},
-    {"id": "AST_single", "tag": "AST", "name": "Australia"},
-    {"id": "CSA_single", "tag": "CSA", "name": "Confederate States of America"},
-    {"id": "FSA_single", "tag": "FSA", "name": "Free States of America"},
-    {"id": "GEO_single", "tag": "GEO", "name": "Georgia"},
-    {"id": "IDS_single", "tag": "IDS", "name": "Indusstan"},
-    {"id": "KAZ_single", "tag": "KAZ", "name": "Kazakh Khanate"},
-    {"id": "KUR_single", "tag": "KUR", "name": "Kurdistan"},
-    {"id": "MEX_single", "tag": "MEX", "name": "Mexico"},
-    {"id": "POR_single", "tag": "POR", "name": "Portugal"},
-    {"id": "ROM_single", "tag": "ROM", "name": "Romania"},
-    {"id": "PAP_single", "tag": "PAP", "name": "Rome"},
-    {"id": "RAJ_single", "tag": "RAJ", "name": "Rajputana"},
-    {"id": "PAN_single", "tag": "PAN", "name": "Khalsa Raj"},
-    {"id": "PRU_single", "tag": "PRU", "name": "Prussia"},
+ALL_TAGS = [
+    {"id": "GBR", "tag": "GBR", "name": "Great Britain"},
+    {"id": "USA", "tag": "USA", "name": "United States of America"},
+    {"id": "NET", "tag": "NET", "name": "Netherlands"},
+    {"id": "FRA", "tag": "FRA", "name": "France"},
+    {"id": "RUS", "tag": "RUS", "name": "Russia", "capital_state": "STATE_MOSCOW"},
+    {"id": "UKR", "tag": "UKR", "name": "Ukraine"},
+    {"id": "CHI", "tag": "CHI", "name": "Great Qing"},
+    {"id": "PER", "tag": "PER", "name": "Persia"},
+    {"id": "MUG", "tag": "MUG", "name": "Hindustan"},
+    {"id": "SIA", "tag": "SIA", "name": "Siam"},
+    {"id": "HRE", "tag": "HRE", "name": "Holy Roman Empire"},
+    {"id": "FND", "tag": "FND", "name": "Federation of the Andes"},
+    {"id": "BHT", "tag": "BHT", "name": "India"},
+    {"id": "ARA", "tag": "ARA", "name": "Arabia"},
+    {"id": "AUS", "tag": "AUS", "name": "Austria"},
+    {"id": "BRZ", "tag": "BRZ", "name": "Brazil"},
+    {"id": "BYZ", "tag": "BYZ", "name": "Byzantium"},
+    {"id": "RHN", "tag": "RHN", "name": "Confederation of the Rhine"},
+    {"id": "DRA", "tag": "DRA", "name": "Dravida Nadu"},
+    {"id": "KUK", "tag": "KUK", "name": "Danubian State"},
+    {"id": "ETH", "tag": "ETH", "name": "Ethiopia"},
+    {"id": "GER", "tag": "GER", "name": "German Empire"},
+    {"id": "GCO", "tag": "GCO", "name": "Gran Colombia"},
+    {"id": "TPG", "tag": "TPG", "name": "Heavenly Kingdom"},
+    {"id": "IBE", "tag": "IBE", "name": "Iberian Union"},
+    {"id": "HND", "tag": "HND", "name": "India"},
+    {"id": "IDN", "tag": "IDN", "name": "Indonesia"},
+    {"id": "ITA", "tag": "ITA", "name": "Italy"},
+    {"id": "JAP", "tag": "JAP", "name": "Empire of Japan"},
+    {"id": "MGB", "tag": "MGB", "name": "Maghreb"},
+    {"id": "MHR", "tag": "MHR", "name": "Maharashtra"},
+    {"id": "PAK", "tag": "PAK", "name": "Pakistan"},
+    {"id": "PBC", "tag": "PBC", "name": "Peru-Bolivia"},
+    {"id": "PLC", "tag": "PLC", "name": "Poland-Lithuania"},
+    {"id": "PNS", "tag": "PNS", "name": "Polynesia"},
+    {"id": "PLT", "tag": "PLT", "name": "Rio de la Plata"},
+    {"id": "SCA", "tag": "SCA", "name": "Scandinavia"},
+    {"id": "CAU", "tag": "CAU", "name": "Transcaucasia"},
+    {"id": "TRH", "tag": "TRH", "name": "Turkestan"},
+    {"id": "TUR", "tag": "TUR", "name": "Ottoman Empire"},
+    {"id": "TIS", "tag": "TIS", "name": "Turtle Island"},
+    {"id": "UNL", "tag": "UNL", "name": "United Netherlands"},
+    {"id": "YUG", "tag": "YUG", "name": "Yugoslavia"},
+    {"id": "ATL", "tag": "ATL", "name": "Antillean Confederation"},
+    {"id": "AOT", "tag": "AOT", "name": "Aotearoa"},
+    {"id": "ARM", "tag": "ARM", "name": "Armenia"},
+    {"id": "ASS", "tag": "ASS", "name": "Assyria"},
+    {"id": "AST", "tag": "AST", "name": "Australia"},
+    {"id": "CSA", "tag": "CSA", "name": "Confederate States of America"},
+    {"id": "FSA", "tag": "FSA", "name": "Free States of America"},
+    {"id": "GEO", "tag": "GEO", "name": "Georgia"},
+    {"id": "IDS", "tag": "IDS", "name": "Indusstan"},
+    {"id": "KAZ", "tag": "KAZ", "name": "Kazakh Khanate"},
+    {"id": "KUR", "tag": "KUR", "name": "Kurdistan"},
+    {"id": "MEX", "tag": "MEX", "name": "Mexico"},
+    {"id": "POR", "tag": "POR", "name": "Portugal"},
+    {"id": "ROM", "tag": "ROM", "name": "Romania"},
+    {"id": "PAP", "tag": "PAP", "name": "Rome"},
+    {"id": "RAJ", "tag": "RAJ", "name": "Rajputana"},
+    {"id": "PAN", "tag": "PAN", "name": "Khalsa Raj"},
+    {"id": "PRU", "tag": "PRU", "name": "Prussia"},
 ]
