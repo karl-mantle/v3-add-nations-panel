@@ -35,6 +35,12 @@ GOV_ADMIN_LEVEL = 1               # admin building for placed nations whose kind
 # the console instead: first with no target (the console's own country), then on these tags in case
 # that fails. The event ignores its target and checks the tag is still absent, so only one places it.
 CONSOLE_FALLBACK_TAGS = ["GBR", "FRA", "RUS", "AUS", "PRU", "USA", "CHI", "TUR", "SPA", "JAP"]
+# All Tags (SINGLES): while this global variable is set (Decentralised World sets it at game start) a
+# single is placed on one province, to colonise from; otherwise on its land from the
+# v3-all-tags-releasable mod's country_creation, read from this file (relative to the mod folder)
+# when generating
+ONE_PROVINCE_GLOBAL_VARIABLE = "decentralised_world"
+ALL_TAGS_RELEASABLE_FILE = "../v3-all-tags-releasable/common/country_creation/00_releasable_countries.txt"
 MOD_NAME = "Add Nations Panel"
 SUPPORTED_VERSION = "1.15.*"
 # -------------------------------------------------------------------------
@@ -533,61 +539,102 @@ def territory(v):
     return provs
 
 
+# All Tags land when Decentralised World is not loaded: the v3-all-tags-releasable mod's
+# country_creation (provinces, states, or its cultures' homelands for use_culture_states)
+all_tags_path = os.path.normpath(os.path.join(MOD, ALL_TAGS_RELEASABLE_FILE))
+assert os.path.exists(all_tags_path), "v3-all-tags-releasable not found at %s (ALL_TAGS_RELEASABLE_FILE)" % all_tags_path
+all_tags_land = {}       # tag -> provinces
+for k, b in blocks(strip_comments(read(all_tags_path))):
+    pv = re.search(r"\bprovinces\s*=\s*\{([^}]*)\}", b)
+    sl = re.search(r"\bstates\s*=\s*\{([^}]*)\}", b)
+    if pv:
+        all_tags_land[k] = [norm(x) for x in pv.group(1).split()]
+    elif sl:
+        all_tags_land[k] = [p for s in sl.group(1).split() if s in regions for p in regions[s]["provinces"]]
+    else:
+        all_tags_land[k] = [p for s in homeland_states(k) for p in regions[s]["provinces"]]
+
+
+def land(vid, v, tag, provs, single):
+    """The land of one way of placing an entry: its provinces by state, capital state and province,
+    rough 1836 population and the claims it gets"""
+    provs = [p for p in dict.fromkeys(provs) if p in prov_state]
+    assert provs, "%s has no land" % vid
+    by_state = collections.OrderedDict()
+    for p in provs:
+        by_state.setdefault(prov_state[p], []).append(p)
+    cap = v.get("capital_state") or defs[tag]["capital"]
+    if cap not in by_state:
+        assert single or not v.get("capital_state"), "%s: capital_state %s is outside its territory" % (vid, cap)
+        cap = max(by_state, key=lambda s: len(by_state[s]))
+    cap_p = next(p for p in regions[cap]["hubs"] + by_state[cap] if p in by_state[cap])
+    if v.get("capital_province"):           # e.g. Venice instead of its state's city hub, Verona
+        cap_p = norm(v["capital_province"])
+        assert cap_p in by_state[cap], "%s: capital_province is not in its capital state" % vid
+    if single and len(provs) == 1:
+        cap_p = provs[0]
+    pop = sum(sum(state_culture_pops[s].values()) * len(ps) / len(regions[s]["provinces"])
+              for s, ps in by_state.items())
+    # singles claim their capital and homelands; potential nations only their own historical
+    # claims ("claims": [state, ...])
+    claims = claim_targets(tag, cap)[0] if single else sorted(v.get("claims", []))
+    bad = [s for s in claims if s not in states]
+    assert not bad, "%s: no such claimed state %s" % (vid, bad)
+    return dict(provs=provs, by_state=by_state, cap=cap, cap_p=cap_p, pop=pop, claims=claims)
+
+
+# tabs: Historical and Fantasy (POTENTIAL_NATIONS, by "fantasy"), Empires (nothing yet) and All Tags
+# (SINGLES). A row has one way of being placed ("lands"), except an All Tags row, which has two: on
+# one province while ONE_PROVINCE_GLOBAL_VARIABLE is set ("" ), else on its releasable land ("_rel").
 panel_rows = collections.OrderedDict()     # id -> row data
 for group, entries in (("potential", POTENTIAL_NATIONS), ("single", SINGLES)):
     for v in entries:
         vid, tag, kind = v["id"], v["tag"], v.get("kind")
+        single = group == "single"
         assert re.match(r"^\w+$", vid) and vid not in panel_rows, "panel id %r is bad or used twice" % vid
         assert tag in defs, "%s: %s is not a vanilla tag" % (vid, tag)
-        if group == "single" and not kind:      # singles are what vanilla makes them (country_type)
+        if single and not kind:      # singles are what vanilla makes them (country_type)
             kind = "recognised" if defs[tag]["type"] in ("recognized", "colonial") else "unrecognised"
         assert kind in ("recognised", "unrecognised"), "%s: kind must be recognised or unrecognised" % vid
-        assert v.get("subtitle") or group == "single", "%s: give a subtitle" % vid   # singles show their state
-        tab = {"recognised": "rec", "unrecognised": "unrec"}[kind] if group == "potential" else "single"
-        setup = single_setup(tag, kind) if group == "single" else v
+        assert v.get("subtitle") or single, "%s: give a subtitle" % vid   # singles show their state
+        tab = "all" if single else ("fant" if v.get("fantasy") else "hist")
+        setup = single_setup(tag, kind) if single else v
         assert setup.get("laws"), "%s: give its laws" % vid
         check_laws(vid, setup["laws"])
         if v.get("overlord"):
             assert v["overlord"] in defs, "%s: overlord %s is not a vanilla tag" % (vid, v["overlord"])
-        provs = single_province(v) if group == "single" else territory(v)
-        by_state = collections.OrderedDict()
-        for p in provs:
-            by_state.setdefault(prov_state[p], []).append(p)
-        cap = v.get("capital_state") or defs[tag]["capital"]
-        if cap not in by_state:
-            assert not v.get("capital_state"), "%s: capital_state %s is outside its territory" % (vid, cap)
-            cap = max(by_state, key=lambda s: len(by_state[s]))
-        cap_p = next(p for p in regions[cap]["hubs"] + by_state[cap] if p in by_state[cap])
-        if v.get("capital_province"):           # e.g. Venice instead of its state's city hub, Verona
-            cap_p = norm(v["capital_province"])
-            assert cap_p in by_state[cap], "%s: capital_province is not in its capital state" % vid
+        if single:
+            assert tag in all_tags_land, "%s: %s is not in v3-all-tags-releasable" % (vid, tag)
+            one = single_province(v)
+            lands = collections.OrderedDict([("", land(vid, v, tag, one, True)),
+                                             ("_rel", land(vid, v, tag, all_tags_land[tag], True))])
+        else:
+            lands = collections.OrderedDict([("", land(vid, v, tag, territory(v), False))])
         cults = v.get("cultures") or defs[tag]["cultures"]      # "cultures": its own primary cultures
         bad = [c for c in cults + [v.get("ruler_culture") or cults[0]] if c not in culture_religion]
         assert not bad, "%s: no such culture %s" % (vid, bad)
         rel = v.get("religion") or defs[tag]["religion"] or (culture_religion.get(cults[0]) if cults else None)
         if v.get("formed_from"):
             assert v["formed_from"] in defs, "%s: formed_from %s is not a vanilla tag" % (vid, v["formed_from"])
-        pop = sum(sum(state_culture_pops[s].values()) * len(ps) / len(regions[s]["provinces"])
-                  for s, ps in by_state.items())
-        panel_rows[vid] = dict(
-            tab=tab, group=group, v=v, tag=tag, kind=kind, setup=setup, provs=provs, by_state=by_state,
-            cap=cap, cap_p=cap_p, cults=cults, rel=rel, pop=pop, rgb=defs[tag]["color"] or color_for(tag),
-            # singles claim their capital and homelands; potential nations only their own historical
-            # claims ("claims": [state, ...])
-            claims=claim_targets(tag, cap)[0] if group == "single" else sorted(v.get("claims", [])))
-        bad = [s for s in panel_rows[vid]["claims"] if s not in states]
-        assert not bad, "%s: no such claimed state %s" % (vid, bad)
+        panel_rows[vid] = dict(lands[""], tab=tab, group=group, v=v, tag=tag, kind=kind, setup=setup,
+                               lands=lands, cults=cults, rel=rel, rgb=defs[tag]["color"] or color_for(tag))
 
 # the scripted GUIs behind the rows, scoped to the played or observed country: shown and valid while
 # the tag does not exist. A click fires a hidden event (anp_panel.N) that does the spawn, as
 # create_country fails when run from a scripted GUI. A spawn takes its whole territory, whoever holds it.
-sgui, panel_events = [], ["namespace = anp_panel", ""]
+# anp_one_province tells the rows of All Tags which of their two lands they will get.
+sgui, panel_events = ["""anp_one_province = {
+	scope = country
+	is_shown = {
+		has_global_variable = %s
+	}
+}
+""" % ONE_PROVINCE_GLOBAL_VARIABLE], ["namespace = anp_panel", ""]
 for vid, e in panel_rows.items():
     on = kind_lines(e["kind"], e["setup"])
     if "tech_bureaucracy" in KINDS[e["kind"]]["technologies"]:
         on.append("capital = { create_building = { building = building_government_administration level = %d } }"
                   % GOV_ADMIN_LEVEL)
-    on += ["s:%s = { add_claim = scope:anp_spawned }" % s for s in e["claims"]]
     on += ["set_variable = %s" % x for x in e["v"].get("variables", [])]   # e.g. for a dynamic name
     src = e["v"].get("formed_from")
     if src:      # spawned as that tag, then changed to its own, for names testing was_formed_from
@@ -602,11 +649,6 @@ for vid, e in panel_rows.items():
         on.append("create_character = { ruler = yes culture = cu:%s }" % e["v"]["ruler_culture"])
     if e["group"] == "potential":     # which entry placed it, e.g. anp_nation_azb_commune, for AI tuning
         on.append("set_variable = anp_nation_%s" % vid.lower())
-    for s, ps in e["by_state"].items():
-        ps = [p for p in ps if p != e["cap_p"]]
-        if ps:
-            on.append("s:%s = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { %s } } }"
-                      % (s, " ".join(ps)))
     # "overlord": placed only while that tag exists, and made its subject ("subject_type", default
     # protectorate) when created
     ov = e["v"].get("overlord")
@@ -616,7 +658,24 @@ for vid, e in panel_rows.items():
     if ov:
         on.append("c:%s = { create_diplomatic_pact = { country = scope:anp_spawned type = %s } }"
                   % (ov, e["v"].get("subject_type", "protectorate")))
-    e["event"] = "anp_panel.%d" % (len(sgui) + 1)
+
+    def create(ld):
+        """create_country lines for one of its lands: its claims and the rest of its provinces"""
+        lines = on + ["s:%s = { add_claim = scope:anp_spawned }" % s for s in ld["claims"]]
+        for s, ps in ld["by_state"].items():
+            ps = [p for p in ps if p != ld["cap_p"]]
+            if ps:
+                lines.append("s:%s = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { %s } } }"
+                             % (s, " ".join(ps)))
+        return create_on_province(src or e["tag"], ld["cap_p"], lines)
+
+    if len(e["lands"]) == 1:
+        body = "\n".join("\t\t\t" + l for l in create(e["lands"][""]))
+    else:                               # All Tags: one province under ONE_PROVINCE_GLOBAL_VARIABLE
+        body = "\t\t\tif = {\n\t\t\t\tlimit = { has_global_variable = %s }\n%s\n\t\t\t}\n\t\t\telse = {\n%s\n\t\t\t}" % (
+            ONE_PROVINCE_GLOBAL_VARIABLE, "\n".join("\t\t\t\t" + l for l in create(e["lands"][""])),
+            "\n".join("\t\t\t\t" + l for l in create(e["lands"]["_rel"])))
+    e["event"] = "anp_panel.%d" % len(sgui)
     sgui.append("""anp_spawn_%s = {
 	scope = country
 	is_shown = {
@@ -642,8 +701,7 @@ for vid, e in panel_rows.items():
 		}
 	}
 }
-""" % (e["event"], e["tag"], need.replace("\n\t\t", "\n\t\t\t\t"),
-       "\n".join("\t\t\t" + l for l in create_on_province(src or e["tag"], e["cap_p"], on))))
+""" % (e["event"], e["tag"], need.replace("\n\t\t", "\n\t\t\t\t"), body))
 write("common/scripted_guis/zz_anp_spawn_sguis.txt", "\n".join(sgui))
 write("events/anp_panel_spawn_events.txt", "\n".join(panel_events))
 
@@ -656,6 +714,8 @@ ROW_W = 530                          # vanilla's @panel_width is 540
 ROOT = "GetMetaPlayer.GetPlayedOrObservedCountry"
 HAS_ROOT = ROOT + ".IsValid"
 SG = "GetScriptedGui('anp_spawn_%s').%s( GuiScope.SetRoot( " + ROOT + ".MakeScope ).End )"
+ONE_PROVINCE = "GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( " + ROOT + ".MakeScope ).End )"
+LAND_SHOWN = {"": ONE_PROVINCE, "_rel": "Not(%s)" % ONE_PROVINCE}
 SORTS = [("name", "ANP_COL_NAME", lambda e: e["v"]["name"].lower()),
          ("tag", "ANP_COL_TAG", lambda e: e["tag"]),
          ("culture", "ANP_COL_CULTURE", lambda e: ", ".join(loc_text(c) for c in e["cults"]).lower()),
@@ -684,6 +744,21 @@ def expected_rank(e):
     return e["v"].get("rank") or next(r for floor, r in RANK_BY_POP[e["kind"]] if e["pop"] >= floor)
 
 
+def per_land(e, make):
+    """make(suffix, land, visible) for each of the row's lands; visible is None for a row with one"""
+    if len(e["lands"]) == 1:
+        return [make("", e["lands"][""], None)]
+    return [make(sfx, ld, LAND_SHOWN[sfx]) for sfx, ld in e["lands"].items()]
+
+
+def vis(cond, base=None):
+    """a visible = line for the And of the conditions given"""
+    cs = [c for c in (base, cond) if c]
+    if not cs:
+        return ""
+    return 'visible = "[%s]"' % (cs[0] if len(cs) == 1 else "And(%s)" % ", ".join(cs))
+
+
 gui_types, panel_loc, panel_no_flag = [], [], []
 for vid, e in panel_rows.items():
     r, g, b = (int(x) / 255.0 for x in e["rgb"].split())
@@ -700,31 +775,61 @@ for vid, e in panel_rows.items():
     else:
         flag = 'texture = "gfx/interface/colors/white.dds"\n\t\t\t\tcolor = { %.3f %.3f %.3f 1 }' % (r, g, b)
         panel_no_flag.append(vid)
-    # Observing nothing, there is no country to run the scripted GUI's checks for, so the row is
-    # always clickable and cannot show "Placed"; the event does nothing if the tag exists.
-    gui_types.append("""	type anp_row_%(id)s = widget {
-		size = { %(w)d 56 }
-		button = {
+    valid, exe, shown = SG % (vid, "IsValid"), SG % (vid, "Execute"), SG % (vid, "IsShown")
+    # Observing nothing, there is no country to run the scripted GUI's checks for, so the rows are
+    # hidden (the tab shows a note instead). An All Tags row has its buttons (each with the tooltip of
+    # its land), its capital and its state count twice, one of each shown for the land it will get.
+    buttons = "".join(per_land(e, lambda sfx, ld, c: """		button = {
 			using = clean_button
 			size = { 100%% 100%% }
-			visible = "[Not(GetMetaPlayer.IsObserver)]"
+			%(vp)s
 			enabled = "[%(valid)s]"
 			onclick = "[%(exe)s]"
 			tooltipwidget = {
-				anp_tooltip_%(id)s = {}
+				anp_tooltip_%(id)s%(sfx)s = {}
 			}
 		}
 		button = {
 			using = clean_button
 			size = { 100%% 100%% }
-			visible = "[And(GetMetaPlayer.IsObserver, %(root)s)]"
+			%(vo)s
 			enabled = "[%(valid)s]"
 			onclick = "[ExecuteConsoleCommands('%(console)s')]"
 			tooltipwidget = {
-				anp_tooltip_%(id)s = {}
+				anp_tooltip_%(id)s%(sfx)s = {}
 			}
 		}
-		widget = {
+""" % dict(id=vid, sfx=sfx, valid=valid, exe=exe, console=console,
+           vp=vis(c, "Not(GetMetaPlayer.IsObserver)"), vo=vis(c, "And(GetMetaPlayer.IsObserver, %s)" % HAS_ROOT))))
+    # singles show their state like the rank under a name in Diplomacy's Release Subject tab (plain
+    # text); potential nations their subtitle, in the weak style
+    subs = "".join(per_land(e, lambda sfx, ld, c: """		textbox = {
+			position = { 80 29 }
+			size = { 360 20 }
+			align = nobaseline
+			elide = right
+			%(style)s
+			%(v)s
+			alwaystransparent = yes
+			text = "anp_pn_%(id)s_sub%(sfx)s"
+		}
+""" % dict(id=vid, sfx=sfx, v=vis(c), style="" if e["group"] == "single" else 'default_format = "#weak"')))
+    counts = "".join(per_land(e, lambda sfx, ld, c: """		textbox = {
+			position = { -12 6 }
+			parentanchor = right
+			size = { 80 24 }
+			align = right|nobaseline
+			using = fontsize_large
+			default_format = "#bold"
+			%(v)s
+			alwaystransparent = yes
+			raw_text = "%(n)d"
+			tooltip = "ANP_STATES_TT"
+		}
+""" % dict(n=len(ld["by_state"]), v=vis(c))))
+    gui_types.append("""	type anp_row_%(id)s = widget {
+		size = { %(w)d 56 }
+%(buttons)s		widget = {
 			position = { 10 0 }
 			parentanchor = vcenter
 			size = { 57 38 }
@@ -746,27 +851,7 @@ for vid, e in panel_rows.items():
 			alwaystransparent = yes
 			text = "anp_pn_%(id)s"
 		}
-		textbox = {
-			position = { 80 29 }
-			size = { 360 20 }
-			align = nobaseline
-			elide = right
-			%(sub_style)s
-			alwaystransparent = yes
-			text = "anp_pn_%(id)s_sub"
-		}
-		textbox = {
-			position = { -12 6 }
-			parentanchor = right
-			size = { 80 24 }
-			align = right|nobaseline
-			using = fontsize_large
-			default_format = "#bold"
-			alwaystransparent = yes
-			raw_text = "%(nstates)d"
-			tooltip = "ANP_STATES_TT"
-		}
-		widget = {
+%(subs)s%(counts)s		widget = {
 			position = { -12 29 }
 			parentanchor = right
 			size = { 80 20 }
@@ -781,18 +866,24 @@ for vid, e in panel_rows.items():
 			}
 		}
 	}
-""" % dict(id=vid, w=ROW_W, valid=SG % (vid, "IsValid"), exe=SG % (vid, "Execute"), shown=SG % (vid, "IsShown"),
-           console=console, root=HAS_ROOT, flag=flag, nstates=len(e["by_state"]),
-           frame_row=FLAG_FRAME % (74, 55),
-           # singles show their state like the rank under a name in Diplomacy's Release Subject tab
-           # (plain text); potential nations their subtitle, in the weak style
-           sub_style="" if e["group"] == "single" else 'default_format = "#weak"'))
+""" % dict(id=vid, w=ROW_W, buttons=buttons, subs=subs, counts=counts, shown=shown, root=HAS_ROOT,
+           flag=flag, frame_row=FLAG_FRAME % (74, 55)))
     # its tooltip, laid out like vanilla's country tooltip (FancyTooltipWidgetType): flag, name and tag
-    # in a header tinted with its map colour; recognised or unrecognised, hoverable; government,
-    # cultures, religion, capital, states and provinces (game concepts, hoverable); then a divider,
-    # its subtitle and its description
+    # in a header tinted with its map colour; government, cultures, religion, capital, states and
+    # provinces (game concepts, hoverable); then, for potential nations, a divider, its subtitle and
+    # its description. An All Tags row has one per land.
     tt_flag = flag + "\n\t\t\t\t" + FLAG_FRAME % (62, 46)
-    gui_types.append("""	type anp_tooltip_%(id)s = FancyTooltipWidgetType {
+    laws = e["setup"]["laws"]
+    gov = next((l for l in laws if l in GOVERNANCE_LAWS), "law_monarchy")
+    power = next((l for l in laws if l in POWER_LAWS), None)
+    concept = lambda key, label: "[Concept('%s', '%s')]" % (key, label)    # a hoverable game concept
+    panel_loc += [
+        ' anp_pn_%s: "%s"' % (vid, e["v"]["name"]),
+        ' anp_pn_%s_tag: "#regular_size;bold;white %s#!"' % (vid, e["tag"]),    # bigger, bold and light
+        ' anp_pn_%s_desc: "%s"' % (vid, e["v"].get("description", "").replace('"', "'")),
+    ]
+    for sfx, ld in e["lands"].items():
+        gui_types.append("""	type anp_tooltip_%(id)s%(sfx)s = FancyTooltipWidgetType {
 		blockoverride "name" {
 			text = "anp_pn_%(id)s"
 		}
@@ -817,16 +908,13 @@ for vid, e in panel_rows.items():
 				%(flag)s
 			}
 		}
-		blockoverride "tooltip_content_before" {%(before)s}
+		blockoverride "tooltip_content_before" {}
 		blockoverride "text" {
-			text = "anp_pn_%(id)s_tt"
+			text = "anp_pn_%(id)s_tt%(sfx)s"
 		}
 		blockoverride "tooltip_content_after" {%(after)s}
 	}
-""" % dict(id=vid, r=r, g=g, b=b, flag=tt_flag,
-           # potential nations: their expected rank on top, and their subtitle and description below a
-           # divider; singles: just the facts
-           before="",
+""" % dict(id=vid, sfx=sfx, r=r, g=g, b=b, flag=tt_flag,
            after="" if e["group"] == "single" else """
 			tooltip_divider = {}
 			textbox = {
@@ -845,35 +933,28 @@ for vid, e in panel_rows.items():
 				text = "anp_pn_%(id)s_desc"
 			}
 		""" % dict(id=vid)))
-    laws = e["setup"]["laws"]
-    gov = next((l for l in laws if l in GOVERNANCE_LAWS), "law_monarchy")
-    power = next((l for l in laws if l in POWER_LAWS), None)
-    concept = lambda key, label: "[Concept('%s', '%s')]" % (key, label)    # a hoverable game concept
-    panel_loc += [
-        ' anp_pn_%s: "%s"' % (vid, e["v"]["name"]),
-        ' anp_pn_%s_tag: "#regular_size;bold;white %s#!"' % (vid, e["tag"]),    # bigger, bold and light
-        ' anp_pn_%s_sub: "%s"' % (vid, "$%s$" % e["cap"] if e["group"] == "single"      # singles: their state
-                                     else e["v"]["subtitle"].replace('"', "'")),
-        ' anp_pn_%s_desc: "%s"' % (vid, e["v"].get("description", "").replace('"', "'")),
-        # laws, cultures, religion (with its icon) and capital as the game's own objects, so each is
-        # hoverable like in vanilla tooltips; "Government" shows its governance law with its
-        # distribution of power law in brackets (the game picks the government type, e.g.
-        # Kaiserreich, from these and more)
-        ' anp_pn_%s_tt: "%s%s: #v %s#!%s\\n%s: #v %s#!\\n%s: #v %s#!\\n%s: #v %s#!\\n%s: #v %d#!\\n%s: #v %d#!%s"'
-        % (vid,
-           # potential nations' expected rank on top, written like vanilla's country tooltip
-           "" if e["group"] == "single" else "[concept_rank]: #variable $%s$#!\\n\\n" % expected_rank(e),
-           concept("concept_government_type", "Government"), "[GetLawType('%s').GetName]" % gov,
-           " (#v [GetLawType('%s').GetName]#!)" % power if power else "",
-           concept("concept_culture", "Cultures"), ", ".join("[GetCulture('%s').GetName]" % c for c in e["cults"]),
-           concept("concept_religion", "Religion"), "[GetReligion('%s').GetName]" % e["rel"] if e["rel"] else "-",
-           concept("concept_capital_state", "Capital"), "[GetStateRegion('%s').GetName]" % e["cap"],
-           concept("concept_state", "States"), len(e["by_state"]),
-           concept("concept_province", "Provinces"), len(e["provs"]),
-           ("\\n\\n#r Needs $%s$ on the map#!, and becomes its %s." % (
-               e["v"]["overlord"], concept("concept_subject", e["v"].get("subject_type", "protectorate").replace("_", " "))))
-           if e["v"].get("overlord") else ""),
-    ]
+        panel_loc += [
+            ' anp_pn_%s_sub%s: "%s"' % (vid, sfx, "$%s$" % ld["cap"] if e["group"] == "single"   # singles: their state
+                                        else e["v"]["subtitle"].replace('"', "'")),
+            # laws, cultures, religion (with its icon) and capital as the game's own objects, so each is
+            # hoverable like in vanilla tooltips; "Government" shows its governance law with its
+            # distribution of power law in brackets (the game picks the government type, e.g.
+            # Kaiserreich, from these and more)
+            ' anp_pn_%s_tt%s: "%s%s: #v %s#!%s\\n%s: #v %s#!\\n%s: #v %s#!\\n%s: #v %s#!\\n%s: #v %d#!\\n%s: #v %d#!%s"'
+            % (vid, sfx,
+               # potential nations' expected rank on top, written like vanilla's country tooltip
+               "" if e["group"] == "single" else "[concept_rank]: #variable $%s$#!\\n\\n" % expected_rank(e),
+               concept("concept_government_type", "Government"), "[GetLawType('%s').GetName]" % gov,
+               " (#v [GetLawType('%s').GetName]#!)" % power if power else "",
+               concept("concept_culture", "Cultures"), ", ".join("[GetCulture('%s').GetName]" % c for c in e["cults"]),
+               concept("concept_religion", "Religion"), "[GetReligion('%s').GetName]" % e["rel"] if e["rel"] else "-",
+               concept("concept_capital_state", "Capital"), "[GetStateRegion('%s').GetName]" % ld["cap"],
+               concept("concept_state", "States"), len(ld["by_state"]),
+               concept("concept_province", "Provinces"), len(ld["provs"]),
+               ("\\n\\n#r Needs $%s$ on the map#!, and becomes its %s." % (
+                   e["v"]["overlord"], concept("concept_subject", e["v"].get("subject_type", "protectorate").replace("_", " "))))
+               if e["v"].get("overlord") else ""),
+        ]
 
 
 def sort_var_is(var, val, default):
@@ -881,8 +962,10 @@ def sort_var_is(var, val, default):
     return "Or(%s, Not(GetVariableSystem.Exists('%s')))" % (c, var) if default else c
 
 
-# tabs: Recognised (recognised POTENTIAL_NATIONS, the default), Unrecognised and Singles
-TABS = [("rec", "ANP_TAB_RECOGNISED"), ("unrec", "ANP_TAB_UNRECOGNISED"), ("single", "ANP_TAB_SINGLES")]
+# tabs: Historical (POTENTIAL_NATIONS, the default), Fantasy (those with "fantasy"), Empires
+# (nothing yet: it shows ANP_EMPIRES_SOON) and All Tags (SINGLES)
+TABS = [("hist", "ANP_TAB_HISTORICAL"), ("fant", "ANP_TAB_FANTASY"), ("emp", "ANP_TAB_EMPIRES"),
+        ("all", "ANP_TAB_ALL_TAGS")]
 
 
 def tab_visible(t):
@@ -933,7 +1016,7 @@ def tab_lists(tab):
                 "\n".join("\t\t\t\t\t\tanp_row_%s = {}" % vid for vid, _ in order)))
     if not rows:
         lists.append('\t\t\t\t\ttextbox = {\n\t\t\t\t\t\tsize = { 500 40 }\n\t\t\t\t\t\talign = hcenter|nobaseline\n'
-                     '\t\t\t\t\t\ttext = "ANP_EMPTY_LIST"\n\t\t\t\t\t}')
+                     '\t\t\t\t\t\ttext = "%s"\n\t\t\t\t\t}' % ("ANP_EMPIRES_SOON" if tab == "emp" else "ANP_EMPTY_LIST"))
     # observing no country, rows cannot be placed (no scope for the scripted GUI or the console
     # event's checks), so the tab shows a note instead
     # flowcontainers, not vboxes: a vbox kept room for its hidden sort orders and centred the shown
@@ -948,7 +1031,7 @@ def tab_lists(tab):
 
 tabs = []
 for n, (t, label) in enumerate(TABS):
-    pos = ("first", "second", "third")[n]
+    pos = ("first", "second", "third", "fourth")[n]
     tabs.append("""				blockoverride "%(p)s_button" {
 					text = "%(l)s"
 				}
@@ -1063,7 +1146,7 @@ types anp_spawn_panel_types {
 	}
 }
 """ % dict(types="\n".join(gui_types), shown=PANEL_SHOWN, tabs="\n".join(tabs),
-           heads="\n".join(sort_header(t) for t, _ in TABS), lists="\n".join(tab_lists(t) for t, _ in TABS),
+           heads="\n".join(sort_header(t) for t, _ in TABS if any(e["tab"] == t for e in panel_rows.values())),lists="\n".join(tab_lists(t) for t, _ in TABS),
            root=HAS_ROOT))
 
 # the panel's place in the HUD: vanilla's ingame_hud.gui with it added after the Ledger panels
@@ -1127,13 +1210,16 @@ panel_loc = ["l_english:",
              ' ANP_SPAWN_PANEL_LABEL: "Nations"',
              ' ANP_SPAWN_PANEL_TOOLTIP: "Open the panel to place nations on the map"',
              ' ANP_SPAWN_PANEL_TITLE: "Place Nations"',
-             ' ANP_TAB_RECOGNISED: "Recognized"',
-             ' ANP_TAB_RECOGNISED_TT: "Recognised centralised nations, with their own borders"',
-             ' ANP_TAB_UNRECOGNISED: "Unrecognized"',
-             ' ANP_TAB_UNRECOGNISED_TT: "Unrecognised centralised nations, with their own borders"',
-             ' ANP_TAB_SINGLES: "Single Province"',
+             ' ANP_TAB_HISTORICAL: "Historical"',
+             ' ANP_TAB_HISTORICAL_TT: "Nations that existed, with their own borders"',
+             ' ANP_TAB_FANTASY: "Fantasy"',
+             ' ANP_TAB_FANTASY_TT: "Nations that never were, with their own borders"',
+             ' ANP_TAB_EMPIRES: "Empires"',
+             ' ANP_TAB_EMPIRES_TT: "Great empires and their realms"',
+             ' ANP_EMPIRES_SOON: "Empires are coming soon."',
+             ' ANP_TAB_ALL_TAGS: "All Tags"',
+             ' ANP_TAB_ALL_TAGS_TT: "Nations placed on their own releasable land, or, in Decentralised World, on one province to colonise from"',
              ' ANP_NO_COUNTRY: "Play as or observe a country to place nations."',
-             ' ANP_TAB_SINGLES_TT: "Nations placed on a single province, to colonise the world"',
              ' ANP_EMPTY_LIST: "Nothing to place yet."',
              ' ANP_SORT_BY: "Sort by"', ' ANP_COL_NAME: "Name"', ' ANP_COL_TAG: "Tag"',
              ' ANP_COL_CULTURE: "Culture"', ' ANP_COL_RELIGION: "Religion"',
@@ -1159,11 +1245,14 @@ write(".metadata/metadata.json", """{
 rep = ["Add Nations Panel - generation report", ""]
 rep.append("Placed from the panel: %d potential nations, %d singles" % (len(POTENTIAL_NATIONS), len(SINGLES)))
 rep.append("")
-rep.append("Panel rows (id, tab, tag, kind, capital, capital province, states, provinces, ~pops, claims):")
+rep.append("Panel rows (id, tab, tag, kind, capital, capital province, states, provinces, ~pops, claims);")
+rep.append("All Tags rows twice: on one province (%s set), then on their releasable land (rel):"
+           % ONE_PROVINCE_GLOBAL_VARIABLE)
 for vid, e in panel_rows.items():
-    rep.append("  %-14s %-6s %s  %-12s %-24s %s  %3d states %4d provinces  %s  %d claims" % (
-        vid, e["tab"], e["tag"], e["kind"], e["cap"], e["cap_p"], len(e["by_state"]), len(e["provs"]),
-        fmt_pop(e["pop"]), len(e["claims"])))
+    for sfx, ld in e["lands"].items():
+        rep.append("  %-18s %-4s %s  %-12s %-24s %s  %3d states %4d provinces  %s  %d claims" % (
+            vid + (" rel" if sfx else ""), e["tab"], e["tag"], e["kind"], ld["cap"], ld["cap_p"],
+            len(ld["by_state"]), len(ld["provs"]), fmt_pop(ld["pop"]), len(ld["claims"])))
 if panel_no_flag:
     rep.append("  No flag drawn (a colour swatch instead; give a \"flag\" or run _tools/render_flags.py): "
                + ", ".join(panel_no_flag))

@@ -1,4 +1,11 @@
-﻿anp_spawn_GER_RELEASE = {
+﻿anp_one_province = {
+	scope = country
+	is_shown = {
+		has_global_variable = decentralised_world
+	}
+}
+
+anp_spawn_GER_RELEASE = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:GER }

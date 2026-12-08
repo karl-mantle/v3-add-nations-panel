@@ -214,7 +214,7 @@ KINDS = {
 
 # ---------------------------------------------------------------- the spawn panel
 # The panel opened by the button under the Ledger lists these; clicking a row places it. Tabs:
-# Recognised and Unrecognised (POTENTIAL_NATIONS, by kind) and Singles (SINGLES).
+# Historical and Fantasy (POTENTIAL_NATIONS, by "fantasy"), Empires (nothing yet) and All Tags (SINGLES).
 # One entry per variant, so a tag can be listed more than once (1836 Russia and the USSR). A row is
 # greyed out while its tag exists.
 #   "id":        unique key (letters, digits and _). A placed potential nation gets the variable
@@ -229,13 +229,15 @@ KINDS = {
 #                (e.g. the British Raj: "flag": "BIC_subject", "flag_canton": "GBR")
 #   "flag_canton_scale": optional: the definition's overlord_canton_scale, default [0.5, 0.5]
 #   "name":      the name shown in the list
+#   "fantasy":   (POTENTIAL_NATIONS) True for a nation that never existed in this form (Fantasy tab);
+#                the others are listed under Historical
 #   "subtitle":  (POTENTIAL_NATIONS) any text shown under the name, and as the heading in its
 #                tooltip (e.g. "Meiji Restoration, 1868"). Singles show their capital state instead.
 #   "description": (POTENTIAL_NATIONS) a few sentences on its context, shown under that heading in
 #                its tooltip (singles' tooltips have no heading or description)
 #   "rank":      (POTENTIAL_NATIONS) optional: the rank shown in its tooltip, a common/country_ranks key;
 #                by default estimated from the 1836 population of its land
-#   "kind":      "recognised" or "unrecognised": its tab (potential nations), colonisation speed,
+#   "kind":      "recognised" or "unrecognised": its country type,
 #                and technology unless it gives "technologies". Singles take vanilla's by default.
 #   "laws", "tax_level": (POTENTIAL_NATIONS) its own laws and tax level, for its situation
 #   "technologies": (POTENTIAL_NATIONS) optional: its own technologies instead of its kind's list
@@ -248,8 +250,9 @@ KINDS = {
 #       "states":   [...]        whole state regions
 #       "provinces": [...]       single provinces ("x1A2B3C"), e.g. one culture's part of a state
 #       "exclude_states": [...], "exclude_provinces": [...]
-#                Singles get one province instead: their own 1836 province in their capital state,
-#                city hub first (or "province": "x1A2B3C").
+#                Singles get one province instead when Decentralised World is loaded: their own 1836
+#                province in their capital state, city hub first (or "province": "x1A2B3C"); otherwise
+#                their land in the v3-all-tags-releasable mod.
 #   "variables": optional country variables set when placed, e.g. ["ROM_united_principality"],
 #                which vanilla's dynamic names and flags of WAL test for "United Principalities"
 #   "overlord":  optional tag: the row is only usable while that tag exists, and the nation becomes
@@ -545,7 +548,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_mercantilism",                  # trade_policy
      ]},
-    {"id": "BIC_BENGAL", "tag": "BIC", "name": "Bengal Free State", "subtitle": "Independent British Bengal",
+    {"id": "BIC_BENGAL", "tag": "BIC", "fantasy": True, "name": "Bengal Free State", "subtitle": "Independent British Bengal",
      "description": "If Indian nationalists ever broke Company rule, the British of Calcutta might hold on to Bengal alone: an independent free state of merchants and planters over Bengal, Bihar, Assam and Arakan, cut loose from London.",
      "flag": "BIC_republic", "variables": ["bengal_free_state"],
      "kind": "recognised",
@@ -729,7 +732,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_free_trade",                    # trade_policy
      ]},
-    {"id": "TRN_SUID_AFRIKA", "tag": "TRN", "name": "Suid-Afrika", "subtitle": "The Boer union of South Africa",
+    {"id": "TRN_SUID_AFRIKA", "tag": "TRN", "fantasy": True, "name": "Suid-Afrika", "subtitle": "The Boer union of South Africa",
      "description": "Had the Boers won the struggle for the highveld, the trekker republics might have united all of South Africa under one Afrikaner crown, from the Cape to the Limpopo, ruled by its burghers for themselves.",
      "flag": "TRN_boer_state", "variables": ["highest_on_highveld"],
      "kind": "recognised",
@@ -1102,7 +1105,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_mercantilism",                  # trade_policy
      ]},
-    {"id": "SAV_LYON", "tag": "SAV", "name": "Lyon", "subtitle": "The Franco-Provençal lands",
+    {"id": "SAV_LYON", "tag": "SAV", "fantasy": True, "name": "Lyon", "subtitle": "The Franco-Provençal lands",
      "description": "The Franco-Provençal country between the Saône, the Alps and Lake Geneva once formed the Kingdom of Burgundy, but never a nation of its own. Here it is one republic around Lyon, the silk capital of Europe, with Savoy, the Aosta valley and French Switzerland.",
      "flag": "SAV", "kind": "recognised", "capital_state": "STATE_RHONE",
      "territory": {"states": ["STATE_SAVOY"],
@@ -1356,7 +1359,7 @@ POTENTIAL_NATIONS = [
          "law_per_capita_based_taxation",     # taxation
          "law_mercantilism",                  # trade_policy
      ]},
-    {"id": "ALK_ALYASKA", "tag": "ALK", "name": "Alyaska", "subtitle": "Independent Russian America",
+    {"id": "ALK_ALYASKA", "tag": "ALK", "fantasy": True, "name": "Alyaska", "subtitle": "Independent Russian America",
      "description": "Had the Russian settlers of Novo-Arkhangelsk broken from St Petersburg instead of being sold to the United States in 1867, Russian America might have lived on as a free Russian republic on the Pacific.",
      "flag": "ALK", "kind": "recognised", "territory": {"states": ["STATE_ALASKA"]},
      "laws": [
@@ -1377,7 +1380,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_protectionism",                 # trade_policy
      ]},
-    {"id": "ALK_YANKEE", "tag": "ALK", "name": "Alaska", "subtitle": "Yankee Alaska",
+    {"id": "ALK_YANKEE", "tag": "ALK", "fantasy": True, "name": "Alaska", "subtitle": "Yankee Alaska",
      "description": "Bought from Russia in 1867 and filled by the Klondike and Nome gold rushes, Alaska was settled by Americans from the lower states. Here its Yankee settlers govern it as a republic of their own.",
      "flag": "ALK", "cultures": ["yankee"], "kind": "recognised", "territory": {"states": ["STATE_ALASKA"]},
      "laws": [
@@ -1600,7 +1603,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_isolationism",                  # trade_policy
      ]},
-    {"id": "LAN_BONI", "tag": "LAN", "name": "Bo-Ni", "subtitle": "Lanfang's Borneo",
+    {"id": "LAN_BONI", "tag": "LAN", "fantasy": True, "name": "Bo-Ni", "subtitle": "Lanfang's Borneo",
      "description": "The Hakka gold miners of the Lanfang kongsi ruled Mandor in western Borneo as a self-governing republic from 1777, electing their leaders. Bo-Ni, the old Chinese name for Borneo's great kingdom, is what they might have built had they taken the whole island.",
      "flag": "LAN", "kind": "unrecognised", "territory": {"releasable": "KLT"},
      "laws": [
@@ -1756,7 +1759,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_mercantilism",                  # trade_policy
      ]},
-    {"id": "ALD_BARBARY", "tag": "ALD", "name": "Barbary", "subtitle": "Amazigh Algeria",
+    {"id": "ALD_BARBARY", "tag": "ALD", "fantasy": True, "name": "Barbary", "subtitle": "Amazigh Algeria",
      "description": "Vanilla's Berber restoration of Algeria: the Amazigh of Kabylia and the Aurès take Algiers, set the Arab past aside and claim all of the Maghreb, heirs to the corsairs of the Barbary Coast.",
      "flag": "ALD_barbary", "variables": ["algeria_barbary_restored"], "cultures": ["berber"],
      "claims": ["STATE_TUNISIA", "STATE_AL_RIF", "STATE_FEZ", "STATE_MARRAKECH", "STATE_INNER_MOROCCO"],   # as vanilla's event
@@ -1805,7 +1808,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_mercantilism",                  # trade_policy
      ]},
-    {"id": "AFG_PERISTAN", "tag": "AFG", "name": "Peristan", "subtitle": "The Kafirs' Afghanistan",
+    {"id": "AFG_PERISTAN", "tag": "AFG", "fantasy": True, "name": "Peristan", "subtitle": "The Kafirs' Afghanistan",
      "description": "The Kafirs of the Hindu Kush kept their old gods in their mountain valleys until Amir Abdur Rahman conquered them in 1896. Peristan, the land of the fairies, is the Afghanistan they might have made had they won instead.",
      "flag": "AFG", "formed_from": "KAF", "religion": "hindu", "cultures": ["kho", "pashtun", "tajik"],
      "kind": "unrecognised", "territory": {"states": ["STATE_KABUL", "STATE_HERAT", "STATE_KANDAHAR", "STATE_CENTRAL_HIGHLANDS", "STATE_BALKH", "STATE_PASHTUNISTAN", "STATE_QUETTA", "STATE_NORTHERN_BALUCHISTAN"]},
@@ -1925,7 +1928,7 @@ POTENTIAL_NATIONS = [
          "law_chiefs_distribute_aid",         # welfare
          "law_monarchy",                      # governance_principles
      ]},
-    {"id": "SAK_SUMATRA", "tag": "SAK", "name": "Sumatra", "subtitle": "The island united under Siak",
+    {"id": "SAK_SUMATRA", "tag": "SAK", "fantasy": True, "name": "Sumatra", "subtitle": "The island united under Siak",
      "description": "Siak Sri Indrapura, the strongest Malay sultanate of Sumatra's east coast in the 18th century, held sway over the pepper and tin trade of the Straits. Here it unites the whole island, from Aceh to Lampung, under one sultan.",
      "flag": "SAK", "kind": "unrecognised",
      "territory": {"states": ["STATE_ACEH", "STATE_NORTH_SUMATRA", "STATE_SOUTH_SUMATRA"]},
@@ -1948,7 +1951,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_mercantilism",                  # trade_policy
      ]},
-    {"id": "KLT_KALIMANTAN", "tag": "KLT", "name": "Kalimantan", "subtitle": "The sultanates of Borneo united",
+    {"id": "KLT_KALIMANTAN", "tag": "KLT", "fantasy": True, "name": "Kalimantan", "subtitle": "The sultanates of Borneo united",
      "description": "Borneo's coast was shared by Malay sultanates, Brunei, Sambas, Pontianak, Banjar and Kutai, trading with the Dayak peoples of the forest interior. Here one sultan rules the whole island.",
      "kind": "unrecognised", "territory": {"releasable": "KLT"},
      "laws": [
