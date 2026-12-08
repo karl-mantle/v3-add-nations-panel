@@ -2,14 +2,15 @@
 The nations the panel can place, and each kind's technology and laws.
 Edit these lists, then rerun _tools/render_flags.py (if panel entries changed) and the generator.
 
-  recognised    - recognised centralised states (technology based on vanilla Great Britain)
-  unrecognised  - unrecognised centralised states (technology based on vanilla Great Qing, about half
-                  as much)
+  recognised    - recognised centralised states (singles' technology based on vanilla Great Britain)
+  unrecognised  - unrecognised centralised states (singles' technology based on vanilla Great Qing,
+                  about half as much)
 
 The panel, opened by the button under the Ledger, is meant for observers. It places the
 POTENTIAL_NATIONS (with their own borders) and the SINGLES (one province, to colonise the world).
 
-"technologies": every technology a kind gets when it is placed. A potential nation can give its own list instead.
+"technologies": every technology a single of that kind gets when it is placed. Potential nations
+        give a vanilla tier instead ("tech_tier", below).
 "laws": the law in each law group (one per group; the comment names the group). A group left out
         keeps the game's default. Potential nations give their own laws; singles use SINGLE_LAWS.
 "effects": extra vanilla scripted effects run when placed.
@@ -237,10 +238,18 @@ KINDS = {
 #                its tooltip (singles' tooltips have no heading or description)
 #   "rank":      (POTENTIAL_NATIONS) optional: the rank shown in its tooltip, a common/country_ranks key;
 #                by default estimated from the 1836 population of its land
-#   "kind":      "recognised" or "unrecognised": its country type,
-#                and technology unless it gives "technologies". Singles take vanilla's by default.
+#   "kind":      "recognised" or "unrecognised": its country type. Singles take vanilla's by default.
 #   "laws", "tax_level": (POTENTIAL_NATIONS) its own laws and tax level, for its situation
-#   "technologies": (POTENTIAL_NATIONS) optional: its own technologies instead of its kind's list
+#   "tech_tier": (POTENTIAL_NATIONS) one of vanilla's starting technology tiers
+#                (effect_starting_technology_tier_N_tech): 1 the leading Western powers (GBR, FRA,
+#                USA, PRU), 2 advanced Europe (AUS, the German states, Scandinavia, British colonies),
+#                3 backward Europe and the Americas (SPA, RUS, the Italian states, Latin America),
+#                4 most unrecognised nations and the Ottomans, 5 very backward, 6 decentralised with
+#                armies, 7 none. Pick the tier vanilla gives the tag in 1836, else its overlord's or
+#                its nearest 1836 neighbour's.
+#   "extra_technologies": (POTENTIAL_NATIONS) optional: notable technologies beyond its tier (Germany's
+#                railways in 1848, Napoleonic Warfare for France's puppets, the Sikh army's line
+#                infantry)
 #                Singles take their kind's technology and SINGLE_LAWS, adjusted by SINGLE_REPUBLICS
 #                and the slavery rules.
 #   "territory": (POTENTIAL_NATIONS) the land it gets, whoever holds it. Any of:
@@ -278,7 +287,7 @@ POTENTIAL_NATIONS = [
     # ---- recognised
     {"id": "GER_RELEASE", "tag": "GER", "name": "German Empire", "subtitle": "Frankfurt National Assembly, 1848",
      "description": "The dream of the Frankfurt Parliament: one German nation from the North Sea to the Alps, Austria's Germans included, under liberal law and the black, red and gold.",
-     "kind": "recognised", "territory": {"releasable": "GER"},
+     "kind": "recognised", "tech_tier": 2, "extra_technologies": ["railways"], "territory": {"releasable": "GER"},
      "laws": [
          "law_peasant_levies",                # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -301,7 +310,7 @@ POTENTIAL_NATIONS = [
     {"id": "WAL_1859", "tag": "WAL", "name": "United Principalities", "subtitle": "Union of Moldavia and Wallachia, 1859",
      "description": "Moldavia and Wallachia both elect Alexandru Ioan Cuza as prince, uniting the Danubian principalities in all but name under Ottoman suzerainty: the birth of Romania.",
      "flag": "ROM_united_principalities", "variables": ["ROM_united_principality"],
-     "kind": "recognised", "territory": {"states": ["STATE_WALLACHIA", "STATE_MOLDAVIA"]},
+     "kind": "recognised", "tech_tier": 3, "territory": {"states": ["STATE_WALLACHIA", "STATE_MOLDAVIA"]},
      "laws": [
          "law_peasant_levies",                # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -324,7 +333,7 @@ POTENTIAL_NATIONS = [
     {"id": "AZB_COMMUNE", "tag": "AZB", "name": "Baku Commune", "subtitle": "Baku Soviet, 1918",
      "flag": "AZB_communist",
      "description": "Bolsheviks and Left SRs took Baku in the spring of 1918 and ruled the oil city and its governorate as a soviet commune, nationalising the oil fields before the Turkish advance broke them that summer.",
-     "kind": "recognised", "territory": {"states": ["STATE_AZERBAIJAN"]},
+     "kind": "recognised", "tech_tier": 3, "territory": {"states": ["STATE_AZERBAIJAN"]},
      "laws": [
          "law_revolutionary_guard",           # army_model
          "law_communal_administration",       # bureaucracy
@@ -353,7 +362,7 @@ POTENTIAL_NATIONS = [
     {"id": "AZB_CENTROCASPIAN", "tag": "AZB", "name": "Centrocaspian Dictatorship", "subtitle": "British-backed Baku, 1918",
      "flag": "AZB_dictatorship", "overlord": "GBR", "subject_type": "protectorate",
      "description": "When the Commune fell in August 1918, the sailors of the Caspian fleet and the anti-Bolshevik parties ruled Baku as a dictatorship under British protection, until the Ottoman Army of Islam took the city in September.",
-     "kind": "recognised", "territory": {"provinces": ["x6EB08E", "x0E8C3E"]},
+     "kind": "recognised", "tech_tier": 3, "territory": {"provinces": ["x6EB08E", "x0E8C3E"]},
      "laws": [
          "law_professional_army",             # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -381,7 +390,7 @@ POTENTIAL_NATIONS = [
     {"id": "AZB_ADR", "tag": "AZB", "name": "Azerbaijan", "subtitle": "Azerbaijan Democratic Republic, 1918",
      "flag": "AZB",
      "description": "The first parliamentary republic of the Muslim world, declared at Ganja in May 1918 with votes for women, it held Baku, Ganja, Karabakh and Nakhchivan until the Red Army ended it in 1920.",
-     "kind": "recognised", "territory": {"states": ["STATE_AZERBAIJAN", "STATE_ELIZAVETPOL"], "provinces": [   # Armenia's Azerbaijani
+     "kind": "recognised", "tech_tier": 3, "territory": {"states": ["STATE_AZERBAIJAN", "STATE_ELIZAVETPOL"], "provinces": [   # Armenia's Azerbaijani
              "x30DF60", "x3161E0"]},
      "laws": [
          "law_national_militia",              # army_model
@@ -411,7 +420,7 @@ POTENTIAL_NATIONS = [
     {"id": "RHN_1806", "tag": "RHN", "name": "Confederation of the Rhine", "subtitle": "Rheinbund, 1806",
      "description": "Napoleon's league of German princes, founded in 1806 under his protection, ended the Holy Roman Empire. At its height it bound every German state outside Austria, Prussia and Holstein to France, from Westphalia and Saxony to a Bavaria that held the Tyrol, while France annexed the left bank of the Rhine.",
      "flag": "RHN", "overlord": "FRA", "subject_type": "puppet",
-     "kind": "recognised",
+     "kind": "recognised", "tech_tier": 2, "extra_technologies": ["napoleonic_warfare"],
      "territory": {"states": ["STATE_HESSE", "STATE_SAXONY", "STATE_ANHALT", "STATE_FRANCONIA", "STATE_BAVARIA",
                               "STATE_BRUNSWICK", "STATE_HANNOVER", "STATE_BADEN", "STATE_WURTTEMBERG", "STATE_RUHR",
                               "STATE_WESTPHALIA", "STATE_ELBE", "STATE_MECKLENBURG", "STATE_TYROL", "STATE_SOUTH_TYROL"]},
@@ -437,7 +446,7 @@ POTENTIAL_NATIONS = [
     {"id": "CAU_1918", "tag": "CAU", "name": "Transcaucasia", "subtitle": "Transcaucasian Democratic Federative Republic, 1918",
      "description": "When Russia left the war, the Seim at Tiflis declared Georgia, Armenia and Azerbaijan one federal republic in April 1918, led by Georgian Mensheviks. It claimed all of Russian Transcaucasia, Baku and Kars included, but the Ottoman advance broke it into its three nations after barely a month.",
      "flag": "CAU",
-     "kind": "recognised", "territory": {"releasable": "CAU"},
+     "kind": "recognised", "tech_tier": 3, "territory": {"releasable": "CAU"},
      "laws": [
          "law_national_militia",              # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -464,7 +473,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "AFS_CONGO", "tag": "AFS", "name": "Congo Free State", "subtitle": "Leopold II's Free State, 1885",
      "description": "The Berlin Conference recognised the Congo basin as the personal domain of Leopold II of the Belgians, a free-trade state in name. His Force Publique and the concession companies wrung rubber and ivory from its people by forced labour and mutilation, until an international outcry made Belgium annex it in 1908.",
-     "flag": "AFS", "kind": "recognised", "capital_state": "STATE_BAS_CONGO",
+     "flag": "AFS", "kind": "recognised", "tech_tier": 3, "capital_state": "STATE_BAS_CONGO",
      "overlord": "BEL", "subject_type": "personal_union",     # Leopold was king of both, as in vanilla's event
      "territory": {"states": ["STATE_BAS_CONGO", "STATE_KASAI", "STATE_EQUATEUR", "STATE_CONGO_ORIENTALE", "STATE_KATANGA"]},
      "laws": [
@@ -490,7 +499,7 @@ POTENTIAL_NATIONS = [
     {"id": "BIC_RAJ", "tag": "BIC", "name": "British Raj", "subtitle": "Indian Empire, 1858",
      "description": "After the Rebellion of 1857 the Crown took India from the Company and ruled it through a Viceroy, directly or through the princely states. At its height it stretched from Baluchistan and the Khyber to Upper Burma, annexed in 1886.",
      "flag": "BIC_subject", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony",
-     "kind": "recognised",
+     "kind": "recognised", "tech_tier": 2, "extra_technologies": ["railways"],
      "territory": {"states": ["STATE_GUJARAT", "STATE_SINDH", "STATE_CENTRAL_PROVINCES", "STATE_AWADH", "STATE_MALWA",
                               "STATE_AGRA", "STATE_BUNDELKHAND", "STATE_BIHAR", "STATE_EAST_BENGAL", "STATE_WEST_BENGAL",
                               "STATE_ASSAM", "STATE_ORISSA", "STATE_PUNJAB", "STATE_HILL_PUNJAB", "STATE_DELHI",
@@ -522,7 +531,7 @@ POTENTIAL_NATIONS = [
     {"id": "BIC_EIC", "tag": "BIC", "name": "British East India Company", "subtitle": "Company rule, 1857",
      "description": "A trading company with its own army and civil service, the Honourable East India Company ruled most of the subcontinent for the Crown by 1857, directly or through allied princes, from Sindh and the Punjab to Lower Burma. The Rebellion of that year ended its rule.",
      "flag": "BIC_republic", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "chartered_company",
-     "kind": "recognised",
+     "kind": "recognised", "tech_tier": 2,
      "territory": {"states": ["STATE_GUJARAT", "STATE_SINDH", "STATE_CENTRAL_PROVINCES", "STATE_AWADH", "STATE_MALWA",
                               "STATE_AGRA", "STATE_BUNDELKHAND", "STATE_BIHAR", "STATE_EAST_BENGAL", "STATE_WEST_BENGAL",
                               "STATE_ASSAM", "STATE_ORISSA", "STATE_PUNJAB", "STATE_HILL_PUNJAB", "STATE_DELHI",
@@ -553,7 +562,7 @@ POTENTIAL_NATIONS = [
     {"id": "BIC_BENGAL", "tag": "BIC", "fantasy": True, "name": "Bengal Free State", "subtitle": "Independent British Bengal",
      "description": "If Indian nationalists ever broke Company rule, the British of Calcutta might hold on to Bengal alone: an independent free state of merchants and planters over Bengal, Bihar, Assam and Arakan, cut loose from London.",
      "flag": "BIC_republic", "variables": ["bengal_free_state"],
-     "kind": "recognised",
+     "kind": "recognised", "tech_tier": 2,
      "territory": {"states": ["STATE_WEST_BENGAL", "STATE_EAST_BENGAL", "STATE_BIHAR", "STATE_ASSAM", "STATE_ARAKAN"]},
      "laws": [
          "law_professional_army",             # army_model
@@ -576,7 +585,7 @@ POTENTIAL_NATIONS = [
     {"id": "BNT_VOIVODESHIP", "tag": "BNT", "name": "Serbian Voivodship", "subtitle": "Voivodeship of Serbia and Banat of Temeschwar, 1849",
      "description": "Proclaimed by the Serbs of southern Hungary in the revolution of 1848, the Voivodeship was made an Austrian crown land in 1849, ruled from Temeschwar over the Banat, the Batschka and Srem, until Vienna gave it back to Hungary in 1860.",
      "flag": "BNT", "variables": ["serbian_voivoideship_var"], "overlord": "AUS", "subject_type": "crown_land",
-     "kind": "recognised", "capital_state": "STATE_BANAT",
+     "kind": "recognised", "tech_tier": 2, "capital_state": "STATE_BANAT",
      "territory": {"states": ["STATE_BANAT", "STATE_DELVIDEK"], "provinces": [   # Slavonia's Serb
              "x902161", "x1A4DF9"]},
      "laws": [
@@ -599,7 +608,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "CAM_KHMER", "tag": "CAM", "name": "Khmer Empire", "subtitle": "Angkor, c. 1200",
      "description": "From Angkor the god-kings of the Khmer ruled the Mekong and the Chao Phraya, building the greatest temples of Southeast Asia. Under Jayavarman VII, around 1200, the empire reached from the Mekong delta across the Khorat plateau and Laos to the plains of central Siam.",
-     "flag": "CAM", "kind": "recognised",
+     "flag": "CAM", "kind": "recognised", "tech_tier": 4,
      "territory": {"states": ["STATE_CAMBODIA", "STATE_MEKONG", "STATE_NAKHON_RATCHASIMA", "STATE_BANGKOK", "STATE_LAOS"]},
      "laws": [
          "law_peasant_levies",                # army_model
@@ -622,7 +631,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SIC_REPUBLIC", "tag": "SIC", "name": "Sicily", "subtitle": "Sicilian Revolution, 1848",
      "description": "Palermo rose against the Bourbons in January 1848, the first of that year's revolutions. The island restored its own parliament and national guard and declared the Bourbon king deposed, until Neapolitan troops retook it in 1849.",
-     "flag": "SIC_republic", "kind": "recognised",
+     "flag": "SIC_republic", "kind": "recognised", "tech_tier": 3,
      "territory": {"states": ["STATE_SICILY"]},
      "laws": [
          "law_national_militia",              # army_model
@@ -644,7 +653,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SIC_TWO_SICILIES", "tag": "SIC", "name": "Two Sicilies", "subtitle": "Kingdom of the Two Sicilies, 1816",
      "description": "The Bourbons of Naples joined their two crowns in 1816, ruling all of southern Italy and Sicily from Naples, the largest city in Italy. Reactionary and wary of reform, the kingdom fell to Garibaldi's Thousand in 1860.",
-     "flag": "SIC", "kind": "recognised",
+     "flag": "SIC", "kind": "recognised", "tech_tier": 3,
      "territory": {"states": ["STATE_SICILY", "STATE_CAMPANIA", "STATE_ABRUZZO", "STATE_CALABRIA", "STATE_APULIA"]},
      "laws": [                                # vanilla's 1836 Two Sicilies (reactionary politics)
          "law_professional_army",             # army_model
@@ -665,7 +674,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "VEN_REPUBLIC", "tag": "VEN", "name": "Most Serene Republic of Venice", "subtitle": "Serenissima, c. 1500",
      "description": "Ruled by its Doge, Great Council and the feared Council of Ten, Venice was the great sea power of the Mediterranean. Around 1500 it held the Terraferma from Friuli to Bergamo and Brescia, and a Stato da Mar of Istria, Dalmatia, the Ionian Islands, Crete and Cyprus.",
-     "flag": "VEN", "kind": "recognised", "capital_province": "xB001A0",
+     "flag": "VEN", "kind": "recognised", "tech_tier": 3, "capital_province": "xB001A0",
      "territory": {"states": ["STATE_VENETIA", "STATE_DALMATIA", "STATE_IONIAN_ISLANDS", "STATE_CRETE", "STATE_CYPRUS"],
                    "provinces": ["x3060BF", "x36B2E3",                 # Istria's North Italian coast
                                  "x867A90", "x4713EE", "x9AC196"]},    # Brescia, Bergamo, Valcamonica,
@@ -691,7 +700,7 @@ POTENTIAL_NATIONS = [
     {"id": "HBC_COMPANY", "tag": "HBC", "name": "Hudson’s Bay Company", "subtitle": "Rupert's Land and the Columbia District, 1821",
      "description": "Chartered in 1670 over every river draining into Hudson Bay, the Company absorbed its rival North West Company in 1821 and ran the fur trade from Labrador to the Pacific, Oregon included, under the British crown, until it sold Rupert's Land to Canada in 1870.",
      "flag": "HBC_subject", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "chartered_company",
-     "kind": "recognised",
+     "kind": "recognised", "tech_tier": 2,
      "territory": {"vanilla_1836": "HBC", "states": ["STATE_WASHINGTON", "STATE_OREGON", "STATE_IDAHO"]},
      "laws": [
          "law_national_militia",              # army_model
@@ -714,7 +723,7 @@ POTENTIAL_NATIONS = [
     {"id": "SAF_CAPE", "tag": "SAF", "name": "Cape Colony", "subtitle": "Colony of the Cape of Good Hope, 1895",
      "description": "Taken from the Dutch in 1806, the Cape grew from Table Bay to the Orange River and beyond, a self-governing colony from 1872 with a franchise open to men of every colour who met its property test. By 1895 it had absorbed the Transkei, Griqualand West and British Bechuanaland.",
      "flag": "SAF_ensign", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony",
-     "kind": "recognised",
+     "kind": "recognised", "tech_tier": 2,
      "territory": {"states": ["STATE_CAPE_COLONY", "STATE_EASTERN_CAPE", "STATE_NORTHERN_CAPE"]},
      "laws": [
          "law_professional_army",             # army_model
@@ -737,7 +746,7 @@ POTENTIAL_NATIONS = [
     {"id": "TRN_SUID_AFRIKA", "tag": "TRN", "fantasy": True, "name": "Suid-Afrika", "subtitle": "The Boer union of South Africa",
      "description": "Had the Boers won the struggle for the highveld, the trekker republics might have united all of South Africa under one Afrikaner crown, from the Cape to the Limpopo, ruled by its burghers for themselves.",
      "flag": "TRN_boer_state", "variables": ["highest_on_highveld"],
-     "kind": "recognised",
+     "kind": "recognised", "tech_tier": 3,
      "territory": {"states": ["STATE_TRANSVAAL", "STATE_VRYSTAAT", "STATE_ZULULAND", "STATE_CAPE_COLONY",
                               "STATE_EASTERN_CAPE", "STATE_NORTHERN_CAPE"]},
      "laws": [
@@ -761,7 +770,7 @@ POTENTIAL_NATIONS = [
     {"id": "ORA_SOVEREIGNTY", "tag": "ORA", "name": "Orange River Sovereignty", "subtitle": "British rule beyond the Orange, 1848",
      "description": "Governor Harry Smith proclaimed British sovereignty over the land between the Orange and the Vaal in 1848 and beat the Boers at Boomplaats. Run by a British Resident at Bloemfontein, it was given up in 1854 to become the Orange Free State.",
      "flag": "ORA_subject_GBR", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony",
-     "kind": "recognised", "territory": {"states": ["STATE_VRYSTAAT"]},
+     "kind": "recognised", "tech_tier": 3, "territory": {"states": ["STATE_VRYSTAAT"]},
      "laws": [
          "law_professional_army",             # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -783,7 +792,7 @@ POTENTIAL_NATIONS = [
     {"id": "ORG_COLUMBIA", "tag": "ORG", "name": "Columbia District", "subtitle": "Hudson's Bay Company department, 1821",
      "description": "West of the Rockies, the Hudson's Bay Company ran the fur trade of the Oregon Country from Fort Vancouver on the Columbia under Chief Factor John McLoughlin, from the Snake River to New Caledonia, until the Oregon Treaty of 1846 split it at the 49th parallel.",
      "flag": "ORG_subject_GBR", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony",
-     "kind": "recognised", "territory": {"vanilla_1836": "ORG", "states": ["STATE_IDAHO"]},
+     "kind": "recognised", "tech_tier": 2, "territory": {"vanilla_1836": "ORG", "states": ["STATE_IDAHO"]},
      "laws": [
          "law_national_militia",              # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -804,7 +813,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "IDN_MAJAPAHIT", "tag": "IDN", "name": "Majapahit", "subtitle": "Kingdom of Majapahit, c. 1350",
      "description": "From Trowulan in East Java, the Hindu-Buddhist kings of Majapahit and their minister Gajah Mada brought Bali, Madura and Palembang under their rule in the 14th century and claimed tribute from across the archipelago.",
-     "flag": "IDN", "kind": "recognised", "capital_state": "STATE_EAST_JAVA", "ruler_culture": "javan",
+     "flag": "IDN", "kind": "recognised", "tech_tier": 4, "capital_state": "STATE_EAST_JAVA", "ruler_culture": "javan",
      "territory": {"states": ["STATE_EAST_JAVA", "STATE_CENTRAL_JAVA", "STATE_WEST_JAVA", "STATE_SUNDA_ISLANDS",
                               "STATE_SOUTH_SUMATRA"]},
      "laws": [
@@ -828,7 +837,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "IDN_SRIVIJAYA", "tag": "IDN", "name": "Srivijaya", "subtitle": "Thalassocracy of Srivijaya, c. 1000",
      "description": "From Palembang, the Buddhist maharajas of Srivijaya commanded the Straits of Malacca and Sunda for four centuries, taxing the sea road between India and China and ruling Sumatra, western Java and the Malay peninsula up to the Isthmus of Kra.",
-     "flag": "IDN", "kind": "recognised", "capital_state": "STATE_SOUTH_SUMATRA", "ruler_culture": "malay",
+     "flag": "IDN", "kind": "recognised", "tech_tier": 4, "capital_state": "STATE_SOUTH_SUMATRA", "ruler_culture": "malay",
      "territory": {"states": ["STATE_SOUTH_SUMATRA", "STATE_NORTH_SUMATRA", "STATE_ACEH", "STATE_WEST_JAVA", "STATE_MALAYA"],
                    "provinces": [   # Tenasserim's Malay, Tenasserim's Thai
                            "x8000B0", "xA060D0", "x9E6CEE", "xFB4ADA", "xBE9208", "x47B039", "x2160CF",
@@ -856,7 +865,7 @@ POTENTIAL_NATIONS = [
     {"id": "LAT_COURLAND", "tag": "LAT", "name": "Courland", "subtitle": "Duchy of Courland and Semigallia",
      "description": "The Baltic German dukes of Courland ruled the Latvian lands south and west of the Daugava from Mitau, a Polish fief from 1561 that even founded colonies on Tobago and the Gambia. In 1918 its German knighthood revived the duchy under the Kaiser.",
      "flag": "RUS_courland", "overlord": "GER", "subject_type": "puppet", "cultures": ["east_german", "latvian"],
-     "kind": "recognised", "territory": {"states": ["STATE_COURLAND"]},
+     "kind": "recognised", "tech_tier": 3, "territory": {"states": ["STATE_COURLAND"]},
      "laws": [
          "law_professional_army",             # army_model
          "law_hereditary_bureaucrats",        # bureaucracy
@@ -877,7 +886,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "NEJ_SAUDI", "tag": "NEJ", "name": "Saudi Arabia", "subtitle": "Kingdom of Saudi Arabia, 1932",
      "description": "Ibn Saud took back Riyadh in 1902, then Hail and the Hejaz with its holy cities, and in 1932 joined his realms as the Kingdom of Saudi Arabia, an absolute monarchy bound to the Wahhabi clergy.",
-     "flag": "NEJ", "kind": "recognised",
+     "flag": "NEJ", "kind": "recognised", "tech_tier": 4,
      "territory": {"states": ["STATE_NEJD", "STATE_HAIL", "STATE_HEDJAZ"]},
      "laws": [
          "law_professional_army",             # army_model
@@ -900,7 +909,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "UNL_1815", "tag": "UNL", "name": "United Netherlands", "subtitle": "United Kingdom of the Netherlands, 1815",
      "description": "The Congress of Vienna joined the Dutch Republic's heirs and the old Austrian Netherlands under William I, who ruled with a States General chosen by the provincial estates, founding banks and canals as the 'Merchant King', until the Belgian Revolution of 1830 broke the union.",
-     "flag": "UNL", "kind": "recognised",
+     "flag": "UNL", "kind": "recognised", "tech_tier": 2,
      "territory": {"states": ["STATE_HOLLAND", "STATE_FRIESLAND", "STATE_GELRE", "STATE_FLANDERS", "STATE_WALLONIA"]},
      "laws": [
          "law_professional_army",             # army_model
@@ -923,7 +932,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "UNL_BURGUNDY", "tag": "UNL", "fantasy": True, "name": "Burgundy", "subtitle": "Charles the Bold's kingdom",
      "description": "In 1473 Charles the Bold met Emperor Frederick III at Trier to be crowned King of Burgundy, but the Emperor slipped away by night and Charles fell at Nancy four years later. Here the crown came: a feudal kingdom of the Low Countries, its lords holding their peasants as serfs, that still claims the duchy, the Franche-Comté, the Somme towns and Lorraine.",
-     "flag": "UNL_burgundy", "kind": "recognised", "capital_state": "STATE_FLANDERS",   # Brussels
+     "flag": "UNL_burgundy", "kind": "recognised", "tech_tier": 3, "capital_state": "STATE_FLANDERS",   # Brussels
      "territory": {"states": ["STATE_HOLLAND", "STATE_FRIESLAND", "STATE_GELRE", "STATE_FLANDERS", "STATE_WALLONIA"]},
      # the Valois dukes' lands beyond the Low Countries: the duchy, the county, the Somme towns,
      # Lorraine (conquered 1475) and Upper Alsace (pledged 1469)
@@ -949,7 +958,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "PAP_ROMAN_REPUBLIC", "tag": "PAP", "name": "Roman Republic", "subtitle": "Triumvirate of Mazzini, 1849",
      "description": "After Pius IX fled Rome, an assembly elected by universal male suffrage proclaimed the Roman Republic in February 1849, ended the Pope's temporal power and granted freedom of worship. Led by Mazzini and defended by Garibaldi, it fell to a French army that July.",
-     "flag": "PAP_republic", "kind": "recognised", "territory": {"vanilla_1836": "PAP"},
+     "flag": "PAP_republic", "kind": "recognised", "tech_tier": 3, "territory": {"vanilla_1836": "PAP"},
      "laws": [
          "law_national_militia",              # army_model
          "law_elected_bureaucrats",           # bureaucracy
@@ -970,7 +979,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SCH_1848", "tag": "SCH", "name": "Schleswig-Holstein", "subtitle": "Provisional Government at Kiel, 1848",
      "description": "When Denmark moved to absorb Schleswig in 1848, the German duchies rose and set up a provisional government at Kiel under a liberal constitution, fighting the Danes for three years with the German Confederation's help until the powers restored Danish rule in 1851.",
-     "flag": "SCH", "kind": "recognised", "territory": {"states": ["STATE_SCHLESWIG_HOLSTEIN"]},
+     "flag": "SCH", "kind": "recognised", "tech_tier": 2, "territory": {"states": ["STATE_SCHLESWIG_HOLSTEIN"]},
      "laws": [
          "law_national_militia",              # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -992,7 +1001,7 @@ POTENTIAL_NATIONS = [
     {"id": "SAF_UNION", "tag": "SAF", "name": "Union of South Africa", "subtitle": "British dominion, 1910",
      "description": "After the Boer War, Britain joined the Cape, Natal and the two conquered Boer republics into one self-governing dominion in 1910, ruled by a white electorate. It took German South West Africa in 1915 and governed it as a mandate.",
      "flag": "SAF", "variables": ["highest_on_highveld"], "overlord": "GBR", "subject_type": "dominion",
-     "kind": "recognised", "capital_state": "STATE_CAPE_COLONY",
+     "kind": "recognised", "tech_tier": 2, "capital_state": "STATE_CAPE_COLONY",
      "territory": {"states": ["STATE_CAPE_COLONY", "STATE_EASTERN_CAPE", "STATE_NORTHERN_CAPE", "STATE_VRYSTAAT",
                               "STATE_TRANSVAAL", "STATE_ZULULAND", "STATE_NAMAQUALAND", "STATE_HEREROLAND"]},
      "laws": [
@@ -1016,7 +1025,7 @@ POTENTIAL_NATIONS = [
     {"id": "TRN_COLONY", "tag": "TRN", "name": "Transvaal Colony", "subtitle": "Crown colony, 1902",
      "description": "Britain annexed the South African Republic in the Boer War and ruled it as a crown colony from Pretoria under Lord Milner, rebuilding the gold mines of the Rand with imported Chinese labour, until it joined the Union in 1910.",
      "flag": "TRN_subject_GBR", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony",
-     "kind": "recognised", "territory": {"states": ["STATE_TRANSVAAL"]},
+     "kind": "recognised", "tech_tier": 2, "territory": {"states": ["STATE_TRANSVAAL"]},
      "laws": [
          "law_professional_army",             # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -1038,7 +1047,7 @@ POTENTIAL_NATIONS = [
     {"id": "TAS_VDL", "tag": "TAS", "name": "Van Diemen’s Land", "subtitle": "Penal colony, 1825",
      "description": "Separated from New South Wales in 1825, Van Diemen's Land was Britain's harshest penal colony, run by Governor Arthur with convict labour and a police state, while settlers dispossessed the Palawa in the Black War. It took the name Tasmania in 1856.",
      "flag": "TAS_subject", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony",
-     "kind": "recognised", "capital_state": "STATE_TASMANIA", "territory": {"states": ["STATE_TASMANIA"]},
+     "kind": "recognised", "tech_tier": 2, "capital_state": "STATE_TASMANIA", "territory": {"states": ["STATE_TASMANIA"]},
      "laws": [
          "law_professional_army",             # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -1060,7 +1069,7 @@ POTENTIAL_NATIONS = [
     {"id": "TUS_ETRURIA", "tag": "TUS", "name": "Etruria", "subtitle": "Napoleonic kingdom, 1801",
      "description": "Napoleon turned the Grand Duchy of Tuscany into the Kingdom of Etruria in 1801 and gave it to the Bourbon princes of Parma in exchange for Louisiana, a French client until he annexed it outright in 1807.",
      "flag": "TUS_subject", "flag_canton": "FRA", "flag_canton_scale": [0.337, 0.337], "overlord": "FRA", "subject_type": "puppet",
-     "kind": "recognised", "territory": {"states": ["STATE_TUSCANY"]},
+     "kind": "recognised", "tech_tier": 3, "extra_technologies": ["napoleonic_warfare"], "territory": {"states": ["STATE_TUSCANY"]},
      "laws": [
          "law_professional_army",             # army_model
          "law_hereditary_bureaucrats",        # bureaucracy
@@ -1081,7 +1090,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "UKR_FREE_TERRITORY", "tag": "UKR", "name": "Free Territory", "subtitle": "Makhnovshchina, 1918",
      "description": "Nestor Makhno's Revolutionary Insurgent Army held the steppe around Huliaipole from 1918 to 1921 as a stateless territory of free soviets and peasant communes, fighting Whites, nationalists and finally the Bolsheviks who destroyed it.",
-     "flag": "UKR_free_state", "kind": "recognised", "capital_state": "STATE_TAURIDA",
+     "flag": "UKR_free_state", "kind": "recognised", "tech_tier": 3, "capital_state": "STATE_TAURIDA",
      "territory": {"states": ["STATE_TAURIDA"], "provinces": [   # Cherson's Ukrainian
              "x0E1864", "x13997A", "x29EE58", "x305004", "x3DA304", "x3E5AF0", "x421B54", "x4ABD60",
              "x5BE6ED", "x652CE8", "x71E021", "x71E061", "x726291", "x73216A", "x7FC1CF", "x924D7E",
@@ -1108,7 +1117,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SCA_KALMAR", "tag": "SCA", "name": "Kalmar Union", "subtitle": "Union of the three crowns, 1397",
      "description": "Queen Margaret of Denmark united the crowns of Denmark, Norway and Sweden at Kalmar in 1397, ruling from Copenhagen over Scandinavia, Finland, Iceland and Greenland. Swedish revolts strained it for a century until Gustav Vasa broke away in 1523.",
-     "flag": "SCA_kalmar_union", "formed_from": "DEN", "kind": "recognised", "capital_state": "STATE_ZEALAND",
+     "flag": "SCA_kalmar_union", "formed_from": "DEN", "kind": "recognised", "tech_tier": 2, "capital_state": "STATE_ZEALAND",
      "territory": {"states": ["STATE_ZEALAND", "STATE_JUTLAND", "STATE_SCANIA", "STATE_GOTLAND", "STATE_GOTALAND",
                               "STATE_SVEALAND", "STATE_NORRLAND", "STATE_EASTERN_NORWAY", "STATE_WESTERN_NORWAY",
                               "STATE_NORTHERN_NORWAY", "STATE_ICELAND", "STATE_GREENLAND", "STATE_UUSIMAA",
@@ -1135,7 +1144,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SAV_LYON", "tag": "SAV", "fantasy": True, "name": "Lyon", "subtitle": "The Franco-Provençal lands",
      "description": "The Franco-Provençal country between the Saône, the Alps and Lake Geneva once formed the Kingdom of Burgundy, but never a nation of its own. Here it is one republic around Lyon, the silk capital of Europe, with Savoy, the Aosta valley and French Switzerland.",
-     "flag": "SAV", "kind": "recognised", "capital_state": "STATE_RHONE",
+     "flag": "SAV", "kind": "recognised", "tech_tier": 2, "capital_state": "STATE_RHONE",
      "territory": {"states": ["STATE_SAVOY"],
                    "provinces": [   # Rhone's Francoprovencal, Piedmont's Francoprovencal, West Switzerland's Francoprovencal, Franche Comte's Francoprovencal
                            "x1B4B66", "x30C060", "x3369C6", "x71A804", "x7516B6", "x8E88DA", "xB04060",
@@ -1160,7 +1169,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SAV_ROMANDY", "tag": "SAV", "name": "Romandy", "subtitle": "Lemanic Republic, 1798",
      "description": "In January 1798 the Vaudois threw off the rule of Bern and, with French troops at hand, proclaimed the Lemanic Republic on the shores of Lake Geneva. It lasted three months before joining the Helvetic Republic as the canton of Léman.",
-     "flag": "SAV", "kind": "recognised", "capital_state": "STATE_WEST_SWITZERLAND",
+     "flag": "SAV", "kind": "recognised", "tech_tier": 2, "capital_state": "STATE_WEST_SWITZERLAND",
      "territory": {"provinces": [   # West Switzerland's Francoprovencal
              "xD08060", "xA042B5", "x117FE0"]},
      "laws": [
@@ -1183,7 +1192,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "PNI_RIOGRANDENSE", "tag": "PNI", "name": "Riograndense Republic", "subtitle": "Ragamuffin War, 1836",
      "description": "The ranchers of Rio Grande do Sul rose against the Empire in the Ragamuffin War and declared a republic at Piratini in 1836 under Bento Gonçalves. With freedmen lancers and Garibaldi at sea, it held out for nearly ten years until the peace of Ponche Verde in 1845.",
-     "flag": "PNI", "kind": "recognised", "territory": {"states": ["STATE_RIO_GRANDE_DO_SUL"]},
+     "flag": "PNI", "kind": "recognised", "tech_tier": 3, "territory": {"states": ["STATE_RIO_GRANDE_DO_SUL"]},
      "laws": [
          "law_national_militia",              # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -1204,7 +1213,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "CTR_JULIANA", "tag": "CTR", "name": "Catharinense Republic", "subtitle": "Juliana Republic, 1839",
      "description": "In July 1839 the Ragamuffins and Garibaldi took the port of Laguna and proclaimed the Juliana Republic, confederated with Rio Grande, over the Santa Catarina coast. Imperial forces retook Laguna that November.",
-     "flag": "CTR", "kind": "recognised", "territory": {"provinces": [   # Santa Catarina's Sulista
+     "flag": "CTR", "kind": "recognised", "tech_tier": 3, "territory": {"provinces": [   # Santa Catarina's Sulista
              "xC550DC", "x8A5C63", "x8D6AA3", "xDF5E13", "x09803F", "x9937ED", "x9DE26B", "x3066EF",
              "x02483B", "x06999F", "x2DA91C", "xC7B370", "x600573", "xEDCD15", "xA57238"]},
      "laws": [
@@ -1227,7 +1236,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "ARG_RIVER_PLATE", "tag": "ARG", "name": "River Plate", "subtitle": "British invasions, 1806",
      "description": "In 1806 and 1807 British expeditions seized Buenos Aires and then Montevideo, hoping to open the Spanish River Plate to British trade. The creole militias drove them out, and the victory fed the push for independence.",
-     "flag": "ARG_subject", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony", "kind": "recognised",
+     "flag": "ARG_subject", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony", "kind": "recognised", "tech_tier": 3,
      "territory": {"provinces": [   # Buenos Aires's Platinean, Uruguay's Platinean
              "xB42CFD", "xB0C090", "x365A5B", "xBE8BB1", "x522FE7", "x257F09", "x9FC353", "xD4A781",
              "xD60BE9", "x9BF036", "x8D241F", "x273D46", "x1BC602", "x3724A0", "x264684", "xB04190",
@@ -1256,7 +1265,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "ECU_QUITO", "tag": "ECU", "name": "Quito", "subtitle": "Royal Audiencia of Quito",
      "description": "Spain ruled the northern Andes from Quito through a royal audiencia from 1563, reaching from Pasto and Popayán in the north to the Amazon missions of Maynas, a land of highland haciendas and Indian tribute.",
-     "flag": "ECU_subject", "flag_canton": "SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised",
+     "flag": "ECU_subject", "flag_canton": "SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised", "tech_tier": 3,
      "territory": {"states": ["STATE_ECUADOR", "STATE_PASTAZA", "STATE_CAUCA"]},
      "laws": [
          "law_peasant_levies",                # army_model
@@ -1278,7 +1287,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "URU_CISPLATINA", "tag": "URU", "name": "Cisplatina", "subtitle": "Province of the Empire of Brazil, 1821",
      "description": "Portugal annexed the Banda Oriental in 1821 as the Cisplatine Province, kept by Brazil after independence. The Thirty-Three Orientals rose in 1825 and, after a war with Argentina, Uruguay won its independence in 1828.",
-     "flag": "URU_subject_BRZ", "overlord": "BRZ", "subject_type": "puppet", "kind": "recognised",
+     "flag": "URU_subject_BRZ", "overlord": "BRZ", "subject_type": "puppet", "kind": "recognised", "tech_tier": 3,
      "territory": {"states": ["STATE_URUGUAY"]},
      "laws": [
          "law_peasant_levies",                # army_model
@@ -1300,7 +1309,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "URU_BANDA_ORIENTAL", "tag": "URU", "name": "Banda Oriental", "subtitle": "Spanish east bank of the Uruguay",
      "description": "The east bank of the Uruguay river was a Spanish borderland against Portuguese Brazil, ruled from Montevideo, founded in 1724, with the Jesuit Seven Missions to the north until they were lost in 1801.",
-     "flag": "URU_subject_SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised",
+     "flag": "URU_subject_SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised", "tech_tier": 3,
      "territory": {"states": ["STATE_URUGUAY"], "provinces": [   # Rio Grande Do Sul's Guarani
              "x38A72A", "x7678F5", "x5F39AB", "x161E6F", "x16C462", "x782568", "x7F701B"]},
      "laws": [
@@ -1323,7 +1332,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "BOL_CHARCAS", "tag": "BOL", "name": "Charcas", "subtitle": "Royal Audiencia of Charcas",
      "description": "From La Plata (Sucre) the Audiencia of Charcas governed Upper Peru and the silver mountain of Potosí, the richest mine in the world, with the Tucumán country to the south under its rule until 1783.",
-     "flag": "BOL_subject_SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised",
+     "flag": "BOL_subject_SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised", "tech_tier": 3,
      "territory": {"vanilla_1836": "BOL", "states": ["STATE_TUCUMAN", "STATE_JUJUY"]},
      "laws": [
          "law_peasant_levies",                # army_model
@@ -1345,7 +1354,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "PEU_VICEROYALTY", "tag": "PEU", "name": "Peru", "subtitle": "Viceroyalty of Peru, 1784",
      "description": "Shorn of New Granada in 1739 and of Charcas and the River Plate in 1776, the viceroyalty kept Lima, the old capital of Spanish South America. After Túpac Amaru II's great rising of 1780 was crushed, the Bourbon reforms of 1784 divided it into intendancies under the viceroy.",
-     "flag": "PEU_subject_SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised",
+     "flag": "PEU_subject_SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised", "tech_tier": 3,
      "capital_state": "STATE_LIMA", "territory": {"releasable": "PEU"},
      "laws": [
          "law_peasant_levies",                # army_model
@@ -1368,7 +1377,7 @@ POTENTIAL_NATIONS = [
     {"id": "BOL_UPPER_PERU", "tag": "BOL", "name": "Upper Peru", "subtitle": "Highlands under Lima",
      "description": "The Spanish called the highlands of Charcas Upper Peru, ruled from Lima until 1776 and again during the wars of independence, when royalist armies from Peru held La Paz and Potosí until Sucre's victory in 1825.",
      "flag": "BOL_subject", "flag_canton": "PEU", "overlord": "PEU", "subject_type": "colony",
-     "kind": "recognised",
+     "kind": "recognised", "tech_tier": 3,
      "overlord_subject_of": "SPA",   # vanilla's Upper Peru name needs PEU to be SPA's direct subject
      "territory": {"vanilla_1836": "BOL"},
      "laws": [
@@ -1391,7 +1400,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "VNZ_KLEIN_VENEDIG", "tag": "VNZ", "name": "Klein-Venedig", "subtitle": "Welser colony, 1528",
      "description": "Charles V pledged Venezuela to the Welser banking house of Augsburg in 1528. From Coro its German governors hunted for El Dorado across the Llanos and traded in slaves, until the Crown revoked the grant in 1546.",
-     "flag": "VNZ_monarchy", "overlord": "AUS", "subject_type": "chartered_company", "kind": "recognised",
+     "flag": "VNZ_monarchy", "overlord": "AUS", "subject_type": "chartered_company", "kind": "recognised", "tech_tier": 3,
      "capital_state": "STATE_ZULIA", "territory": {"states": ["STATE_ZULIA", "STATE_MIRANDA"]},
      "laws": [
          "law_peasant_levies",                # army_model
@@ -1413,7 +1422,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "ALK_ALYASKA", "tag": "ALK", "fantasy": True, "name": "Alyaska", "subtitle": "Independent Russian America",
      "description": "Had the Russian settlers of Novo-Arkhangelsk broken from St Petersburg instead of being sold to the United States in 1867, Russian America might have lived on as a free Russian republic on the Pacific.",
-     "flag": "ALK", "kind": "recognised", "territory": {"states": ["STATE_ALASKA"]},
+     "flag": "ALK", "kind": "recognised", "tech_tier": 3, "territory": {"states": ["STATE_ALASKA"]},
      "laws": [
          "law_professional_army",             # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -1434,7 +1443,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "ALK_YANKEE", "tag": "ALK", "fantasy": True, "name": "Alaska", "subtitle": "Yankee Alaska",
      "description": "Bought from Russia in 1867 and filled by the Klondike and Nome gold rushes, Alaska was settled by Americans from the lower states. Here its Yankee settlers govern it as a republic of their own.",
-     "flag": "ALK", "cultures": ["yankee"], "kind": "recognised", "territory": {"states": ["STATE_ALASKA"]},
+     "flag": "ALK", "cultures": ["yankee"], "kind": "recognised", "tech_tier": 2, "territory": {"states": ["STATE_ALASKA"]},
      "laws": [
          "law_professional_army",             # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -1455,7 +1464,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "ALK_RAC", "tag": "ALK", "name": "Russian American Company", "subtitle": "Russian America, 1799",
      "description": "Chartered by Paul I in 1799, the Russian-American Company ran the fur trade of Alaska from Novo-Arkhangelsk, forcing Aleut hunters into its service, until Russia sold Alaska to the United States in 1867.",
-     "flag": "ALK_russian_company", "overlord": "RUS", "subject_type": "chartered_company", "kind": "recognised",
+     "flag": "ALK_russian_company", "overlord": "RUS", "subject_type": "chartered_company", "kind": "recognised", "tech_tier": 3,
      "territory": {"states": ["STATE_ALASKA"]},
      "laws": [
          "law_professional_army",             # army_model
@@ -1477,7 +1486,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "CRO_SLAVONIA", "tag": "CRO", "name": "Croatia-Slavonia", "subtitle": "Kingdom of Croatia-Slavonia, 1868",
      "description": "The Triune Kingdom's Croatian and Slavonian lands kept their own Ban and Sabor under the Habsburg crown, autonomous within Hungary from 1868 and joined by the Military Frontier in 1881, while Dalmatia stayed Austrian.",
-     "flag": "CRO_dictatorship", "overlord": "AUS", "subject_type": "crown_land", "kind": "recognised",
+     "flag": "CRO_dictatorship", "overlord": "AUS", "subject_type": "crown_land", "kind": "recognised", "tech_tier": 2,
      "territory": {"states": ["STATE_CROATIA", "STATE_SLAVONIA"]},
      "laws": [
          "law_professional_army",             # army_model
@@ -1500,7 +1509,7 @@ POTENTIAL_NATIONS = [
     {"id": "YUG_ILLYRIA", "tag": "YUG", "name": "Illyria", "subtitle": "Illyrian Provinces, 1809",
      "description": "Napoleon took Carniola, Gorizia, Trieste, Istria, Croatia south of the Sava and Dalmatia from Austria in 1809 and ruled them from Ljubljana as the Illyrian Provinces of France. Marmont's schools in Slovene and Croatian helped wake the Illyrian movement that later dreamt of uniting the South Slavs.",
      "flag": "YUG", "overlord": "FRA", "subject_type": "puppet", "religion": "catholic",
-     "kind": "recognised", "capital_state": "STATE_SLOVENIA",
+     "kind": "recognised", "tech_tier": 2, "extra_technologies": ["napoleonic_warfare"], "capital_state": "STATE_SLOVENIA",
      "territory": {"states": ["STATE_SLOVENIA", "STATE_ISTRIA", "STATE_CROATIA", "STATE_DALMATIA"],
                    "provinces": [   # Styria's Slovene
                            "xB4D292"]},
@@ -1526,7 +1535,7 @@ POTENTIAL_NATIONS = [
     {"id": "AZB_SHIRVAN", "tag": "AZB", "name": "Shirvan", "subtitle": "Realm of the Shirvanshahs",
      "flag": "AZB_shirvan",
      "description": "For a thousand years the Shirvanshahs ruled the land between the Kura and the Caucasus from Shamakhi and Baku, a crossroads of the silk and oil trades of the Caspian.",
-     "kind": "unrecognised", "territory": {"states": ["STATE_AZERBAIJAN"]},
+     "kind": "unrecognised", "tech_tier": 4, "territory": {"states": ["STATE_AZERBAIJAN"]},
      "laws": [
          "law_peasant_levies",                # army_model
          "law_hereditary_bureaucrats",        # bureaucracy
@@ -1548,7 +1557,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "MSH_ROZVI", "tag": "MSH", "name": "Rozvi", "subtitle": "Changamire Empire, c. 1700",
      "description": "The Changamire dynasty drove the Portuguese from the gold fields of the Zimbabwe plateau in the 1690s and built the Rozvi Empire, the greatest Shona state since Great Zimbabwe.",
-     "kind": "unrecognised", "territory": {"states": ["STATE_ZAMBEZI"]},
+     "kind": "unrecognised", "tech_tier": 6, "territory": {"states": ["STATE_ZAMBEZI"]},
      "laws": [
          "law_warrior_caste",                 # army_model
          "law_hereditary_bureaucrats",        # bureaucracy
@@ -1569,7 +1578,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "MSH_1836", "tag": "MSH", "name": "Mashona", "subtitle": "Shona chiefdoms, 1836",
      "description": "By 1836 the Rozvi Empire had broken up under the Nguni invasions, leaving the Shona of the plateau as a patchwork of chiefdoms, soon to face the Ndebele of Mzilikazi.",
-     "kind": "unrecognised", "territory": {"vanilla_1836": "MSH"},
+     "kind": "unrecognised", "tech_tier": 6, "territory": {"vanilla_1836": "MSH"},
      "laws": [
          "law_peasant_levies",                # army_model
          "law_hereditary_bureaucrats",        # bureaucracy
@@ -1591,7 +1600,7 @@ POTENTIAL_NATIONS = [
     {"id": "TPG_1853", "tag": "TPG", "name": "Heavenly Kingdom", "subtitle": "Taiping Heavenly Kingdom, 1853",
      "description": "Hong Xiuquan, who believed himself the younger brother of Jesus, raised the God Worshippers in Guangxi in 1851 and made Nanjing his Heavenly Capital in 1853. At its height his kingdom held the rich lower Yangtze from Jiangxi to the sea, until the Qing retook Nanjing in 1864 after the deadliest civil war of the century.",
      "flag": "TPG",
-     "kind": "unrecognised",
+     "kind": "unrecognised", "tech_tier": 4,
      "territory": {"states": ["STATE_NANJING", "STATE_SUZHOU", "STATE_ZHEJIANG", "STATE_SOUTHERN_ANHUI", "STATE_JIANGXI"]},
      "laws": [
          "law_peasant_levies",                # army_model
@@ -1615,7 +1624,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "TRN_POTCHEFSTROOM", "tag": "TRN", "name": "Potchefstroom", "subtitle": "Potgieter's trekker republic, 1838",
      "description": "Andries Potgieter's Voortrekkers crossed the Vaal and founded Potchefstroom on the Mooi River in 1838, the first town of the Transvaal, ruled by its own Volksraad of armed burghers far beyond British reach.",
-     "flag": "TRN_trek", "kind": "unrecognised", "territory": {"vanilla_1836": "TRN"},
+     "flag": "TRN_trek", "kind": "unrecognised", "tech_tier": 3, "territory": {"vanilla_1836": "TRN"},
      "laws": [
          "law_national_militia",              # army_model
          "law_elected_bureaucrats",           # bureaucracy
@@ -1636,7 +1645,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "ORA_WINBURG", "tag": "ORA", "name": "Winburg", "subtitle": "Voortrekker republic, 1837",
      "description": "The first Voortrekker government was formed at Winburg, between the Vet and Vaal rivers, in 1837, a loose republic of trekker laagers that joined with Potchefstroom in 1844 before British rule reached it.",
-     "flag": "ORA_voortrekker", "kind": "unrecognised", "territory": {"vanilla_1836": "ORA"},
+     "flag": "ORA_voortrekker", "kind": "unrecognised", "tech_tier": 3, "territory": {"vanilla_1836": "ORA"},
      "laws": [
          "law_national_militia",              # army_model
          "law_elected_bureaucrats",           # bureaucracy
@@ -1657,7 +1666,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "LAN_BONI", "tag": "LAN", "fantasy": True, "name": "Bo-Ni", "subtitle": "Lanfang's Borneo",
      "description": "The Hakka gold miners of the Lanfang kongsi ruled Mandor in western Borneo as a self-governing republic from 1777, electing their leaders. Bo-Ni, the old Chinese name for Borneo's great kingdom, is what they might have built had they taken the whole island.",
-     "flag": "LAN", "kind": "unrecognised", "territory": {"releasable": "KLT"},
+     "flag": "LAN", "kind": "unrecognised", "tech_tier": 4, "territory": {"releasable": "KLT"},
      "laws": [
          "law_national_militia",              # army_model
          "law_elected_bureaucrats",           # bureaucracy
@@ -1678,7 +1687,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "PAN_SIKH", "tag": "PAN", "name": "Khalsa Raj", "subtitle": "Sikh Empire of Ranjit Singh, 1839",
      "description": "Maharaja Ranjit Singh united the Sikh misls and built an empire from Lahore with a European-drilled army, taking Multan, Kashmir, Peshawar and Ladakh, and tolerating every faith at his court. It fell to the British a decade after his death in 1839.",
-     "flag": "PAN_absolute_monarchy", "kind": "unrecognised",
+     "flag": "PAN_absolute_monarchy", "kind": "unrecognised", "tech_tier": 4, "extra_technologies": ["mandatory_service", "line_infantry"],
      "territory": {"vanilla_1836": "PAN", "provinces": [   # Kashmir's Kashmiri, Kashmir's Tibetan
              "x217021", "x24EF26", "x3FDA5A", "x808216", "x874936", "x964219", "xA875F3", "xD107A3",
              "xF469BC", "xFD692B", "xD71AAB", "x6326A6", "xCDB7DB", "xB0FE2D", "x07D342", "xF28F90",
@@ -1706,7 +1715,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SUD_MAHDIST", "tag": "SUD", "name": "Mahdist State", "subtitle": "Mahdiyya, 1885",
      "description": "Muhammad Ahmad proclaimed himself the Mahdi in 1881, destroyed Egyptian armies and took Khartoum from Gordon in 1885. His successor the Khalifa Abdallahi ruled the Sudan from Omdurman as a holy state until Kitchener's guns broke it in 1898.",
-     "flag": "SUD_theocracy", "kind": "unrecognised",
+     "flag": "SUD_theocracy", "kind": "unrecognised", "tech_tier": 5,
      "territory": {"states": ["STATE_BLUE_NILE", "STATE_DONGOLA", "STATE_KORDOFAN", "STATE_DARFUR"],
                    "provinces": [   # Equatoria's Fur, Equatoria's Dinka, Equatoria's Nuer, Equatoria's Luo, Equatoria's Nilotic
                            "xE4BC4E", "x3EBCE9", "x87F523", "x052C31", "xD13168", "xE14193", "xE53199",
@@ -1743,7 +1752,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SUD_FUNJ", "tag": "SUD", "name": "Funj", "subtitle": "Sultanate of Sennar, c. 1750",
      "description": "The Funj sultans of Sennar ruled the Nile between the Ethiopian highlands and the third cataract from 1504, a Muslim kingdom of horsemen, slaves and caravan trade that took Kordofan from Darfur in 1748, before Egypt conquered it in 1821.",
-     "flag": "SUD", "kind": "unrecognised",
+     "flag": "SUD", "kind": "unrecognised", "tech_tier": 5,
      "territory": {"provinces": [   # Blue Nile's Sudanese, Blue Nile's Bedouin, Blue Nile's Nuba, Kordofan's Sudanese, Dongola's Sudanese
              "xD35B56", "x058803", "x7E0600", "xE8E92A", "x81160E", "x06007E", "x1C4271", "x517433",
              "x562EFC", "x2C750A", "xE53ACB", "x808221", "xA3CA85", "x4D7EAD", "x6FE98F", "x4A3631",
@@ -1789,7 +1798,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "ZAI_QASIMID", "tag": "ZAI", "name": "Qasimid State", "subtitle": "Zaydi Imamate, c. 1660",
      "description": "The Zaydi imams of the Qasimid line drove the Ottomans out of Yemen in 1635 and by the 1660s ruled the whole of the south-west of Arabia, from Asir and the coffee port of Mocha to Aden and the Hadramawt.",
-     "flag": "YEM", "kind": "unrecognised",
+     "flag": "YEM", "kind": "unrecognised", "tech_tier": 4,
      "territory": {"states": ["STATE_YEMEN"], "provinces": [   # Hedjaz's Yemenite
              "x926BB8", "x862801", "xB090A0"]},
      "laws": [
@@ -1815,7 +1824,7 @@ POTENTIAL_NATIONS = [
      "description": "Vanilla's Berber restoration of Algeria: the Amazigh of Kabylia and the Aurès take Algiers, set the Arab past aside and claim all of the Maghreb, heirs to the corsairs of the Barbary Coast.",
      "flag": "ALD_barbary", "variables": ["algeria_barbary_restored"], "cultures": ["berber"],
      "claims": ["STATE_TUNISIA", "STATE_AL_RIF", "STATE_FEZ", "STATE_MARRAKECH", "STATE_INNER_MOROCCO"],   # as vanilla's event
-     "kind": "unrecognised", "capital_state": "STATE_ALGIERS", "territory": {"releasable": "ALD"},
+     "kind": "unrecognised", "tech_tier": 4, "capital_state": "STATE_ALGIERS", "territory": {"releasable": "ALD"},
      "laws": [
          "law_professional_army",             # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -1838,7 +1847,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "AFG_DURRANI", "tag": "AFG", "name": "Durrani Empire", "subtitle": "Ahmad Shah's empire, 1762",
      "description": "Ahmad Shah Durrani, crowned at Kandahar in 1747, built the last great Afghan empire: from Mashhad to Kashmir and from the Amu Darya to the Arabian Sea, breaking the Marathas at Panipat in 1761.",
-     "flag": "AFG_durrani", "formed_from": "HER", "kind": "unrecognised",
+     "flag": "AFG_durrani", "formed_from": "HER", "kind": "unrecognised", "tech_tier": 4,
      "territory": {"states": ["STATE_KABUL", "STATE_HERAT", "STATE_KANDAHAR", "STATE_CENTRAL_HIGHLANDS", "STATE_BALKH", "STATE_PASHTUNISTAN", "STATE_QUETTA", "STATE_NORTHERN_BALUCHISTAN", "STATE_KHORASAN", "STATE_SINDH", "STATE_PUNJAB", "STATE_KASHMIR",
                                                    "STATE_BALUCHISTAN"]},
      "laws": [
@@ -1863,7 +1872,7 @@ POTENTIAL_NATIONS = [
     {"id": "AFG_PERISTAN", "tag": "AFG", "fantasy": True, "name": "Peristan", "subtitle": "The Kafirs' Afghanistan",
      "description": "The Kafirs of the Hindu Kush kept their old gods in their mountain valleys until Amir Abdur Rahman conquered them in 1896. Peristan, the land of the fairies, is the Afghanistan they might have made had they won instead.",
      "flag": "AFG", "formed_from": "KAF", "religion": "hindu", "cultures": ["kho", "pashtun", "tajik"],
-     "kind": "unrecognised", "territory": {"states": ["STATE_KABUL", "STATE_HERAT", "STATE_KANDAHAR", "STATE_CENTRAL_HIGHLANDS", "STATE_BALKH", "STATE_PASHTUNISTAN", "STATE_QUETTA", "STATE_NORTHERN_BALUCHISTAN"]},
+     "kind": "unrecognised", "tech_tier": 5, "territory": {"states": ["STATE_KABUL", "STATE_HERAT", "STATE_KANDAHAR", "STATE_CENTRAL_HIGHLANDS", "STATE_BALKH", "STATE_PASHTUNISTAN", "STATE_QUETTA", "STATE_NORTHERN_BALUCHISTAN"]},
      "laws": [
          "law_peasant_levies",                # army_model
          "law_hereditary_bureaucrats",        # bureaucracy
@@ -1885,7 +1894,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "KAF_NURISTAN", "tag": "KAF", "name": "Nuristan", "subtitle": "Land of Light, 1896",
      "description": "After Abdur Rahman's conquest in 1896 the Kafirs were made Muslims and their valleys renamed Nuristan, the Land of Light. Here the Nuristanis keep their mountain independence under their new faith.",
-     "flag": "KAF_muslim", "religion": "sunni", "kind": "unrecognised",
+     "flag": "KAF_muslim", "religion": "sunni", "kind": "unrecognised", "tech_tier": 5,
      "territory": {"provinces": [   # Kabul's Kho
              "x272245", "xBB54C2", "xA89F7A", "x8D643D", "x91126C"]},
      "laws": [
@@ -1909,7 +1918,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "KAS_JAMMU", "tag": "KAS", "name": "Jammu and Kashmir", "subtitle": "Princely state, 1846",
      "description": "After the First Anglo-Sikh War, Britain sold Kashmir to the Dogra raja Gulab Singh of Jammu in 1846. His princely state, the largest in India, joined Jammu, the Vale, Ladakh, Baltistan and Gilgit under British paramountcy.",
-     "flag": "KAS", "overlord": "GBR", "subject_type": "puppet", "kind": "unrecognised",
+     "flag": "KAS", "overlord": "GBR", "subject_type": "puppet", "kind": "unrecognised", "tech_tier": 4,
      "territory": {"states": ["STATE_KASHMIR"],
                    "provinces": ["x8FF69F", "x251424", "x572FB9", "xA98EF8"]},
      "laws": [
@@ -1933,7 +1942,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SHS_FEDERATED", "tag": "SHS", "name": "Federated Shan States", "subtitle": "British protectorate, 1922",
      "description": "Britain left the Shan sawbwas to rule their hill principalities after taking Upper Burma in 1886, and in 1922 joined them as the Federated Shan States under a British commissioner at Taunggyi.",
-     "flag": "SHS", "overlord": "GBR", "subject_type": "puppet", "kind": "unrecognised",
+     "flag": "SHS", "overlord": "GBR", "subject_type": "puppet", "kind": "unrecognised", "tech_tier": 4,
      "territory": {"provinces": [   # Shan States's Shan
              "x26A4FC", "x375F42", "x39659E", "x422870", "x5116F0", "x70292A", "x766EA5", "x7D71CA",
              "x887519", "x97D55A", "xAFC613", "xB09BEA", "xD04A7B", "xD9D4B0", "xDF2487", "x1D8BBD",
@@ -1961,7 +1970,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "MTB_MTHWAKAZI", "tag": "MTB", "name": "Mthwakazi", "subtitle": "Ndebele kingdom, 1840",
      "description": "Driven north from the highveld by the Boers, Mzilikazi's Ndebele crossed the Limpopo and founded a new kingdom around Bulawayo in 1840, its age regiments raiding the Shona for tribute and cattle. Lobengula ruled it until Rhodes's Company conquered it in 1893.",
-     "kind": "unrecognised", "capital_province": "x24BDE2", "territory": {"states": ["STATE_ZAMBEZI"]},
+     "kind": "unrecognised", "tech_tier": 6, "capital_province": "x24BDE2", "territory": {"states": ["STATE_ZAMBEZI"]},
      "laws": [
          "law_warrior_caste",                 # army_model
          "law_hereditary_bureaucrats",        # bureaucracy
@@ -1982,7 +1991,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SAK_SUMATRA", "tag": "SAK", "fantasy": True, "name": "Sumatra", "subtitle": "The island united under Siak",
      "description": "Siak Sri Indrapura, the strongest Malay sultanate of Sumatra's east coast in the 18th century, held sway over the pepper and tin trade of the Straits. Here it unites the whole island, from Aceh to Lampung, under one sultan.",
-     "flag": "SAK", "kind": "unrecognised",
+     "flag": "SAK", "kind": "unrecognised", "tech_tier": 4,
      "territory": {"states": ["STATE_ACEH", "STATE_NORTH_SUMATRA", "STATE_SOUTH_SUMATRA"]},
      "laws": [
          "law_peasant_levies",                # army_model
@@ -2005,7 +2014,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "KLT_KALIMANTAN", "tag": "KLT", "fantasy": True, "name": "Kalimantan", "subtitle": "The sultanates of Borneo united",
      "description": "Borneo's coast was shared by Malay sultanates, Brunei, Sambas, Pontianak, Banjar and Kutai, trading with the Dayak peoples of the forest interior. Here one sultan rules the whole island.",
-     "kind": "unrecognised", "territory": {"releasable": "KLT"},
+     "kind": "unrecognised", "tech_tier": 4, "territory": {"releasable": "KLT"},
      "laws": [
          "law_peasant_levies",                # army_model
          "law_hereditary_bureaucrats",        # bureaucracy

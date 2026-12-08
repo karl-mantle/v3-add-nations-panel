@@ -8,9 +8,10 @@ Usage:
     python3 generate_nations_panel.py <path to Victoria 3/game> <path to mod folder>
 
 Adds a "Nations" button under the Ledger that opens a side panel for placing nations, meant for
-observers. Placed nations come in two kinds (their technology and laws are in nations.py):
-  * recognised   - recognised centralised states (technology based on vanilla Great Britain)
-  * unrecognised - unrecognised centralised states (technology based on vanilla Great Qing)
+observers. Placed nations come in two kinds, recognised and unrecognised (their country type).
+Potential nations get one of vanilla's starting technology tiers ("tech_tier") plus their own
+"extra_technologies"; singles get their kind's technology (KINDS). Both are in nations.py.
+It only places nations: their land, laws and technology. It adds no decisions.
 The panel lists POTENTIAL_NATIONS, placed with their own borders (taking that land whoever holds
 it), and SINGLES, placed on one province with Frontier Colonisation to colonise from. It works on the vanilla map and on map mods that keep vanilla's states and provinces.
 """
@@ -21,16 +22,7 @@ from nations import (KINDS, SINGLE_LAWS, SINGLE_REPUBLICS, SINGLE_SLAVERY_FROM_V
                      SLAVERY_OVERRIDES, POTENTIAL_NATIONS, SINGLES)
 
 # ----------------------------------------------------------------- settings
-# "Embrace Prosperity" decision (placed nations and countries they release): a one-off boost that
-# fades each year. Year N uses the year-1 values times (1 - PROSPERITY_DECAY) ** (N - 1).
-PROSPERITY_YEARS = 15
-PROSPERITY_DECAY = 0.10
-PROSPERITY_MODIFIERS = {          # year-1 values
-    "state_colony_growth_speed_mult": 1.5,     # +150% colonisation rate
-    "state_standard_of_living_add": 10,        # +10 standard of living
-    "country_minting_add": 1000,               # minting
-}
-GOV_ADMIN_LEVEL = 1               # admin building for placed nations whose kind has Bureaucracy
+GOV_ADMIN_LEVEL = 1               # admin building for placed nations that get Bureaucracy
 # An observer's scripted GUI commands are ignored, so for observers a row runs its spawn event from
 # the console instead: first with no target (the console's own country), then on these tags in case
 # that fails. The event ignores its target and checks the tag is still absent, so only one places it.
@@ -251,10 +243,25 @@ COUNTRY_TYPE = {"recognised": "recognized", "unrecognised": "unrecognized"}
 # technologies and laws: what each law needs, so placed nations always get the technology their laws
 # require (and every prerequisite of it)
 tech_prereqs = {}                                 # tech -> its prerequisite techs (all needed)
+tech_era = {}                                     # tech -> its era
 for f in glob.glob(os.path.join(C, "technology", "technologies", "*.txt")):
     for k, b in blocks(strip_comments(read(f))):
         u = re.search(r"\bunlocking_technologies\s*=\s*\{([^}]*)\}", b)
         tech_prereqs[k] = u.group(1).split() if u else []
+        e = re.search(r"\bera\s*=\s*(\w+)", b)
+        tech_era[k] = e.group(1) if e else None
+# vanilla's starting technology tiers (common/scripted_effects, effect_starting_technology_tier_N_tech:
+# 1 the leading Western powers ... 7 none), each as its list of technologies, an era it adds
+# (add_era_researched) counting as every technology of that era
+TECH_TIERS = {}
+for f in glob.glob(os.path.join(C, "scripted_effects", "*.txt")):
+    for k, b in blocks(strip_comments(read(f))):
+        m = re.match(r"effect_starting_technology_tier_(\d+)_tech$", k)
+        if m:
+            eras = re.findall(r"\badd_era_researched\s*=\s*(\w+)", b)
+            TECH_TIERS[int(m.group(1))] = sorted(t for t, e in tech_era.items() if e in eras) + \
+                re.findall(r"\badd_technology_researched\s*=\s*(\w+)", b)
+assert sorted(TECH_TIERS) == list(range(1, 8)), "vanilla's starting technology tiers changed: %s" % sorted(TECH_TIERS)
 law_techs, law_needs, law_grp = {}, {}, {}       # law -> techs unlocking it / laws one of which it needs / group
 for f in glob.glob(os.path.join(C, "laws", "*.txt")):
     for k, b in blocks(strip_comments(read(f))):
@@ -287,13 +294,21 @@ def check_laws(who, laws):
             "%s: %s needs one of %s" % (who, l, ", ".join(law_needs[l]))
 
 
+def entry_techs(kind, setup):
+    """A placed nation's own technology: its vanilla tier ("tech_tier") plus "extra_technologies" (a
+    POTENTIAL_NATIONS entry), else its kind's list (singles)"""
+    if setup.get("tech_tier"):
+        return list(dict.fromkeys(TECH_TIERS[setup["tech_tier"]] + setup.get("extra_technologies", [])))
+    return list(KINDS[kind]["technologies"])
+
+
 def kind_lines(kind, setup):
-    """Effect lines giving a placed nation its kind's technology and country type, its laws, effects,
-    and tax level. setup: a dict with "laws" and optionally "tax_level" and
-    "technologies" (instead of the kind's list), e.g. a POTENTIAL_NATIONS entry. It also gets the
-    technology its laws need, with every prerequisite."""
+    """Effect lines giving a placed nation its country type, technology (entry_techs), laws, effects
+    and tax level. setup: a dict with "laws" and optionally "tax_level", "tech_tier" and
+    "extra_technologies", e.g. a POTENTIAL_NATIONS entry. It also gets the technology its laws need,
+    with every prerequisite."""
     c = KINDS[kind]
-    techs = list(setup.get("technologies") or c["technologies"])
+    techs = entry_techs(kind, setup)
     laws = [l for l in setup["laws"] if l not in ("law_colonial_resettlement", "law_colonial_exploitation",
                                                   "law_no_colonial_affairs")]
     if "law_frontier_colonization" not in laws:
@@ -307,104 +322,7 @@ def kind_lines(kind, setup):
     tax = setup.get("tax_level", c.get("tax_level"))
     if tax:
         lines.append("set_tax_level = %s" % tax)
-    lines.append("set_variable = anp_placed")   # unlocks the anp decisions; passed on to released countries
     return lines
-
-# ---------------------------------------------------------------- decisions
-# Prosperity modifiers: one static modifier per year, swapped yearly by the anp_prosperity_step on_action
-prosperity_mods = []
-for n in range(1, PROSPERITY_YEARS + 1):
-    f = (1 - PROSPERITY_DECAY) ** (n - 1)
-    body = "".join("\t%s = %s\n" % (k, round(v * f, 3)) for k, v in PROSPERITY_MODIFIERS.items())
-    prosperity_mods.append("anp_prosperity_%d = {\n\ticon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds\n%s}\n" % (n, body))
-write("common/static_modifiers/zz_anp_static_modifiers.txt", "\n".join(prosperity_mods))
-
-write("common/decisions/zz_anp_decisions.txt", """# Embrace Prosperity: once per country, PROSPERITY_YEARS years of fading bonuses
-anp_embrace_prosperity_decision = {
-	is_shown = {
-		has_variable = anp_placed
-		NOT = { has_variable = anp_prosperity_taken }
-	}
-	possible = {
-		has_variable = anp_placed
-	}
-	when_taken = {
-		set_variable = anp_prosperity_taken
-		set_variable = { name = anp_prosperity_active years = %(years)d }
-		set_variable = { name = anp_prosperity_year value = 1 }
-		add_modifier = { name = anp_prosperity_1 days = 400 }
-		trigger_event = { on_action = anp_prosperity_step years = 1 }
-	}
-	ai_chance = { value = 1000 }
-}
-
-# While prosperous: incorporate every owned state at once
-anp_incorporate_states_decision = {
-	is_shown = {
-		has_variable = anp_prosperity_active
-	}
-	possible = {
-		any_scope_state = { is_incorporated = no }
-	}
-	when_taken = {
-		every_scope_state = {
-			limit = { is_incorporated = no }
-			set_state_type = incorporated
-		}
-	}
-	ai_chance = { value = 1000 }
-}
-
-# Once per country: claim every state region that is a homeland of our primary cultures
-anp_homeland_claims_decision = {
-	is_shown = {
-		has_variable = anp_placed
-		NOT = { has_variable = anp_homeland_claims_taken }
-	}
-	possible = {
-		has_variable = anp_placed
-	}
-	when_taken = {
-		set_variable = anp_homeland_claims_taken
-		every_state = {
-			limit = {
-				is_homeland_of_country_cultures = ROOT
-				NOT = { owner = ROOT }
-			}
-			state_region = { add_claim = ROOT }
-		}
-	}
-	ai_chance = { value = 1000 }
-}
-""" % {"years": PROSPERITY_YEARS})
-
-step = ["anp_prosperity_step = {", "\teffect = {",
-        "\t\tchange_variable = { name = anp_prosperity_year add = 1 }"]
-step += ["\t\tif = { limit = { has_modifier = anp_prosperity_%d } remove_modifier = anp_prosperity_%d }" % (n, n)
-         for n in range(1, PROSPERITY_YEARS + 1)]
-step += ["\t\tif = { limit = { var:anp_prosperity_year = %d } add_modifier = { name = anp_prosperity_%d days = 400 } }" % (n, n)
-         for n in range(2, PROSPERITY_YEARS + 1)]
-step += ["\t\tif = {", "\t\t\tlimit = { var:anp_prosperity_year <= %d }" % PROSPERITY_YEARS,
-         "\t\t\ttrigger_event = { on_action = anp_prosperity_step years = 1 }",
-         "\t\t}", "\t\telse = { remove_variable = anp_prosperity_year }", "\t}", "}"]
-released = "\n".join("%s = {\n\ton_actions = { anp_on_country_released }\n}" % k for k in (
-    "on_country_released_as_independent", "on_country_released_as_own_subject",
-    "on_country_released_as_overlord_subject", "on_country_released_as_company_subject"))
-write("common/on_actions/zz_anp_on_actions.txt", released + """
-
-# Root = releasing country, scope:target = released country.
-# A country released by a placed (recognised or unrecognised) country, or one descended from it,
-# gets the anp decisions. It starts with its own unused decisions.
-anp_on_country_released = {
-	effect = {
-		if = {
-			limit = { has_variable = anp_placed }
-			scope:target ?= { set_variable = anp_placed }
-		}
-	}
-}
-
-""" + "\n".join(step) + "\n")
 
 # ---------------------------------------------------------------- placing nations (the spawn panel, below)
 prov_state = {p: s for s, r in regions.items() for p in r["provinces"]}
@@ -424,21 +342,6 @@ for f in glob.glob(os.path.join(GAME, "localization", "english", "**", "*.yml"),
     for m in re.finditer(r'^\s*([\w.]+):\d*\s*"(.*)"', read(f), re.M):
         vanilla_loc.setdefault(m.group(1), m.group(2))
 
-loc = ["l_english:"]
-loc += [
-    ' anp_embrace_prosperity_decision: "Embrace Prosperity"',
-    ' anp_embrace_prosperity_decision_desc: "Throw open the granaries and the mints. For %d years our nation will grow and settle as never before, though the boom fades a little each year. This can only be done once."' % PROSPERITY_YEARS,
-    ' anp_embrace_prosperity_decision_tooltip: "Grants %d years of Prosperity, weakening by %d%% each year."' % (PROSPERITY_YEARS, round(PROSPERITY_DECAY * 100)),
-    ' anp_incorporate_states_decision: "Incorporate Our Lands"',
-    ' anp_incorporate_states_decision_desc: "While prosperity lasts, we can bring all our unincorporated lands fully into the nation."',
-    ' anp_incorporate_states_decision_tooltip: "All our unincorporated states become incorporated."',
-    ' anp_homeland_claims_decision: "Claim Our Homelands"',
-    ' anp_homeland_claims_decision_desc: "Declare that every homeland of our people belongs within our borders. This can only be done once."',
-    ' anp_homeland_claims_decision_tooltip: "We gain a claim on every state that is a homeland of our primary cultures."',
-]
-loc += [' anp_prosperity_%d: "Prosperity (Year %d)"' % (n, n) for n in range(1, PROSPERITY_YEARS + 1)]
-loc += [' anp_prosperity_%d_desc: "A boom of settlement and wealth, fading with each passing year."' % n for n in range(1, PROSPERITY_YEARS + 1)]
-write("localization/english/anp_l_english.yml", "\n".join(loc) + "\n")
 
 # ---------------------------------------------------------------- the spawn panel
 # A button under the Ledger opens a panel with three tabs: Recognised and Unrecognised
@@ -601,6 +504,11 @@ for group, entries in (("potential", POTENTIAL_NATIONS), ("single", SINGLES)):
         setup = single_setup(tag, kind) if single else v
         assert setup.get("laws"), "%s: give its laws" % vid
         check_laws(vid, setup["laws"])
+        if not single:      # potential nations: a vanilla technology tier and their own extras
+            assert v.get("tech_tier") in TECH_TIERS, "%s: give a tech_tier (%s)" % (vid, sorted(TECH_TIERS))
+            bad = [t for t in v.get("extra_technologies", []) if t not in tech_prereqs]
+            assert not bad, "%s: unknown technologies %s" % (vid, bad)
+            assert not v.get("technologies"), "%s: use tech_tier and extra_technologies" % vid
         if v.get("overlord"):
             assert v["overlord"] in defs, "%s: overlord %s is not a vanilla tag" % (vid, v["overlord"])
         if v.get("overlord_subject_of"):
@@ -635,7 +543,7 @@ sgui, panel_events = ["""anp_one_province = {
 """ % ONE_PROVINCE_GLOBAL_VARIABLE], ["namespace = anp_panel", ""]
 for vid, e in panel_rows.items():
     on = kind_lines(e["kind"], e["setup"])
-    if "tech_bureaucracy" in KINDS[e["kind"]]["technologies"]:
+    if "add_technology_researched = tech_bureaucracy" in on:
         on.append("capital = { create_building = { building = building_government_administration level = %d } }"
                   % GOV_ADMIN_LEVEL)
     on += ["set_variable = %s" % x for x in e["v"].get("variables", [])]   # e.g. for a dynamic name
@@ -1237,7 +1145,7 @@ panel_loc = ["l_english:",
              ' ANP_SORT_BY: "Sort by"', ' ANP_COL_NAME: "Name"', ' ANP_COL_TAG: "Tag"',
              ' ANP_COL_CULTURE: "Culture"', ' ANP_COL_RELIGION: "Religion"',
              ' ANP_STATES_TT: "States it is given land in, whole or in part"',
-             ' ANP_STATUS_ON_MAP: "#g Placed#!"'] + panel_loc
+             ' ANP_STATUS_ON_MAP: "#g Tag Exists#!"'] + panel_loc
 write("localization/english/anp_panel_l_english.yml", "\n".join(panel_loc) + "\n")
 
 write(".metadata/metadata.json", """{
@@ -1258,13 +1166,16 @@ write(".metadata/metadata.json", """{
 rep = ["Add Nations Panel - generation report", ""]
 rep.append("Placed from the panel: %d potential nations, %d singles" % (len(POTENTIAL_NATIONS), len(SINGLES)))
 rep.append("")
-rep.append("Panel rows (id, tab, tag, kind, capital, capital province, states, provinces, ~pops, claims);")
-rep.append("All Tags rows twice: on one province (%s set), then on their releasable land (rel):"
+rep.append("Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,")
+rep.append("states, provinces, ~pops, claims); All Tags rows twice: on one province (%s set),"
            % ONE_PROVINCE_GLOBAL_VARIABLE)
+rep.append("then on their releasable land (rel):")
 for vid, e in panel_rows.items():
+    tech = ("tier %d%s" % (e["v"]["tech_tier"], "+%d" % len(e["v"]["extra_technologies"])
+                           if e["v"].get("extra_technologies") else "")) if e["v"].get("tech_tier") else "kind"
     for sfx, ld in e["lands"].items():
-        rep.append("  %-18s %-4s %s  %-12s %-24s %s  %3d states %4d provinces  %s  %d claims" % (
-            vid + (" rel" if sfx else ""), e["tab"], e["tag"], e["kind"], ld["cap"], ld["cap_p"],
+        rep.append("  %-18s %-4s %s  %-12s %-7s %-24s %s  %3d states %4d provinces  %s  %d claims" % (
+            vid + (" rel" if sfx else ""), e["tab"], e["tag"], e["kind"], tech, ld["cap"], ld["cap_p"],
             len(ld["by_state"]), len(ld["provs"]), fmt_pop(ld["pop"]), len(ld["claims"])))
 if panel_no_flag:
     rep.append("  No flag drawn (a colour swatch instead; give a \"flag\" or run _tools/render_flags.py): "

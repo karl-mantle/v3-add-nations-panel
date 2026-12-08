@@ -19,7 +19,7 @@
  ANP_COL_CULTURE: "Culture"
  ANP_COL_RELIGION: "Religion"
  ANP_STATES_TT: "States it is given land in, whole or in part"
- ANP_STATUS_ON_MAP: "#g Placed#!"
+ ANP_STATUS_ON_MAP: "#g Tag Exists#!"
  anp_pn_GER_RELEASE: "German Empire"
  anp_pn_GER_RELEASE_tag: "#regular_size;bold;white GER#!"
  anp_pn_GER_RELEASE_desc: "The dream of the Frankfurt Parliament: one German nation from the North Sea to the Alps, Austria's Germans included, under liberal law and the black, red and gold."
