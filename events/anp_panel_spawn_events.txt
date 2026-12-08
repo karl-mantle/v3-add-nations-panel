@@ -87,7 +87,6 @@ anp_panel.1 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_ger_release
@@ -215,7 +214,6 @@ anp_panel.2 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = ROM_united_principality
@@ -331,7 +329,6 @@ anp_panel.3 = {
 					activate_law = law_type:law_wage_subsidies
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_azb_commune
@@ -435,7 +432,6 @@ anp_panel.4 = {
 					activate_law = law_type:law_presidential_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_azb_centrocaspian
@@ -542,7 +538,6 @@ anp_panel.5 = {
 					activate_law = law_type:law_parliamentary_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_azb_adr
@@ -645,7 +640,6 @@ anp_panel.6 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_rhn_1806
@@ -765,7 +759,6 @@ anp_panel.7 = {
 					activate_law = law_type:law_parliamentary_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_cau_1918
@@ -875,7 +868,6 @@ anp_panel.8 = {
 					activate_law = law_type:law_free_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_afs_congo
@@ -978,7 +970,6 @@ anp_panel.9 = {
 					activate_law = law_type:law_free_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_bic_raj
@@ -1109,7 +1100,6 @@ anp_panel.10 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_bic_eic
@@ -1234,7 +1224,6 @@ anp_panel.11 = {
 					activate_law = law_type:law_free_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = bengal_free_state
@@ -1337,7 +1326,6 @@ anp_panel.12 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = serbian_voivoideship_var
@@ -1439,7 +1427,6 @@ anp_panel.13 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_cam_khmer
@@ -1540,7 +1527,6 @@ anp_panel.14 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_sic_republic
@@ -1636,7 +1622,6 @@ anp_panel.15 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_sic_two_sicilies
@@ -1738,7 +1723,6 @@ anp_panel.16 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_ven_republic
@@ -1842,7 +1826,6 @@ anp_panel.17 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_hbc_company
@@ -1952,7 +1935,6 @@ anp_panel.18 = {
 					activate_law = law_type:law_free_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_saf_cape
@@ -2052,7 +2034,6 @@ anp_panel.19 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = highest_on_highveld
@@ -2156,7 +2137,6 @@ anp_panel.20 = {
 					activate_law = law_type:law_free_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_ora_sovereignty
@@ -2255,7 +2235,6 @@ anp_panel.21 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_org_columbia
@@ -2357,7 +2336,6 @@ anp_panel.22 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					create_character = { ruler = yes culture = cu:javan }
@@ -2460,7 +2438,6 @@ anp_panel.23 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					create_character = { ruler = yes culture = cu:malay }
@@ -2564,7 +2541,6 @@ anp_panel.24 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					add_primary_culture = cu:east_german
@@ -2670,7 +2646,6 @@ anp_panel.25 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_nej_saudi
@@ -2770,7 +2745,6 @@ anp_panel.26 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_unl_1815
@@ -2872,7 +2846,6 @@ anp_panel.27 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_pap_roman_republic
@@ -2971,7 +2944,6 @@ anp_panel.28 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_sch_1848
@@ -3069,7 +3041,6 @@ anp_panel.29 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = highest_on_highveld
@@ -3176,7 +3147,6 @@ anp_panel.30 = {
 					activate_law = law_type:law_free_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_trn_colony
@@ -3275,7 +3245,6 @@ anp_panel.31 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_tas_vdl
@@ -3374,7 +3343,6 @@ anp_panel.32 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_tus_etruria
@@ -3477,7 +3445,6 @@ anp_panel.33 = {
 					activate_law = law_type:law_free_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_ukr_free_territory
@@ -3578,7 +3545,6 @@ anp_panel.34 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					add_primary_culture = cu:swedish
@@ -3696,7 +3662,6 @@ anp_panel.35 = {
 					activate_law = law_type:law_free_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_sav_lyon
@@ -3797,7 +3762,6 @@ anp_panel.36 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_sav_romandy
@@ -3894,7 +3858,6 @@ anp_panel.37 = {
 					activate_law = law_type:law_free_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_pni_riograndense
@@ -3991,7 +3954,6 @@ anp_panel.38 = {
 					activate_law = law_type:law_free_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_ctr_juliana
@@ -4089,7 +4051,6 @@ anp_panel.39 = {
 					activate_law = law_type:law_free_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_arg_river_plate
@@ -4189,7 +4150,6 @@ anp_panel.40 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_ecu_quito
@@ -4290,7 +4250,6 @@ anp_panel.41 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_uru_cisplatina
@@ -4389,7 +4348,6 @@ anp_panel.42 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_uru_banda_oriental
@@ -4489,7 +4447,6 @@ anp_panel.43 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_bol_charcas
@@ -4596,7 +4553,6 @@ anp_panel.44 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_bol_upper_peru
@@ -4702,7 +4658,6 @@ anp_panel.45 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_vnz_klein_venedig
@@ -4801,7 +4756,6 @@ anp_panel.46 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_alk_alyaska
@@ -4898,7 +4852,6 @@ anp_panel.47 = {
 					activate_law = law_type:law_free_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					add_primary_culture = cu:yankee
@@ -4998,7 +4951,6 @@ anp_panel.48 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_alk_rac
@@ -5097,7 +5049,6 @@ anp_panel.49 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_cro_slavonia
@@ -5199,7 +5150,6 @@ anp_panel.50 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_state_religion = rel:catholic
@@ -5274,7 +5224,6 @@ anp_panel.51 = {
 					activate_law = law_type:law_monarchy
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_azb_shirvan
@@ -5342,7 +5291,6 @@ anp_panel.52 = {
 					activate_law = law_type:law_monarchy
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_msh_rozvi
@@ -5410,7 +5358,6 @@ anp_panel.53 = {
 					activate_law = law_type:law_chiefdom
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_msh_1836
@@ -5492,7 +5439,6 @@ anp_panel.54 = {
 					activate_law = law_type:law_protectionism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_tpg_1853
@@ -5566,7 +5512,6 @@ anp_panel.55 = {
 					activate_law = law_type:law_isolationism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_trn_potchefstroom
@@ -5636,7 +5581,6 @@ anp_panel.56 = {
 					activate_law = law_type:law_isolationism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_ora_winburg
@@ -5706,7 +5650,6 @@ anp_panel.57 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_lan_boni
@@ -5777,7 +5720,6 @@ anp_panel.58 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_pan_sikh
@@ -5861,7 +5803,6 @@ anp_panel.59 = {
 					activate_law = law_type:law_isolationism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_sud_mahdist
@@ -5934,7 +5875,6 @@ anp_panel.60 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_sud_funj
@@ -6005,7 +5945,6 @@ anp_panel.61 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_zai_qasimid
@@ -6076,7 +6015,6 @@ anp_panel.62 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_AL_RIF = { add_claim = scope:anp_spawned }
@@ -6158,7 +6096,6 @@ anp_panel.63 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					add_primary_culture = cu:tajik
@@ -6243,7 +6180,6 @@ anp_panel.64 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_state_religion = rel:hindu
@@ -6321,7 +6257,6 @@ anp_panel.65 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_state_religion = rel:sunni
@@ -6392,7 +6327,6 @@ anp_panel.66 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_kas_jammu
@@ -6464,7 +6398,6 @@ anp_panel.67 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_shs_federated
@@ -6533,7 +6466,6 @@ anp_panel.68 = {
 					activate_law = law_type:law_monarchy
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_mtb_mthwakazi
@@ -6602,7 +6534,6 @@ anp_panel.69 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_sak_sumatra
@@ -6673,7 +6604,6 @@ anp_panel.70 = {
 					activate_law = law_type:law_mercantilism
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					set_variable = anp_nation_klt_kalimantan
@@ -6776,7 +6706,6 @@ anp_panel.71 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_EAST_ANGLIA = { add_claim = scope:anp_spawned }
@@ -6886,7 +6815,6 @@ anp_panel.72 = {
 					activate_law = law_type:law_legacy_slavery
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALABAMA = { add_claim = scope:anp_spawned }
@@ -7018,7 +6946,6 @@ anp_panel.73 = {
 					activate_law = law_type:law_colonial_slavery
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_FRIESLAND = { add_claim = scope:anp_spawned }
@@ -7120,7 +7047,6 @@ anp_panel.74 = {
 					activate_law = law_type:law_colonial_slavery
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALSACE_LORRAINE = { add_claim = scope:anp_spawned }
@@ -7237,7 +7163,6 @@ anp_panel.75 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALTAI = { add_claim = scope:anp_spawned }
@@ -7385,7 +7310,6 @@ anp_panel.76 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BESSARABIA = { add_claim = scope:anp_spawned }
@@ -7459,7 +7383,6 @@ anp_panel.77 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BEIJING = { add_claim = scope:anp_spawned }
@@ -7552,7 +7475,6 @@ anp_panel.78 = {
 					activate_law = law_type:law_slave_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_FARS = { add_claim = scope:anp_spawned }
@@ -7629,7 +7551,6 @@ anp_panel.79 = {
 					activate_law = law_type:law_debt_slavery
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_AGRA = { add_claim = scope:anp_spawned }
@@ -7693,7 +7614,6 @@ anp_panel.80 = {
 					activate_law = law_type:law_debt_slavery
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BANGKOK = { add_claim = scope:anp_spawned }
@@ -7796,7 +7716,6 @@ anp_panel.81 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALSACE_LORRAINE = { add_claim = scope:anp_spawned }
@@ -7942,7 +7861,6 @@ anp_panel.82 = {
 					activate_law = law_type:law_presidential_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ANTIOQUIA = { add_claim = scope:anp_spawned }
@@ -8061,7 +7979,6 @@ anp_panel.83 = {
 					activate_law = law_type:law_parliamentary_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_AGRA = { add_claim = scope:anp_spawned }
@@ -8150,7 +8067,6 @@ anp_panel.84 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ABU_DHABI = { add_claim = scope:anp_spawned }
@@ -8270,7 +8186,6 @@ anp_panel.85 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALSACE_LORRAINE = { add_claim = scope:anp_spawned }
@@ -8381,7 +8296,6 @@ anp_panel.86 = {
 					activate_law = law_type:law_slave_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BAHIA = { add_claim = scope:anp_spawned }
@@ -8496,7 +8410,6 @@ anp_panel.87 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALBANIA = { add_claim = scope:anp_spawned }
@@ -8607,7 +8520,6 @@ anp_panel.88 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ANHALT = { add_claim = scope:anp_spawned }
@@ -8682,7 +8594,6 @@ anp_panel.89 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BOMBAY = { add_claim = scope:anp_spawned }
@@ -8789,7 +8700,6 @@ anp_panel.90 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALSACE_LORRAINE = { add_claim = scope:anp_spawned }
@@ -8881,7 +8791,6 @@ anp_panel.91 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_AMHARA = { add_claim = scope:anp_spawned }
@@ -8983,7 +8892,6 @@ anp_panel.92 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALSACE_LORRAINE = { add_claim = scope:anp_spawned }
@@ -9113,7 +9021,6 @@ anp_panel.93 = {
 					activate_law = law_type:law_presidential_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ANTIOQUIA = { add_claim = scope:anp_spawned }
@@ -9182,7 +9089,6 @@ anp_panel.94 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BEIJING = { add_claim = scope:anp_spawned }
@@ -9309,7 +9215,6 @@ anp_panel.95 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALENTEJO = { add_claim = scope:anp_spawned }
@@ -9391,7 +9296,6 @@ anp_panel.96 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BIHAR = { add_claim = scope:anp_spawned }
@@ -9500,7 +9404,6 @@ anp_panel.97 = {
 					activate_law = law_type:law_presidential_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ACEH = { add_claim = scope:anp_spawned }
@@ -9613,7 +9516,6 @@ anp_panel.98 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ABRUZZO = { add_claim = scope:anp_spawned }
@@ -9691,7 +9593,6 @@ anp_panel.99 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_CHUGOKU = { add_claim = scope:anp_spawned }
@@ -9762,7 +9663,6 @@ anp_panel.100 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALGIERS = { add_claim = scope:anp_spawned }
@@ -9839,7 +9739,6 @@ anp_panel.101 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BOMBAY = { add_claim = scope:anp_spawned }
@@ -9904,7 +9803,6 @@ anp_panel.102 = {
 					activate_law = law_type:law_parliamentary_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BALUCHISTAN = { add_claim = scope:anp_spawned }
@@ -10009,7 +9907,6 @@ anp_panel.103 = {
 					activate_law = law_type:law_presidential_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ANTOFAGASTA = { add_claim = scope:anp_spawned }
@@ -10119,7 +10016,6 @@ anp_panel.104 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BREST = { add_claim = scope:anp_spawned }
@@ -10191,7 +10087,6 @@ anp_panel.105 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BOUGAINVILLE = { add_claim = scope:anp_spawned }
@@ -10306,7 +10201,6 @@ anp_panel.106 = {
 					activate_law = law_type:law_presidential_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALTO_PARAGUAY = { add_claim = scope:anp_spawned }
@@ -10416,7 +10310,6 @@ anp_panel.107 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALAND = { add_claim = scope:anp_spawned }
@@ -10531,7 +10424,6 @@ anp_panel.108 = {
 					activate_law = law_type:law_parliamentary_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ARMENIA = { add_claim = scope:anp_spawned }
@@ -10597,7 +10489,6 @@ anp_panel.109 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_AKMOLINSK = { add_claim = scope:anp_spawned }
@@ -10712,7 +10603,6 @@ anp_panel.110 = {
 					activate_law = law_type:law_slave_trade
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ADANA = { add_claim = scope:anp_spawned }
@@ -10795,7 +10685,6 @@ anp_panel.111 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALABAMA = { add_claim = scope:anp_spawned }
@@ -10907,7 +10796,6 @@ anp_panel.112 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_FLANDERS = { add_claim = scope:anp_spawned }
@@ -11011,7 +10899,6 @@ anp_panel.113 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BANAT = { add_claim = scope:anp_spawned }
@@ -11127,7 +11014,6 @@ anp_panel.114 = {
 					activate_law = law_type:law_presidential_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_CENTRAL_CUBA = { add_claim = scope:anp_spawned }
@@ -11193,7 +11079,6 @@ anp_panel.115 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_NORTH_ISLAND = { add_claim = scope:anp_spawned }
@@ -11294,7 +11179,6 @@ anp_panel.116 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ADANA = { add_claim = scope:anp_spawned }
@@ -11403,7 +11287,6 @@ anp_panel.117 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_DEIR_EZ_ZOR = { add_claim = scope:anp_spawned }
@@ -11506,7 +11389,6 @@ anp_panel.118 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_NEW_SOUTH_WALES = { add_claim = scope:anp_spawned }
@@ -11614,7 +11496,6 @@ anp_panel.119 = {
 					activate_law = law_type:law_presidential_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALABAMA = { add_claim = scope:anp_spawned }
@@ -11730,7 +11611,6 @@ anp_panel.120 = {
 					activate_law = law_type:law_presidential_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_CONNECTICUT = { add_claim = scope:anp_spawned }
@@ -11852,7 +11732,6 @@ anp_panel.121 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_GREATER_CAUCASUS = { add_claim = scope:anp_spawned }
@@ -11952,7 +11831,6 @@ anp_panel.122 = {
 					activate_law = law_type:law_parliamentary_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_GUJARAT = { add_claim = scope:anp_spawned }
@@ -12017,7 +11895,6 @@ anp_panel.123 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_AKMOLINSK = { add_claim = scope:anp_spawned }
@@ -12084,7 +11961,6 @@ anp_panel.124 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ADANA = { add_claim = scope:anp_spawned }
@@ -12193,7 +12069,6 @@ anp_panel.125 = {
 					activate_law = law_type:law_presidential_republic
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BAJA_CALIFORNIA = { add_claim = scope:anp_spawned }
@@ -12309,7 +12184,6 @@ anp_panel.126 = {
 					activate_law = law_type:law_colonial_slavery
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ALENTEJO = { add_claim = scope:anp_spawned }
@@ -12414,7 +12288,6 @@ anp_panel.127 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BANAT = { add_claim = scope:anp_spawned }
@@ -12522,7 +12395,6 @@ anp_panel.128 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_ABRUZZO = { add_claim = scope:anp_spawned }
@@ -12600,7 +12472,6 @@ anp_panel.129 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_RAJPUTANA = { add_claim = scope:anp_spawned }
@@ -12662,7 +12533,6 @@ anp_panel.130 = {
 					activate_law = law_type:law_canton_system
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = low
-					add_modifier = { name = anp_frontier_charter_unrecognised }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_HILL_PUNJAB = { add_claim = scope:anp_spawned }
@@ -12763,7 +12633,6 @@ anp_panel.131 = {
 					activate_law = law_type:law_slavery_banned
 					activate_law = law_type:law_frontier_colonization
 					set_tax_level = medium
-					add_modifier = { name = anp_frontier_charter }
 					set_variable = anp_placed
 					capital = { create_building = { building = building_government_administration level = 1 } }
 					s:STATE_BRANDENBURG = { add_claim = scope:anp_spawned }

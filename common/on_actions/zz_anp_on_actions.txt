@@ -13,27 +13,12 @@ on_country_released_as_company_subject = {
 
 # Root = releasing country, scope:target = released country.
 # A country released by a placed (recognised or unrecognised) country, or one descended from it,
-# gets the anp decisions and, if the releaser has one, its Frontier Charter. It starts with its own
-# unused decisions.
+# gets the anp decisions. It starts with its own unused decisions.
 anp_on_country_released = {
 	effect = {
 		if = {
 			limit = { has_variable = anp_placed }
 			scope:target ?= { set_variable = anp_placed }
-		}
-		if = {
-			limit = {
-				has_modifier = anp_frontier_charter
-				scope:target ?= { NOT = { has_modifier = anp_frontier_charter } }
-			}
-			scope:target ?= { add_modifier = { name = anp_frontier_charter } }
-		}
-		if = {
-			limit = {
-				has_modifier = anp_frontier_charter_unrecognised
-				scope:target ?= { NOT = { has_modifier = anp_frontier_charter_unrecognised } }
-			}
-			scope:target ?= { add_modifier = { name = anp_frontier_charter_unrecognised } }
 		}
 	}
 }

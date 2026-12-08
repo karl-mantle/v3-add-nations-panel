@@ -1,8 +1,4 @@
 ﻿l_english:
- anp_frontier_charter: "Frontier Charter"
- anp_frontier_charter_desc: "Our people have been granted broad licence to settle the lands beyond our borders."
- anp_frontier_charter_unrecognised: "Frontier Charter"
- anp_frontier_charter_unrecognised_desc: "Outside the European order and its rules, our settlers push into the lands beyond our borders twice as fast."
  anp_embrace_prosperity_decision: "Embrace Prosperity"
  anp_embrace_prosperity_decision_desc: "Throw open the granaries and the mints. For 15 years our nation will grow and settle as never before, though the boom fades a little each year. This can only be done once."
  anp_embrace_prosperity_decision_tooltip: "Grants 15 years of Prosperity, weakening by 10% each year."

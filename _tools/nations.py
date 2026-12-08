@@ -4,7 +4,7 @@ Edit these lists, then rerun _tools/render_flags.py (if panel entries changed) a
 
   recognised    - recognised centralised states (technology based on vanilla Great Britain)
   unrecognised  - unrecognised centralised states (technology based on vanilla Great Qing, about half
-                  as much); they colonise twice as fast as recognised ones
+                  as much)
 
 The panel, opened by the button under the Ledger, is meant for observers. It places the
 POTENTIAL_NATIONS (with their own borders) and the SINGLES (one province, to colonise the world).
@@ -267,7 +267,7 @@ KINDS = {
 #                names that test was_formed_from (the Durrani Empire from HER); needs that tag absent
 #   "claims":    optional, its historical claims (state regions). Potential nations get no others;
 #                singles claim their capital and homelands.
-# It gets its kind's technology, these laws, Frontier Colonisation, the Frontier Charter and an admin
+# It gets its kind's technology, these laws, Frontier Colonisation and an admin
 # building (if its kind has Bureaucracy).
 POTENTIAL_NATIONS = [
     # ---- recognised

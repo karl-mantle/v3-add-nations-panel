@@ -10,11 +10,9 @@ Usage:
 Adds a "Nations" button under the Ledger that opens a side panel for placing nations, meant for
 observers. Placed nations come in two kinds (their technology and laws are in nations.py):
   * recognised   - recognised centralised states (technology based on vanilla Great Britain)
-  * unrecognised - unrecognised centralised states (technology based on vanilla Great Qing); they
-    colonise twice as fast as recognised ones
+  * unrecognised - unrecognised centralised states (technology based on vanilla Great Qing)
 The panel lists POTENTIAL_NATIONS, placed with their own borders (taking that land whoever holds
-it), and SINGLES, placed on one province with Frontier Colonisation and colonisation bonuses to
-colonise from. It works on the vanilla map and on map mods that keep vanilla's states and provinces.
+it), and SINGLES, placed on one province with Frontier Colonisation to colonise from. It works on the vanilla map and on map mods that keep vanilla's states and provinces.
 """
 import os, re, sys, glob, colorsys, hashlib, collections, shutil
 
@@ -23,19 +21,6 @@ from nations import (KINDS, SINGLE_LAWS, SINGLE_REPUBLICS, SINGLE_SLAVERY_FROM_V
                      SLAVERY_OVERRIDES, POTENTIAL_NATIONS, SINGLES)
 
 # ----------------------------------------------------------------- settings
-# placed nations' Frontier Charter (a static modifier): colony growth bonuses
-COLONY_CREATION_FACTOR = 0.2      # flat bonus (state_colony_growth_creation_factor)
-COLONY_SPEED_MULT = 1.0           # +100% colony growth speed
-# unrecognised nations colonise this many times as fast as recognised ones: their charter has
-# this times the creation factor, and a speed bonus giving this times the recognised speed
-UNRECOGNISED_COLONY_FACTOR = 2
-# Define overrides (NPops). Vanilla slows a colony by 1/(1 + 0.25 per 100k people in the
-# colonising + colonised states), which stalls colonies in populous Europe/Asia, and a
-# one-province country only ever gets the minimum base growth. These apply to every country.
-COLONY_MIN_BASE_GROWTH = 0.01     # vanilla MIN_BASE_COLONIAL_GROWTH = 0.005
-COLONY_POP_MALUS = 0.05           # vanilla COLONY_SPEED_MALUS_PER_POPULATION_INCREMENT = 0.25
-COLONY_MAX_GROWTH = 0.04          # vanilla MAX_COLONIAL_GROWTH = 0.02 (per colony per day)
-COLONIAL_AFFAIRS_COST_MULT = -1.0 # placed nations pay no bureaucracy for the Colonial Affairs institution
 # "Embrace Prosperity" decision (placed nations and countries they release): a one-off boost that
 # fades each year. Year N uses the year-1 values times (1 - PROSPERITY_DECAY) ** (N - 1).
 PROSPERITY_YEARS = 15
@@ -255,7 +240,6 @@ for f in glob.glob(os.path.join(C, "cultures", "*.txt")):
             culture_religion[k] = rl.group(1)
 
 # ---------------------------------------------------------------- placed nations' setup
-CHARTER = {"recognised": "anp_frontier_charter", "unrecognised": "anp_frontier_charter_unrecognised"}
 COUNTRY_TYPE = {"recognised": "recognized", "unrecognised": "unrecognized"}
 
 # technologies and laws: what each law needs, so placed nations always get the technology their laws
@@ -299,7 +283,7 @@ def check_laws(who, laws):
 
 def kind_lines(kind, setup):
     """Effect lines giving a placed nation its kind's technology and country type, its laws, effects,
-    tax level and Frontier Charter. setup: a dict with "laws" and optionally "tax_level" and
+    and tax level. setup: a dict with "laws" and optionally "tax_level" and
     "technologies" (instead of the kind's list), e.g. a POTENTIAL_NATIONS entry. It also gets the
     technology its laws need, with every prerequisite."""
     c = KINDS[kind]
@@ -317,24 +301,8 @@ def kind_lines(kind, setup):
     tax = setup.get("tax_level", c.get("tax_level"))
     if tax:
         lines.append("set_tax_level = %s" % tax)
-    lines.append("add_modifier = { name = %s }" % CHARTER[kind])
     lines.append("set_variable = anp_placed")   # unlocks the anp decisions; passed on to released countries
     return lines
-
-# the Frontier Charter: recognised nations get anp_frontier_charter; unrecognised ones get a charter
-# that colonises UNRECOGNISED_COLONY_FACTOR times as fast (that many times the creation factor, and
-# a speed bonus making 1 + mult that many times the recognised 1 + mult)
-_charter = ("%s = {\n\ticon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds\n"
-            "\tstate_colony_growth_creation_factor = %s\n\tstate_colony_growth_speed_mult = %s\n"
-            "\tcountry_institution_cost_institution_colonial_affairs_mult = %s\n}\n")
-write("common/static_modifiers/zz_anp_static_modifiers.txt",
-      _charter % (CHARTER["recognised"], COLONY_CREATION_FACTOR, COLONY_SPEED_MULT, COLONIAL_AFFAIRS_COST_MULT)
-      + _charter % (CHARTER["unrecognised"], round(COLONY_CREATION_FACTOR * UNRECOGNISED_COLONY_FACTOR, 3),
-                    round((1 + COLONY_SPEED_MULT) * UNRECOGNISED_COLONY_FACTOR - 1, 3), COLONIAL_AFFAIRS_COST_MULT))
-write("common/defines/zz_anp_defines.txt",
-      "NPops = {\n\tMIN_BASE_COLONIAL_GROWTH = %s\n\tCOLONY_SPEED_MALUS_PER_POPULATION_INCREMENT = %s\n"
-      "\tMAX_COLONIAL_GROWTH = %s\n}\n"
-      % (COLONY_MIN_BASE_GROWTH, COLONY_POP_MALUS, COLONY_MAX_GROWTH))
 
 # ---------------------------------------------------------------- decisions
 # Prosperity modifiers: one static modifier per year, swapped yearly by the anp_prosperity_step on_action
@@ -343,8 +311,7 @@ for n in range(1, PROSPERITY_YEARS + 1):
     f = (1 - PROSPERITY_DECAY) ** (n - 1)
     body = "".join("\t%s = %s\n" % (k, round(v * f, 3)) for k, v in PROSPERITY_MODIFIERS.items())
     prosperity_mods.append("anp_prosperity_%d = {\n\ticon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds\n%s}\n" % (n, body))
-with open(os.path.join(MOD, "common/static_modifiers/zz_anp_static_modifiers.txt"), "a", encoding="utf-8", newline="\n") as fh:
-    fh.write("\n" + "\n".join(prosperity_mods))
+write("common/static_modifiers/zz_anp_static_modifiers.txt", "\n".join(prosperity_mods))
 
 write("common/decisions/zz_anp_decisions.txt", """# Embrace Prosperity: once per country, PROSPERITY_YEARS years of fading bonuses
 anp_embrace_prosperity_decision = {
@@ -421,22 +388,14 @@ write("common/on_actions/zz_anp_on_actions.txt", released + """
 
 # Root = releasing country, scope:target = released country.
 # A country released by a placed (recognised or unrecognised) country, or one descended from it,
-# gets the anp decisions and, if the releaser has one, its Frontier Charter. It starts with its own
-# unused decisions.
+# gets the anp decisions. It starts with its own unused decisions.
 anp_on_country_released = {
 	effect = {
 		if = {
 			limit = { has_variable = anp_placed }
 			scope:target ?= { set_variable = anp_placed }
 		}
-""" + "".join("""		if = {
-			limit = {
-				has_modifier = %(m)s
-				scope:target ?= { NOT = { has_modifier = %(m)s } }
-			}
-			scope:target ?= { add_modifier = { name = %(m)s } }
-		}
-""" % dict(m=m) for m in CHARTER.values()) + """	}
+	}
 }
 
 """ + "\n".join(step) + "\n")
@@ -460,10 +419,6 @@ for f in glob.glob(os.path.join(GAME, "localization", "english", "**", "*.yml"),
         vanilla_loc.setdefault(m.group(1), m.group(2))
 
 loc = ["l_english:"]
-loc += [' anp_frontier_charter: "Frontier Charter"',
-        ' anp_frontier_charter_desc: "Our people have been granted broad licence to settle the lands beyond our borders."',
-        ' anp_frontier_charter_unrecognised: "Frontier Charter"',
-        ' anp_frontier_charter_unrecognised_desc: "Outside the European order and its rules, our settlers push into the lands beyond our borders twice as fast."']
 loc += [
     ' anp_embrace_prosperity_decision: "Embrace Prosperity"',
     ' anp_embrace_prosperity_decision_desc: "Throw open the granaries and the mints. For %d years our nation will grow and settle as never before, though the boom fades a little each year. This can only be done once."' % PROSPERITY_YEARS,
