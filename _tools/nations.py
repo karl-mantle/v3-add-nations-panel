@@ -332,6 +332,33 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_protectionism",                 # trade_policy
      ]},
+    {"id": "MOL_MOLDOVA", "tag": "MOL", "name": "Moldova", "subtitle": "Republic of Moldova, 1994",
+     "description": "Bessarabia, the land between the Prut and the Dniester that Russia took from Moldavia in 1812, declared its independence from the Soviet Union in 1991 and adopted its constitution in 1994. It holds the left-bank strip of Transnistria but not the north of Khotyn or the southern Budjak, which went to Ukraine.",
+     "kind": "recognised", "tech_tier": 3, "capital_state": "STATE_BESSARABIA",
+     "territory": {"states": ["STATE_BESSARABIA"],
+                   # Khotyn (the north-west tip) and the Budjak (Bolgrad, Akkerman, Izmail) are Ukraine's
+                   "exclude_provinces": ["x79D62E", "x5F2259", "x23621B", "xB0E0A0"],
+                   "provinces": [   # Cherson's Transnistria: Ribnita, Dubasari, Tiraspol
+                           "x0E1864", "xA81C77", "x3E66A1"]},
+     "laws": [                                # a republic, which vanilla's Moldova name needs
+         "law_professional_army",             # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_total_separation",              # church_and_state
+         "law_multicultural",                 # citizenship
+         "law_universal_suffrage",            # distribution_of_power
+         "law_interventionism",               # economic_system
+         "law_public_schools",                # education_system
+         "law_protected_speech",              # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_national_guard",                # internal_security
+         "law_homesteading",                  # land_reform
+         "law_no_migration_controls",         # migration
+         "law_dedicated_police",              # policing
+         "law_womens_suffrage",               # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_proportional_taxation",         # taxation
+         "law_free_trade",                    # trade_policy
+     ]},
     {"id": "AZB_COMMUNE", "tag": "AZB", "name": "Baku Commune", "subtitle": "Baku Soviet, 1918",
      "flag": "AZB_communist",
      "description": "Bolsheviks and Left SRs took Baku in the spring of 1918 and ruled the oil city and its governorate as a soviet commune, nationalising the oil fields before the Turkish advance broke them that summer.",
@@ -418,6 +445,50 @@ POTENTIAL_NATIONS = [
          "law_slavery_banned",                # slavery
          "law_poor_laws",                     # welfare
          "law_parliamentary_republic",        # governance_principles
+     ]},
+    {"id": "FRA_EMPIRE", "tag": "FRA", "name": "French Empire", "subtitle": "Empire of the 130 departments, 1812",
+     "description": "At its height in 1812 Napoleon's Empire ruled directly from Hamburg and Lubeck to Rome, with the Low Countries, the left bank of the Rhine, Piedmont, Tuscany, the Illyrian Provinces and Catalonia all made French departments, and the Confederation of the Rhine, Italy, Naples and the Duchy of Warsaw as its satellites.",
+     "flag": "FRA_second_empire", "kind": "recognised", "tech_tier": 1, "capital_state": "STATE_ILE_DE_FRANCE",
+     "variables": ["bonapartist_restoration_var", "one_true_french_dynasty"],   # vanilla's French Empire name
+     "territory": {"states": [
+         "STATE_ILE_DE_FRANCE", "STATE_PROVENCE", "STATE_NORMANDY", "STATE_LANGUEDOC", "STATE_RHONE",
+         "STATE_FRENCH_LOW_COUNTRIES", "STATE_PICARDY", "STATE_ALSACE_LORRAINE", "STATE_POITOU", "STATE_GUYENNE",
+         "STATE_AUVERGNE_LIMOUSIN", "STATE_BRITTANY", "STATE_BURGUNDY", "STATE_CHAMPAGNE", "STATE_FRANCHE_COMTE",
+         "STATE_LORRAINE", "STATE_AQUITAINE", "STATE_ORLEANS", "STATE_MAINE_ANJOU", "STATE_CORSICA",
+         "STATE_HOLLAND", "STATE_FRIESLAND", "STATE_GELRE", "STATE_WALLONIA", "STATE_FLANDERS",   # the Low Countries
+         "STATE_RHINELAND", "STATE_ELBE",                     # the left bank; Bremen, Hamburg, Stade, Luneburg
+         "STATE_PIEDMONT", "STATE_SAVOY", "STATE_TUSCANY", "STATE_LAZIO", "STATE_UMBRIA",
+         "STATE_CATALONIA",                                   # annexed in 1812
+         "STATE_SLOVENIA", "STATE_ISTRIA", "STATE_CROATIA", "STATE_DALMATIA"],   # the Illyrian Provinces
+                   "provinces": [
+                           # Hannover's East Frisia, Emsland, Oldenburg, Osnabruck and Hoya (the Hanseatic
+                           # departments of 1810)
+                           "xF9DCA2", "x784B8E", "x8080E0", "x4D62A0", "x4101E0", "xECC3B4", "xC00161",
+                           "xBF00DF", "xBBA504",
+                           "x1DD141", "x910095",              # Westphalia's Munster, north of the Lippe
+                           "x60809F",                         # Schleswig-Holstein's Lubeck
+                           "x486F6A", "x8001E0", "x834B66", "x29CCD6", "x9F4072",   # North Rhine's left bank
+                           "xA042B5", "x9041E0", "x7ACC0B", "x9080E0",   # West Switzerland's Geneva, Valais, Jura
+                           "x0B3B43", "x700120",              # Emilia's Parma and Piacenza (Taro)
+                           "xB4D292"]},                       # Styria's Slovene
+     "laws": [                                # a monarchy with the Bonapartist variables, for its name
+         "law_mass_conscription",             # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_interventionism",               # economic_system
+         "law_public_schools",                # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_secret_police",                 # internal_security
+         "law_peasant_proprietorship",        # land_reform
+         "law_migration_controls",            # migration
+         "law_dedicated_police",              # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_colonial_slavery",              # slavery
+         "law_per_capita_based_taxation",     # taxation
+         "law_protectionism",                 # trade_policy
      ]},
     {"id": "RHN_1806", "tag": "RHN", "name": "Confederation of the Rhine", "subtitle": "Rheinbund, 1806",
      "description": "Napoleon's league of German princes, founded in 1806 under his protection, ended the Holy Roman Empire. At its height it bound every German state outside Austria, Prussia and Holstein to France, from Westphalia and Saxony to a Bavaria that held the Tyrol, while France annexed the left bank of the Rhine.",
@@ -999,6 +1070,27 @@ POTENTIAL_NATIONS = [
          "law_slavery_banned",                # slavery
          "law_land_based_taxation",           # taxation
          "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "PRU_PROPER", "tag": "PRU", "name": "Prussia", "subtitle": "Province of Prussia, 1829",
+     "description": "Prussia proper, the old Duchy and Royal Prussia on the Baltic from Danzig to Memel, which gave its name to the Hohenzollern kingdom. East and West Prussia were joined as a single province from 1829 to 1878, with Konigsberg, the coronation city, as its capital.",
+     "flag": "PRU_absolute_monarchy", "kind": "recognised", "tech_tier": 1, "capital_state": "STATE_EAST_PRUSSIA",
+     "territory": {"states": ["STATE_EAST_PRUSSIA", "STATE_WEST_PRUSSIA"]},
+     "laws": [                                # vanilla's 1836 Prussia
+         "law_professional_army",             # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_interventionism",               # economic_system
+         "law_public_schools",                # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_women_own_property",            # rights_of_women
+         "law_per_capita_based_taxation",     # taxation
+         "law_mercantilism",                  # trade_policy
      ]},
     {"id": "SAF_UNION", "tag": "SAF", "name": "Union of South Africa", "subtitle": "British dominion, 1910",
      "description": "After the Boer War, Britain joined the Cape, Natal and the two conquered Boer republics into one self-governing dominion in 1910, ruled by a white electorate. It took German South West Africa in 1915 and governed it as a mandate.",
@@ -1849,7 +1941,10 @@ POTENTIAL_NATIONS = [
      "description": "Imam Shamil united the Chechens and the Avars and other mountain peoples of Dagestan under the sharia and fought the Russian Empire for twenty-five years from his mountain strongholds, until his surrender at Gunib in 1859.",
      "flag": "CHC_imamate", "kind": "unrecognised", "tech_tier": 3,
      "cultures": ["chechen", "dagestani"],
-     "territory": {"vanilla_1836": "CHC", "releasable": "CHC"},
+     # at its height in the 1840s: its 1836 land and vanilla's Chechen releasable land, plus inner
+     # Dagestan (Salatavia) and the Ingush borderland; Russia kept the Caspian coast, Derbent and the
+     # Terek line
+     "territory": {"vanilla_1836": "CHC", "releasable": "CHC", "provinces": ["x3B6A9E", "x205781"]},
      "laws": [                                # vanilla's 1836 CHC; a theocracy, which its name needs
          "law_national_militia",              # army_model
          "law_hereditary_bureaucrats",        # bureaucracy

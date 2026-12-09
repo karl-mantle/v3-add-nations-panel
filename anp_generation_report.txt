@@ -1,15 +1,17 @@
 Add Nations Panel - generation report
 
-Placed from the panel: 74 potential nations, 61 All Tags nations
+Placed from the panel: 77 potential nations, 61 All Tags nations
 
 Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,
 states, provinces, ~pops, claims); All Tags rows twice: on one province (decentralised_world set),
 then on their releasable land (rel):
   GER_RELEASE        hist GER  recognised   tier 2+1 STATE_BRANDENBURG        xF8D457   31 states  293 provinces  41.8M  0 claims
   WAL_1859           hist WAL  recognised   tier 3  STATE_WALLACHIA          xD11E19    2 states   38 provinces  3.6M  0 claims
+  MOL_MOLDOVA        hist MOL  recognised   tier 3  STATE_BESSARABIA         xFC9EFE    2 states   13 provinces  471k  0 claims
   AZB_COMMUNE        hist AZB  recognised   tier 3  STATE_AZERBAIJAN         x6EB08E    1 states   11 provinces  285k  0 claims
   AZB_CENTROCASPIAN  hist AZB  recognised   tier 3  STATE_AZERBAIJAN         x6EB08E    1 states    2 provinces  52k  0 claims
   AZB_ADR            hist AZB  recognised   tier 3  STATE_AZERBAIJAN         x6EB08E    3 states   24 provinces  618k  0 claims
+  FRA_EMPIRE         hist FRA  recognised   tier 1  STATE_ILE_DE_FRANCE      x906000   44 states  313 provinces  56.0M  0 claims
   RHN_1806           hist RHN  recognised   tier 2+1 STATE_HESSE              x11C0A0   15 states  126 provinces  19.1M  0 claims
   CAU_1918           hist CAU  recognised   tier 3  STATE_GREATER_CAUCASUS   x3537D5    5 states   55 provinces  2.4M  0 claims
   AFS_CONGO          hist AFS  recognised   tier 3  STATE_BAS_CONGO          xF4AA39    5 states  435 provinces  5.2M  0 claims
@@ -34,6 +36,7 @@ then on their releasable land (rel):
   UNL_BURGUNDY       fant UNL  recognised   tier 3  STATE_FLANDERS           x018061    5 states   28 provinces  7.0M  5 claims
   PAP_ROMAN_REPUBLIC hist PAP  recognised   tier 3  STATE_LAZIO              xB5726E    3 states   14 provinces  2.6M  0 claims
   SCH_1848           hist SCH  recognised   tier 2  STATE_SCHLESWIG_HOLSTEIN x64824C    1 states    8 provinces  825k  0 claims
+  PRU_PROPER         hist PRU  recognised   tier 1  STATE_EAST_PRUSSIA       x1E73B9    2 states   28 provinces  1.7M  0 claims
   SAF_UNION          hist SAF  recognised   tier 2  STATE_CAPE_COLONY        x826376    8 states  461 provinces  2.6M  0 claims
   TRN_COLONY         hist TRN  recognised   tier 2  STATE_TRANSVAAL          x04FA29    1 states   67 provinces  841k  0 claims
   TAS_VDL            hist TAS  recognised   tier 2  STATE_TASMANIA           x4BBCDF    1 states   21 provinces  41k  0 claims
@@ -69,7 +72,7 @@ then on their releasable land (rel):
   SUD_MAHDIST        hist SUD  unrecognised tier 5  STATE_BLUE_NILE          x058803    5 states  473 provinces  3.1M  0 claims
   SUD_FUNJ           hist SUD  unrecognised tier 5  STATE_BLUE_NILE          x058803    3 states  179 provinces  1.5M  0 claims
   ZAI_QASIMID        hist ZAI  unrecognised tier 4  STATE_YEMEN              x319060    2 states   90 provinces  1.2M  0 claims
-  CHC_IMAMATE        hist CHC  unrecognised tier 3  STATE_NORTH_CAUCASUS     x9A6A44    2 states   11 provinces  266k  0 claims
+  CHC_IMAMATE        hist CHC  unrecognised tier 3  STATE_NORTH_CAUCASUS     x9A6A44    2 states   13 provinces  315k  0 claims
   ALD_BARBARY        fant ALD  unrecognised tier 4  STATE_ALGIERS            x713C2F    5 states  532 provinces  4.2M  5 claims
   AFG_DURRANI        hist AFG  unrecognised tier 4  STATE_KABUL              xEF9ECA   13 states  476 provinces  17.0M  0 claims
   AFG_PERISTAN       fant AFG  unrecognised tier 5  STATE_KABUL              xEF9ECA    8 states  204 provinces  5.9M  0 claims
