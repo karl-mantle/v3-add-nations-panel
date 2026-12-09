@@ -278,8 +278,9 @@ KINDS = {
 #   "cultures":  optional, its own primary cultures instead of its tag's (Courland's Eastern Germans)
 #   "ruler_culture": optional, a new ruler of that culture when placed (Majapahit needs a Javan king)
 #   "religion":  optional, its own state religion (Nuristan's Sunni Islam)
-#   "formed_from": optional (untested in game): spawned as that tag, then change_tag to its own, for
-#                names that test was_formed_from (the Durrani Empire from HER); needs that tag absent
+#   "formed_from": optional (untested in game), for names that test was_formed_from (the Durrani
+#                Empire from HER): if that tag exists, it forms this one (change_tag, keeping its
+#                diplomacy, technology and other land); else it is created as that tag and changed
 #   "claims":    optional, its historical claims (state regions). Potential nations get no others,
 #                and All Tags nations get none.
 # It gets its tier's technology, these laws and the technology they need; on Decentralised World also

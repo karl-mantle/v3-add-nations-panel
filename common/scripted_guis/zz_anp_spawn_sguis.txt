@@ -469,7 +469,6 @@ anp_spawn_SCA_KALMAR = {
 	}
 	is_valid = {
 		NOT = { exists = c:SCA }
-		NOT = { exists = c:DEN }
 	}
 	effect = {
 		trigger_event = { id = anp_panel.35 }
@@ -872,7 +871,6 @@ anp_spawn_AFG_DURRANI = {
 	}
 	is_valid = {
 		NOT = { exists = c:AFG }
-		NOT = { exists = c:HER }
 	}
 	effect = {
 		trigger_event = { id = anp_panel.65 }
@@ -886,7 +884,6 @@ anp_spawn_AFG_PERISTAN = {
 	}
 	is_valid = {
 		NOT = { exists = c:AFG }
-		NOT = { exists = c:KAF }
 	}
 	effect = {
 		trigger_event = { id = anp_panel.66 }
@@ -1763,5 +1760,1364 @@ anp_spawn_PRU = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.133 }
+	}
+}
+
+anp_override_GER_RELEASE = {
+	scope = country
+	is_valid = {
+		exists = c:GER
+	}
+	effect = {
+		trigger_event = { id = anp_override.1 }
+	}
+}
+
+anp_override_WAL_1859 = {
+	scope = country
+	is_valid = {
+		exists = c:WAL
+	}
+	effect = {
+		trigger_event = { id = anp_override.2 }
+	}
+}
+
+anp_override_AZB_COMMUNE = {
+	scope = country
+	is_valid = {
+		exists = c:AZB
+	}
+	effect = {
+		trigger_event = { id = anp_override.3 }
+	}
+}
+
+anp_override_AZB_CENTROCASPIAN = {
+	scope = country
+	is_valid = {
+		exists = c:AZB
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.4 }
+	}
+}
+
+anp_override_AZB_ADR = {
+	scope = country
+	is_valid = {
+		exists = c:AZB
+	}
+	effect = {
+		trigger_event = { id = anp_override.5 }
+	}
+}
+
+anp_override_RHN_1806 = {
+	scope = country
+	is_valid = {
+		exists = c:RHN
+		exists = c:FRA
+	}
+	effect = {
+		trigger_event = { id = anp_override.6 }
+	}
+}
+
+anp_override_CAU_1918 = {
+	scope = country
+	is_valid = {
+		exists = c:CAU
+	}
+	effect = {
+		trigger_event = { id = anp_override.7 }
+	}
+}
+
+anp_override_AFS_CONGO = {
+	scope = country
+	is_valid = {
+		exists = c:AFS
+		exists = c:BEL
+	}
+	effect = {
+		trigger_event = { id = anp_override.8 }
+	}
+}
+
+anp_override_BIC_RAJ = {
+	scope = country
+	is_valid = {
+		exists = c:BIC
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.9 }
+	}
+}
+
+anp_override_BIC_EIC = {
+	scope = country
+	is_valid = {
+		exists = c:BIC
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.10 }
+	}
+}
+
+anp_override_BIC_BENGAL = {
+	scope = country
+	is_valid = {
+		exists = c:BIC
+	}
+	effect = {
+		trigger_event = { id = anp_override.11 }
+	}
+}
+
+anp_override_BNT_VOIVODESHIP = {
+	scope = country
+	is_valid = {
+		exists = c:BNT
+		exists = c:AUS
+	}
+	effect = {
+		trigger_event = { id = anp_override.12 }
+	}
+}
+
+anp_override_CAM_KHMER = {
+	scope = country
+	is_valid = {
+		exists = c:CAM
+	}
+	effect = {
+		trigger_event = { id = anp_override.13 }
+	}
+}
+
+anp_override_SIC_REPUBLIC = {
+	scope = country
+	is_valid = {
+		exists = c:SIC
+	}
+	effect = {
+		trigger_event = { id = anp_override.14 }
+	}
+}
+
+anp_override_SIC_TWO_SICILIES = {
+	scope = country
+	is_valid = {
+		exists = c:SIC
+	}
+	effect = {
+		trigger_event = { id = anp_override.15 }
+	}
+}
+
+anp_override_VEN_REPUBLIC = {
+	scope = country
+	is_valid = {
+		exists = c:VEN
+	}
+	effect = {
+		trigger_event = { id = anp_override.16 }
+	}
+}
+
+anp_override_HBC_COMPANY = {
+	scope = country
+	is_valid = {
+		exists = c:HBC
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.17 }
+	}
+}
+
+anp_override_SAF_CAPE = {
+	scope = country
+	is_valid = {
+		exists = c:SAF
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.18 }
+	}
+}
+
+anp_override_TRN_SUID_AFRIKA = {
+	scope = country
+	is_valid = {
+		exists = c:TRN
+	}
+	effect = {
+		trigger_event = { id = anp_override.19 }
+	}
+}
+
+anp_override_ORA_SOVEREIGNTY = {
+	scope = country
+	is_valid = {
+		exists = c:ORA
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.20 }
+	}
+}
+
+anp_override_ORG_COLUMBIA = {
+	scope = country
+	is_valid = {
+		exists = c:ORG
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.21 }
+	}
+}
+
+anp_override_IDN_MAJAPAHIT = {
+	scope = country
+	is_valid = {
+		exists = c:IDN
+	}
+	effect = {
+		trigger_event = { id = anp_override.22 }
+	}
+}
+
+anp_override_IDN_SRIVIJAYA = {
+	scope = country
+	is_valid = {
+		exists = c:IDN
+	}
+	effect = {
+		trigger_event = { id = anp_override.23 }
+	}
+}
+
+anp_override_LAT_COURLAND = {
+	scope = country
+	is_valid = {
+		exists = c:LAT
+		exists = c:GER
+	}
+	effect = {
+		trigger_event = { id = anp_override.24 }
+	}
+}
+
+anp_override_NEJ_SAUDI = {
+	scope = country
+	is_valid = {
+		exists = c:NEJ
+	}
+	effect = {
+		trigger_event = { id = anp_override.25 }
+	}
+}
+
+anp_override_UNL_1815 = {
+	scope = country
+	is_valid = {
+		exists = c:UNL
+	}
+	effect = {
+		trigger_event = { id = anp_override.26 }
+	}
+}
+
+anp_override_UNL_BURGUNDY = {
+	scope = country
+	is_valid = {
+		exists = c:UNL
+	}
+	effect = {
+		trigger_event = { id = anp_override.27 }
+	}
+}
+
+anp_override_PAP_ROMAN_REPUBLIC = {
+	scope = country
+	is_valid = {
+		exists = c:PAP
+	}
+	effect = {
+		trigger_event = { id = anp_override.28 }
+	}
+}
+
+anp_override_SCH_1848 = {
+	scope = country
+	is_valid = {
+		exists = c:SCH
+	}
+	effect = {
+		trigger_event = { id = anp_override.29 }
+	}
+}
+
+anp_override_SAF_UNION = {
+	scope = country
+	is_valid = {
+		exists = c:SAF
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.30 }
+	}
+}
+
+anp_override_TRN_COLONY = {
+	scope = country
+	is_valid = {
+		exists = c:TRN
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.31 }
+	}
+}
+
+anp_override_TAS_VDL = {
+	scope = country
+	is_valid = {
+		exists = c:TAS
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.32 }
+	}
+}
+
+anp_override_TUS_ETRURIA = {
+	scope = country
+	is_valid = {
+		exists = c:TUS
+		exists = c:FRA
+	}
+	effect = {
+		trigger_event = { id = anp_override.33 }
+	}
+}
+
+anp_override_UKR_FREE_TERRITORY = {
+	scope = country
+	is_valid = {
+		exists = c:UKR
+	}
+	effect = {
+		trigger_event = { id = anp_override.34 }
+	}
+}
+
+anp_override_SCA_KALMAR = {
+	scope = country
+	is_valid = {
+		exists = c:SCA
+	}
+	effect = {
+		trigger_event = { id = anp_override.35 }
+	}
+}
+
+anp_override_SAV_LYON = {
+	scope = country
+	is_valid = {
+		exists = c:SAV
+	}
+	effect = {
+		trigger_event = { id = anp_override.36 }
+	}
+}
+
+anp_override_SAV_ROMANDY = {
+	scope = country
+	is_valid = {
+		exists = c:SAV
+	}
+	effect = {
+		trigger_event = { id = anp_override.37 }
+	}
+}
+
+anp_override_PNI_RIOGRANDENSE = {
+	scope = country
+	is_valid = {
+		exists = c:PNI
+	}
+	effect = {
+		trigger_event = { id = anp_override.38 }
+	}
+}
+
+anp_override_CTR_JULIANA = {
+	scope = country
+	is_valid = {
+		exists = c:CTR
+	}
+	effect = {
+		trigger_event = { id = anp_override.39 }
+	}
+}
+
+anp_override_ARG_RIVER_PLATE = {
+	scope = country
+	is_valid = {
+		exists = c:ARG
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.40 }
+	}
+}
+
+anp_override_ECU_QUITO = {
+	scope = country
+	is_valid = {
+		exists = c:ECU
+		exists = c:SPA
+	}
+	effect = {
+		trigger_event = { id = anp_override.41 }
+	}
+}
+
+anp_override_URU_CISPLATINA = {
+	scope = country
+	is_valid = {
+		exists = c:URU
+		exists = c:BRZ
+	}
+	effect = {
+		trigger_event = { id = anp_override.42 }
+	}
+}
+
+anp_override_URU_BANDA_ORIENTAL = {
+	scope = country
+	is_valid = {
+		exists = c:URU
+		exists = c:SPA
+	}
+	effect = {
+		trigger_event = { id = anp_override.43 }
+	}
+}
+
+anp_override_BOL_CHARCAS = {
+	scope = country
+	is_valid = {
+		exists = c:BOL
+		exists = c:SPA
+	}
+	effect = {
+		trigger_event = { id = anp_override.44 }
+	}
+}
+
+anp_override_PEU_VICEROYALTY = {
+	scope = country
+	is_valid = {
+		exists = c:PEU
+		exists = c:SPA
+	}
+	effect = {
+		trigger_event = { id = anp_override.45 }
+	}
+}
+
+anp_override_BOL_UPPER_PERU = {
+	scope = country
+	is_valid = {
+		exists = c:BOL
+		exists = c:PEU
+		c:PEU ?= { is_direct_subject_of = c:SPA }
+	}
+	effect = {
+		trigger_event = { id = anp_override.46 }
+	}
+}
+
+anp_override_VNZ_KLEIN_VENEDIG = {
+	scope = country
+	is_valid = {
+		exists = c:VNZ
+		exists = c:AUS
+	}
+	effect = {
+		trigger_event = { id = anp_override.47 }
+	}
+}
+
+anp_override_ALK_ALYASKA = {
+	scope = country
+	is_valid = {
+		exists = c:ALK
+	}
+	effect = {
+		trigger_event = { id = anp_override.48 }
+	}
+}
+
+anp_override_ALK_YANKEE = {
+	scope = country
+	is_valid = {
+		exists = c:ALK
+	}
+	effect = {
+		trigger_event = { id = anp_override.49 }
+	}
+}
+
+anp_override_ALK_RAC = {
+	scope = country
+	is_valid = {
+		exists = c:ALK
+		exists = c:RUS
+	}
+	effect = {
+		trigger_event = { id = anp_override.50 }
+	}
+}
+
+anp_override_CRO_SLAVONIA = {
+	scope = country
+	is_valid = {
+		exists = c:CRO
+		exists = c:AUS
+	}
+	effect = {
+		trigger_event = { id = anp_override.51 }
+	}
+}
+
+anp_override_YUG_ILLYRIA = {
+	scope = country
+	is_valid = {
+		exists = c:YUG
+		exists = c:FRA
+	}
+	effect = {
+		trigger_event = { id = anp_override.52 }
+	}
+}
+
+anp_override_AZB_SHIRVAN = {
+	scope = country
+	is_valid = {
+		exists = c:AZB
+	}
+	effect = {
+		trigger_event = { id = anp_override.53 }
+	}
+}
+
+anp_override_MSH_ROZVI = {
+	scope = country
+	is_valid = {
+		exists = c:MSH
+	}
+	effect = {
+		trigger_event = { id = anp_override.54 }
+	}
+}
+
+anp_override_MSH_1836 = {
+	scope = country
+	is_valid = {
+		exists = c:MSH
+	}
+	effect = {
+		trigger_event = { id = anp_override.55 }
+	}
+}
+
+anp_override_TPG_1853 = {
+	scope = country
+	is_valid = {
+		exists = c:TPG
+	}
+	effect = {
+		trigger_event = { id = anp_override.56 }
+	}
+}
+
+anp_override_TRN_POTCHEFSTROOM = {
+	scope = country
+	is_valid = {
+		exists = c:TRN
+	}
+	effect = {
+		trigger_event = { id = anp_override.57 }
+	}
+}
+
+anp_override_ORA_WINBURG = {
+	scope = country
+	is_valid = {
+		exists = c:ORA
+	}
+	effect = {
+		trigger_event = { id = anp_override.58 }
+	}
+}
+
+anp_override_LAN_BONI = {
+	scope = country
+	is_valid = {
+		exists = c:LAN
+	}
+	effect = {
+		trigger_event = { id = anp_override.59 }
+	}
+}
+
+anp_override_PAN_SIKH = {
+	scope = country
+	is_valid = {
+		exists = c:PAN
+	}
+	effect = {
+		trigger_event = { id = anp_override.60 }
+	}
+}
+
+anp_override_SUD_MAHDIST = {
+	scope = country
+	is_valid = {
+		exists = c:SUD
+	}
+	effect = {
+		trigger_event = { id = anp_override.61 }
+	}
+}
+
+anp_override_SUD_FUNJ = {
+	scope = country
+	is_valid = {
+		exists = c:SUD
+	}
+	effect = {
+		trigger_event = { id = anp_override.62 }
+	}
+}
+
+anp_override_ZAI_QASIMID = {
+	scope = country
+	is_valid = {
+		exists = c:ZAI
+	}
+	effect = {
+		trigger_event = { id = anp_override.63 }
+	}
+}
+
+anp_override_ALD_BARBARY = {
+	scope = country
+	is_valid = {
+		exists = c:ALD
+	}
+	effect = {
+		trigger_event = { id = anp_override.64 }
+	}
+}
+
+anp_override_AFG_DURRANI = {
+	scope = country
+	is_valid = {
+		exists = c:AFG
+	}
+	effect = {
+		trigger_event = { id = anp_override.65 }
+	}
+}
+
+anp_override_AFG_PERISTAN = {
+	scope = country
+	is_valid = {
+		exists = c:AFG
+	}
+	effect = {
+		trigger_event = { id = anp_override.66 }
+	}
+}
+
+anp_override_KAF_NURISTAN = {
+	scope = country
+	is_valid = {
+		exists = c:KAF
+	}
+	effect = {
+		trigger_event = { id = anp_override.67 }
+	}
+}
+
+anp_override_KAS_JAMMU = {
+	scope = country
+	is_valid = {
+		exists = c:KAS
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.68 }
+	}
+}
+
+anp_override_SHS_FEDERATED = {
+	scope = country
+	is_valid = {
+		exists = c:SHS
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.69 }
+	}
+}
+
+anp_override_MTB_MTHWAKAZI = {
+	scope = country
+	is_valid = {
+		exists = c:MTB
+	}
+	effect = {
+		trigger_event = { id = anp_override.70 }
+	}
+}
+
+anp_override_SAK_SUMATRA = {
+	scope = country
+	is_valid = {
+		exists = c:SAK
+	}
+	effect = {
+		trigger_event = { id = anp_override.71 }
+	}
+}
+
+anp_override_KLT_KALIMANTAN = {
+	scope = country
+	is_valid = {
+		exists = c:KLT
+	}
+	effect = {
+		trigger_event = { id = anp_override.72 }
+	}
+}
+
+anp_override_GBR = {
+	scope = country
+	is_valid = {
+		exists = c:GBR
+	}
+	effect = {
+		trigger_event = { id = anp_override.73 }
+	}
+}
+
+anp_override_USA = {
+	scope = country
+	is_valid = {
+		exists = c:USA
+	}
+	effect = {
+		trigger_event = { id = anp_override.74 }
+	}
+}
+
+anp_override_NET = {
+	scope = country
+	is_valid = {
+		exists = c:NET
+	}
+	effect = {
+		trigger_event = { id = anp_override.75 }
+	}
+}
+
+anp_override_FRA = {
+	scope = country
+	is_valid = {
+		exists = c:FRA
+	}
+	effect = {
+		trigger_event = { id = anp_override.76 }
+	}
+}
+
+anp_override_RUS = {
+	scope = country
+	is_valid = {
+		exists = c:RUS
+	}
+	effect = {
+		trigger_event = { id = anp_override.77 }
+	}
+}
+
+anp_override_UKR = {
+	scope = country
+	is_valid = {
+		exists = c:UKR
+	}
+	effect = {
+		trigger_event = { id = anp_override.78 }
+	}
+}
+
+anp_override_CHI = {
+	scope = country
+	is_valid = {
+		exists = c:CHI
+	}
+	effect = {
+		trigger_event = { id = anp_override.79 }
+	}
+}
+
+anp_override_PER = {
+	scope = country
+	is_valid = {
+		exists = c:PER
+	}
+	effect = {
+		trigger_event = { id = anp_override.80 }
+	}
+}
+
+anp_override_MUG = {
+	scope = country
+	is_valid = {
+		exists = c:MUG
+	}
+	effect = {
+		trigger_event = { id = anp_override.81 }
+	}
+}
+
+anp_override_SIA = {
+	scope = country
+	is_valid = {
+		exists = c:SIA
+	}
+	effect = {
+		trigger_event = { id = anp_override.82 }
+	}
+}
+
+anp_override_HRE = {
+	scope = country
+	is_valid = {
+		exists = c:HRE
+	}
+	effect = {
+		trigger_event = { id = anp_override.83 }
+	}
+}
+
+anp_override_FND = {
+	scope = country
+	is_valid = {
+		exists = c:FND
+	}
+	effect = {
+		trigger_event = { id = anp_override.84 }
+	}
+}
+
+anp_override_BHT = {
+	scope = country
+	is_valid = {
+		exists = c:BHT
+	}
+	effect = {
+		trigger_event = { id = anp_override.85 }
+	}
+}
+
+anp_override_ARA = {
+	scope = country
+	is_valid = {
+		exists = c:ARA
+	}
+	effect = {
+		trigger_event = { id = anp_override.86 }
+	}
+}
+
+anp_override_AUS = {
+	scope = country
+	is_valid = {
+		exists = c:AUS
+	}
+	effect = {
+		trigger_event = { id = anp_override.87 }
+	}
+}
+
+anp_override_BRZ = {
+	scope = country
+	is_valid = {
+		exists = c:BRZ
+	}
+	effect = {
+		trigger_event = { id = anp_override.88 }
+	}
+}
+
+anp_override_BYZ = {
+	scope = country
+	is_valid = {
+		exists = c:BYZ
+	}
+	effect = {
+		trigger_event = { id = anp_override.89 }
+	}
+}
+
+anp_override_RHN = {
+	scope = country
+	is_valid = {
+		exists = c:RHN
+	}
+	effect = {
+		trigger_event = { id = anp_override.90 }
+	}
+}
+
+anp_override_DRA = {
+	scope = country
+	is_valid = {
+		exists = c:DRA
+	}
+	effect = {
+		trigger_event = { id = anp_override.91 }
+	}
+}
+
+anp_override_KUK = {
+	scope = country
+	is_valid = {
+		exists = c:KUK
+	}
+	effect = {
+		trigger_event = { id = anp_override.92 }
+	}
+}
+
+anp_override_ETH = {
+	scope = country
+	is_valid = {
+		exists = c:ETH
+	}
+	effect = {
+		trigger_event = { id = anp_override.93 }
+	}
+}
+
+anp_override_GER = {
+	scope = country
+	is_valid = {
+		exists = c:GER
+	}
+	effect = {
+		trigger_event = { id = anp_override.94 }
+	}
+}
+
+anp_override_GCO = {
+	scope = country
+	is_valid = {
+		exists = c:GCO
+	}
+	effect = {
+		trigger_event = { id = anp_override.95 }
+	}
+}
+
+anp_override_TPG = {
+	scope = country
+	is_valid = {
+		exists = c:TPG
+	}
+	effect = {
+		trigger_event = { id = anp_override.96 }
+	}
+}
+
+anp_override_IBE = {
+	scope = country
+	is_valid = {
+		exists = c:IBE
+	}
+	effect = {
+		trigger_event = { id = anp_override.97 }
+	}
+}
+
+anp_override_HND = {
+	scope = country
+	is_valid = {
+		exists = c:HND
+	}
+	effect = {
+		trigger_event = { id = anp_override.98 }
+	}
+}
+
+anp_override_IDN = {
+	scope = country
+	is_valid = {
+		exists = c:IDN
+	}
+	effect = {
+		trigger_event = { id = anp_override.99 }
+	}
+}
+
+anp_override_ITA = {
+	scope = country
+	is_valid = {
+		exists = c:ITA
+	}
+	effect = {
+		trigger_event = { id = anp_override.100 }
+	}
+}
+
+anp_override_JAP = {
+	scope = country
+	is_valid = {
+		exists = c:JAP
+	}
+	effect = {
+		trigger_event = { id = anp_override.101 }
+	}
+}
+
+anp_override_MGB = {
+	scope = country
+	is_valid = {
+		exists = c:MGB
+	}
+	effect = {
+		trigger_event = { id = anp_override.102 }
+	}
+}
+
+anp_override_MHR = {
+	scope = country
+	is_valid = {
+		exists = c:MHR
+	}
+	effect = {
+		trigger_event = { id = anp_override.103 }
+	}
+}
+
+anp_override_PAK = {
+	scope = country
+	is_valid = {
+		exists = c:PAK
+	}
+	effect = {
+		trigger_event = { id = anp_override.104 }
+	}
+}
+
+anp_override_PBC = {
+	scope = country
+	is_valid = {
+		exists = c:PBC
+	}
+	effect = {
+		trigger_event = { id = anp_override.105 }
+	}
+}
+
+anp_override_PLC = {
+	scope = country
+	is_valid = {
+		exists = c:PLC
+	}
+	effect = {
+		trigger_event = { id = anp_override.106 }
+	}
+}
+
+anp_override_PNS = {
+	scope = country
+	is_valid = {
+		exists = c:PNS
+	}
+	effect = {
+		trigger_event = { id = anp_override.107 }
+	}
+}
+
+anp_override_PLT = {
+	scope = country
+	is_valid = {
+		exists = c:PLT
+	}
+	effect = {
+		trigger_event = { id = anp_override.108 }
+	}
+}
+
+anp_override_SCA = {
+	scope = country
+	is_valid = {
+		exists = c:SCA
+	}
+	effect = {
+		trigger_event = { id = anp_override.109 }
+	}
+}
+
+anp_override_CAU = {
+	scope = country
+	is_valid = {
+		exists = c:CAU
+	}
+	effect = {
+		trigger_event = { id = anp_override.110 }
+	}
+}
+
+anp_override_TRH = {
+	scope = country
+	is_valid = {
+		exists = c:TRH
+	}
+	effect = {
+		trigger_event = { id = anp_override.111 }
+	}
+}
+
+anp_override_TUR = {
+	scope = country
+	is_valid = {
+		exists = c:TUR
+	}
+	effect = {
+		trigger_event = { id = anp_override.112 }
+	}
+}
+
+anp_override_TIS = {
+	scope = country
+	is_valid = {
+		exists = c:TIS
+	}
+	effect = {
+		trigger_event = { id = anp_override.113 }
+	}
+}
+
+anp_override_UNL = {
+	scope = country
+	is_valid = {
+		exists = c:UNL
+	}
+	effect = {
+		trigger_event = { id = anp_override.114 }
+	}
+}
+
+anp_override_YUG = {
+	scope = country
+	is_valid = {
+		exists = c:YUG
+	}
+	effect = {
+		trigger_event = { id = anp_override.115 }
+	}
+}
+
+anp_override_ATL = {
+	scope = country
+	is_valid = {
+		exists = c:ATL
+	}
+	effect = {
+		trigger_event = { id = anp_override.116 }
+	}
+}
+
+anp_override_AOT = {
+	scope = country
+	is_valid = {
+		exists = c:AOT
+	}
+	effect = {
+		trigger_event = { id = anp_override.117 }
+	}
+}
+
+anp_override_ARM = {
+	scope = country
+	is_valid = {
+		exists = c:ARM
+	}
+	effect = {
+		trigger_event = { id = anp_override.118 }
+	}
+}
+
+anp_override_ASS = {
+	scope = country
+	is_valid = {
+		exists = c:ASS
+	}
+	effect = {
+		trigger_event = { id = anp_override.119 }
+	}
+}
+
+anp_override_AST = {
+	scope = country
+	is_valid = {
+		exists = c:AST
+	}
+	effect = {
+		trigger_event = { id = anp_override.120 }
+	}
+}
+
+anp_override_CSA = {
+	scope = country
+	is_valid = {
+		exists = c:CSA
+	}
+	effect = {
+		trigger_event = { id = anp_override.121 }
+	}
+}
+
+anp_override_FSA = {
+	scope = country
+	is_valid = {
+		exists = c:FSA
+	}
+	effect = {
+		trigger_event = { id = anp_override.122 }
+	}
+}
+
+anp_override_GEO = {
+	scope = country
+	is_valid = {
+		exists = c:GEO
+	}
+	effect = {
+		trigger_event = { id = anp_override.123 }
+	}
+}
+
+anp_override_IDS = {
+	scope = country
+	is_valid = {
+		exists = c:IDS
+	}
+	effect = {
+		trigger_event = { id = anp_override.124 }
+	}
+}
+
+anp_override_KAZ = {
+	scope = country
+	is_valid = {
+		exists = c:KAZ
+	}
+	effect = {
+		trigger_event = { id = anp_override.125 }
+	}
+}
+
+anp_override_KUR = {
+	scope = country
+	is_valid = {
+		exists = c:KUR
+	}
+	effect = {
+		trigger_event = { id = anp_override.126 }
+	}
+}
+
+anp_override_MEX = {
+	scope = country
+	is_valid = {
+		exists = c:MEX
+	}
+	effect = {
+		trigger_event = { id = anp_override.127 }
+	}
+}
+
+anp_override_POR = {
+	scope = country
+	is_valid = {
+		exists = c:POR
+	}
+	effect = {
+		trigger_event = { id = anp_override.128 }
+	}
+}
+
+anp_override_ROM = {
+	scope = country
+	is_valid = {
+		exists = c:ROM
+	}
+	effect = {
+		trigger_event = { id = anp_override.129 }
+	}
+}
+
+anp_override_PAP = {
+	scope = country
+	is_valid = {
+		exists = c:PAP
+	}
+	effect = {
+		trigger_event = { id = anp_override.130 }
+	}
+}
+
+anp_override_RAJ = {
+	scope = country
+	is_valid = {
+		exists = c:RAJ
+	}
+	effect = {
+		trigger_event = { id = anp_override.131 }
+	}
+}
+
+anp_override_PAN = {
+	scope = country
+	is_valid = {
+		exists = c:PAN
+	}
+	effect = {
+		trigger_event = { id = anp_override.132 }
+	}
+}
+
+anp_override_PRU = {
+	scope = country
+	is_valid = {
+		exists = c:PRU
+	}
+	effect = {
+		trigger_event = { id = anp_override.133 }
 	}
 }
