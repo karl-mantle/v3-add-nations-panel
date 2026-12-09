@@ -1,87 +1,88 @@
 Add Nations Panel - generation report
 
-Placed from the panel: 77 potential nations, 61 All Tags nations
+Placed from the panel: 78 potential nations, 734 All Tags nations
 
 Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,
 states, provinces, ~pops, claims); All Tags rows twice: on one province (decentralised_world set),
 then on their releasable land (rel):
-  GER_RELEASE        hist GER  recognised   tier 2+1 STATE_BRANDENBURG        xF8D457   31 states  293 provinces  41.8M  0 claims
-  WAL_1859           hist WAL  recognised   tier 3  STATE_WALLACHIA          xD11E19    2 states   38 provinces  3.6M  0 claims
-  MOL_MOLDOVA        hist MOL  recognised   tier 3  STATE_BESSARABIA         xFC9EFE    2 states   13 provinces  471k  0 claims
-  AZB_COMMUNE        hist AZB  recognised   tier 3  STATE_AZERBAIJAN         x6EB08E    1 states   11 provinces  285k  0 claims
-  AZB_CENTROCASPIAN  hist AZB  recognised   tier 3  STATE_AZERBAIJAN         x6EB08E    1 states    2 provinces  52k  0 claims
-  AZB_ADR            hist AZB  recognised   tier 3  STATE_AZERBAIJAN         x6EB08E    3 states   24 provinces  618k  0 claims
-  FRA_EMPIRE         hist FRA  recognised   tier 1  STATE_ILE_DE_FRANCE      x906000   44 states  313 provinces  56.0M  0 claims
-  RHN_1806           hist RHN  recognised   tier 2+1 STATE_HESSE              x11C0A0   15 states  126 provinces  19.1M  0 claims
-  CAU_1918           hist CAU  recognised   tier 3  STATE_GREATER_CAUCASUS   x3537D5    5 states   55 provinces  2.4M  0 claims
-  AFS_CONGO          hist AFS  recognised   tier 3  STATE_BAS_CONGO          xF4AA39    5 states  435 provinces  5.2M  0 claims
-  BIC_RAJ            hist BIC  recognised   tier 2+1 STATE_WEST_BENGAL        x89538D   33 states 1033 provinces  173.6M  0 claims
-  BIC_EIC            hist BIC  recognised   tier 2  STATE_WEST_BENGAL        x89538D   28 states  853 provinces  169.4M  0 claims
-  BIC_BENGAL         fant BIC  recognised   tier 2  STATE_WEST_BENGAL        x89538D    5 states  135 provinces  53.9M  0 claims
-  BNT_VOIVODESHIP    hist BNT  recognised   tier 2  STATE_BANAT              x90E021    3 states   17 provinces  2.1M  0 claims
-  CAM_KHMER          hist CAM  recognised   tier 4  STATE_CAMBODIA           xD45279    5 states  168 provinces  6.4M  0 claims
-  SIC_REPUBLIC       hist SIC  recognised   tier 3  STATE_SICILY             xF0AF66    1 states    7 provinces  1.6M  0 claims
-  SIC_TWO_SICILIES   hist SIC  recognised   tier 3  STATE_CAMPANIA           x214415    5 states   29 provinces  7.0M  0 claims
-  VEN_REPUBLIC       hist VEN  recognised   tier 3  STATE_VENETIA            xB001A0    7 states   25 provinces  3.9M  0 claims
-  HBC_COMPANY        hist HBC  recognised   tier 2  STATE_MANITOBA           xED0D09   12 states 3738 provinces  1.1M  0 claims
-  SAF_CAPE           hist SAF  recognised   tier 2  STATE_CAPE_COLONY        x826376    3 states  165 provinces  1.0M  0 claims
-  TRN_SUID_AFRIKA    fant TRN  recognised   tier 3  STATE_TRANSVAAL          x04FA29    6 states  291 provinces  2.4M  0 claims
-  ORA_SOVEREIGNTY    hist ORA  recognised   tier 3  STATE_VRYSTAAT           xF95B36    1 states   30 provinces  102k  0 claims
-  ORG_COLUMBIA       hist ORG  recognised   tier 2  STATE_OREGON             x87ED27    4 states  421 provinces  157k  0 claims
-  IDN_MAJAPAHIT      hist IDN  recognised   tier 4  STATE_EAST_JAVA          x1D38B7    5 states   75 provinces  9.9M  0 claims
-  IDN_SRIVIJAYA      hist IDN  recognised   tier 4  STATE_SOUTH_SUMATRA      x3099D2    6 states  136 provinces  6.9M  0 claims
-  LAT_COURLAND       hist LAT  recognised   tier 3  STATE_COURLAND           xF4B54B    1 states   13 provinces  468k  0 claims
-  NEJ_SAUDI          hist NEJ  recognised   tier 4  STATE_NEJD               xEB66C8    3 states  463 provinces  705k  0 claims
-  UNL_1815           hist UNL  recognised   tier 2  STATE_HOLLAND            x777732    5 states   28 provinces  7.0M  0 claims
-  UNL_BURGUNDY       fant UNL  recognised   tier 3  STATE_FLANDERS           x018061    5 states   28 provinces  7.0M  5 claims
-  PAP_ROMAN_REPUBLIC hist PAP  recognised   tier 3  STATE_LAZIO              xB5726E    3 states   14 provinces  2.6M  0 claims
-  SCH_1848           hist SCH  recognised   tier 2  STATE_SCHLESWIG_HOLSTEIN x64824C    1 states    8 provinces  825k  0 claims
-  PRU_PROPER         hist PRU  recognised   tier 1  STATE_EAST_PRUSSIA       x1E73B9    2 states   28 provinces  1.7M  0 claims
-  SAF_UNION          hist SAF  recognised   tier 2  STATE_CAPE_COLONY        x826376    8 states  461 provinces  2.6M  0 claims
-  TRN_COLONY         hist TRN  recognised   tier 2  STATE_TRANSVAAL          x04FA29    1 states   67 provinces  841k  0 claims
-  TAS_VDL            hist TAS  recognised   tier 2  STATE_TASMANIA           x4BBCDF    1 states   21 provinces  41k  0 claims
-  TUS_ETRURIA        hist TUS  recognised   tier 3+1 STATE_TUSCANY            xFAFCD4    1 states    6 provinces  1.6M  0 claims
-  UKR_FREE_TERRITORY hist UKR  recognised   tier 3  STATE_TAURIDA            xCFBD13    2 states   56 provinces  2.1M  0 claims
-  SCA_KALMAR         hist SCA  recognised   tier 2  STATE_ZEALAND            x7F0BF0   19 states 1195 provinces  7.6M  0 claims
-  SAV_LYON           fant SAV  recognised   tier 2  STATE_RHONE              xB04060    5 states   17 provinces  3.0M  0 claims
-  SAV_ROMANDY        hist SAV  recognised   tier 2  STATE_WEST_SWITZERLAND   xD08060    1 states    3 provinces  321k  0 claims
-  PNI_RIOGRANDENSE   hist PNI  recognised   tier 3  STATE_RIO_GRANDE_DO_SUL  xC7E5A1    1 states   60 provinces  203k  0 claims
-  CTR_JULIANA        hist CTR  recognised   tier 3  STATE_SANTA_CATARINA     x8A5C63    1 states   15 provinces  46k  0 claims
-  ARG_RIVER_PLATE    hist ARG  recognised   tier 3  STATE_BUENOS_AIRES       x365A5B    2 states   53 provinces  173k  0 claims
-  ECU_QUITO          hist ECU  recognised   tier 3  STATE_ECUADOR            x92111D    3 states  141 provinces  1.3M  0 claims
-  URU_CISPLATINA     hist URU  recognised   tier 3  STATE_URUGUAY            x302DDA    1 states   44 provinces  140k  0 claims
-  URU_BANDA_ORIENTAL hist URU  recognised   tier 3  STATE_URUGUAY            x302DDA    2 states   51 provinces  164k  0 claims
-  BOL_CHARCAS        hist BOL  recognised   tier 3  STATE_LA_PAZ             xDE2B7D    9 states  436 provinces  1.5M  0 claims
-  PEU_VICEROYALTY    hist PEU  recognised   tier 3  STATE_LIMA               x928ED8    6 states  257 provinces  1.6M  0 claims
-  BOL_UPPER_PERU     hist BOL  recognised   tier 3  STATE_LA_PAZ             xDE2B7D    8 states  353 provinces  1.4M  0 claims
-  VNZ_KLEIN_VENEDIG  hist VNZ  recognised   tier 3  STATE_ZULIA              xEA1264    2 states   72 provinces  790k  0 claims
-  ALK_ALYASKA        fant ALK  recognised   tier 3  STATE_ALASKA             xD82BF2    1 states 1028 provinces  58k  0 claims
-  ALK_YANKEE         fant ALK  recognised   tier 2  STATE_ALASKA             xD82BF2    1 states 1028 provinces  58k  0 claims
-  ALK_RAC            hist ALK  recognised   tier 3  STATE_ALASKA             xD82BF2    1 states 1028 provinces  58k  0 claims
-  CRO_SLAVONIA       hist CRO  recognised   tier 2  STATE_CROATIA            x71A041    2 states   15 provinces  1.2M  0 claims
-  UBD_GOVERNORATES   hist UBD  recognised   tier 3  STATE_RIGA               x00A0A0    4 states   53 provinces  1.8M  0 claims
-  YUG_ILLYRIA        hist YUG  recognised   tier 2+1 STATE_SLOVENIA           x44F127    5 states   22 provinces  2.5M  0 claims
-  AZB_SHIRVAN        hist AZB  unrecognised tier 4  STATE_AZERBAIJAN         x6EB08E    1 states   11 provinces  285k  0 claims
-  MSH_ROZVI          hist MSH  unrecognised tier 6  STATE_ZAMBEZI            x2A4E0D    1 states   80 provinces  424k  0 claims
-  MSH_1836           hist MSH  unrecognised tier 6  STATE_ZAMBEZI            x24BDE2    1 states   60 provinces  318k  0 claims
-  TPG_1853           hist TPG  unrecognised tier 4  STATE_NANJING            x8111D0    5 states   95 provinces  85.3M  0 claims
-  TRN_POTCHEFSTROOM  hist TRN  unrecognised tier 3  STATE_TRANSVAAL          xCBC63D    1 states   11 provinces  138k  0 claims
-  ORA_WINBURG        hist ORA  unrecognised tier 3  STATE_VRYSTAAT           xF95B36    1 states   17 provinces  58k  0 claims
-  LAN_BONI           fant LAN  unrecognised tier 4  STATE_WEST_BORNEO        xFFE074    3 states  140 provinces  1.1M  0 claims
-  PAN_SIKH           hist PAN  unrecognised tier 4+2 STATE_PUNJAB             xCD3E9A    4 states  103 provinces  8.3M  0 claims
-  SUD_MAHDIST        hist SUD  unrecognised tier 5  STATE_BLUE_NILE          x058803    5 states  473 provinces  3.1M  0 claims
-  SUD_FUNJ           hist SUD  unrecognised tier 5  STATE_BLUE_NILE          x058803    3 states  179 provinces  1.5M  0 claims
-  ZAI_QASIMID        hist ZAI  unrecognised tier 4  STATE_YEMEN              x319060    2 states   90 provinces  1.2M  0 claims
-  CHC_IMAMATE        hist CHC  unrecognised tier 3  STATE_NORTH_CAUCASUS     x9A6A44    2 states   13 provinces  315k  0 claims
-  ALD_BARBARY        fant ALD  unrecognised tier 4  STATE_ALGIERS            x713C2F    5 states  532 provinces  4.2M  5 claims
-  AFG_DURRANI        hist AFG  unrecognised tier 4  STATE_KABUL              xEF9ECA   13 states  476 provinces  17.0M  0 claims
-  AFG_PERISTAN       fant AFG  unrecognised tier 5  STATE_KABUL              xEF9ECA    8 states  204 provinces  5.9M  0 claims
-  KAF_NURISTAN       hist KAF  unrecognised tier 5  STATE_KABUL              x272245    1 states    5 provinces  193k  0 claims
-  KAS_JAMMU          hist KAS  unrecognised tier 4  STATE_KASHMIR            x6326A6    2 states   51 provinces  2.1M  0 claims
-  SHS_FEDERATED      hist SHS  unrecognised tier 4  STATE_SHAN_STATES        xD04A7B    1 states   34 provinces  1.0M  0 claims
-  MTB_MTHWAKAZI      hist MTB  unrecognised tier 6  STATE_ZAMBEZI            x24BDE2    1 states   80 provinces  424k  0 claims
-  SAK_SUMATRA        fant SAK  unrecognised tier 4  STATE_NORTH_SUMATRA      xAE71B4    3 states   88 provinces  1.4M  0 claims
-  KLT_KALIMANTAN     fant KLT  unrecognised tier 4  STATE_WEST_BORNEO        xFFE074    3 states  140 provinces  1.1M  0 claims
+  GER_RELEASE        pn   GER  recognised   tier 2+1 STATE_BRANDENBURG        xF8D457   31 states  293 provinces  41.8M  0 claims
+  WAL_1859           pn   WAL  recognised   tier 3  STATE_WALLACHIA          xD11E19    2 states   38 provinces  3.6M  0 claims
+  MOL_MOLDOVA        pn   MOL  recognised   tier 3  STATE_BESSARABIA         xFC9EFE    2 states   13 provinces  471k  0 claims
+  AZB_COMMUNE        pn   AZB  recognised   tier 3  STATE_AZERBAIJAN         x6EB08E    1 states   11 provinces  285k  0 claims
+  AZB_CENTROCASPIAN  pn   AZB  recognised   tier 3  STATE_AZERBAIJAN         x6EB08E    1 states    2 provinces  52k  0 claims
+  AZB_ADR            pn   AZB  recognised   tier 3  STATE_AZERBAIJAN         x6EB08E    3 states   24 provinces  618k  0 claims
+  FRA_EMPIRE         pn   FRA  recognised   tier 1  STATE_ILE_DE_FRANCE      x906000   44 states  313 provinces  56.0M  0 claims
+  RHN_1806           pn   RHN  recognised   tier 2+1 STATE_HESSE              x11C0A0   15 states  126 provinces  19.1M  0 claims
+  CAU_1918           pn   CAU  recognised   tier 3  STATE_GREATER_CAUCASUS   x3537D5    5 states   55 provinces  2.4M  0 claims
+  AFS_CONGO          pn   AFS  recognised   tier 3  STATE_BAS_CONGO          xF4AA39    5 states  435 provinces  5.2M  0 claims
+  BIC_RAJ            pn   BIC  recognised   tier 2+1 STATE_WEST_BENGAL        x89538D   33 states 1033 provinces  173.6M  0 claims
+  BIC_EIC            pn   BIC  recognised   tier 2  STATE_WEST_BENGAL        x89538D   28 states  853 provinces  169.4M  0 claims
+  BIC_BENGAL         pn   BIC  recognised   tier 2  STATE_WEST_BENGAL        x89538D    5 states  135 provinces  53.9M  0 claims
+  BNT_VOIVODESHIP    pn   BNT  recognised   tier 2  STATE_BANAT              x90E021    3 states   17 provinces  2.1M  0 claims
+  CAM_KHMER          pn   CAM  recognised   tier 4  STATE_CAMBODIA           xD45279    5 states  168 provinces  6.4M  0 claims
+  SIC_REPUBLIC       pn   SIC  recognised   tier 3  STATE_SICILY             xF0AF66    1 states    7 provinces  1.6M  0 claims
+  SIC_TWO_SICILIES   pn   SIC  recognised   tier 3  STATE_CAMPANIA           x214415    5 states   29 provinces  7.0M  0 claims
+  VEN_REPUBLIC       pn   VEN  recognised   tier 3  STATE_VENETIA            xB001A0    7 states   25 provinces  3.9M  0 claims
+  HBC_COMPANY        pn   HBC  recognised   tier 2  STATE_MANITOBA           xED0D09   12 states 3738 provinces  1.1M  0 claims
+  SAF_CAPE           pn   SAF  recognised   tier 2  STATE_CAPE_COLONY        x826376    3 states  165 provinces  1.0M  0 claims
+  TRN_SUID_AFRIKA    pn   TRN  recognised   tier 3  STATE_TRANSVAAL          x04FA29    6 states  291 provinces  2.4M  0 claims
+  ORA_SOVEREIGNTY    pn   ORA  recognised   tier 3  STATE_VRYSTAAT           xF95B36    1 states   30 provinces  102k  0 claims
+  ORG_COLUMBIA       pn   ORG  recognised   tier 2  STATE_OREGON             x87ED27    4 states  421 provinces  157k  0 claims
+  IDN_MAJAPAHIT      pn   IDN  recognised   tier 4  STATE_EAST_JAVA          x1D38B7    5 states   75 provinces  9.9M  0 claims
+  IDN_SRIVIJAYA      pn   IDN  recognised   tier 4  STATE_SOUTH_SUMATRA      x3099D2    6 states  136 provinces  6.9M  0 claims
+  LAT_COURLAND       pn   LAT  recognised   tier 3  STATE_COURLAND           xF4B54B    1 states   13 provinces  468k  0 claims
+  NEJ_SAUDI          pn   NEJ  recognised   tier 4  STATE_NEJD               xEB66C8    3 states  463 provinces  705k  0 claims
+  UNL_1815           pn   UNL  recognised   tier 2  STATE_HOLLAND            x777732    5 states   28 provinces  7.0M  0 claims
+  UNL_BURGUNDY       pn   UNL  recognised   tier 3  STATE_FLANDERS           x018061    5 states   28 provinces  7.0M  5 claims
+  PAP_ROMAN_REPUBLIC pn   PAP  recognised   tier 3  STATE_LAZIO              xB5726E    3 states   14 provinces  2.6M  0 claims
+  SCH_1848           pn   SCH  recognised   tier 2  STATE_SCHLESWIG_HOLSTEIN x64824C    1 states    8 provinces  825k  0 claims
+  PRU_PROPER         pn   PRU  recognised   tier 1  STATE_EAST_PRUSSIA       x1E73B9    2 states   28 provinces  1.7M  0 claims
+  BYZ_1444           pn   BYZ  recognised   tier 3  STATE_EASTERN_THRACE     xF0A020    2 states    6 provinces  414k  0 claims
+  SAF_UNION          pn   SAF  recognised   tier 2  STATE_CAPE_COLONY        x826376    8 states  461 provinces  2.6M  0 claims
+  TRN_COLONY         pn   TRN  recognised   tier 2  STATE_TRANSVAAL          x04FA29    1 states   67 provinces  841k  0 claims
+  TAS_VDL            pn   TAS  recognised   tier 2  STATE_TASMANIA           x4BBCDF    1 states   21 provinces  41k  0 claims
+  TUS_ETRURIA        pn   TUS  recognised   tier 3+1 STATE_TUSCANY            xFAFCD4    1 states    6 provinces  1.6M  0 claims
+  UKR_FREE_TERRITORY pn   UKR  recognised   tier 3  STATE_TAURIDA            xCFBD13    2 states   56 provinces  2.1M  0 claims
+  SCA_KALMAR         pn   SCA  recognised   tier 2  STATE_ZEALAND            x7F0BF0   19 states 1195 provinces  7.6M  0 claims
+  SAV_LYON           pn   SAV  recognised   tier 2  STATE_RHONE              xB04060    5 states   17 provinces  3.0M  0 claims
+  SAV_ROMANDY        pn   SAV  recognised   tier 2  STATE_WEST_SWITZERLAND   xD08060    1 states    3 provinces  321k  0 claims
+  PNI_RIOGRANDENSE   pn   PNI  recognised   tier 3  STATE_RIO_GRANDE_DO_SUL  xC7E5A1    1 states   60 provinces  203k  0 claims
+  CTR_JULIANA        pn   CTR  recognised   tier 3  STATE_SANTA_CATARINA     x8A5C63    1 states   15 provinces  46k  0 claims
+  ARG_RIVER_PLATE    pn   ARG  recognised   tier 3  STATE_BUENOS_AIRES       x365A5B    2 states   53 provinces  173k  0 claims
+  ECU_QUITO          pn   ECU  recognised   tier 3  STATE_ECUADOR            x92111D    3 states  141 provinces  1.3M  0 claims
+  URU_CISPLATINA     pn   URU  recognised   tier 3  STATE_URUGUAY            x302DDA    1 states   44 provinces  140k  0 claims
+  URU_BANDA_ORIENTAL pn   URU  recognised   tier 3  STATE_URUGUAY            x302DDA    2 states   51 provinces  164k  0 claims
+  BOL_CHARCAS        pn   BOL  recognised   tier 3  STATE_LA_PAZ             xDE2B7D    9 states  436 provinces  1.5M  0 claims
+  PEU_VICEROYALTY    pn   PEU  recognised   tier 3  STATE_LIMA               x928ED8    6 states  257 provinces  1.6M  0 claims
+  BOL_UPPER_PERU     pn   BOL  recognised   tier 3  STATE_LA_PAZ             xDE2B7D    8 states  353 provinces  1.4M  0 claims
+  VNZ_KLEIN_VENEDIG  pn   VNZ  recognised   tier 3  STATE_ZULIA              xEA1264    2 states   72 provinces  790k  0 claims
+  ALK_ALYASKA        pn   ALK  recognised   tier 3  STATE_ALASKA             xD82BF2    1 states 1028 provinces  58k  0 claims
+  ALK_YANKEE         pn   ALK  recognised   tier 2  STATE_ALASKA             xD82BF2    1 states 1028 provinces  58k  0 claims
+  ALK_RAC            pn   ALK  recognised   tier 3  STATE_ALASKA             xD82BF2    1 states 1028 provinces  58k  0 claims
+  CRO_SLAVONIA       pn   CRO  recognised   tier 2  STATE_CROATIA            x71A041    2 states   15 provinces  1.2M  0 claims
+  UBD_GOVERNORATES   pn   UBD  recognised   tier 3  STATE_RIGA               x00A0A0    4 states   53 provinces  1.8M  0 claims
+  YUG_ILLYRIA        pn   YUG  recognised   tier 2+1 STATE_SLOVENIA           x44F127    5 states   22 provinces  2.5M  0 claims
+  AZB_SHIRVAN        pn   AZB  unrecognised tier 4  STATE_AZERBAIJAN         x6EB08E    1 states   11 provinces  285k  0 claims
+  MSH_ROZVI          pn   MSH  unrecognised tier 6  STATE_ZAMBEZI            x2A4E0D    1 states   80 provinces  424k  0 claims
+  MSH_1836           pn   MSH  unrecognised tier 6  STATE_ZAMBEZI            x24BDE2    1 states   60 provinces  318k  0 claims
+  TPG_1853           pn   TPG  unrecognised tier 4  STATE_NANJING            x8111D0    5 states   95 provinces  85.3M  0 claims
+  TRN_POTCHEFSTROOM  pn   TRN  unrecognised tier 3  STATE_TRANSVAAL          xCBC63D    1 states   11 provinces  138k  0 claims
+  ORA_WINBURG        pn   ORA  unrecognised tier 3  STATE_VRYSTAAT           xF95B36    1 states   17 provinces  58k  0 claims
+  LAN_BONI           pn   LAN  unrecognised tier 4  STATE_WEST_BORNEO        xFFE074    3 states  140 provinces  1.1M  0 claims
+  PAN_SIKH           pn   PAN  unrecognised tier 4+2 STATE_PUNJAB             xCD3E9A    4 states  103 provinces  8.3M  0 claims
+  SUD_MAHDIST        pn   SUD  unrecognised tier 5  STATE_BLUE_NILE          x058803    5 states  473 provinces  3.1M  0 claims
+  SUD_FUNJ           pn   SUD  unrecognised tier 5  STATE_BLUE_NILE          x058803    3 states  179 provinces  1.5M  0 claims
+  ZAI_QASIMID        pn   ZAI  unrecognised tier 4  STATE_YEMEN              x319060    2 states   90 provinces  1.2M  0 claims
+  CHC_IMAMATE        pn   CHC  unrecognised tier 3  STATE_NORTH_CAUCASUS     x9A6A44    2 states   13 provinces  315k  0 claims
+  ALD_BARBARY        pn   ALD  unrecognised tier 4  STATE_ALGIERS            x713C2F    5 states  532 provinces  4.2M  5 claims
+  AFG_DURRANI        pn   AFG  unrecognised tier 4  STATE_KABUL              xEF9ECA   13 states  476 provinces  17.0M  0 claims
+  AFG_PERISTAN       pn   AFG  unrecognised tier 5  STATE_KABUL              xEF9ECA    8 states  204 provinces  5.9M  0 claims
+  KAF_NURISTAN       pn   KAF  unrecognised tier 5  STATE_KABUL              x272245    1 states    5 provinces  193k  0 claims
+  KAS_JAMMU          pn   KAS  unrecognised tier 4  STATE_KASHMIR            x6326A6    2 states   51 provinces  2.1M  0 claims
+  SHS_FEDERATED      pn   SHS  unrecognised tier 4  STATE_SHAN_STATES        xD04A7B    1 states   34 provinces  1.0M  0 claims
+  MTB_MTHWAKAZI      pn   MTB  unrecognised tier 6  STATE_ZAMBEZI            x24BDE2    1 states   80 provinces  424k  0 claims
+  SAK_SUMATRA        pn   SAK  unrecognised tier 4  STATE_NORTH_SUMATRA      xAE71B4    3 states   88 provinces  1.4M  0 claims
+  KLT_KALIMANTAN     pn   KLT  unrecognised tier 4  STATE_WEST_BORNEO        xFFE074    3 states  140 provinces  1.1M  0 claims
   GBR                all  GBR  recognised   kind    STATE_HOME_COUNTIES      x7543C8    1 states    1 provinces  312k  0 claims
   GBR rel            all  GBR  recognised   kind    STATE_HOME_COUNTIES      x7543C8   11 states  116 provinces  18.9M  0 claims
   USA                all  USA  recognised   kind    STATE_DISTRICT_OF_COLUMBIA x700080    1 states    1 provinces  61k  0 claims
@@ -204,3 +205,1350 @@ then on their releasable land (rel):
   PAN rel            all  PAN  unrecognised kind    STATE_PUNJAB             xCD3E9A    2 states   77 provinces  8.2M  0 claims
   PRU                all  PRU  recognised   kind    STATE_BRANDENBURG        xF8D457    1 states    1 provinces  102k  0 claims
   PRU rel            all  PRU  recognised   kind    STATE_BRANDENBURG        xF8D457    7 states   89 provinces  8.7M  0 claims
+  ABK                all  ABK  unrecognised kind    STATE_GREATER_CAUCASUS   x40D001    1 states    1 provinces  76k  0 claims
+  ABK rel            all  ABK  unrecognised kind    STATE_GREATER_CAUCASUS   x011141    1 states    5 provinces  382k  0 claims
+  ABS                all  ABS  unrecognised kind    STATE_MONTANA            x0D3B73    1 states    1 provinces  0k  0 claims
+  ABS rel            all  ABS  unrecognised kind    STATE_MONTANA            x9A8A93    2 states   39 provinces  20k  0 claims
+  ABU                all  ABU  unrecognised kind    STATE_ABU_DHABI          x65A581    1 states    1 provinces  5k  0 claims
+  ABU rel            all  ABU  unrecognised kind    STATE_ABU_DHABI          x505AE0    1 states   19 provinces  94k  0 claims
+  ACE                all  ACE  unrecognised kind    STATE_ACEH               x1C8420    1 states    1 provinces  27k  0 claims
+  ACE rel            all  ACE  unrecognised kind    STATE_ACEH               x7E3D68    1 states   21 provinces  562k  0 claims
+  ACH                all  ACH  unrecognised kind    STATE_UGANDA             x05C5F1    1 states    1 provinces  37k  0 claims
+  ACH rel            all  ACH  unrecognised kind    STATE_UGANDA             x542630    1 states   14 provinces  512k  0 claims
+  ADG                all  ADG  unrecognised kind    STATE_TIMBUKTU           x0057EE    1 states    1 provinces  2k  0 claims
+  ADG rel            all  ADG  unrecognised kind    STATE_TIMBUKTU           x052B92    1 states  155 provinces  348k  0 claims
+  ADR                all  ADR  unrecognised kind    STATE_INNER_MAURITANIA   x00F5CD    1 states    1 provinces  0k  0 claims
+  ADR rel            all  ADR  unrecognised kind    STATE_INNER_MAURITANIA   x00F5CD    3 states   71 provinces  101k  0 claims
+  AFG                all  AFG  unrecognised kind    STATE_KABUL              xEF9ECA    1 states    1 provinces  39k  0 claims
+  AFG rel            all  AFG  unrecognised kind    STATE_KABUL              xEF9ECA    4 states  107 provinces  3.0M  0 claims
+  AFS                all  AFS  recognised   kind    STATE_CONGO              xE383BC    1 states    1 provinces  2k  0 claims
+  AFS rel            all  AFS  recognised   kind    STATE_CONGO              xE383BC    4 states  190 provinces  1.8M  0 claims
+  AGC                all  AGC  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
+  AGC rel            all  AGC  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    7 provinces  109k  0 claims
+  AGJ                all  AGJ  recognised   kind    STATE_PERNAMBUCO         x0E7CA9    1 states    1 provinces  24k  0 claims
+  AGJ rel            all  AGJ  recognised   kind    STATE_PERNAMBUCO         x0E7CA9    4 states  157 provinces  1.7M  0 claims
+  AHG                all  AHG  unrecognised kind    STATE_EAST_SAHARA        x299F9A    1 states    1 provinces  0k  0 claims
+  AHG rel            all  AHG  unrecognised kind    STATE_EAST_SAHARA        xF97F78    1 states  261 provinces  103k  0 claims
+  AHU                all  AHU  unrecognised kind    STATE_SOUTHERN_ANHUI     x36029B    1 states    1 provinces  1.3M  0 claims
+  AHU rel            all  AHU  unrecognised kind    STATE_SOUTHERN_ANHUI     x36029B    2 states   40 provinces  33.5M  0 claims
+  AIN                all  AIN  unrecognised kind    STATE_HOKKAIDO           xA011C0    1 states    1 provinces  3k  0 claims
+  AIN rel            all  AIN  unrecognised kind    STATE_HOKKAIDO           xA011C0    2 states   55 provinces  81k  0 claims
+  AIR                all  AIR  unrecognised kind    STATE_NIGER              x4AF4AD    1 states    1 provinces  1k  0 claims
+  AIR rel            all  AIR  unrecognised kind    STATE_NIGER              x4AF4AD    1 states  167 provinces  145k  0 claims
+  AIT                all  AIT  unrecognised kind    STATE_CONSTANTINE        x3A0E38    1 states    1 provinces  53k  0 claims
+  AIT rel            all  AIT  unrecognised kind    STATE_CONSTANTINE        x3A0E38    1 states    8 provinces  426k  0 claims
+  AJJ                all  AJJ  unrecognised kind    STATE_LIBYAN_DESERT      xD7FFBE    1 states    1 provinces  0k  0 claims
+  AJJ rel            all  AJJ  unrecognised kind    STATE_LIBYAN_DESERT      xD7FFBE    3 states   76 provinces  35k  0 claims
+  AJR                all  AJR  unrecognised kind    STATE_KENYA              x08B945    1 states    1 provinces  9k  0 claims
+  AJR rel            all  AJR  unrecognised kind    STATE_KENYA              xB5BCCC    1 states   12 provinces  104k  0 claims
+  ALA                all  ALA  recognised   kind    STATE_HIGHLANDS          xCCBBD1    1 states    1 provinces  40k  0 claims
+  ALA rel            all  ALA  recognised   kind    STATE_HIGHLANDS          xCCBBD1    2 states   35 provinces  2.4M  0 claims
+  ALB                all  ALB  recognised   kind    STATE_ALBANIA            xD0A061    1 states    1 provinces  140k  0 claims
+  ALB rel            all  ALB  recognised   kind    STATE_ALBANIA            xD0A061    1 states    9 provinces  1.3M  0 claims
+  ALD                all  ALD  unrecognised kind    STATE_ALGIERS            x713C2F    1 states    1 provinces  59k  0 claims
+  ALD rel            all  ALD  unrecognised kind    STATE_ALGIERS            x713C2F    5 states  532 provinces  4.2M  0 claims
+  ALI                all  ALI  recognised   kind    STATE_ALTAI              xC1B1E8    1 states    1 provinces  1k  0 claims
+  ALI rel            all  ALI  recognised   kind    STATE_ALTAI              xC1B1E8    1 states   54 provinces  31k  0 claims
+  ALK                all  ALK  unrecognised kind    STATE_ALASKA             xD82BF2    1 states    1 provinces  0k  0 claims
+  ALK rel            all  ALK  unrecognised kind    STATE_ALASKA             xD82BF2    1 states 1028 provinces  58k  0 claims
+  ALT                all  ALT  recognised   kind    STATE_GUATEMALA          xDEC8D3    1 states    1 provinces  19k  0 claims
+  ALT rel            all  ALT  recognised   kind    STATE_GUATEMALA          xD9BEFE    1 states    3 provinces  58k  0 claims
+  ALW                all  ALW  unrecognised kind    STATE_RAJPUTANA          x0710F5    1 states    1 provinces  74k  0 claims
+  ALW rel            all  ALW  unrecognised kind    STATE_RAJPUTANA          x82B440    1 states    4 provinces  294k  0 claims
+  AMZ                all  AMZ  unrecognised kind    STATE_AMAZONAS           xE921FB    1 states    1 provinces  0k  0 claims
+  AMZ rel            all  AMZ  unrecognised kind    STATE_AMAZONAS           xE921FB    9 states 1378 provinces  2.0M  0 claims
+  ANH                all  ANH  recognised   kind    STATE_ANHALT             x8A448C    1 states    1 provinces  144k  0 claims
+  ANH rel            all  ANH  recognised   kind    STATE_ANHALT             xA080E0    1 states   11 provinces  1.6M  0 claims
+  ANK                all  ANK  unrecognised kind    STATE_UGANDA             x7183C4    1 states    1 provinces  37k  0 claims
+  ANK rel            all  ANK  unrecognised kind    STATE_UGANDA             x7183C4    1 states    3 provinces  110k  0 claims
+  ANL                all  ANL  recognised   kind    STATE_LOWER_ANDALUSIA    x4A1438    1 states    1 provinces  101k  0 claims
+  ANL rel            all  ANL  recognised   kind    STATE_LOWER_ANDALUSIA    x4A1438    2 states   25 provinces  2.4M  0 claims
+  ANU                all  ANU  unrecognised kind    STATE_AMHARA             x1EA108    1 states    1 provinces  35k  0 claims
+  ANU rel            all  ANU  unrecognised kind    STATE_AMHARA             x3503EC    1 states    9 provinces  314k  0 claims
+  APC                all  APC  unrecognised kind    STATE_NEW_MEXICO         x17660E    1 states    1 provinces  1k  0 claims
+  APC rel            all  APC  unrecognised kind    STATE_NEW_MEXICO         x37B6CF    2 states   24 provinces  17k  0 claims
+  ARB                all  ARB  unrecognised kind    STATE_KHUZESTAN          x55D475    1 states    1 provinces  46k  0 claims
+  ARB rel            all  ARB  unrecognised kind    STATE_KHUZESTAN          x55D475    1 states   10 provinces  458k  0 claims
+  ARG                all  ARG  recognised   kind    STATE_BUENOS_AIRES       x365A5B    1 states    1 provinces  3k  0 claims
+  ARG rel            all  ARG  recognised   kind    STATE_BUENOS_AIRES       x365A5B   11 states  612 provinces  1.4M  0 claims
+  ARH                all  ARH  unrecognised kind    STATE_NORTHERN_TERRITORY xF943B8    1 states    1 provinces  0k  0 claims
+  ARH rel            all  ARH  unrecognised kind    STATE_NORTHERN_TERRITORY xF943B8    1 states   63 provinces  23k  0 claims
+  ARK                all  ARK  unrecognised kind    STATE_ARAKAN             xE85BF0    1 states    1 provinces  36k  0 claims
+  ARK rel            all  ARK  unrecognised kind    STATE_ARAKAN             xE85BF0    1 states    6 provinces  214k  0 claims
+  ARN                all  ARN  recognised   kind    STATE_ARAGON             x45B331    1 states    1 provinces  67k  0 claims
+  ARN rel            all  ARN  recognised   kind    STATE_ARAGON             x45B331    1 states   11 provinces  735k  0 claims
+  ARP                all  ARP  unrecognised kind    STATE_COLORADO           x52080F    1 states    1 provinces  0k  0 claims
+  ARP rel            all  ARP  unrecognised kind    STATE_COLORADO           x52080F    2 states   37 provinces  15k  0 claims
+  ARR                all  ARR  unrecognised kind    STATE_NORTHERN_TERRITORY x3F7FA7    1 states    1 provinces  0k  0 claims
+  ARR rel            all  ARR  unrecognised kind    STATE_NORTHERN_TERRITORY x3F7FA7    2 states  103 provinces  36k  0 claims
+  ARS                all  ARS  unrecognised kind    STATE_OROMIA             x0FBF6B    1 states    1 provinces  19k  0 claims
+  ARS rel            all  ARS  unrecognised kind    STATE_OROMIA             x91C70C    1 states    5 provinces  97k  0 claims
+  ASA                all  ASA  recognised   kind    STATE_GEORGIA            xCD4C42    1 states    1 provinces  16k  0 claims
+  ASA rel            all  ASA  recognised   kind    STATE_GEORGIA            xCD4C42    6 states  174 provinces  2.4M  0 claims
+  ASH                all  ASH  unrecognised kind    STATE_GOLD_COAST         x6A6B14    1 states    1 provinces  20k  0 claims
+  ASH rel            all  ASH  unrecognised kind    STATE_GOLD_COAST         x6A6B14    1 states   39 provinces  767k  0 claims
+  ASM                all  ASM  unrecognised kind    STATE_ASSAM              x3FD07D    1 states    1 provinces  56k  0 claims
+  ASM rel            all  ASM  unrecognised kind    STATE_ASSAM              xFB1561    1 states   43 provinces  2.4M  0 claims
+  ASU                all  ASU  recognised   kind    STATE_ASTURIAS           x0F84B8    1 states    1 provinces  110k  0 claims
+  ASU rel            all  ASU  recognised   kind    STATE_ASTURIAS           x0F84B8    1 states    4 provinces  439k  0 claims
+  ATB                all  ATB  unrecognised kind    STATE_NORTHWEST_TERRITORIES x2A0360    1 states    1 provinces  0k  0 claims
+  ATB rel            all  ATB  unrecognised kind    STATE_ALASKA             xD82BF2    1 states 1028 provinces  58k  0 claims
+  ATR                all  ATR  unrecognised kind    STATE_TIMBUKTU           x00F680    1 states    1 provinces  2k  0 claims
+  ATR rel            all  ATR  unrecognised kind    STATE_TIMBUKTU           x00F680    1 states   29 provinces  65k  0 claims
+  AUL                all  AUL  unrecognised kind    STATE_KENYA              x19CFEC    1 states    1 provinces  9k  0 claims
+  AUL rel            all  AUL  unrecognised kind    STATE_KENYA              xA7A757    1 states   10 provinces  87k  0 claims
+  AWA                all  AWA  unrecognised kind    STATE_AWADH              x7D9692    1 states    1 provinces  304k  0 claims
+  AWA rel            all  AWA  unrecognised kind    STATE_AWADH              x7D9692    1 states   15 provinces  4.6M  0 claims
+  AWS                all  AWS  unrecognised kind    STATE_GONDER             x9FA061    1 states    1 provinces  55k  0 claims
+  AWS rel            all  AWS  unrecognised kind    STATE_GONDER             xB93109    2 states    8 provinces  203k  0 claims
+  AYI                all  AYI  unrecognised kind    STATE_IVORY_COAST        xD7CBF8    1 states    1 provinces  16k  0 claims
+  AYI rel            all  AYI  unrecognised kind    STATE_IVORY_COAST        xD7CBF8    1 states    8 provinces  128k  0 claims
+  AYM                all  AYM  unrecognised kind    STATE_LA_PAZ             xDE2B7D    1 states    1 provinces  10k  0 claims
+  AYM rel            all  AYM  unrecognised kind    STATE_LA_PAZ             xDE2B7D    5 states  182 provinces  1.5M  0 claims
+  AZB                all  AZB  recognised   kind    STATE_AZERBAIJAN         x6EB08E    1 states    1 provinces  26k  0 claims
+  AZB rel            all  AZB  recognised   kind    STATE_AZERBAIJAN         x6EB08E    2 states   22 provinces  546k  0 claims
+  BAD                all  BAD  recognised   kind    STATE_BADEN              xE0A2B9    1 states    1 provinces  260k  0 claims
+  BAD rel            all  BAD  recognised   kind    STATE_BADEN              xE0A2B9    1 states    5 provinces  1.3M  0 claims
+  BAG                all  BAG  unrecognised kind    STATE_BUNDELKHAND        x0E5FEA    1 states    1 provinces  104k  0 claims
+  BAG rel            all  BAG  unrecognised kind    STATE_BUNDELKHAND        x355332    1 states    9 provinces  937k  0 claims
+  BAH                all  BAH  recognised   kind    STATE_BAHAMAS            x686279    1 states    1 provinces  30k  0 claims
+  BAH rel            all  BAH  recognised   kind    STATE_BAHAMAS            x686279    1 states    4 provinces  120k  0 claims
+  BAL                all  BAL  unrecognised kind    STATE_SUNDA_ISLANDS      x5ABA94    1 states    1 provinces  102k  0 claims
+  BAL rel            all  BAL  unrecognised kind    STATE_SUNDA_ISLANDS      x5ABA94    1 states    2 provinces  204k  0 claims
+  BAS                all  BAS  unrecognised kind    STATE_CENTRAL_PROVINCES  x013159    1 states    1 provinces  106k  0 claims
+  BAS rel            all  BAS  unrecognised kind    STATE_CENTRAL_PROVINCES  x8ECE82    1 states   10 provinces  1.1M  0 claims
+  BAV                all  BAV  recognised   kind    STATE_BAVARIA            xE76994    1 states    1 provinces  102k  0 claims
+  BAV rel            all  BAV  recognised   kind    STATE_BAVARIA            xE76994    2 states   25 provinces  3.6M  0 claims
+  BCE                all  BCE  recognised   kind    STATE_CEYLON             x23CE5A    1 states    1 provinces  84k  0 claims
+  BCE rel            all  BCE  recognised   kind    STATE_CEYLON             x23CE5A    1 states   15 provinces  1.3M  0 claims
+  BEI                all  BEI  unrecognised kind    STATE_BEIJING            x9BB46B    1 states    1 provinces  228k  0 claims
+  BEI rel            all  BEI  unrecognised kind    STATE_BEIJING            x9BB46B    1 states   66 provinces  15.0M  0 claims
+  BEL                all  BEL  recognised   kind    STATE_FLANDERS           x018061    1 states    1 provinces  416k  0 claims
+  BEL rel            all  BEL  recognised   kind    STATE_FLANDERS           x018061    3 states   20 provinces  5.8M  0 claims
+  BEN                all  BEN  unrecognised kind    STATE_BENIN              xF1E4DA    1 states    1 provinces  112k  0 claims
+  BEN rel            all  BEN  unrecognised kind    STATE_BENIN              xF1E4DA    1 states   15 provinces  1.7M  0 claims
+  BER                all  BER  unrecognised kind    STATE_GUJARAT            x90B589    1 states    1 provinces  125k  0 claims
+  BER rel            all  BER  unrecognised kind    STATE_GUJARAT            x90B589    1 states    8 provinces  1.0M  0 claims
+  BGI                all  BGI  unrecognised kind    STATE_WADDAI             x9B7EB0    1 states    1 provinces  4k  0 claims
+  BGI rel            all  BGI  unrecognised kind    STATE_WADDAI             x9B7EB0    1 states   20 provinces  88k  0 claims
+  BGL                all  BGL  unrecognised kind    STATE_EAST_BENGAL        xD2E951    1 states    1 provinces  719k  0 claims
+  BGL rel            all  BGL  unrecognised kind    STATE_EAST_BENGAL        xD2E951    2 states   47 provinces  39.1M  0 claims
+  BGM                all  BGM  unrecognised kind    STATE_AMHARA             xB332F3    1 states    1 provinces  35k  0 claims
+  BGM rel            all  BGM  unrecognised kind    STATE_GONDER             xDF2090    1 states    9 provinces  491k  0 claims
+  BHI                all  BHI  recognised   kind    STATE_BAHIA              x4695F8    1 states    1 provinces  7k  0 claims
+  BHI rel            all  BHI  recognised   kind    STATE_BAHIA              x4695F8    1 states  110 provinces  732k  0 claims
+  BHN                all  BHN  unrecognised kind    STATE_ABU_DHABI          x505AE0    1 states    1 provinces  5k  0 claims
+  BHN rel            all  BHN  unrecognised kind    STATE_ABU_DHABI          x505AE0    1 states    3 provinces  15k  0 claims
+  BHO                all  BHO  unrecognised kind    STATE_MALWA              x51E979    1 states    1 provinces  76k  0 claims
+  BHO rel            all  BHO  unrecognised kind    STATE_MALWA              x51E979    1 states    2 provinces  152k  0 claims
+  BHU                all  BHU  unrecognised kind    STATE_EASTERN_HIMALAYAS  xDA7F32    1 states    1 provinces  14k  0 claims
+  BHU rel            all  BHU  unrecognised kind    STATE_EASTERN_HIMALAYAS  xDA7F32    1 states    9 provinces  130k  0 claims
+  BHV                all  BHV  unrecognised kind    STATE_GUJARAT            x697511    1 states    1 provinces  125k  0 claims
+  BHV rel            all  BHV  unrecognised kind    STATE_GUJARAT            x697511    1 states    3 provinces  376k  0 claims
+  BHW                all  BHW  unrecognised kind    STATE_PUNJAB             x19E5C0    1 states    1 provinces  110k  0 claims
+  BHW rel            all  BHW  unrecognised kind    STATE_PUNJAB             x19E5C0    1 states   10 provinces  1.1M  0 claims
+  BIC                all  BIC  unrecognised kind    STATE_WEST_BENGAL        x89538D    1 states    1 provinces  1.0M  0 claims
+  BIC rel            all  BIC  unrecognised kind    STATE_WEST_BENGAL        x89538D   21 states  285 provinces  102.8M  0 claims
+  BIH                all  BIH  unrecognised kind    STATE_BIHAR              x21B060    1 states    1 provinces  314k  0 claims
+  BIH rel            all  BIH  unrecognised kind    STATE_BIHAR              x21B060    1 states   39 provinces  12.2M  0 claims
+  BIK                all  BIK  unrecognised kind    STATE_RAJPUTANA          x53A30A    1 states    1 provinces  74k  0 claims
+  BIK rel            all  BIK  unrecognised kind    STATE_RAJPUTANA          x53A30A    1 states   13 provinces  957k  0 claims
+  BJA                all  BJA  unrecognised kind    STATE_DONGOLA            xB89427    1 states    1 provinces  3k  0 claims
+  BJA rel            all  BJA  unrecognised kind    STATE_DONGOLA            xB89427    2 states  167 provinces  756k  0 claims
+  BKH                all  BKH  unrecognised kind    STATE_URALSK             x024FEF    1 states    1 provinces  1k  0 claims
+  BKH rel            all  BKH  unrecognised kind    STATE_URALSK             x024FEF    1 states   30 provinces  41k  0 claims
+  BKR                all  BKR  recognised   kind    STATE_UFA                xF413F5    1 states    1 provinces  10k  0 claims
+  BKR rel            all  BKR  recognised   kind    STATE_UFA                xF413F5    1 states   52 provinces  513k  0 claims
+  BLA                all  BLA  unrecognised kind    STATE_SOLOMON_ISLANDS    x898945    1 states    1 provinces  7k  0 claims
+  BLA rel            all  BLA  unrecognised kind    STATE_SOLOMON_ISLANDS    x898945    1 states    7 provinces  52k  0 claims
+  BLE                all  BLE  unrecognised kind    STATE_WINDWARD_COAST     x21F036    1 states    1 provinces  14k  0 claims
+  BLE rel            all  BLE  unrecognised kind    STATE_WINDWARD_COAST     xBD503A    2 states    9 provinces  130k  0 claims
+  BLF                all  BLF  unrecognised kind    STATE_ALBERTA            x699C1E    1 states    1 provinces  0k  0 claims
+  BLF rel            all  BLF  unrecognised kind    STATE_ALBERTA            x699C1E    2 states   58 provinces  16k  0 claims
+  BLG                all  BLG  unrecognised kind    STATE_EAST_BORNEO        xAC440F    1 states    1 provinces  7k  0 claims
+  BLG rel            all  BLG  unrecognised kind    STATE_EAST_BORNEO        xAC440F    2 states   17 provinces  120k  0 claims
+  BLH                all  BLH  unrecognised kind    STATE_BALUCHISTAN        xC070E0    1 states    1 provinces  16k  0 claims
+  BLH rel            all  BLH  unrecognised kind    STATE_BALUCHISTAN        xC070E0    1 states   66 provinces  1.1M  0 claims
+  BMB                all  BMB  unrecognised kind    STATE_KAZEMBE            x9898C5    1 states    1 provinces  7k  0 claims
+  BMB rel            all  BMB  unrecognised kind    STATE_KAZEMBE            x9898C5    2 states   47 provinces  268k  0 claims
+  BMM                all  BMM  unrecognised kind    STATE_NORTH_CAMEROON     x459F5A    1 states    1 provinces  22k  0 claims
+  BMM rel            all  BMM  unrecognised kind    STATE_NORTH_CAMEROON     x459F5A    1 states   15 provinces  327k  0 claims
+  BND                all  BND  unrecognised kind    STATE_SENEGAL            x08DC87    1 states    1 provinces  25k  0 claims
+  BND rel            all  BND  unrecognised kind    STATE_SENEGAL            x307041    1 states    8 provinces  197k  0 claims
+  BNG                all  BNG  unrecognised kind    STATE_EQUATEUR           x5AAE1D    1 states    1 provinces  9k  0 claims
+  BNG rel            all  BNG  unrecognised kind    STATE_EQUATEUR           x5AAE1D    1 states   94 provinces  808k  0 claims
+  BNJ                all  BNJ  unrecognised kind    STATE_EAST_BORNEO        xDB778E    1 states    1 provinces  7k  0 claims
+  BNJ rel            all  BNJ  unrecognised kind    STATE_EAST_BORNEO        xDB778E    1 states   21 provinces  148k  0 claims
+  BNN                all  BNN  unrecognised kind    STATE_IDAHO              xFD9C12    1 states    1 provinces  1k  0 claims
+  BNN rel            all  BNN  unrecognised kind    STATE_IDAHO              xFD9C12    3 states   59 provinces  44k  0 claims
+  BNT                all  BNT  recognised   kind    STATE_DELVIDEK           x11E021    1 states    1 provinces  127k  0 claims
+  BNT rel            all  BNT  recognised   kind    STATE_DELVIDEK           x11E021    2 states   15 provinces  2.0M  0 claims
+  BNY                all  BNY  unrecognised kind    STATE_UGANDA             x7CE297    1 states    1 provinces  37k  0 claims
+  BNY rel            all  BNY  unrecognised kind    STATE_UGANDA             x7CE297    1 states    8 provinces  293k  0 claims
+  BOB                all  BOB  unrecognised kind    STATE_EQUATEUR           x2D5A83    1 states    1 provinces  9k  0 claims
+  BOB rel            all  BOB  unrecognised kind    STATE_EQUATEUR           xC060F0    2 states   49 provinces  161k  0 claims
+  BOH                all  BOH  recognised   kind    STATE_BOHEMIA            x81C142    1 states    1 provinces  198k  0 claims
+  BOH rel            all  BOH  recognised   kind    STATE_BOHEMIA            x81C142    2 states   31 provinces  6.2M  0 claims
+  BOL                all  BOL  recognised   kind    STATE_LA_PAZ             xDE2B7D    1 states    1 provinces  10k  0 claims
+  BOL rel            all  BOL  recognised   kind    STATE_LA_PAZ             xDE2B7D    5 states  270 provinces  1.3M  0 claims
+  BOR                all  BOR  unrecognised kind    STATE_BORNU              xAEED3D    1 states    1 provinces  29k  0 claims
+  BOR rel            all  BOR  unrecognised kind    STATE_BORNU              xAEED3D    4 states   68 provinces  918k  0 claims
+  BOS                all  BOS  recognised   kind    STATE_BOSNIA             x51A0A0    1 states    1 provinces  51k  0 claims
+  BOS rel            all  BOS  recognised   kind    STATE_BOSNIA             x51A0A0    1 states   17 provinces  864k  0 claims
+  BRA                all  BRA  recognised   kind    STATE_BRUNSWICK          xA61E6E    1 states    1 provinces  104k  0 claims
+  BRA rel            all  BRA  recognised   kind    STATE_BRUNSWICK          xA61E6E    1 states    5 provinces  520k  0 claims
+  BRD                all  BRD  unrecognised kind    STATE_TANGANYIKA         x16915A    1 states    1 provinces  24k  0 claims
+  BRD rel            all  BRD  unrecognised kind    STATE_TANGANYIKA         x16915A    1 states    3 provinces  72k  0 claims
+  BRE                all  BRE  recognised   kind    STATE_ELBE               x68BE66    1 states    1 provinces  85k  0 claims
+  BRE rel            all  BRE  recognised   kind    STATE_ELBE               x68BE66    1 states    2 provinces  171k  0 claims
+  BRG                all  BRG  unrecognised kind    STATE_HAUSALAND          x69DA37    1 states    1 provinces  40k  0 claims
+  BRG rel            all  BRG  unrecognised kind    STATE_HAUSALAND          xF0DC5B    2 states   23 provinces  721k  0 claims
+  BRI                all  BRI  recognised   kind    STATE_BRITTANY           x706000    1 states    1 provinces  187k  0 claims
+  BRI rel            all  BRI  recognised   kind    STATE_BRITTANY           x706000    1 states   14 provinces  2.6M  0 claims
+  BRK                all  BRK  unrecognised kind    STATE_MAURITANIA         x2CBC0B    1 states    1 provinces  5k  0 claims
+  BRK rel            all  BRK  unrecognised kind    STATE_MAURITANIA         x2CBC0B    1 states    9 provinces  44k  0 claims
+  BRN                all  BRN  unrecognised kind    STATE_AMHARA             xFE53F8    1 states    1 provinces  35k  0 claims
+  BRN rel            all  BRN  unrecognised kind    STATE_AMHARA             xFE53F8    1 states   19 provinces  663k  0 claims
+  BRU                all  BRU  unrecognised kind    STATE_NORTH_BORNEO       x800170    1 states    1 provinces  7k  0 claims
+  BRU rel            all  BRU  unrecognised kind    STATE_NORTH_BORNEO       x800170    1 states   39 provinces  266k  0 claims
+  BRY                all  BRY  recognised   kind    STATE_BURYATIA           xF5017B    1 states    1 provinces  1k  0 claims
+  BRY rel            all  BRY  recognised   kind    STATE_BURYATIA           xF5017B    1 states  127 provinces  176k  0 claims
+  BSS                all  BSS  unrecognised kind    STATE_LIBERIA            x0075FC    1 states    1 provinces  52k  0 claims
+  BSS rel            all  BSS  unrecognised kind    STATE_LIBERIA            x0075FC    1 states   16 provinces  832k  0 claims
+  BST                all  BST  unrecognised kind    STATE_ZULULAND           x3B4B19    1 states    1 provinces  14k  0 claims
+  BST rel            all  BST  unrecognised kind    STATE_ZULULAND           xF06050    1 states    4 provinces  57k  0 claims
+  BTG                all  BTG  unrecognised kind    STATE_LOURENCO_MARQUES   x040DB6    1 states    1 provinces  23k  0 claims
+  BTG rel            all  BTG  unrecognised kind    STATE_LOURENCO_MARQUES   x040DB6    1 states   42 provinces  974k  0 claims
+  BTN                all  BTN  unrecognised kind    STATE_CELEBES            xF0B767    1 states    1 provinces  16k  0 claims
+  BTN rel            all  BTN  unrecognised kind    STATE_CELEBES            x63E362    1 states   34 provinces  559k  0 claims
+  BUG                all  BUG  unrecognised kind    STATE_UGANDA             xA9859E    1 states    1 provinces  37k  0 claims
+  BUG rel            all  BUG  unrecognised kind    STATE_UGANDA             xA9859E    1 states   15 provinces  549k  0 claims
+  BUK                all  BUK  unrecognised kind    STATE_UZBEKIA            xD056DC    1 states    1 provinces  16k  0 claims
+  BUK rel            all  BUK  unrecognised kind    STATE_UZBEKIA            xD056DC    1 states   66 provinces  1.0M  0 claims
+  BUL                all  BUL  recognised   kind    STATE_BULGARIA           xC59A98    1 states    1 provinces  55k  0 claims
+  BUL rel            all  BUL  recognised   kind    STATE_BULGARIA           xC59A98    5 states   49 provinces  3.5M  0 claims
+  BUN                all  BUN  unrecognised kind    STATE_BUNDELKHAND        x5272B3    1 states    1 provinces  104k  0 claims
+  BUN rel            all  BUN  unrecognised kind    STATE_BUNDELKHAND        x5272B3    1 states    4 provinces  417k  0 claims
+  BUR                all  BUR  unrecognised kind    STATE_MANDALAY           x620442    1 states    1 provinces  47k  0 claims
+  BUR rel            all  BUR  unrecognised kind    STATE_MANDALAY           x620442    5 states  120 provinces  4.0M  0 claims
+  BYE                all  BYE  recognised   kind    STATE_MINSK              xA16195    1 states    1 provinces  30k  0 claims
+  BYE rel            all  BYE  recognised   kind    STATE_MINSK              xA16195    4 states   96 provinces  2.6M  0 claims
+  CAL                all  CAL  recognised   kind    STATE_CALIFORNIA         x5EF8F5    1 states    1 provinces  1k  0 claims
+  CAL rel            all  CAL  recognised   kind    STATE_CALIFORNIA         x5EF8F5    1 states  110 provinces  64k  0 claims
+  CAM                all  CAM  unrecognised kind    STATE_CAMBODIA           xD45279    1 states    1 provinces  28k  0 claims
+  CAM rel            all  CAM  unrecognised kind    STATE_CAMBODIA           xD45279    2 states   61 provinces  2.8M  0 claims
+  CAN                all  CAN  recognised   kind    STATE_ONTARIO            xB000C0    1 states    1 provinces  1k  0 claims
+  CAN rel            all  CAN  recognised   kind    STATE_ONTARIO            xB000C0   11 states 4839 provinces  1.8M  0 claims
+  CAR                all  CAR  unrecognised kind    STATE_MADRAS             x07104C    1 states    1 provinces  340k  0 claims
+  CAR rel            all  CAR  unrecognised kind    STATE_MADRAS             x07104C    2 states   41 provinces  10.1M  0 claims
+  CAS                all  CAS  recognised   kind    STATE_NEW_CASTILE        xDCD24C    1 states    1 provinces  88k  0 claims
+  CAS rel            all  CAS  recognised   kind    STATE_NEW_CASTILE        xDCD24C    3 states   48 provinces  3.3M  0 claims
+  CAT                all  CAT  recognised   kind    STATE_CATALONIA          xE0C020    1 states    1 provinces  96k  0 claims
+  CAT rel            all  CAT  recognised   kind    STATE_CATALONIA          xE0C020    3 states   20 provinces  2.2M  0 claims
+  CAY                all  CAY  unrecognised kind    STATE_SENEGAL            xBCFFB5    1 states    1 provinces  25k  0 claims
+  CAY rel            all  CAY  unrecognised kind    STATE_SENEGAL            xBCFFB5    1 states    2 provinces  49k  0 claims
+  CCM                all  CCM  unrecognised kind    STATE_CHIHUAHUA          x2B7E93    1 states    1 provinces  3k  0 claims
+  CCM rel            all  CCM  unrecognised kind    STATE_CHIHUAHUA          x2B7E93    3 states  124 provinces  299k  0 claims
+  CEY                all  CEY  unrecognised kind    STATE_CEYLON             x23CE5A    1 states    1 provinces  84k  0 claims
+  CEY rel            all  CEY  unrecognised kind    STATE_CEYLON             x23CE5A    1 states   15 provinces  1.3M  0 claims
+  CHC                all  CHC  unrecognised kind    STATE_NORTH_CAUCASUS     x019041    1 states    1 provinces  18k  0 claims
+  CHC rel            all  CHC  unrecognised kind    STATE_NORTH_CAUCASUS     x9A6A44    1 states   18 provinces  329k  0 claims
+  CHE                all  CHE  unrecognised kind    STATE_ARKANSAS           x316588    1 states    1 provinces  3k  0 claims
+  CHE rel            all  CHE  unrecognised kind    STATE_ARKANSAS           x316588    7 states  231 provinces  3.5M  0 claims
+  CHK                all  CHK  unrecognised kind    STATE_EAST_ANGOLA        xCB202F    1 states    1 provinces  4k  0 claims
+  CHK rel            all  CHK  unrecognised kind    STATE_EAST_ANGOLA        xCB202F    1 states   90 provinces  360k  0 claims
+  CHL                all  CHL  recognised   kind    STATE_SANTIAGO           x73C0F8    1 states    1 provinces  17k  0 claims
+  CHL rel            all  CHL  recognised   kind    STATE_SANTIAGO           x73C0F8    2 states   70 provinces  910k  0 claims
+  CHP                all  CHP  unrecognised kind    STATE_LAOS               xC8AFB5    1 states    1 provinces  15k  0 claims
+  CHP rel            all  CHP  unrecognised kind    STATE_LAOS               xC8AFB5    1 states    9 provinces  136k  0 claims
+  CHT                all  CHT  unrecognised kind    STATE_PASHTUNISTAN       xAFD189    1 states    1 provinces  98k  0 claims
+  CHT rel            all  CHT  unrecognised kind    STATE_PASHTUNISTAN       xAFD189    2 states   18 provinces  1.1M  0 claims
+  CHV                all  CHV  recognised   kind    STATE_CHUVASHIA          x83DB48    1 states    1 provinces  31k  0 claims
+  CHV rel            all  CHV  recognised   kind    STATE_CHUVASHIA          x83DB48    1 states   18 provinces  555k  0 claims
+  CHW                all  CHW  unrecognised kind    STATE_KAZEMBE            x9898C5    1 states    1 provinces  7k  0 claims
+  CHW rel            all  CHW  unrecognised kind    STATE_KAZEMBE            x9898C5    4 states  311 provinces  2.3M  0 claims
+  CIR                all  CIR  unrecognised kind    STATE_KUBAN              x9809B7    1 states    1 provinces  32k  0 claims
+  CIR rel            all  CIR  unrecognised kind    STATE_KUBAN              x80D080    1 states   30 provinces  946k  0 claims
+  CKC                all  CKC  recognised   kind    STATE_KAMCHATKA          xE14119    1 states    1 provinces  0k  0 claims
+  CKC rel            all  CKC  recognised   kind    STATE_KAMCHATKA          x0084E2    1 states  474 provinces  12k  0 claims
+  CLI                all  CLI  recognised   kind    STATE_NORTH_CAROLINA     xA59977    1 states    1 provinces  23k  0 claims
+  CLI rel            all  CLI  recognised   kind    STATE_NORTH_CAROLINA     xA59977    2 states   51 provinces  1.3M  0 claims
+  CLM                all  CLM  recognised   kind    STATE_CUNDINAMARCA       x6E10FF    1 states    1 provinces  31k  0 claims
+  CLM rel            all  CLM  recognised   kind    STATE_CUNDINAMARCA       x6E10FF    4 states  217 provinces  1.5M  0 claims
+  CMB                all  CMB  unrecognised kind    STATE_EAST_SAHARA        x00F82C    1 states    1 provinces  0k  0 claims
+  CMB rel            all  CMB  unrecognised kind    STATE_EAST_SAHARA        x00F82C    2 states  104 provinces  39k  0 claims
+  CMI                all  CMI  unrecognised kind    STATE_CHIANG_MAI         xAB195B    1 states    1 provinces  39k  0 claims
+  CMI rel            all  CMI  unrecognised kind    STATE_CHIANG_MAI         xAB195B    1 states   24 provinces  924k  0 claims
+  CNW                all  CNW  recognised   kind    STATE_WEST_COUNTRY       xE0E040    1 states    1 provinces  181k  0 claims
+  CNW rel            all  CNW  recognised   kind    STATE_WEST_COUNTRY       x63EF7E    1 states    4 provinces  722k  0 claims
+  COB                all  COB  recognised   kind    STATE_SAXONY             x66FE0A    1 states    1 provinces  210k  0 claims
+  COB rel            all  COB  recognised   kind    STATE_SAXONY             x66FE0A    1 states    1 provinces  210k  0 claims
+  COC                all  COC  unrecognised kind    STATE_TRAVANCORE         xE4EB67    1 states    1 provinces  297k  0 claims
+  COC rel            all  COC  unrecognised kind    STATE_TRAVANCORE         xE4EB67    1 states    1 provinces  297k  0 claims
+  COL                all  COL  recognised   kind    STATE_BRITISH_COLUMBIA   x2142B1    1 states    1 provinces  0k  0 claims
+  COL rel            all  COL  recognised   kind    STATE_BRITISH_COLUMBIA   x2142B1    1 states  414 provinces  91k  0 claims
+  COM                all  COM  unrecognised kind    STATE_TEXAS              x00A88F    1 states    1 provinces  1k  0 claims
+  COM rel            all  COM  unrecognised kind    STATE_TEXAS              xDB68A7    4 states   75 provinces  63k  0 claims
+  CON                all  CON  unrecognised kind    STATE_CONSTANTINE        x1AF7B7    1 states    1 provinces  53k  0 claims
+  CON rel            all  CON  unrecognised kind    STATE_CONSTANTINE        x1AF7B7    1 states   34 provinces  1.8M  0 claims
+  COO                all  COO  unrecognised kind    STATE_EAST_BENGAL        xD2E951    1 states    1 provinces  719k  0 claims
+  COO rel            all  COO  unrecognised kind    STATE_WEST_BENGAL        x13A493    1 states    1 provinces  1.0M  0 claims
+  COR                all  COR  recognised   kind    STATE_CORSICA            xEF4020    1 states    1 provinces  69k  0 claims
+  COR rel            all  COR  recognised   kind    STATE_CORSICA            xEF4020    1 states    3 provinces  208k  0 claims
+  COS                all  COS  recognised   kind    STATE_COSTA_RICA         x32AA32    1 states    1 provinces  8k  0 claims
+  COS rel            all  COS  recognised   kind    STATE_COSTA_RICA         x32AA32    1 states   11 provinces  84k  0 claims
+  CRE                all  CRE  recognised   kind    STATE_CRETE              x0B9BBE    1 states    1 provinces  70k  0 claims
+  CRE rel            all  CRE  recognised   kind    STATE_CRETE              x0B9BBE    1 states    2 provinces  140k  0 claims
+  CRI                all  CRI  unrecognised kind    STATE_CRIMEA             x31E0E0    1 states    1 provinces  31k  0 claims
+  CRI rel            all  CRI  unrecognised kind    STATE_CRIMEA             x31E0E0    1 states    9 provinces  279k  0 claims
+  CRO                all  CRO  recognised   kind    STATE_CROATIA            x71A041    1 states    1 provinces  103k  0 claims
+  CRO rel            all  CRO  recognised   kind    STATE_CROATIA            x71A041    3 states   18 provinces  1.6M  0 claims
+  CSC                all  CSC  unrecognised kind    STATE_BRITISH_COLUMBIA   x2142B1    1 states    1 provinces  0k  0 claims
+  CSC rel            all  CSC  unrecognised kind    STATE_BRITISH_COLUMBIA   x2142B1    5 states 1711 provinces  259k  0 claims
+  CTF                all  CTF  unrecognised kind    STATE_MICHIGAN           x6486DD    1 states    1 provinces  3k  0 claims
+  CTF rel            all  CTF  unrecognised kind    STATE_MICHIGAN           x6486DD    4 states  539 provinces  685k  0 claims
+  CTR                all  CTR  recognised   kind    STATE_SANTA_CATARINA     x8A5C63    1 states    1 provinces  3k  0 claims
+  CTR rel            all  CTR  recognised   kind    STATE_SANTA_CATARINA     x8A5C63    1 states   20 provinces  62k  0 claims
+  CUB                all  CUB  recognised   kind    STATE_WESTERN_CUBA       xFCDEED    1 states    1 provinces  68k  0 claims
+  CUB rel            all  CUB  recognised   kind    STATE_WESTERN_CUBA       xFCDEED    3 states   22 provinces  905k  0 claims
+  CYP                all  CYP  recognised   kind    STATE_CYPRUS             x40B020    1 states    1 provinces  50k  0 claims
+  CYP rel            all  CYP  recognised   kind    STATE_CYPRUS             x40B020    1 states    3 provinces  149k  0 claims
+  CYR                all  CYR  unrecognised kind    STATE_LIBYA              xE2D391    1 states    1 provinces  3k  0 claims
+  CYR rel            all  CYR  unrecognised kind    STATE_LIBYA              xE2D391    1 states  171 provinces  443k  0 claims
+  CZH                all  CZH  recognised   kind    STATE_BOHEMIA            x81C142    1 states    1 provinces  198k  0 claims
+  CZH rel            all  CZH  recognised   kind    STATE_BOHEMIA            x81C142    4 states   54 provinces  8.6M  0 claims
+  DAG                all  DAG  recognised   kind    STATE_DAGESTAN           x72A1AB    1 states    1 provinces  31k  0 claims
+  DAG rel            all  DAG  recognised   kind    STATE_DAGESTAN           x72A1AB    1 states   13 provinces  407k  0 claims
+  DAH                all  DAH  unrecognised kind    STATE_DAHOMEY            x01A011    1 states    1 provinces  28k  0 claims
+  DAH rel            all  DAH  unrecognised kind    STATE_DAHOMEY            x01A011    1 states   22 provinces  610k  0 claims
+  DAI                all  DAI  unrecognised kind    STATE_ANNAM              xB070A0    1 states    1 provinces  142k  0 claims
+  DAI rel            all  DAI  unrecognised kind    STATE_ANNAM              xB070A0    3 states   67 provinces  6.6M  0 claims
+  DAK                all  DAK  unrecognised kind    STATE_UBANGI_SHARI       x964C06    1 states    1 provinces  3k  0 claims
+  DAK rel            all  DAK  unrecognised kind    STATE_UBANGI_SHARI       x964C06    1 states   91 provinces  286k  0 claims
+  DEI                all  DEI  recognised   kind    STATE_WEST_JAVA          x5CC6B6    1 states    1 provinces  483k  0 claims
+  DEI rel            all  DEI  recognised   kind    STATE_WEST_JAVA          x5CC6B6   12 states  359 provinces  13.5M  0 claims
+  DEN                all  DEN  recognised   kind    STATE_ZEALAND            x7F0BF0    1 states    1 provinces  131k  0 claims
+  DEN rel            all  DEN  recognised   kind    STATE_ZEALAND            x7F0BF0    3 states   25 provinces  2.0M  0 claims
+  DES                all  DES  recognised   kind    STATE_UTAH               xF3B4BA    1 states    1 provinces  0k  0 claims
+  DES rel            all  DES  recognised   kind    STATE_UTAH               xF3B4BA    1 states   64 provinces  20k  0 claims
+  DFR                all  DFR  unrecognised kind    STATE_DARFUR             x89EB91    1 states    1 provinces  2k  0 claims
+  DFR rel            all  DFR  unrecognised kind    STATE_DARFUR             x89EB91    1 states   96 provinces  236k  0 claims
+  DFT                all  DFT  unrecognised kind    STATE_EQUATORIA          x01E0D0    1 states    1 provinces  10k  0 claims
+  DFT rel            all  DFT  unrecognised kind    STATE_EQUATORIA          xE4BC4E    1 states   32 provinces  307k  0 claims
+  DGR                all  DGR  unrecognised kind    STATE_ANNAM              xB070A0    1 states    1 provinces  142k  0 claims
+  DGR rel            all  DGR  unrecognised kind    STATE_MEKONG             x1C5BE6    1 states   12 provinces  805k  0 claims
+  DHA                all  DHA  unrecognised kind    STATE_GUJARAT            x4EB354    1 states    1 provinces  125k  0 claims
+  DHA rel            all  DHA  unrecognised kind    STATE_GUJARAT            x4EB354    1 states    2 provinces  251k  0 claims
+  DIN                all  DIN  unrecognised kind    STATE_NIGER              x07C410    1 states    1 provinces  1k  0 claims
+  DIN rel            all  DIN  unrecognised kind    STATE_NIGER              x07C410    1 states   27 provinces  23k  0 claims
+  DIO                all  DIO  unrecognised kind    STATE_SIERRA_LEONE       x884E8D    1 states    1 provinces  13k  0 claims
+  DIO rel            all  DIO  unrecognised kind    STATE_SENEGAL            xD633FE    1 states    2 provinces  49k  0 claims
+  DIR                all  DIR  unrecognised kind    STATE_PASHTUNISTAN       x69B8C7    1 states    1 provinces  98k  0 claims
+  DIR rel            all  DIR  unrecognised kind    STATE_PASHTUNISTAN       x69B8C7    1 states    4 provinces  394k  0 claims
+  DKT                all  DKT  unrecognised kind    STATE_MINNESOTA          x9A9297    1 states    1 provinces  1k  0 claims
+  DKT rel            all  DKT  unrecognised kind    STATE_MINNESOTA          x9A9297    7 states  481 provinces  280k  0 claims
+  DLA                all  DLA  unrecognised kind    STATE_SOUTH_CAMEROON     xC6087A    1 states    1 provinces  34k  0 claims
+  DLA rel            all  DLA  unrecognised kind    STATE_SOUTH_CAMEROON     xC6087A    1 states    6 provinces  202k  0 claims
+  DLM                all  DLM  unrecognised kind    STATE_WEST_SAHARA        xF23EA5    1 states    1 provinces  1k  0 claims
+  DLM rel            all  DLM  unrecognised kind    STATE_WEST_SAHARA        xF23EA5    2 states   31 provinces  53k  0 claims
+  DLY                all  DLY  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
+  DLY rel            all  DLY  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states  292 provinces  105k  0 claims
+  DNK                all  DNK  unrecognised kind    STATE_EQUATORIA          x19094A    1 states    1 provinces  10k  0 claims
+  DNK rel            all  DNK  unrecognised kind    STATE_EQUATORIA          x19094A    1 states   41 provinces  393k  0 claims
+  DOM                all  DOM  recognised   kind    STATE_SANTO_DOMINGO      x7252EC    1 states    1 provinces  16k  0 claims
+  DOM rel            all  DOM  recognised   kind    STATE_SANTO_DOMINGO      x7252EC    1 states    8 provinces  132k  0 claims
+  DON                all  DON  recognised   kind    STATE_ROSTOV             x25A8D9    1 states    1 provinces  12k  0 claims
+  DON rel            all  DON  recognised   kind    STATE_ROSTOV             x25A8D9    3 states  108 provinces  1.9M  0 claims
+  DYB                all  DYB  unrecognised kind    STATE_QUEENSLAND         x692E65    1 states    1 provinces  0k  0 claims
+  DYB rel            all  DYB  unrecognised kind    STATE_QUEENSLAND         x692E65    1 states  367 provinces  97k  0 claims
+  DZG                all  DZG  recognised   kind    STATE_WEST_PRUSSIA       x7CB839    1 states    1 provinces  89k  0 claims
+  DZG rel            all  DZG  recognised   kind    STATE_WEST_PRUSSIA       x7CB839    1 states    2 provinces  177k  0 claims
+  ECU                all  ECU  recognised   kind    STATE_ECUADOR            x92111D    1 states    1 provinces  19k  0 claims
+  ECU rel            all  ECU  recognised   kind    STATE_ECUADOR            x92111D    2 states  122 provinces  1.0M  0 claims
+  EGY                all  EGY  unrecognised kind    STATE_LOWER_EGYPT        xC09060    1 states    1 provinces  223k  0 claims
+  EGY rel            all  EGY  unrecognised kind    STATE_LOWER_EGYPT        xC09060    6 states  216 provinces  4.3M  0 claims
+  ELS                all  ELS  recognised   kind    STATE_SAN_SALVADOR       xB0D0C7    1 states    1 provinces  107k  0 claims
+  ELS rel            all  ELS  recognised   kind    STATE_SAN_SALVADOR       xB0D0C7    1 states    4 provinces  428k  0 claims
+  ENG                all  ENG  recognised   kind    STATE_HOME_COUNTIES      x7543C8    1 states    1 provinces  312k  0 claims
+  ENG rel            all  ENG  recognised   kind    STATE_HOME_COUNTIES      x7543C8    6 states   57 provinces  13.2M  0 claims
+  EOT                all  EOT  unrecognised kind    STATE_TRANSJORDAN        xC2B483    1 states    1 provinces  4k  0 claims
+  EOT rel            all  EOT  unrecognised kind    STATE_TRANSJORDAN        xC2B483    1 states   10 provinces  40k  0 claims
+  EQT                all  EQT  recognised   kind    STATE_PERNAMBUCO         x0E7CA9    1 states    1 provinces  24k  0 claims
+  EQT rel            all  EQT  recognised   kind    STATE_PERNAMBUCO         x0E7CA9    6 states  182 provinces  1.4M  0 claims
+  EQU                all  EQU  unrecognised kind    STATE_EQUATORIA          x19094A    1 states    1 provinces  10k  0 claims
+  EQU rel            all  EQU  unrecognised kind    STATE_EQUATORIA          x19094A    2 states  138 provinces  1.4M  0 claims
+  EST                all  EST  recognised   kind    STATE_TALINN             xD737E2    1 states    1 provinces  26k  0 claims
+  EST rel            all  EST  recognised   kind    STATE_TALINN             xD737E2    2 states   22 provinces  624k  0 claims
+  EWE                all  EWE  unrecognised kind    STATE_TOGO               xD4B5FF    1 states    1 provinces  66k  0 claims
+  EWE rel            all  EWE  unrecognised kind    STATE_TOGO               xD4B5FF    1 states    4 provinces  263k  0 claims
+  EZO                all  EZO  unrecognised kind    STATE_HOKKAIDO           xA011C0    1 states    1 provinces  3k  0 claims
+  EZO rel            all  EZO  unrecognised kind    STATE_HOKKAIDO           xA011C0    1 states   24 provinces  62k  0 claims
+  FER                all  FER  unrecognised kind    STATE_TRANS_BAIKAL       x15176F    1 states    1 provinces  1k  0 claims
+  FER rel            all  FER  unrecognised kind    STATE_TRANS_BAIKAL       x15176F    7 states 1790 provinces  578k  0 claims
+  FIN                all  FIN  recognised   kind    STATE_UUSIMAA            xCC9AA7    1 states    1 provinces  18k  0 claims
+  FIN rel            all  FIN  recognised   kind    STATE_UUSIMAA            xCC9AA7    5 states  242 provinces  1.4M  0 claims
+  FJI                all  FJI  unrecognised kind    STATE_FIJI               xC04D30    1 states    1 provinces  27k  0 claims
+  FJI rel            all  FJI  unrecognised kind    STATE_FIJI               xC04D30    1 states    3 provinces  82k  0 claims
+  FLA                all  FLA  recognised   kind    STATE_FLANDERS           x018061    1 states    1 provinces  416k  0 claims
+  FLA rel            all  FLA  recognised   kind    STATE_FLANDERS           x018061    2 states   12 provinces  4.2M  0 claims
+  FLR                all  FLR  recognised   kind    STATE_FLORIDA            xE3533E    1 states    1 provinces  3k  0 claims
+  FLR rel            all  FLR  recognised   kind    STATE_FLORIDA            xE3533E    1 states   35 provinces  93k  0 claims
+  FNG                all  FNG  unrecognised kind    STATE_GABON              xCD7A34    1 states    1 provinces  6k  0 claims
+  FNG rel            all  FNG  unrecognised kind    STATE_GABON              xCD7A34    2 states   71 provinces  1.3M  0 claims
+  FRM                all  FRM  recognised   kind    STATE_HESSE              x11C0A0    1 states    1 provinces  176k  0 claims
+  FRM rel            all  FRM  recognised   kind    STATE_HESSE              x11C0A0    1 states    1 provinces  176k  0 claims
+  FRS                all  FRS  unrecognised kind    STATE_FORMOSA            x6DAB21    1 states    1 provinces  414k  0 claims
+  FRS rel            all  FRS  unrecognised kind    STATE_FORMOSA            x6DAB21    1 states    7 provinces  2.9M  0 claims
+  FTJ                all  FTJ  unrecognised kind    STATE_GUINEA             x366D0F    1 states    1 provinces  18k  0 claims
+  FTJ rel            all  FTJ  unrecognised kind    STATE_GUINEA             x366D0F    1 states   16 provinces  287k  0 claims
+  FTR                all  FTR  unrecognised kind    STATE_SENEGAL            x12B16A    1 states    1 provinces  25k  0 claims
+  FTR rel            all  FTR  unrecognised kind    STATE_SENEGAL            x696F38    2 states    9 provinces  103k  0 claims
+  FZN                all  FZN  unrecognised kind    STATE_LIBYAN_DESERT      xCA4E6B    1 states    1 provinces  0k  0 claims
+  FZN rel            all  FZN  unrecognised kind    STATE_LIBYAN_DESERT      xCA4E6B    1 states  128 provinces  64k  0 claims
+  GAL                all  GAL  recognised   kind    STATE_EAST_GALICIA       x11A021    1 states    1 provinces  144k  0 claims
+  GAL rel            all  GAL  recognised   kind    STATE_EAST_GALICIA       x11A021    2 states   30 provinces  4.7M  0 claims
+  GAO                all  GAO  unrecognised kind    STATE_TIMBUKTU           x052B92    1 states    1 provinces  2k  0 claims
+  GAO rel            all  GAO  unrecognised kind    STATE_TIMBUKTU           x052B92    4 states  298 provinces  3.2M  0 claims
+  GAR                all  GAR  unrecognised kind    STATE_AGRA               x03A411    1 states    1 provinces  571k  0 claims
+  GAR rel            all  GAR  unrecognised kind    STATE_AGRA               xE3A5A5    2 states    8 provinces  2.2M  0 claims
+  GGO                all  GGO  unrecognised kind    STATE_LINDI              x13491A    1 states    1 provinces  7k  0 claims
+  GGO rel            all  GGO  unrecognised kind    STATE_LINDI              xB0BE5B    1 states   11 provinces  80k  0 claims
+  GJM                all  GJM  unrecognised kind    STATE_AMHARA             xB332F3    1 states    1 provinces  35k  0 claims
+  GJM rel            all  GJM  unrecognised kind    STATE_GONDER             x489309    1 states   13 provinces  709k  0 claims
+  GLD                all  GLD  unrecognised kind    STATE_SOMALILAND         x894078    1 states    1 provinces  7k  0 claims
+  GLD rel            all  GLD  unrecognised kind    STATE_SOMALILAND         x894078    1 states   46 provinces  301k  0 claims
+  GLI                all  GLI  recognised   kind    STATE_GALICIA            xD0E040    1 states    1 provinces  186k  0 claims
+  GLI rel            all  GLI  recognised   kind    STATE_GALICIA            xD0E040    1 states    8 provinces  1.5M  0 claims
+  GML                all  GML  unrecognised kind    STATE_NEW_SOUTH_WALES    xFDFB3F    1 states    1 provinces  1k  0 claims
+  GML rel            all  GML  unrecognised kind    STATE_NEW_SOUTH_WALES    xFDFB3F    7 states 1692 provinces  806k  0 claims
+  GNG                all  GNG  unrecognised kind    STATE_GUANGXI            x37E3AC    1 states    1 provinces  245k  0 claims
+  GNG rel            all  GNG  unrecognised kind    STATE_GUANGXI            x37E3AC    1 states   61 provinces  14.9M  0 claims
+  GNI                all  GNI  unrecognised kind    STATE_ALTO_PARAGUAY      x8CCFFD    1 states    1 provinces  0k  0 claims
+  GNI rel            all  GNI  unrecognised kind    STATE_ALTO_PARAGUAY      x8CCFFD    9 states  689 provinces  1.1M  0 claims
+  GRE                all  GRE  recognised   kind    STATE_ATTICA             xC72C61    1 states    1 provinces  80k  0 claims
+  GRE rel            all  GRE  recognised   kind    STATE_ATTICA             xC72C61   15 states   94 provinces  8.9M  0 claims
+  GRG                all  GRG  recognised   kind    STATE_GEORGIA            xCD4C42    1 states    1 provinces  16k  0 claims
+  GRG rel            all  GRG  recognised   kind    STATE_GEORGIA            xCD4C42    1 states   37 provinces  599k  0 claims
+  GRI                all  GRI  unrecognised kind    STATE_AMAZONAS           xE921FB    1 states    1 provinces  0k  0 claims
+  GRI rel            all  GRI  unrecognised kind    STATE_MATO_GROSSO        xB9F1FF    9 states  689 provinces  1.1M  0 claims
+  GRN                all  GRN  recognised   kind    STATE_GREENLAND          x31F2A9    1 states    1 provinces  0k  0 claims
+  GRN rel            all  GRN  recognised   kind    STATE_GREENLAND          x31F2A9    1 states  349 provinces  11k  0 claims
+  GRW                all  GRW  unrecognised kind    STATE_NORTHERN_TERRITORY x02A1A2    1 states    1 provinces  0k  0 claims
+  GRW rel            all  GRW  unrecognised kind    STATE_NORTHERN_TERRITORY x251E51    2 states   30 provinces  10k  0 claims
+  GUA                all  GUA  recognised   kind    STATE_GUATEMALA          xDEC8D3    1 states    1 provinces  19k  0 claims
+  GUA rel            all  GUA  recognised   kind    STATE_GUATEMALA          xDEC8D3    1 states   25 provinces  484k  0 claims
+  GUI                all  GUI  unrecognised kind    STATE_GUIZHOU            x096C00    1 states    1 provinces  99k  0 claims
+  GUI rel            all  GUI  unrecognised kind    STATE_GUIZHOU            x096C00    1 states   47 provinces  4.6M  0 claims
+  GUJ                all  GUJ  unrecognised kind    STATE_GUJARAT            xF87E91    1 states    1 provinces  125k  0 claims
+  GUJ rel            all  GUJ  unrecognised kind    STATE_GUJARAT            xF87E91    1 states   43 provinces  5.4M  0 claims
+  GWA                all  GWA  unrecognised kind    STATE_MALWA              xFBDCC9    1 states    1 provinces  76k  0 claims
+  GWA rel            all  GWA  unrecognised kind    STATE_MALWA              xFBDCC9    1 states   19 provinces  1.4M  0 claims
+  GZA                all  GZA  unrecognised kind    STATE_LOURENCO_MARQUES   x040DB6    1 states    1 provinces  23k  0 claims
+  GZA rel            all  GZA  unrecognised kind    STATE_LOURENCO_MARQUES   x040DB6    1 states   42 provinces  974k  0 claims
+  HAI                all  HAI  recognised   kind    STATE_HAITI              xC6C663    1 states    1 provinces  123k  0 claims
+  HAI rel            all  HAI  recognised   kind    STATE_HAITI              xC6C663    1 states    7 provinces  858k  0 claims
+  HAM                all  HAM  recognised   kind    STATE_ELBE               x587297    1 states    1 provinces  85k  0 claims
+  HAM rel            all  HAM  recognised   kind    STATE_ELBE               x587297    1 states    1 provinces  85k  0 claims
+  HAN                all  HAN  recognised   kind    STATE_HANNOVER           x694B91    1 states    1 provinces  128k  0 claims
+  HAN rel            all  HAN  recognised   kind    STATE_HANNOVER           x694B91    1 states   11 provinces  1.4M  0 claims
+  HAR                all  HAR  unrecognised kind    STATE_OROMIA             x869C8E    1 states    1 provinces  19k  0 claims
+  HAR rel            all  HAR  unrecognised kind    STATE_OROMIA             x869C8E    1 states   70 provinces  1.4M  0 claims
+  HAU                all  HAU  unrecognised kind    STATE_OUTER_HAUSALAND    x50D09F    1 states    1 provinces  10k  0 claims
+  HAU rel            all  HAU  unrecognised kind    STATE_OUTER_HAUSALAND    x50D09F    1 states   17 provinces  163k  0 claims
+  HAW                all  HAW  unrecognised kind    STATE_HAWAIIAN_ISLANDS   xB5403E    1 states    1 provinces  64k  0 claims
+  HAW rel            all  HAW  unrecognised kind    STATE_HAWAIIAN_ISLANDS   xB5403E    1 states    3 provinces  192k  0 claims
+  HBC                all  HBC  unrecognised kind    STATE_MANITOBA           xED0D09    1 states    1 provinces  0k  0 claims
+  HBC rel            all  HBC  unrecognised kind    STATE_MANITOBA           x32CE68    7 states 3238 provinces  508k  0 claims
+  HDJ                all  HDJ  unrecognised kind    STATE_HEDJAZ             xE19850    1 states    1 provinces  4k  0 claims
+  HDJ rel            all  HDJ  unrecognised kind    STATE_HEDJAZ             xE19850    1 states  105 provinces  463k  0 claims
+  HDY                all  HDY  unrecognised kind    STATE_AMHARA             x573362    1 states    1 provinces  35k  0 claims
+  HDY rel            all  HDY  unrecognised kind    STATE_AMHARA             x69B4E9    1 states    4 provinces  140k  0 claims
+  HEK                all  HEK  recognised   kind    STATE_HESSE              xD04121    1 states    1 provinces  176k  0 claims
+  HEK rel            all  HEK  recognised   kind    STATE_HESSE              xD04121    1 states    4 provinces  703k  0 claims
+  HER                all  HER  unrecognised kind    STATE_HERAT              xD74653    1 states    1 provinces  28k  0 claims
+  HER rel            all  HER  unrecognised kind    STATE_HERAT              xD74653    1 states   32 provinces  898k  0 claims
+  HES                all  HES  recognised   kind    STATE_HESSE              x1141A0    1 states    1 provinces  176k  0 claims
+  HES rel            all  HES  recognised   kind    STATE_HESSE              x11C0A0    1 states   11 provinces  1.9M  0 claims
+  HHE                all  HHE  unrecognised kind    STATE_LINDI              x5BDBD2    1 states    1 provinces  7k  0 claims
+  HHE rel            all  HHE  unrecognised kind    STATE_LINDI              x5BDBD2    1 states   54 provinces  393k  0 claims
+  HLA                all  HLA  unrecognised kind    STATE_BOUGAINVILLE       x97FBC3    1 states    1 provinces  16k  0 claims
+  HLA rel            all  HLA  unrecognised kind    STATE_BOUGAINVILLE       x97FBC3    1 states    3 provinces  48k  0 claims
+  HMB                all  HMB  unrecognised kind    STATE_CONGO_ORIENTALE    x21A030    1 states    1 provinces  12k  0 claims
+  HMB rel            all  HMB  unrecognised kind    STATE_CONGO_ORIENTALE    xAFF1B2    1 states   11 provinces  131k  0 claims
+  HNA                all  HNA  unrecognised kind    STATE_HUNAN              x425FDF    1 states    1 provinces  383k  0 claims
+  HNA rel            all  HNA  unrecognised kind    STATE_HUNAN              x425FDF    1 states   35 provinces  13.4M  0 claims
+  HOB                all  HOB  unrecognised kind    STATE_SOMALILAND         x894078    1 states    1 provinces  7k  0 claims
+  HOB rel            all  HOB  unrecognised kind    STATE_SOMALILAND         x58307A    1 states   22 provinces  144k  0 claims
+  HOH                all  HOH  recognised   kind    STATE_WURTTEMBERG        x908060    1 states    1 provinces  297k  0 claims
+  HOH rel            all  HOH  recognised   kind    STATE_WURTTEMBERG        x908060    1 states    1 provinces  297k  0 claims
+  HOL                all  HOL  recognised   kind    STATE_SCHLESWIG_HOLSTEIN x64824C    1 states    1 provinces  103k  0 claims
+  HOL rel            all  HOL  recognised   kind    STATE_SCHLESWIG_HOLSTEIN x64824C    1 states    4 provinces  413k  0 claims
+  HON                all  HON  recognised   kind    STATE_HONDURAS           x964591    1 states    1 provinces  17k  0 claims
+  HON rel            all  HON  recognised   kind    STATE_HONDURAS           x964591    1 states   23 provinces  388k  0 claims
+  HRO                all  HRO  unrecognised kind    STATE_HEREROLAND         xB04050    1 states    1 provinces  2k  0 claims
+  HRO rel            all  HRO  unrecognised kind    STATE_HEREROLAND         x7AC3ED    1 states  105 provinces  193k  0 claims
+  HTH                all  HTH  unrecognised kind    STATE_PEGU               xB0B0A0    1 states    1 provinces  63k  0 claims
+  HTH rel            all  HTH  unrecognised kind    STATE_PEGU               xB0B0A0    1 states   21 provinces  1.3M  0 claims
+  HUN                all  HUN  recognised   kind    STATE_CENTRAL_HUNGARY    x5C685C    1 states    1 provinces  63k  0 claims
+  HUN rel            all  HUN  recognised   kind    STATE_CENTRAL_HUNGARY    x5C685C    9 states  101 provinces  11.5M  0 claims
+  HYD                all  HYD  unrecognised kind    STATE_HYDERABAD          x4FCA8A    1 states    1 provinces  190k  0 claims
+  HYD rel            all  HYD  unrecognised kind    STATE_HYDERABAD          x4FCA8A    1 states   45 provinces  8.5M  0 claims
+  HZJ                all  HZJ  unrecognised kind    STATE_CENTRAL_HIGHLANDS  xAD7935    1 states    1 provinces  6k  0 claims
+  HZJ rel            all  HZJ  unrecognised kind    STATE_CENTRAL_HIGHLANDS  xAD7935    1 states   27 provinces  168k  0 claims
+  IBL                all  IBL  unrecognised kind    STATE_NIGER_DELTA        x255D8A    1 states    1 provinces  147k  0 claims
+  IBL rel            all  IBL  unrecognised kind    STATE_NIGER_DELTA        x255D8A    1 states   16 provinces  2.3M  0 claims
+  IBO                all  IBO  unrecognised kind    STATE_NIGER_DELTA        x255D8A    1 states    1 provinces  147k  0 claims
+  IBO rel            all  IBO  unrecognised kind    STATE_NIGER_DELTA        x255D8A    1 states   16 provinces  2.3M  0 claims
+  ICL                all  ICL  recognised   kind    STATE_ICELAND            xB5D7AC    1 states    1 provinces  1k  0 claims
+  ICL rel            all  ICL  recognised   kind    STATE_ICELAND            xB5D7AC    1 states   70 provinces  64k  0 claims
+  IDA                all  IDA  unrecognised kind    STATE_GUJARAT            x128888    1 states    1 provinces  125k  0 claims
+  IDA rel            all  IDA  unrecognised kind    STATE_GUJARAT            x3FFA53    1 states    5 provinces  627k  0 claims
+  IND                all  IND  unrecognised kind    STATE_MALWA              xB8A7B3    1 states    1 provinces  76k  0 claims
+  IND rel            all  IND  unrecognised kind    STATE_MALWA              xB8A7B3    1 states    9 provinces  684k  0 claims
+  ION                all  ION  recognised   kind    STATE_IONIAN_ISLANDS     x4B79CA    1 states    1 provinces  94k  0 claims
+  ION rel            all  ION  recognised   kind    STATE_IONIAN_ISLANDS     x4B79CA    1 states    2 provinces  188k  0 claims
+  IQU                all  IQU  unrecognised kind    STATE_ICA                xDF00B0    1 states    1 provinces  7k  0 claims
+  IQU rel            all  IQU  unrecognised kind    STATE_ICA                xDF00B0    1 states   17 provinces  121k  0 claims
+  IRC                all  IRC  unrecognised kind    STATE_SASKATCHEWAN       x4A2D69    1 states    1 provinces  0k  0 claims
+  IRC rel            all  IRC  unrecognised kind    STATE_ICA                xDF00B0    1 states   17 provinces  121k  0 claims
+  IRE                all  IRE  recognised   kind    STATE_LEINSTER           xA0E040    1 states    1 provinces  215k  0 claims
+  IRE rel            all  IRE  recognised   kind    STATE_LEINSTER           xA0E040    4 states   35 provinces  8.0M  0 claims
+  IRO                all  IRO  recognised   kind    STATE_NEW_YORK           xE217B5    1 states    1 provinces  63k  0 claims
+  IRO rel            all  IRO  recognised   kind    STATE_NEW_YORK           xE217B5    1 states   24 provinces  1.5M  0 claims
+  IRQ                all  IRQ  unrecognised kind    STATE_BAGHDAD            x205060    1 states    1 provinces  15k  0 claims
+  IRQ rel            all  IRQ  unrecognised kind    STATE_BAGHDAD            x205060    3 states   69 provinces  1.5M  0 claims
+  ISQ                all  ISQ  unrecognised kind    STATE_SOMALILAND         x524E91    1 states    1 provinces  7k  0 claims
+  ISQ rel            all  ISQ  unrecognised kind    STATE_SOMALILAND         x524E91    1 states   20 provinces  131k  0 claims
+  ISR                all  ISR  recognised   kind    STATE_PALESTINE          xC9CBC0    1 states    1 provinces  46k  0 claims
+  ISR rel            all  ISR  recognised   kind    STATE_PALESTINE          xC9CBC0    1 states    8 provinces  370k  0 claims
+  IUS                all  IUS  recognised   kind    STATE_KAZAN              x1FDAE5    1 states    1 provinces  29k  0 claims
+  IUS rel            all  IUS  recognised   kind    STATE_KAZAN              x1FDAE5    5 states  239 provinces  3.7M  0 claims
+  JAB                all  JAB  unrecognised kind    STATE_HAIL               x389704    1 states    1 provinces  1k  0 claims
+  JAB rel            all  JAB  unrecognised kind    STATE_HAIL               x389704    1 states  180 provinces  119k  0 claims
+  JAI                all  JAI  unrecognised kind    STATE_RAJPUTANA          x0170B1    1 states    1 provinces  74k  0 claims
+  JAI rel            all  JAI  unrecognised kind    STATE_RAJPUTANA          x604D2F    1 states   10 provinces  736k  0 claims
+  JAM                all  JAM  recognised   kind    STATE_JAMAICA            x7070B8    1 states    1 provinces  127k  0 claims
+  JAM rel            all  JAM  recognised   kind    STATE_JAMAICA            x7070B8    1 states    3 provinces  382k  0 claims
+  JAN                all  JAN  recognised   kind    STATE_NORTHERN_NORWAY    xD31959    1 states    1 provinces  3k  0 claims
+  JAN rel            all  JAN  recognised   kind    STATE_NORTHERN_NORWAY    x31968A    1 states    1 provinces  3k  0 claims
+  JAS                all  JAS  unrecognised kind    STATE_RAJPUTANA          x006D72    1 states    1 provinces  74k  0 claims
+  JAS rel            all  JAS  unrecognised kind    STATE_RAJPUTANA          x3C6F90    1 states    9 provinces  662k  0 claims
+  JAV                all  JAV  unrecognised kind    STATE_WEST_JAVA          x5CC6B6    1 states    1 provinces  483k  0 claims
+  JAV rel            all  JAV  unrecognised kind    STATE_WEST_JAVA          x5CC6B6    3 states   29 provinces  8.1M  0 claims
+  JEY                all  JEY  unrecognised kind    STATE_ORISSA             x597E99    1 states    1 provinces  57k  0 claims
+  JEY rel            all  JEY  unrecognised kind    STATE_CIRCARS            x7166FA    1 states    7 provinces  976k  0 claims
+  JHN                all  JHN  unrecognised kind    STATE_BUNDELKHAND        x277419    1 states    1 provinces  104k  0 claims
+  JHN rel            all  JHN  unrecognised kind    STATE_BUNDELKHAND        x52F672    1 states    4 provinces  417k  0 claims
+  JLF                all  JLF  unrecognised kind    STATE_SENEGAL            x008EC3    1 states    1 provinces  25k  0 claims
+  JLF rel            all  JLF  unrecognised kind    STATE_SENEGAL            x7B4218    1 states    8 provinces  197k  0 claims
+  JMB                all  JMB  unrecognised kind    STATE_NORTH_SUMATRA      xAE71B4    1 states    1 provinces  19k  0 claims
+  JMB rel            all  JMB  unrecognised kind    STATE_NORTH_SUMATRA      xAE71B4    1 states    8 provinces  153k  0 claims
+  JOD                all  JOD  unrecognised kind    STATE_RAJPUTANA          xBD1F80    1 states    1 provinces  74k  0 claims
+  JOD rel            all  JOD  unrecognised kind    STATE_RAJPUTANA          xBD1F80    1 states   22 provinces  1.6M  0 claims
+  JOH                all  JOH  unrecognised kind    STATE_MALAYA             x76546D    1 states    1 provinces  53k  0 claims
+  JOH rel            all  JOH  unrecognised kind    STATE_MALAYA             x8E3305    1 states   23 provinces  1.2M  0 claims
+  JRR                all  JRR  unrecognised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states    1 provinces  0k  0 claims
+  JRR rel            all  JRR  unrecognised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states  549 provinces  118k  0 claims
+  JUN                all  JUN  unrecognised kind    STATE_GUJARAT            x075A8E    1 states    1 provinces  125k  0 claims
+  JUN rel            all  JUN  unrecognised kind    STATE_GUJARAT            x30D060    1 states    3 provinces  376k  0 claims
+  KAB                all  KAB  unrecognised kind    STATE_KABUL              xEF9ECA    1 states    1 provinces  39k  0 claims
+  KAB rel            all  KAB  unrecognised kind    STATE_KABUL              xEF9ECA    1 states   28 provinces  1.1M  0 claims
+  KAF                all  KAF  unrecognised kind    STATE_KABUL              x272245    1 states    1 provinces  39k  0 claims
+  KAF rel            all  KAF  unrecognised kind    STATE_KABUL              x272245    1 states    5 provinces  193k  0 claims
+  KAL                all  KAL  unrecognised kind    STATE_BALUCHISTAN        x954C12    1 states    1 provinces  16k  0 claims
+  KAL rel            all  KAL  unrecognised kind    STATE_BALUCHISTAN        xC070E0    1 states   66 provinces  1.1M  0 claims
+  KAN                all  KAN  unrecognised kind    STATE_KANDAHAR           xF1FBC5    1 states    1 provinces  43k  0 claims
+  KAN rel            all  KAN  unrecognised kind    STATE_KANDAHAR           xF1FBC5    1 states   20 provinces  868k  0 claims
+  KAS                all  KAS  unrecognised kind    STATE_KASHMIR            x217021    1 states    1 provinces  36k  0 claims
+  KAS rel            all  KAS  unrecognised kind    STATE_KASHMIR            x6326A6    1 states   47 provinces  1.7M  0 claims
+  KAT                all  KAT  unrecognised kind    STATE_YEMEN              xD6CC22    1 states    1 provinces  13k  0 claims
+  KAT rel            all  KAT  unrecognised kind    STATE_YEMEN              xD6CC22    1 states   35 provinces  469k  0 claims
+  KAU                all  KAU  unrecognised kind    STATE_SOUTH_AUSTRALIA    x45A37A    1 states    1 provinces  1k  0 claims
+  KAU rel            all  KAU  unrecognised kind    STATE_SOUTH_AUSTRALIA    x4064E2    1 states  205 provinces  133k  0 claims
+  KBA                all  KBA  unrecognised kind    STATE_KASAI              xB5899D    1 states    1 provinces  19k  0 claims
+  KBA rel            all  KBA  unrecognised kind    STATE_KASAI              xB5899D    1 states   46 provinces  890k  0 claims
+  KBD                all  KBD  unrecognised kind    STATE_WINDWARD_COAST     xB322E7    1 states    1 provinces  14k  0 claims
+  KBD rel            all  KBD  unrecognised kind    STATE_WINDWARD_COAST     xB322E7    1 states   15 provinces  205k  0 claims
+  KBU                all  KBU  unrecognised kind    STATE_SENEGAL            xCD9D60    1 states    1 provinces  25k  0 claims
+  KBU rel            all  KBU  unrecognised kind    STATE_SENEGAL            x30EF40    2 states    9 provinces  188k  0 claims
+  KFA                all  KFA  unrecognised kind    STATE_AMHARA             xB332F3    1 states    1 provinces  35k  0 claims
+  KFA rel            all  KFA  unrecognised kind    STATE_GUINEA             x7B55A9    2 states    9 provinces  188k  0 claims
+  KHI                all  KHI  unrecognised kind    STATE_KHIVA              xA487BA    1 states    1 provinces  23k  0 claims
+  KHI rel            all  KHI  unrecognised kind    STATE_KHIVA              xA487BA    2 states  132 provinces  1.4M  0 claims
+  KHM                all  KHM  unrecognised kind    STATE_LAOS               x1E6D3C    1 states    1 provinces  15k  0 claims
+  KHM rel            all  KHM  unrecognised kind    STATE_LAOS               x1E6D3C    1 states   47 provinces  712k  0 claims
+  KHN                all  KHN  unrecognised kind    STATE_KACHIN             x81E012    1 states    1 provinces  16k  0 claims
+  KHN rel            all  KHN  unrecognised kind    STATE_KACHIN             x81E012    1 states   41 provinces  638k  0 claims
+  KHP                all  KHP  unrecognised kind    STATE_BOMBAY             x42ACA6    1 states    1 provinces  346k  0 claims
+  KHP rel            all  KHP  unrecognised kind    STATE_BOMBAY             x42ACA6    1 states    3 provinces  1.0M  0 claims
+  KHR                all  KHR  unrecognised kind    STATE_BALUCHISTAN        xC070E0    1 states    1 provinces  16k  0 claims
+  KHR rel            all  KHR  unrecognised kind    STATE_BALUCHISTAN        x954C12    1 states    8 provinces  130k  0 claims
+  KKI                all  KKI  unrecognised kind    STATE_ASSAM              x337820    1 states    1 provinces  56k  0 claims
+  KKI rel            all  KKI  unrecognised kind    STATE_ASSAM              x337820    3 states   14 provinces  674k  0 claims
+  KKT                all  KKT  unrecognised kind    STATE_QUEENSLAND         x692E65    1 states    1 provinces  0k  0 claims
+  KKT rel            all  KKT  unrecognised kind    STATE_QUEENSLAND         x692E65    1 states  367 provinces  97k  0 claims
+  KKY                all  KKY  unrecognised kind    STATE_KENYA              x28843B    1 states    1 provinces  9k  0 claims
+  KKY rel            all  KKY  unrecognised kind    STATE_KENYA              x28843B    1 states   66 provinces  574k  0 claims
+  KLM                all  KLM  unrecognised kind    STATE_KALMYKIA           x1D7F6C    1 states    1 provinces  5k  0 claims
+  KLM rel            all  KLM  unrecognised kind    STATE_KALMYKIA           x1D7F6C    1 states   25 provinces  126k  0 claims
+  KLN                all  KLN  unrecognised kind    STATE_VICTORIA           xCC9C60    1 states    1 provinces  2k  0 claims
+  KLN rel            all  KLN  unrecognised kind    STATE_VICTORIA           xCC9C60    3 states   65 provinces  86k  0 claims
+  KLO                all  KLO  unrecognised kind    STATE_CAMBODIA           x319927    1 states    1 provinces  28k  0 claims
+  KLO rel            all  KLO  unrecognised kind    STATE_CAMBODIA           xD125AB    1 states    5 provinces  141k  0 claims
+  KLT                all  KLT  unrecognised kind    STATE_WEST_BORNEO        xFFE074    1 states    1 provinces  10k  0 claims
+  KLT rel            all  KLT  unrecognised kind    STATE_WEST_BORNEO        xFFE074    3 states  140 provinces  1.1M  0 claims
+  KMC                all  KMC  recognised   kind    STATE_KAMCHATKA          xE14119    1 states    1 provinces  0k  0 claims
+  KMC rel            all  KMC  recognised   kind    STATE_KAMCHATKA          xE14119    1 states  730 provinces  19k  0 claims
+  KNC                all  KNC  unrecognised kind    STATE_NEW_SOUTH_WALES    x482C38    1 states    1 provinces  1k  0 claims
+  KNC rel            all  KNC  unrecognised kind    STATE_NEW_SOUTH_WALES    x8ACD73    4 states  132 provinces  54k  0 claims
+  KNG                all  KNG  unrecognised kind    STATE_IVORY_COAST        xF670EF    1 states    1 provinces  16k  0 claims
+  KNG rel            all  KNG  unrecognised kind    STATE_IVORY_COAST        xF670EF    2 states   28 provinces  611k  0 claims
+  KNK                all  KNK  unrecognised kind    STATE_KANAK              x665AAF    1 states    1 provinces  19k  0 claims
+  KNK rel            all  KNK  unrecognised kind    STATE_KANAK              x665AAF    1 states    3 provinces  56k  0 claims
+  KNO                all  KNO  unrecognised kind    STATE_KURNOOL            x84EE56    1 states    1 provinces  124k  0 claims
+  KNO rel            all  KNO  unrecognised kind    STATE_KURNOOL            x84EE56    1 states    2 provinces  249k  0 claims
+  KNT                all  KNT  recognised   kind    STATE_SURGUT             xBA1DC9    1 states    1 provinces  0k  0 claims
+  KNT rel            all  KNT  recognised   kind    STATE_SURGUT             xBA1DC9    2 states  800 provinces  18k  0 claims
+  KOK                all  KOK  unrecognised kind    STATE_FERGANA            x3D854F    1 states    1 provinces  52k  0 claims
+  KOK rel            all  KOK  unrecognised kind    STATE_KIRGHIZIA          xAA16B7    2 states   92 provinces  1.0M  0 claims
+  KON                all  KON  unrecognised kind    STATE_BAS_CONGO          xF4AA39    1 states    1 provinces  18k  0 claims
+  KON rel            all  KON  unrecognised kind    STATE_BAS_CONGO          xF4AA39    1 states   16 provinces  280k  0 claims
+  KOR                all  KOR  unrecognised kind    STATE_SEOUL              xA0E2EE    1 states    1 provinces  235k  0 claims
+  KOR rel            all  KOR  unrecognised kind    STATE_SEOUL              xA0E2EE    5 states   63 provinces  16.2M  0 claims
+  KOT                all  KOT  unrecognised kind    STATE_RAJPUTANA          xBC1373    1 states    1 provinces  74k  0 claims
+  KOT rel            all  KOT  unrecognised kind    STATE_RAJPUTANA          xE95A9E    1 states    3 provinces  221k  0 claims
+  KPR                all  KPR  unrecognised kind    STATE_SINDH              xC7D26A    1 states    1 provinces  61k  0 claims
+  KPR rel            all  KPR  unrecognised kind    STATE_SINDH              xC7D26A    1 states   32 provinces  2.0M  0 claims
+  KRA                all  KRA  recognised   kind    STATE_WEST_GALICIA       x906060    1 states    1 provinces  175k  0 claims
+  KRA rel            all  KRA  recognised   kind    STATE_WEST_GALICIA       x906060    1 states    1 provinces  175k  0 claims
+  KRG                all  KRG  unrecognised kind    STATE_TANGANYIKA         x0E2596    1 states    1 provinces  24k  0 claims
+  KRG rel            all  KRG  unrecognised kind    STATE_TANGANYIKA         x0E2596    1 states    6 provinces  143k  0 claims
+  KRI                all  KRI  unrecognised kind    STATE_VICTORIA           x11C030    1 states    1 provinces  2k  0 claims
+  KRI rel            all  KRI  unrecognised kind    STATE_VICTORIA           x11C030    2 states   20 provinces  31k  0 claims
+  KRL                all  KRL  recognised   kind    STATE_EAST_KARELIA       x474459    1 states    1 provinces  2k  0 claims
+  KRL rel            all  KRL  recognised   kind    STATE_EAST_KARELIA       x474459    1 states  111 provinces  169k  0 claims
+  KRN                all  KRN  unrecognised kind    STATE_PEGU               xB0B0A0    1 states    1 provinces  63k  0 claims
+  KRN rel            all  KRN  unrecognised kind    STATE_TENASSERIM         x5070E0    1 states   29 provinces  706k  0 claims
+  KRT                all  KRT  unrecognised kind    STATE_WESTERN_MALI       x10FA1F    1 states    1 provinces  11k  0 claims
+  KRT rel            all  KRT  unrecognised kind    STATE_WESTERN_MALI       x10FA1F    1 states   20 provinces  219k  0 claims
+  KRU                all  KRU  unrecognised kind    STATE_WINDWARD_COAST     x2040D0    1 states    1 provinces  14k  0 claims
+  KRU rel            all  KRU  unrecognised kind    STATE_WINDWARD_COAST     x2040D0    1 states   13 provinces  177k  0 claims
+  KSN                all  KSN  unrecognised kind    STATE_EAST_ANGOLA        xB92820    1 states    1 provinces  4k  0 claims
+  KSN rel            all  KSN  unrecognised kind    STATE_EAST_ANGOLA        xB92820    1 states   30 provinces  120k  0 claims
+  KSS                all  KSS  unrecognised kind    STATE_GUINEA             x2000D0    1 states    1 provinces  18k  0 claims
+  KSS rel            all  KSS  unrecognised kind    STATE_GUINEA             x2000D0    3 states   86 provinces  2.0M  0 claims
+  KTI                all  KTI  unrecognised kind    STATE_EAST_BORNEO        x4D4D9B    1 states    1 provinces  7k  0 claims
+  KTI rel            all  KTI  unrecognised kind    STATE_EAST_BORNEO        x4D4D9B    1 states   21 provinces  148k  0 claims
+  KTU                all  KTU  unrecognised kind    STATE_WESTERN_AUSTRALIA  x15F5F9    1 states    1 provinces  0k  0 claims
+  KTU rel            all  KTU  unrecognised kind    STATE_WESTERN_AUSTRALIA  xCA0C39    1 states   32 provinces  7k  0 claims
+  KUN                all  KUN  unrecognised kind    STATE_BALKH              x0487A7    1 states    1 provinces  7k  0 claims
+  KUN rel            all  KUN  unrecognised kind    STATE_BALKH              x0487A7    1 states   23 provinces  156k  0 claims
+  KUT                all  KUT  unrecognised kind    STATE_GUJARAT            xB05060    1 states    1 provinces  125k  0 claims
+  KUT rel            all  KUT  unrecognised kind    STATE_GUJARAT            xB05060    1 states    7 provinces  878k  0 claims
+  KYN                all  KYN  unrecognised kind    STATE_WESTERN_AUSTRALIA  x79C4FB    1 states    1 provinces  0k  0 claims
+  KYN rel            all  KYN  unrecognised kind    STATE_WESTERN_AUSTRALIA  x79C4FB    1 states   53 provinces  11k  0 claims
+  KYR                all  KYR  recognised   kind    STATE_KIRGHIZIA          xAA16B7    1 states    1 provinces  8k  0 claims
+  KYR rel            all  KYR  recognised   kind    STATE_KIRGHIZIA          xAA16B7    1 states   57 provinces  477k  0 claims
+  KZH                all  KZH  unrecognised kind    STATE_URALSK             x77E944    1 states    1 provinces  1k  0 claims
+  KZH rel            all  KZH  unrecognised kind    STATE_URALSK             xD1364F    6 states  251 provinces  852k  0 claims
+  KZM                all  KZM  unrecognised kind    STATE_KAZEMBE            x3D5129    1 states    1 provinces  7k  0 claims
+  KZM rel            all  KZM  unrecognised kind    STATE_KAZEMBE            x9898C5    1 states   60 provinces  403k  0 claims
+  LAD                all  LAD  unrecognised kind    STATE_KASHMIR            x6326A6    1 states    1 provinces  36k  0 claims
+  LAD rel            all  LAD  unrecognised kind    STATE_KASHMIR            x6326A6    1 states   27 provinces  966k  0 claims
+  LAH                all  LAH  unrecognised kind    STATE_YEMEN              x319060    1 states    1 provinces  13k  0 claims
+  LAH rel            all  LAH  unrecognised kind    STATE_YEMEN              x319060    1 states    8 provinces  107k  0 claims
+  LAN                all  LAN  unrecognised kind    STATE_WEST_BORNEO        x1C7417    1 states    1 provinces  10k  0 claims
+  LAN rel            all  LAN  unrecognised kind    STATE_WEST_BORNEO        x1C7417    1 states    3 provinces  29k  0 claims
+  LAO                all  LAO  unrecognised kind    STATE_LAOS               x1E6D3C    1 states    1 provinces  15k  0 claims
+  LAO rel            all  LAO  unrecognised kind    STATE_LAOS               x1E6D3C    1 states   47 provinces  712k  0 claims
+  LAT                all  LAT  recognised   kind    STATE_RIGA               x00A0A0    1 states    1 provinces  38k  0 claims
+  LAT rel            all  LAT  recognised   kind    STATE_RIGA               x00A0A0    2 states   31 provinces  1.2M  0 claims
+  LBA                all  LBA  unrecognised kind    STATE_KATANGA            x093D6D    1 states    1 provinces  7k  0 claims
+  LBA rel            all  LBA  unrecognised kind    STATE_KATANGA            xE1ECF8    3 states   46 provinces  637k  0 claims
+  LBL                all  LBL  unrecognised kind    STATE_BALUCHISTAN        xC070E0    1 states    1 provinces  16k  0 claims
+  LBL rel            all  LBL  unrecognised kind    STATE_BALUCHISTAN        x8ED831    1 states    4 provinces  65k  0 claims
+  LBY                all  LBY  unrecognised kind    STATE_TRIPOLI            x84D04D    1 states    1 provinces  8k  0 claims
+  LBY rel            all  LBY  unrecognised kind    STATE_TRIPOLI            x84D04D    3 states  367 provinces  1.0M  0 claims
+  LEB                all  LEB  unrecognised kind    STATE_LEBANON            xC7ECCB    1 states    1 provinces  76k  0 claims
+  LEB rel            all  LEB  unrecognised kind    STATE_LEBANON            xC7ECCB    1 states    5 provinces  378k  0 claims
+  LEO                all  LEO  recognised   kind    STATE_LEON               x38C557    1 states    1 provinces  64k  0 claims
+  LEO rel            all  LEO  recognised   kind    STATE_LEON               x38C557    3 states   26 provinces  1.6M  0 claims
+  LGA                all  LGA  unrecognised kind    STATE_CONGO_ORIENTALE    x135F4B    1 states    1 provinces  12k  0 claims
+  LGA rel            all  LGA  unrecognised kind    STATE_CONGO_ORIENTALE    x9D9072    1 states   15 provinces  179k  0 claims
+  LIB                all  LIB  unrecognised kind    STATE_LIBERIA            x0075FC    1 states    1 provinces  52k  0 claims
+  LIB rel            all  LIB  unrecognised kind    STATE_LIBERIA            x0075FC    1 states   16 provinces  832k  0 claims
+  LIM                all  LIM  recognised   kind    STATE_GELRE              xC0C0A0    1 states    1 provinces  179k  0 claims
+  LIM rel            all  LIM  recognised   kind    STATE_GELRE              x0000DF    1 states    1 provinces  179k  0 claims
+  LIP                all  LIP  recognised   kind    STATE_WESTPHALIA         x9F0060    1 states    1 provinces  173k  0 claims
+  LIP rel            all  LIP  recognised   kind    STATE_WESTPHALIA         x9F0060    1 states    1 provinces  173k  0 claims
+  LIT                all  LIT  recognised   kind    STATE_LITHUANIA          xCD7291    1 states    1 provinces  26k  0 claims
+  LIT rel            all  LIT  recognised   kind    STATE_LITHUANIA          xCD7291    2 states   26 provinces  1.1M  0 claims
+  LKT                all  LKT  unrecognised kind    STATE_SOUTH_DAKOTA       x176E1A    1 states    1 provinces  1k  0 claims
+  LKT rel            all  LKT  unrecognised kind    STATE_SOUTH_DAKOTA       x176E1A    6 states  156 provinces  88k  0 claims
+  LMW                all  LMW  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
+  LMW rel            all  LMW  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states   78 provinces  1.2M  0 claims
+  LND                all  LND  unrecognised kind    STATE_EAST_ANGOLA        x7F002D    1 states    1 provinces  4k  0 claims
+  LND rel            all  LND  unrecognised kind    STATE_EAST_ANGOLA        x7F002D    2 states   38 provinces  211k  0 claims
+  LNG                all  LNG  unrecognised kind    STATE_CONGO              x406070    1 states    1 provinces  2k  0 claims
+  LNG rel            all  LNG  unrecognised kind    STATE_CONGO              x406070    2 states   26 provinces  95k  0 claims
+  LOM                all  LOM  recognised   kind    STATE_LOMBARDY           xD04060    1 states    1 provinces  297k  0 claims
+  LOM rel            all  LOM  recognised   kind    STATE_LOMBARDY           xD04060    1 states    8 provinces  2.4M  0 claims
+  LOU                all  LOU  recognised   kind    STATE_LOUISIANA          xC1273E    1 states    1 provinces  11k  0 claims
+  LOU rel            all  LOU  recognised   kind    STATE_LOUISIANA          xC1273E    1 states   28 provinces  295k  0 claims
+  LRR                all  LRR  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
+  LRR rel            all  LRR  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    8 provinces  3k  0 claims
+  LUA                all  LUA  unrecognised kind    STATE_LAOS               x1E6D3C    1 states    1 provinces  15k  0 claims
+  LUA rel            all  LUA  unrecognised kind    STATE_LAOS               x1E6D3C    1 states   26 provinces  394k  0 claims
+  LUB                all  LUB  recognised   kind    STATE_SCHLESWIG_HOLSTEIN x60809F    1 states    1 provinces  103k  0 claims
+  LUB rel            all  LUB  recognised   kind    STATE_SCHLESWIG_HOLSTEIN x60809F    1 states    1 provinces  103k  0 claims
+  LUC                all  LUC  recognised   kind    STATE_EMILIA             xF080A0    1 states    1 provinces  246k  0 claims
+  LUC rel            all  LUC  recognised   kind    STATE_EMILIA             xF080A0    1 states    1 provinces  246k  0 claims
+  LUO                all  LUO  unrecognised kind    STATE_RIFT_VALLEY        x787130    1 states    1 provinces  11k  0 claims
+  LUO rel            all  LUO  unrecognised kind    STATE_RIFT_VALLEY        x787130    1 states    2 provinces  21k  0 claims
+  LUR                all  LUR  unrecognised kind    STATE_LURISTAN           x38B60D    1 states    1 provinces  17k  0 claims
+  LUR rel            all  LUR  unrecognised kind    STATE_LURISTAN           x38B60D    1 states   19 provinces  325k  0 claims
+  LUX                all  LUX  recognised   kind    STATE_WALLONIA           xD001A0    1 states    1 provinces  208k  0 claims
+  LUX rel            all  LUX  recognised   kind    STATE_WALLONIA           x5180A0    1 states    1 provinces  208k  0 claims
+  LZO                all  LZO  unrecognised kind    STATE_ZAMBIA             x28ECB2    1 states    1 provinces  1k  0 claims
+  LZO rel            all  LZO  unrecognised kind    STATE_ZAMBIA             x28ECB2    3 states   96 provinces  140k  0 claims
+  MAD                all  MAD  unrecognised kind    STATE_NORTH_MADAGASCAR   xBEC58A    1 states    1 provinces  17k  0 claims
+  MAD rel            all  MAD  unrecognised kind    STATE_NORTH_MADAGASCAR   xBEC58A    2 states  122 provinces  1.9M  0 claims
+  MAH                all  MAH  unrecognised kind    STATE_YEMEN              x02B35C    1 states    1 provinces  13k  0 claims
+  MAH rel            all  MAH  unrecognised kind    STATE_YEMEN              x30A3E2    1 states   12 provinces  161k  0 claims
+  MAI                all  MAI  unrecognised kind    STATE_BALKH              xB7ED78    1 states    1 provinces  7k  0 claims
+  MAI rel            all  MAI  unrecognised kind    STATE_BALKH              xB7ED78    1 states   11 provinces  75k  0 claims
+  MAK                all  MAK  unrecognised kind    STATE_BALUCHISTAN        xC070E0    1 states    1 provinces  16k  0 claims
+  MAK rel            all  MAK  unrecognised kind    STATE_BALUCHISTAN        xC070E0    1 states   15 provinces  244k  0 claims
+  MAL                all  MAL  unrecognised kind    STATE_WESTERN_MALI       x10FA1F    1 states    1 provinces  11k  0 claims
+  MAL rel            all  MAL  unrecognised kind    STATE_WESTERN_MALI       x10FA1F    3 states  248 provinces  1.8M  0 claims
+  MAS                all  MAS  unrecognised kind    STATE_ORAN               xE76FA0    1 states    1 provinces  39k  0 claims
+  MAS rel            all  MAS  unrecognised kind    STATE_ORAN               xE76FA0    1 states   20 provinces  785k  0 claims
+  MAY                all  MAY  unrecognised kind    STATE_YUCATAN            xA8DEBE    1 states    1 provinces  22k  0 claims
+  MAY rel            all  MAY  unrecognised kind    STATE_YUCATAN            xA8DEBE    3 states   67 provinces  1.2M  0 claims
+  MAZ                all  MAZ  unrecognised kind    STATE_MAZANDARAN         xE697E6    1 states    1 provinces  68k  0 claims
+  MAZ rel            all  MAZ  unrecognised kind    STATE_MAZANDARAN         xE697E6    1 states   15 provinces  1.0M  0 claims
+  MBS                all  MBS  unrecognised kind    STATE_KENYA              x22D39E    1 states    1 provinces  9k  0 claims
+  MBS rel            all  MBS  unrecognised kind    STATE_KENYA              x35554F    1 states    3 provinces  26k  0 claims
+  MCH                all  MCH  unrecognised kind    STATE_SOUTHERN_MANCHURIA x09233D    1 states    1 provinces  83k  0 claims
+  MCH rel            all  MCH  unrecognised kind    STATE_SOUTHERN_MANCHURIA x09233D    5 states  706 provinces  14.2M  0 claims
+  MCO                all  MCO  unrecognised kind    STATE_JALISCO            xE34EE3    1 states    1 provinces  34k  0 claims
+  MCO rel            all  MCO  unrecognised kind    STATE_JALISCO            xE34EE3    1 states    1 provinces  34k  0 claims
+  MCR                all  MCR  unrecognised kind    STATE_EAST_MICRONESIA    x808011    1 states    1 provinces  4k  0 claims
+  MCR rel            all  MCR  unrecognised kind    STATE_EAST_MICRONESIA    x808011    2 states   11 provinces  57k  0 claims
+  MDI                all  MDI  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
+  MDI rel            all  MDI  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states  292 provinces  105k  0 claims
+  MDK                all  MDK  unrecognised kind    STATE_GUINEA             x380214    1 states    1 provinces  18k  0 claims
+  MDK rel            all  MDK  unrecognised kind    STATE_GUINEA             x380214    1 states   24 provinces  431k  0 claims
+  MEC                all  MEC  recognised   kind    STATE_MECKLENBURG        xE080A0    1 states    1 provinces  83k  0 claims
+  MEC rel            all  MEC  recognised   kind    STATE_MECKLENBURG        xE080A0    1 states    7 provinces  579k  0 claims
+  MEI                all  MEI  recognised   kind    STATE_SAXONY             xD0C021    1 states    1 provinces  210k  0 claims
+  MEI rel            all  MEI  recognised   kind    STATE_SAXONY             xD0C021    1 states    2 provinces  420k  0 claims
+  MEW                all  MEW  unrecognised kind    STATE_RAJPUTANA          x6E01FB    1 states    1 provinces  74k  0 claims
+  MEW rel            all  MEW  unrecognised kind    STATE_RAJPUTANA          x6E01FB    1 states    8 provinces  589k  0 claims
+  MGD                all  MGD  unrecognised kind    STATE_MINDANAO           x4C67A7    1 states    1 provinces  58k  0 claims
+  MGD rel            all  MGD  unrecognised kind    STATE_MINDANAO           x2D5E65    1 states   17 provinces  991k  0 claims
+  MGH                all  MGH  unrecognised kind    STATE_ASSAM              x9A1864    1 states    1 provinces  56k  0 claims
+  MGH rel            all  MGH  unrecognised kind    STATE_ASSAM              x9A1864    1 states    5 provinces  282k  0 claims
+  MGL                all  MGL  unrecognised kind    STATE_URGA               x441F74    1 states    1 provinces  1k  0 claims
+  MGL rel            all  MGL  unrecognised kind    STATE_URGA               x441F74    2 states  534 provinces  625k  0 claims
+  MJK                all  MJK  unrecognised kind    STATE_KENYA              x30D3AC    1 states    1 provinces  9k  0 claims
+  MJK rel            all  MJK  unrecognised kind    STATE_KENYA              x996D62    1 states    6 provinces  52k  0 claims
+  MJT                all  MJT  unrecognised kind    STATE_SOMALILAND         x326FD1    1 states    1 provinces  7k  0 claims
+  MJT rel            all  MJT  unrecognised kind    STATE_SOMALILAND         x326FD1    1 states   39 provinces  255k  0 claims
+  MKT                all  MKT  unrecognised kind    STATE_NICARAGUA          xAD9EE8    1 states    1 provinces  15k  0 claims
+  MKT rel            all  MKT  unrecognised kind    STATE_NICARAGUA          xAD9EE8    1 states    4 provinces  61k  0 claims
+  MKU                all  MKU  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
+  MKU rel            all  MKU  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    2 states  156 provinces  1.8M  0 claims
+  MLD                all  MLD  unrecognised kind    STATE_CEYLON             x95AAA3    1 states    1 provinces  84k  0 claims
+  MLD rel            all  MLD  unrecognised kind    STATE_CEYLON             x95AAA3    1 states    2 provinces  168k  0 claims
+  MLT                all  MLT  recognised   kind    STATE_MALTA              x015121    1 states    1 provinces  60k  0 claims
+  MLT rel            all  MLT  recognised   kind    STATE_MALTA              x015121    1 states    2 provinces  120k  0 claims
+  MNB                all  MNB  unrecognised kind    STATE_CONGO_ORIENTALE    x485FF5    1 states    1 provinces  12k  0 claims
+  MNB rel            all  MNB  unrecognised kind    STATE_CONGO_ORIENTALE    x485FF5    1 states   67 provinces  799k  0 claims
+  MNC                all  MNC  unrecognised kind    STATE_ZAMBEZIA           x1A4B94    1 states    1 provinces  29k  0 claims
+  MNC rel            all  MNC  unrecognised kind    STATE_ZAMBEZIA           x42453B    2 states   15 provinces  295k  0 claims
+  MND                all  MND  unrecognised kind    STATE_MINDANAO           x2D5E65    1 states    1 provinces  58k  0 claims
+  MND rel            all  MND  unrecognised kind    STATE_MINDANAO           x2D5E65    1 states    8 provinces  466k  0 claims
+  MNG                all  MNG  recognised   kind    STATE_MINAS_GERAIS       xE8109E    1 states    1 provinces  6k  0 claims
+  MNG rel            all  MNG  recognised   kind    STATE_MINAS_GERAIS       xE8109E    2 states  234 provinces  804k  0 claims
+  MNL                all  MNL  unrecognised kind    STATE_GREATER_CAUCASUS   xD1A8AF    1 states    1 provinces  76k  0 claims
+  MNL rel            all  MNL  unrecognised kind    STATE_GREATER_CAUCASUS   xD1A8AF    1 states    1 provinces  76k  0 claims
+  MNP                all  MNP  unrecognised kind    STATE_ASSAM              x8C53B3    1 states    1 provinces  56k  0 claims
+  MNP rel            all  MNP  unrecognised kind    STATE_ASSAM              x8C53B3    1 states    5 provinces  282k  0 claims
+  MOD                all  MOD  recognised   kind    STATE_EMILIA             xEF0021    1 states    1 provinces  246k  0 claims
+  MOD rel            all  MOD  recognised   kind    STATE_EMILIA             xEF0021    1 states    2 provinces  492k  0 claims
+  MOL                all  MOL  recognised   kind    STATE_MOLDAVIA           x946A66    1 states    1 provinces  97k  0 claims
+  MOL rel            all  MOL  recognised   kind    STATE_MOLDAVIA           x946A66    1 states   14 provinces  1.4M  0 claims
+  MON                all  MON  recognised   kind    STATE_MONTENEGRO         x8C6292    1 states    1 provinces  63k  0 claims
+  MON rel            all  MON  recognised   kind    STATE_MONTENEGRO         x446E84    1 states    5 provinces  314k  0 claims
+  MOR                all  MOR  unrecognised kind    STATE_FEZ                xFAE2BB    1 states    1 provinces  81k  0 claims
+  MOR rel            all  MOR  unrecognised kind    STATE_FEZ                xFAE2BB    4 states  101 provinces  3.3M  0 claims
+  MOS                all  MOS  unrecognised kind    STATE_VOLTA              xC58317    1 states    1 provinces  30k  0 claims
+  MOS rel            all  MOS  unrecognised kind    STATE_VOLTA              xC58317    1 states   40 provinces  1.2M  0 claims
+  MPH                all  MPH  unrecognised kind    STATE_LAOS               x1E6D3C    1 states    1 provinces  15k  0 claims
+  MPH rel            all  MPH  unrecognised kind    STATE_LAOS               x2DE84E    1 states    5 provinces  76k  0 claims
+  MRA                all  MRA  unrecognised kind    STATE_QUEENSLAND         x57456E    1 states    1 provinces  0k  0 claims
+  MRA rel            all  MRA  unrecognised kind    STATE_QUEENSLAND         x57456E    1 states  148 provinces  39k  0 claims
+  MRD                all  MRD  recognised   kind    STATE_TAMBOV             x41D846    1 states    1 provinces  64k  0 claims
+  MRD rel            all  MRD  recognised   kind    STATE_TAMBOV             x41D846    1 states   41 provinces  2.6M  0 claims
+  MRI                all  MRI  recognised   kind    STATE_CHUVASHIA          x83DB48    1 states    1 provinces  31k  0 claims
+  MRI rel            all  MRI  recognised   kind    STATE_CHUVASHIA          x83DB48    1 states   18 provinces  555k  0 claims
+  MRN                all  MRN  unrecognised kind    STATE_WESTERN_AUSTRALIA  x321392    1 states    1 provinces  0k  0 claims
+  MRN rel            all  MRN  unrecognised kind    STATE_WESTERN_AUSTRALIA  xB3B830    1 states   23 provinces  5k  0 claims
+  MRV                all  MRV  unrecognised kind    STATE_KAZEMBE            x806329    1 states    1 provinces  7k  0 claims
+  MRV rel            all  MRV  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states   78 provinces  1.2M  0 claims
+  MSC                all  MSC  unrecognised kind    STATE_FLORIDA            xE3533E    1 states    1 provinces  3k  0 claims
+  MSC rel            all  MSC  unrecognised kind    STATE_FLORIDA            xE3533E    2 states   64 provinces  693k  0 claims
+  MSH                all  MSH  unrecognised kind    STATE_ZAMBEZI            x24BDE2    1 states    1 provinces  5k  0 claims
+  MSH rel            all  MSH  unrecognised kind    STATE_ZAMBEZI            x2A4E0D    1 states   22 provinces  117k  0 claims
+  MSI                all  MSI  unrecognised kind    STATE_RIFT_VALLEY        xAE1D62    1 states    1 provinces  11k  0 claims
+  MSI rel            all  MSI  unrecognised kind    STATE_RIFT_VALLEY        xAE1D62    2 states   43 provinces  763k  0 claims
+  MSK                all  MSK  unrecognised kind    STATE_ZAMBEZIA           xD40AFF    1 states    1 provinces  29k  0 claims
+  MSK rel            all  MSK  unrecognised kind    STATE_ZAMBEZIA           xD40AFF    1 states   17 provinces  497k  0 claims
+  MSN                all  MSN  unrecognised kind    STATE_EASTERN_MALI       x320EE8    1 states    1 provinces  24k  0 claims
+  MSN rel            all  MSN  unrecognised kind    STATE_EASTERN_MALI       x320EE8    2 states   51 provinces  1.0M  0 claims
+  MST                all  MST  recognised   kind    STATE_MECKLENBURG        xD9A469    1 states    1 provinces  83k  0 claims
+  MST rel            all  MST  recognised   kind    STATE_MECKLENBURG        xD9A469    1 states    2 provinces  165k  0 claims
+  MTB                all  MTB  unrecognised kind    STATE_ZAMBEZI            x2A4E0D    1 states    1 provinces  5k  0 claims
+  MTB rel            all  MTB  unrecognised kind    STATE_ZAMBEZI            x24BDE2    1 states   52 provinces  276k  0 claims
+  MTC                all  MTC  unrecognised kind    STATE_MANITOBA           xED0D09    1 states    1 provinces  0k  0 claims
+  MTC rel            all  MTC  unrecognised kind    STATE_MANITOBA           xED0D09    3 states  829 provinces  202k  0 claims
+  MTP                all  MTP  unrecognised kind    STATE_ZAMBEZI            x2A4E0D    1 states    1 provinces  5k  0 claims
+  MTP rel            all  MTP  unrecognised kind    STATE_ZAMBEZI            x2A4E0D    2 states   17 provinces  162k  0 claims
+  MUI                all  MUI  unrecognised kind    STATE_CUNDINAMARCA       x6E10FF    1 states    1 provinces  31k  0 claims
+  MUI rel            all  MUI  unrecognised kind    STATE_CUNDINAMARCA       x6E10FF    1 states   17 provinces  528k  0 claims
+  MYB                all  MYB  unrecognised kind    STATE_ORISSA             x22B96B    1 states    1 provinces  57k  0 claims
+  MYB rel            all  MYB  unrecognised kind    STATE_ORISSA             x22B96B    1 states    6 provinces  342k  0 claims
+  MYI                all  MYI  unrecognised kind    STATE_QUEENSLAND         x692E65    1 states    1 provinces  0k  0 claims
+  MYI rel            all  MYI  unrecognised kind    STATE_QUEENSLAND         x692E65    1 states  367 provinces  97k  0 claims
+  MYS                all  MYS  unrecognised kind    STATE_MYSORE             x102D8B    1 states    1 provinces  271k  0 claims
+  MYS rel            all  MYS  unrecognised kind    STATE_MYSORE             x102D8B    1 states   16 provinces  4.3M  0 claims
+  MZB                all  MZB  unrecognised kind    STATE_SAHARA             x5BFB7A    1 states    1 provinces  0k  0 claims
+  MZB rel            all  MZB  unrecognised kind    STATE_SAHARA             x5BFB7A    1 states   52 provinces  18k  0 claims
+  NAG                all  NAG  unrecognised kind    STATE_CENTRAL_PROVINCES  xA939B9    1 states    1 provinces  106k  0 claims
+  NAG rel            all  NAG  unrecognised kind    STATE_CENTRAL_PROVINCES  xA939B9    1 states   65 provinces  6.9M  0 claims
+  NAH                all  NAH  unrecognised kind    STATE_MEXICO             x0EBDEC    1 states    1 provinces  113k  0 claims
+  NAH rel            all  NAH  unrecognised kind    STATE_MEXICO             x0EBDEC    6 states  108 provinces  4.0M  0 claims
+  NAL                all  NAL  recognised   kind    STATE_ZULULAND           x41C070    1 states    1 provinces  14k  0 claims
+  NAL rel            all  NAL  recognised   kind    STATE_ZULULAND           x41C070    1 states   29 provinces  410k  0 claims
+  NAM                all  NAM  unrecognised kind    STATE_NAMAQUALAND        xAD1C61    1 states    1 provinces  1k  0 claims
+  NAM rel            all  NAM  unrecognised kind    STATE_NAMAQUALAND        xAD1C61    1 states   65 provinces  64k  0 claims
+  NAR                all  NAR  unrecognised kind    STATE_ORISSA             x30C2D5    1 states    1 provinces  57k  0 claims
+  NAR rel            all  NAR  unrecognised kind    STATE_ORISSA             xA0A8E0    1 states    3 provinces  171k  0 claims
+  NAS                all  NAS  recognised   kind    STATE_HESSE              x1357DB    1 states    1 provinces  176k  0 claims
+  NAS rel            all  NAS  recognised   kind    STATE_HESSE              x3E794B    1 states    3 provinces  527k  0 claims
+  NAV                all  NAV  recognised   kind    STATE_BASQUE_COUNTRY     xABE0B3    1 states    1 provinces  105k  0 claims
+  NAV rel            all  NAV  recognised   kind    STATE_BASQUE_COUNTRY     xABE0B3    1 states    5 provinces  523k  0 claims
+  NAW                all  NAW  unrecognised kind    STATE_GUJARAT            x164DBB    1 states    1 provinces  125k  0 claims
+  NAW rel            all  NAW  unrecognised kind    STATE_GUJARAT            x164DBB    1 states    6 provinces  752k  0 claims
+  NBA                all  NBA  unrecognised kind    STATE_EQUATORIA          x19094A    1 states    1 provinces  10k  0 claims
+  NBA rel            all  NBA  unrecognised kind    STATE_EQUATORIA          x19094A    3 states  258 provinces  2.7M  0 claims
+  NBS                all  NBS  recognised   kind    STATE_NEW_BRUNSWICK      x484A09    1 states    1 provinces  8k  0 claims
+  NBS rel            all  NBS  recognised   kind    STATE_NEW_BRUNSWICK      x484A09    1 states   22 provinces  177k  0 claims
+  NCA                all  NCA  recognised   kind    STATE_NORTH_CAUCASUS     x9A6A44    1 states    1 provinces  18k  0 claims
+  NCA rel            all  NCA  recognised   kind    STATE_NORTH_CAUCASUS     x9A6A44    1 states   18 provinces  329k  0 claims
+  NCR                all  NCR  recognised   kind    STATE_NORTH_CAROLINA     xA59977    1 states    1 provinces  23k  0 claims
+  NCR rel            all  NCR  recognised   kind    STATE_NORTH_CAROLINA     xA59977    1 states   32 provinces  740k  0 claims
+  NEJ                all  NEJ  unrecognised kind    STATE_NEJD               xEB66C8    1 states    1 provinces  1k  0 claims
+  NEJ rel            all  NEJ  unrecognised kind    STATE_NEJD               xEB66C8    1 states  178 provinces  123k  0 claims
+  NEN                all  NEN  recognised   kind    STATE_MASSACHUSETTS      x211ECF    1 states    1 provinces  141k  0 claims
+  NEN rel            all  NEN  recognised   kind    STATE_MASSACHUSETTS      x211ECF    6 states   54 provinces  2.1M  0 claims
+  NEP                all  NEP  unrecognised kind    STATE_HIMALAYAS          x1619ED    1 states    1 provinces  129k  0 claims
+  NEP rel            all  NEP  unrecognised kind    STATE_HIMALAYAS          x1619ED    1 states   33 provinces  4.2M  0 claims
+  NEW                all  NEW  recognised   kind    STATE_NEWFOUNDLAND       xD1D79F    1 states    1 provinces  1k  0 claims
+  NEW rel            all  NEW  recognised   kind    STATE_NEWFOUNDLAND       xD1D79F    1 states  154 provinces  88k  0 claims
+  NGA                all  NGA  unrecognised kind    STATE_ASSAM              x30B15A    1 states    1 provinces  56k  0 claims
+  NGA rel            all  NGA  unrecognised kind    STATE_ASSAM              x30B15A    1 states   11 provinces  620k  0 claims
+  NGF                all  NGF  recognised   kind    STATE_BRANDENBURG        xF8D457    1 states    1 provinces  102k  0 claims
+  NGF rel            all  NGF  recognised   kind    STATE_BRANDENBURG        xF8D457   19 states  186 provinces  23.1M  0 claims
+  NGU                all  NGU  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
+  NGU rel            all  NGU  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states  292 provinces  105k  0 claims
+  NIC                all  NIC  recognised   kind    STATE_NICARAGUA          x9070C0    1 states    1 provinces  15k  0 claims
+  NIC rel            all  NIC  recognised   kind    STATE_NICARAGUA          x9070C0    1 states   23 provinces  350k  0 claims
+  NNG                all  NNG  unrecognised kind    STATE_WESTERN_AUSTRALIA  x028A41    1 states    1 provinces  0k  0 claims
+  NNG rel            all  NNG  unrecognised kind    STATE_WESTERN_AUSTRALIA  x74551C    1 states   66 provinces  14k  0 claims
+  NNV                all  NNV  unrecognised kind    STATE_NUNAVUT            x47FF7E    1 states    1 provinces  0k  0 claims
+  NNV rel            all  NNV  unrecognised kind    STATE_NUNAVUT            x47FF7E    4 states 3192 provinces  100k  0 claims
+  NOR                all  NOR  recognised   kind    STATE_EASTERN_NORWAY     xC041E0    1 states    1 provinces  9k  0 claims
+  NOR rel            all  NOR  recognised   kind    STATE_EASTERN_NORWAY     xC041E0    3 states  224 provinces  1.2M  0 claims
+  NPU                all  NPU  recognised   kind    STATE_LIMA               x928ED8    1 states    1 provinces  9k  0 claims
+  NPU rel            all  NPU  recognised   kind    STATE_LIMA               x928ED8    3 states  163 provinces  904k  0 claims
+  NRU                all  NRU  unrecognised kind    STATE_NAURU              x418382    1 states    1 provinces  1k  0 claims
+  NRU rel            all  NRU  unrecognised kind    STATE_NAURU              x418382    1 states    2 provinces  1k  0 claims
+  NSW                all  NSW  recognised   kind    STATE_NEW_SOUTH_WALES    xFDFB3F    1 states    1 provinces  1k  0 claims
+  NSW rel            all  NSW  recognised   kind    STATE_NEW_SOUTH_WALES    xFDFB3F    1 states  196 provinces  213k  0 claims
+  NTO                all  NTO  unrecognised kind    STATE_NORTH_ISLAND       x1000F0    1 states    1 provinces  3k  0 claims
+  NTO rel            all  NTO  unrecognised kind    STATE_NORTH_ISLAND       x1000F0    2 states    7 provinces  12k  0 claims
+  NTU                all  NTU  unrecognised kind    STATE_SOUTH_ISLAND       xD8C27E    1 states    1 provinces  2k  0 claims
+  NTU rel            all  NTU  unrecognised kind    STATE_SOUTH_ISLAND       xD8C27E    1 states   41 provinces  67k  0 claims
+  NUE                all  NUE  unrecognised kind    STATE_EQUATORIA          x178C0B    1 states    1 provinces  10k  0 claims
+  NUE rel            all  NUE  unrecognised kind    STATE_EQUATORIA          x49DC0E    1 states   18 provinces  173k  0 claims
+  NVJ                all  NVJ  unrecognised kind    STATE_ARIZONA            x894997    1 states    1 provinces  1k  0 claims
+  NVJ rel            all  NVJ  unrecognised kind    STATE_ARIZONA            x894997    3 states   30 provinces  20k  0 claims
+  NVL                all  NVL  unrecognised kind    STATE_ARIZONA            xD331E1    1 states    1 provinces  1k  0 claims
+  NVL rel            all  NVL  unrecognised kind    STATE_ARIZONA            xD331E1    2 states  156 provinces  117k  0 claims
+  NVS                all  NVS  recognised   kind    STATE_NEW_BRUNSWICK      x6B5822    1 states    1 provinces  8k  0 claims
+  NVS rel            all  NVS  recognised   kind    STATE_NEW_BRUNSWICK      x6B5822    1 states   18 provinces  145k  0 claims
+  NYL                all  NYL  unrecognised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states    1 provinces  0k  0 claims
+  NYL rel            all  NYL  unrecognised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states  549 provinces  118k  0 claims
+  NYM                all  NYM  unrecognised kind    STATE_TANGANYIKA         x02207F    1 states    1 provinces  24k  0 claims
+  NYM rel            all  NYM  unrecognised kind    STATE_TANGANYIKA         xD0FF5C    1 states   49 provinces  1.2M  0 claims
+  NYP                all  NYP  unrecognised kind    STATE_NORTHERN_TERRITORY x044521    1 states    1 provinces  0k  0 claims
+  NYP rel            all  NYP  unrecognised kind    STATE_NORTHERN_TERRITORY x1A0031    2 states   66 provinces  20k  0 claims
+  NYR                all  NYR  unrecognised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states    1 provinces  0k  0 claims
+  NYR rel            all  NYR  unrecognised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states  549 provinces  118k  0 claims
+  NZL                all  NZL  recognised   kind    STATE_NORTH_ISLAND       x1000F0    1 states    1 provinces  3k  0 claims
+  NZL rel            all  NZL  recognised   kind    STATE_NORTH_ISLAND       x1000F0    2 states   82 provinces  169k  0 claims
+  NZP                all  NZP  unrecognised kind    STATE_IDAHO              x0062B6    1 states    1 provinces  1k  0 claims
+  NZP rel            all  NZP  unrecognised kind    STATE_IDAHO              x0682D7    1 states   30 provinces  26k  0 claims
+  OAX                all  OAX  unrecognised kind    STATE_OAXACA             x44D03C    1 states    1 provinces  24k  0 claims
+  OAX rel            all  OAX  unrecognised kind    STATE_OAXACA             x44D03C    1 states   20 provinces  480k  0 claims
+  OCC                all  OCC  recognised   kind    STATE_LANGUEDOC          x1060C0    1 states    1 provinces  183k  0 claims
+  OCC rel            all  OCC  recognised   kind    STATE_LANGUEDOC          x1060C0    6 states   70 provinces  12.1M  0 claims
+  OGD                all  OGD  unrecognised kind    STATE_OROMIA             x0BB3A0    1 states    1 provinces  19k  0 claims
+  OGD rel            all  OGD  unrecognised kind    STATE_OROMIA             x0BB3A0    1 states   35 provinces  681k  0 claims
+  OLD                all  OLD  recognised   kind    STATE_HANNOVER           x4101E0    1 states    1 provinces  128k  0 claims
+  OLD rel            all  OLD  recognised   kind    STATE_HANNOVER           xECC3B4    1 states    3 provinces  384k  0 claims
+  OMA                all  OMA  unrecognised kind    STATE_OMAN               x70519F    1 states    1 provinces  3k  0 claims
+  OMA rel            all  OMA  unrecognised kind    STATE_OMAN               x70519F    1 states   68 provinces  234k  0 claims
+  OMO                all  OMO  unrecognised kind    STATE_AMHARA             x0739DC    1 states    1 provinces  35k  0 claims
+  OMO rel            all  OMO  unrecognised kind    STATE_AMHARA             x7F617B    1 states    8 provinces  279k  0 claims
+  ONT                all  ONT  recognised   kind    STATE_ONTARIO            xB000C0    1 states    1 provinces  1k  0 claims
+  ONT rel            all  ONT  recognised   kind    STATE_ONTARIO            xB000C0    1 states  370 provinces  459k  0 claims
+  ORA                all  ORA  unrecognised kind    STATE_VRYSTAAT           xF95B36    1 states    1 provinces  3k  0 claims
+  ORA rel            all  ORA  unrecognised kind    STATE_VRYSTAAT           xF95B36    1 states   17 provinces  58k  0 claims
+  ORG                all  ORG  recognised   kind    STATE_OREGON             x87ED27    1 states    1 provinces  0k  0 claims
+  ORG rel            all  ORG  recognised   kind    STATE_OREGON             x87ED27    4 states  626 provinces  201k  0 claims
+  ORI                all  ORI  unrecognised kind    STATE_ORISSA             x597E99    1 states    1 provinces  57k  0 claims
+  ORI rel            all  ORI  unrecognised kind    STATE_ORISSA             x597E99    1 states   23 provinces  1.3M  0 claims
+  ORM                all  ORM  unrecognised kind    STATE_KENYA              x89BA83    1 states    1 provinces  9k  0 claims
+  ORM rel            all  ORM  unrecognised kind    STATE_KENYA              x89BA83    1 states    8 provinces  70k  0 claims
+  ORN                all  ORN  unrecognised kind    STATE_MIRANDA            xB0F080    1 states    1 provinces  7k  0 claims
+  ORN rel            all  ORN  unrecognised kind    STATE_MIRANDA            xB0F080    4 states  224 provinces  1.5M  0 claims
+  OUA                all  OUA  unrecognised kind    STATE_INNER_MAURITANIA   x707040    1 states    1 provinces  0k  0 claims
+  OUA rel            all  OUA  unrecognised kind    STATE_INNER_MAURITANIA   x707040    2 states  203 provinces  342k  0 claims
+  OVB                all  OVB  unrecognised kind    STATE_HEREROLAND         x7AC3ED    1 states    1 provinces  2k  0 claims
+  OVB rel            all  OVB  unrecognised kind    STATE_HEREROLAND         x7AC3ED    2 states   41 provinces  164k  0 claims
+  OVM                all  OVM  unrecognised kind    STATE_SOUTH_ANGOLA       xD2D8A2    1 states    1 provinces  10k  0 claims
+  OVM rel            all  OVM  unrecognised kind    STATE_SOUTH_ANGOLA       xCB3588    1 states   60 provinces  592k  0 claims
+  OYO                all  OYO  unrecognised kind    STATE_YORUBA_STATES      x352435    1 states    1 provinces  131k  0 claims
+  OYO rel            all  OYO  unrecognised kind    STATE_YORUBA_STATES      x352435    1 states   12 provinces  1.6M  0 claims
+  OZH                all  OZH  unrecognised kind    STATE_SEMIRECHE          x02DF90    1 states    1 provinces  2k  0 claims
+  OZH rel            all  OZH  unrecognised kind    STATE_SEMIRECHE          x2477C7    4 states  411 provinces  579k  0 claims
+  PAA                all  PAA  unrecognised kind    STATE_NEW_SOUTH_WALES    x24AEFA    1 states    1 provinces  1k  0 claims
+  PAA rel            all  PAA  unrecognised kind    STATE_NEW_SOUTH_WALES    x24AEFA    3 states   65 provinces  63k  0 claims
+  PAL                all  PAL  unrecognised kind    STATE_PALESTINE          xC9CBC0    1 states    1 provinces  46k  0 claims
+  PAL rel            all  PAL  unrecognised kind    STATE_PALESTINE          xC9CBC0    2 states   18 provinces  410k  0 claims
+  PAR                all  PAR  recognised   kind    STATE_EMILIA             x0B3B43    1 states    1 provinces  246k  0 claims
+  PAR rel            all  PAR  recognised   kind    STATE_EMILIA             x0B3B43    1 states    2 provinces  492k  0 claims
+  PAT                all  PAT  unrecognised kind    STATE_PATAGONIA          x8E85EB    1 states    1 provinces  0k  0 claims
+  PAT rel            all  PAT  unrecognised kind    STATE_PATAGONIA          x8E85EB    3 states  195 provinces  237k  0 claims
+  PAU                all  PAU  recognised   kind    STATE_SAO_PAULO          x544559    1 states    1 provinces  6k  0 claims
+  PAU rel            all  PAU  recognised   kind    STATE_SAO_PAULO          x544559    3 states  394 provinces  513k  0 claims
+  PCO                all  PCO  recognised   kind    STATE_PUERTO_RICO        xB07080    1 states    1 provinces  147k  0 claims
+  PCO rel            all  PCO  recognised   kind    STATE_PUERTO_RICO        xB07080    1 states    2 provinces  295k  0 claims
+  PDI                all  PDI  unrecognised kind    STATE_TRANSVAAL          x50A011    1 states    1 provinces  13k  0 claims
+  PDI rel            all  PDI  unrecognised kind    STATE_TRANSVAAL          x50A011    1 states   11 provinces  138k  0 claims
+  PEU                all  PEU  recognised   kind    STATE_LIMA               x928ED8    1 states    1 provinces  9k  0 claims
+  PEU rel            all  PEU  recognised   kind    STATE_LIMA               x928ED8    5 states  184 provinces  1.5M  0 claims
+  PHI                all  PHI  recognised   kind    STATE_LUZON              x0D8236    1 states    1 provinces  59k  0 claims
+  PHI rel            all  PHI  recognised   kind    STATE_LUZON              x0D8236    3 states   57 provinces  3.5M  0 claims
+  PHL                all  PHL  unrecognised kind    STATE_VRYSTAAT           x0DFB0C    1 states    1 provinces  3k  0 claims
+  PHL rel            all  PHL  unrecognised kind    STATE_VRYSTAAT           xC5B1AF    1 states    7 provinces  24k  0 claims
+  PLP                all  PLP  unrecognised kind    STATE_GUJARAT            xD31590    1 states    1 provinces  125k  0 claims
+  PLP rel            all  PLP  unrecognised kind    STATE_GUJARAT            xD31590    1 states    1 provinces  125k  0 claims
+  PLY                all  PLY  unrecognised kind    STATE_TAHITI             x54BB3D    1 states    1 provinces  7k  0 claims
+  PLY rel            all  PLY  unrecognised kind    STATE_TAHITI             x54BB3D    1 states   23 provinces  170k  0 claims
+  PMA                all  PMA  unrecognised kind    STATE_QUEENSLAND         xFC6230    1 states    1 provinces  0k  0 claims
+  PMA rel            all  PMA  unrecognised kind    STATE_QUEENSLAND         xFC6230    1 states   85 provinces  23k  0 claims
+  PNI                all  PNI  recognised   kind    STATE_RIO_GRANDE_DO_SUL  xC7E5A1    1 states    1 provinces  3k  0 claims
+  PNI rel            all  PNI  recognised   kind    STATE_RIO_GRANDE_DO_SUL  xC7E5A1    1 states   60 provinces  203k  0 claims
+  PNM                all  PNM  recognised   kind    STATE_PANAMA             x8A8A20    1 states    1 provinces  9k  0 claims
+  PNM rel            all  PNM  recognised   kind    STATE_PANAMA             x8A8A20    1 states   14 provinces  128k  0 claims
+  POL                all  POL  recognised   kind    STATE_GREATER_POLAND     xA03316    1 states    1 provinces  108k  0 claims
+  POL rel            all  POL  recognised   kind    STATE_GREATER_POLAND     xA03316    9 states  127 provinces  13.6M  0 claims
+  POM                all  POM  recognised   kind    STATE_POMERANIA          x6A53CF    1 states    1 provinces  64k  0 claims
+  POM rel            all  POM  recognised   kind    STATE_POMERANIA          x6A53CF    1 states   18 provinces  1.1M  0 claims
+  PON                all  PON  unrecognised kind    STATE_WEST_BORNEO        xFFE074    1 states    1 provinces  10k  0 claims
+  PON rel            all  PON  unrecognised kind    STATE_WEST_BORNEO        xFFE074    1 states    9 provinces  88k  0 claims
+  PPU                all  PPU  unrecognised kind    STATE_EASTERN_NEW_GUINEA xA95FFF    1 states    1 provinces  5k  0 claims
+  PPU rel            all  PPU  unrecognised kind    STATE_EASTERN_NEW_GUINEA xA95FFF    2 states  160 provinces  836k  0 claims
+  PRA                all  PRA  recognised   kind    STATE_PARA               xC413AA    1 states    1 provinces  1k  0 claims
+  PRA rel            all  PRA  recognised   kind    STATE_PARA               xC413AA    3 states  622 provinces  396k  0 claims
+  PRC                all  PRC  recognised   kind    STATE_ILE_DE_FRANCE      x906000    1 states    1 provinces  471k  0 claims
+  PRC rel            all  PRC  recognised   kind    STATE_ILE_DE_FRANCE      x906000    1 states    4 provinces  1.9M  0 claims
+  PRG                all  PRG  recognised   kind    STATE_BAJO_PARAGUAY      xB63BAD    1 states    1 provinces  8k  0 claims
+  PRG rel            all  PRG  recognised   kind    STATE_BAJO_PARAGUAY      xB63BAD    2 states   98 provinces  262k  0 claims
+  PRK                all  PRK  unrecognised kind    STATE_MALAYA             x78EF92    1 states    1 provinces  53k  0 claims
+  PRK rel            all  PRK  unrecognised kind    STATE_MALAYA             xAA2287    1 states    5 provinces  263k  0 claims
+  PRM                all  PRM  unrecognised kind    STATE_PERM               xFF1174    1 states    1 provinces  9k  0 claims
+  PRM rel            all  PRM  unrecognised kind    STATE_PERM               xFF1174    7 states 1631 provinces  1.9M  0 claims
+  PTA                all  PTA  unrecognised kind    STATE_HILL_PUNJAB        xA0F0A0    1 states    1 provinces  99k  0 claims
+  PTA rel            all  PTA  unrecognised kind    STATE_HILL_PUNJAB        xA0F0A0    2 states    5 provinces  706k  0 claims
+  PTN                all  PTN  unrecognised kind    STATE_ORISSA             xB07FDD    1 states    1 provinces  57k  0 claims
+  PTN rel            all  PTN  unrecognised kind    STATE_ORISSA             xB07FDD    1 states    8 provinces  456k  0 claims
+  PUD                all  PUD  unrecognised kind    STATE_MADRAS             xA02050    1 states    1 provinces  340k  0 claims
+  PUD rel            all  PUD  unrecognised kind    STATE_MADRAS             xA02050    1 states    1 provinces  340k  0 claims
+  PUE                all  PUE  unrecognised kind    STATE_NEW_MEXICO         xDF1965    1 states    1 provinces  1k  0 claims
+  PUE rel            all  PUE  unrecognised kind    STATE_NEW_MEXICO         xDF1965    2 states  156 provinces  117k  0 claims
+  PWN                all  PWN  unrecognised kind    STATE_NEBRASKA           xF7CF1A    1 states    1 provinces  0k  0 claims
+  PWN rel            all  PWN  unrecognised kind    STATE_NEBRASKA           xF7CF1A    2 states   42 provinces  15k  0 claims
+  QIA                all  QIA  unrecognised kind    STATE_GUANGDONG          x2BDE7B    1 states    1 provinces  500k  0 claims
+  QIA rel            all  QIA  unrecognised kind    STATE_GUANGDONG          x2BDE7B    1 states   26 provinces  13.0M  0 claims
+  QUE                all  QUE  recognised   kind    STATE_QUEBEC             xB9DD91    1 states    1 provinces  1k  0 claims
+  QUE rel            all  QUE  recognised   kind    STATE_QUEBEC             xB9DD91    2 states  680 provinces  927k  0 claims
+  QWR                all  QWR  unrecognised kind    STATE_GONDER             x251691    1 states    1 provinces  55k  0 claims
+  QWR rel            all  QWR  unrecognised kind    STATE_GONDER             xC19466    1 states    5 provinces  273k  0 claims
+  RGB                all  RGB  unrecognised kind    STATE_WEST_SAHARA        x19094B    1 states    1 provinces  1k  0 claims
+  RGB rel            all  RGB  unrecognised kind    STATE_WEST_SAHARA        x19094B    4 states  126 provinces  107k  0 claims
+  RHE                all  RHE  recognised   kind    STATE_NORTH_RHINE        x9F4072    1 states    1 provinces  169k  0 claims
+  RHE rel            all  RHE  recognised   kind    STATE_NORTH_RHINE        x9F4072    3 states   16 provinces  3.2M  0 claims
+  RIO                all  RIO  recognised   kind    STATE_RIO_GRANDE         x766F08    1 states    1 provinces  3k  0 claims
+  RIO rel            all  RIO  recognised   kind    STATE_RIO_GRANDE         x766F08    2 states   99 provinces  227k  0 claims
+  RSM                all  RSM  recognised   kind    STATE_LOMBARDY           xD04060    1 states    1 provinces  297k  0 claims
+  RSM rel            all  RSM  recognised   kind    STATE_LOMBARDY           xD04060    1 states    8 provinces  2.4M  0 claims
+  RSR                all  RSR  recognised   kind    STATE_INGRIA             xCD164E    1 states    1 provinces  33k  0 claims
+  RSR rel            all  RSR  recognised   kind    STATE_INGRIA             xCD164E   49 states 8000 provinces  39.3M  0 claims
+  RWD                all  RWD  unrecognised kind    STATE_TANGANYIKA         x34EFF0    1 states    1 provinces  24k  0 claims
+  RWD rel            all  RWD  unrecognised kind    STATE_TANGANYIKA         x34EFF0    1 states    4 provinces  96k  0 claims
+  RYU                all  RYU  unrecognised kind    STATE_RYUKYU_ISLANDS     xF0F061    1 states    1 provinces  104k  0 claims
+  RYU rel            all  RYU  unrecognised kind    STATE_RYUKYU_ISLANDS     xF0F061    1 states    2 provinces  207k  0 claims
+  SAF                all  SAF  recognised   kind    STATE_CAPE_COLONY        x826376    1 states    1 provinces  11k  0 claims
+  SAF rel            all  SAF  recognised   kind    STATE_CAPE_COLONY        x826376    3 states  165 provinces  1.0M  0 claims
+  SAH                all  SAH  unrecognised kind    STATE_WEST_SAHARA        x5FCC52    1 states    1 provinces  1k  0 claims
+  SAH rel            all  SAH  unrecognised kind    STATE_WEST_SAHARA        x5FCC52    1 states   54 provinces  60k  0 claims
+  SAK                all  SAK  unrecognised kind    STATE_NORTH_SUMATRA      x87F7B6    1 states    1 provinces  19k  0 claims
+  SAK rel            all  SAK  unrecognised kind    STATE_NORTH_SUMATRA      x87F7B6    1 states   10 provinces  191k  0 claims
+  SAN                all  SAN  unrecognised kind    STATE_BOTSWANA           x4C8326    1 states    1 provinces  1k  0 claims
+  SAN rel            all  SAN  unrecognised kind    STATE_BOTSWANA           x4C8326    4 states  100 provinces  144k  0 claims
+  SAR                all  SAR  recognised   kind    STATE_PIEDMONT           xA9397D    1 states    1 provinces  205k  0 claims
+  SAR rel            all  SAR  recognised   kind    STATE_PIEDMONT           xA9397D    3 states   24 provinces  3.5M  0 claims
+  SAS                all  SAS  recognised   kind    STATE_SOUTH_AUSTRALIA    x4064E2    1 states    1 provinces  1k  0 claims
+  SAS rel            all  SAS  recognised   kind    STATE_SOUTH_AUSTRALIA    x4064E2    1 states  205 provinces  133k  0 claims
+  SAT                all  SAT  unrecognised kind    STATE_BOMBAY             x187C37    1 states    1 provinces  346k  0 claims
+  SAT rel            all  SAT  unrecognised kind    STATE_BOMBAY             x42ACA6    1 states   13 provinces  4.5M  0 claims
+  SAV                all  SAV  recognised   kind    STATE_SAVOY              x56B04B    1 states    1 provinces  117k  0 claims
+  SAV rel            all  SAV  recognised   kind    STATE_SAVOY              x56B04B    2 states   15 provinces  3.1M  0 claims
+  SAX                all  SAX  recognised   kind    STATE_SAXONY             x169073    1 states    1 provinces  210k  0 claims
+  SAX rel            all  SAX  recognised   kind    STATE_SAXONY             x169073    1 states   11 provinces  2.3M  0 claims
+  SC1                all  SC1  recognised   kind    STATE_MEXICO             x0EBDEC    1 states    1 provinces  113k  0 claims
+  SC1 rel            all  SC1  recognised   kind    STATE_MEXICO             x0EBDEC   28 states 1153 provinces  9.0M  0 claims
+  SC2                all  SC2  recognised   kind    STATE_CUNDINAMARCA       x6E10FF    1 states    1 provinces  31k  0 claims
+  SC2 rel            all  SC2  recognised   kind    STATE_CUNDINAMARCA       x6E10FF    8 states  462 provinces  2.6M  0 claims
+  SC3                all  SC3  recognised   kind    STATE_LIMA               x928ED8    1 states    1 provinces  9k  0 claims
+  SC3 rel            all  SC3  recognised   kind    STATE_LIMA               x928ED8   13 states  622 provinces  4.0M  0 claims
+  SC4                all  SC4  recognised   kind    STATE_BUENOS_AIRES       x365A5B    1 states    1 provinces  3k  0 claims
+  SC4 rel            all  SC4  recognised   kind    STATE_BUENOS_AIRES       x365A5B   14 states  954 provinces  2.2M  0 claims
+  SCH                all  SCH  recognised   kind    STATE_SCHLESWIG_HOLSTEIN x00C060    1 states    1 provinces  103k  0 claims
+  SCH rel            all  SCH  recognised   kind    STATE_SCHLESWIG_HOLSTEIN x00C060    1 states    3 provinces  310k  0 claims
+  SCM                all  SCM  recognised   kind    STATE_WESTPHALIA         x1BA4F6    1 states    1 provinces  173k  0 claims
+  SCM rel            all  SCM  recognised   kind    STATE_WESTPHALIA         x1BA4F6    1 states    1 provinces  173k  0 claims
+  SCN                all  SCN  recognised   kind    STATE_SCANIA             x2F5177    1 states    1 provinces  51k  0 claims
+  SCN rel            all  SCN  recognised   kind    STATE_SCANIA             x2F5177    1 states   10 provinces  513k  0 claims
+  SCO                all  SCO  recognised   kind    STATE_LOWLANDS           xA0E080    1 states    1 provinces  102k  0 claims
+  SCO rel            all  SCO  recognised   kind    STATE_LOWLANDS           xA0E080    2 states   35 provinces  2.4M  0 claims
+  SCR                all  SCR  recognised   kind    STATE_SOUTH_CAROLINA     x6F7B23    1 states    1 provinces  31k  0 claims
+  SCR rel            all  SCR  recognised   kind    STATE_SOUTH_CAROLINA     x6F7B23    1 states   19 provinces  589k  0 claims
+  SCT                all  SCT  unrecognised kind    STATE_TONKIN             x36F847    1 states    1 provinces  102k  0 claims
+  SCT rel            all  SCT  unrecognised kind    STATE_TONKIN             x5083AB    2 states    9 provinces  657k  0 claims
+  SCW                all  SCW  recognised   kind    STATE_SAXONY             x51C021    1 states    1 provinces  210k  0 claims
+  SCW rel            all  SCW  recognised   kind    STATE_SAXONY             x51C021    1 states    1 provinces  210k  0 claims
+  SDM                all  SDM  unrecognised kind    STATE_AMHARA             x10D446    1 states    1 provinces  35k  0 claims
+  SDM rel            all  SDM  unrecognised kind    STATE_AMHARA             x10D446    1 states    6 provinces  209k  0 claims
+  SEL                all  SEL  unrecognised kind    STATE_MALAYA             x8E3305    1 states    1 provinces  53k  0 claims
+  SEL rel            all  SEL  unrecognised kind    STATE_MALAYA             x8E3305    1 states    3 provinces  158k  0 claims
+  SEQ                all  SEQ  unrecognised kind    STATE_OKLAHOMA           xD6ADF2    1 states    1 provinces  2k  0 claims
+  SEQ rel            all  SEQ  unrecognised kind    STATE_OKLAHOMA           xD6ADF2    1 states   48 provinces  80k  0 claims
+  SER                all  SER  recognised   kind    STATE_WESTERN_SERBIA     xF9E78E    1 states    1 provinces  64k  0 claims
+  SER rel            all  SER  recognised   kind    STATE_WESTERN_SERBIA     xF9E78E   10 states   76 provinces  6.1M  0 claims
+  SGF                all  SGF  recognised   kind    STATE_BAVARIA            xE76994    1 states    1 provinces  102k  0 claims
+  SGF rel            all  SGF  recognised   kind    STATE_BAVARIA            xE76994   12 states  107 provinces  18.7M  0 claims
+  SGU                all  SGU  unrecognised kind    STATE_WESTERN_MALI       xC4B6B4    1 states    1 provinces  11k  0 claims
+  SGU rel            all  SGU  unrecognised kind    STATE_WESTERN_MALI       xC4B6B4    1 states   22 provinces  241k  0 claims
+  SHA                all  SHA  unrecognised kind    STATE_SHANDONG           x9D1474    1 states    1 provinces  379k  0 claims
+  SHA rel            all  SHA  unrecognised kind    STATE_SHANDONG           x9D1474    1 states   40 provinces  15.2M  0 claims
+  SHN                all  SHN  unrecognised kind    STATE_SHANXI             xF87F8F    1 states    1 provinces  362k  0 claims
+  SHN rel            all  SHN  unrecognised kind    STATE_SHANXI             xF87F8F    1 states   41 provinces  14.8M  0 claims
+  SHS                all  SHS  unrecognised kind    STATE_SHAN_STATES        xA125B4    1 states    1 provinces  30k  0 claims
+  SHS rel            all  SHS  unrecognised kind    STATE_SHAN_STATES        xA125B4    1 states   21 provinces  640k  0 claims
+  SHW                all  SHW  unrecognised kind    STATE_OROMIA             xD6B588    1 states    1 provinces  19k  0 claims
+  SHW rel            all  SHW  unrecognised kind    STATE_OROMIA             xD6B588    2 states   21 provinces  470k  0 claims
+  SIB                all  SIB  unrecognised kind    STATE_TOMSK              x875B76    1 states    1 provinces  1k  0 claims
+  SIB rel            all  SIB  unrecognised kind    STATE_TOMSK              x875B76   17 states 7261 provinces  2.6M  0 claims
+  SIC                all  SIC  recognised   kind    STATE_CAMPANIA           x214415    1 states    1 provinces  426k  0 claims
+  SIC rel            all  SIC  recognised   kind    STATE_SICILY             xF0AF66    1 states    7 provinces  1.6M  0 claims
+  SIH                all  SIH  unrecognised kind    STATE_SICHUAN            x60E0D5    1 states    1 provinces  135k  0 claims
+  SIH rel            all  SIH  unrecognised kind    STATE_SICHUAN            x60E0D5    1 states  104 provinces  14.0M  0 claims
+  SIK                all  SIK  unrecognised kind    STATE_EASTERN_HIMALAYAS  xE0B0E0    1 states    1 provinces  14k  0 claims
+  SIK rel            all  SIK  unrecognised kind    STATE_EASTERN_HIMALAYAS  xE0B0E0    2 states    2 provinces  31k  0 claims
+  SIL                all  SIL  recognised   kind    STATE_SIERRA_LEONE       x6216D1    1 states    1 provinces  13k  0 claims
+  SIL rel            all  SIL  recognised   kind    STATE_SIERRA_LEONE       x884E8D    1 states   12 provinces  156k  0 claims
+  SIN                all  SIN  unrecognised kind    STATE_SINDH              xC7D26A    1 states    1 provinces  61k  0 claims
+  SIN rel            all  SIN  unrecognised kind    STATE_SINDH              xC7D26A    1 states   32 provinces  2.0M  0 claims
+  SKH                all  SKH  unrecognised kind    STATE_SAKHALIN           xC3C06E    1 states    1 provinces  1k  0 claims
+  SKH rel            all  SKH  unrecognised kind    STATE_SAKHALIN           x2492AA    1 states   31 provinces  18k  0 claims
+  SKM                all  SKM  unrecognised kind    STATE_TANGANYIKA         xD0FF5C    1 states    1 provinces  24k  0 claims
+  SKM rel            all  SKM  unrecognised kind    STATE_TANGANYIKA         x34EFF0    2 states   97 provinces  3.1M  0 claims
+  SKY                all  SKY  unrecognised kind    STATE_KENYA              x03C8B4    1 states    1 provinces  9k  0 claims
+  SKY rel            all  SKY  unrecognised kind    STATE_KENYA              xECA4C0    1 states   22 provinces  191k  0 claims
+  SLK                all  SLK  unrecognised kind    STATE_ARAUCANIA          x06CB06    1 states    1 provinces  1k  0 claims
+  SLK rel            all  SLK  unrecognised kind    STATE_ARAUCANIA          x78955F    1 states   27 provinces  20k  0 claims
+  SLO                all  SLO  recognised   kind    STATE_SLOVENIA           x44F127    1 states    1 provinces  121k  0 claims
+  SLO rel            all  SLO  recognised   kind    STATE_SLOVENIA           x44F127    2 states   10 provinces  1.2M  0 claims
+  SLS                all  SLS  unrecognised kind    STATE_MONTANA            x5CCA79    1 states    1 provinces  0k  0 claims
+  SLS rel            all  SLS  unrecognised kind    STATE_MONTANA            x5CCA79    2 states   46 provinces  23k  0 claims
+  SLV                all  SLV  recognised   kind    STATE_SLOVAKIA           xCA932B    1 states    1 provinces  114k  0 claims
+  SLV rel            all  SLV  recognised   kind    STATE_SLOVAKIA           xCA932B    2 states   23 provinces  2.4M  0 claims
+  SLW                all  SLW  unrecognised kind    STATE_CELEBES            x5585BD    1 states    1 provinces  16k  0 claims
+  SLW rel            all  SLW  unrecognised kind    STATE_CELEBES            x5585BD    1 states   26 provinces  427k  0 claims
+  SMB                all  SMB  unrecognised kind    STATE_WEST_BORNEO        x6D4CDF    1 states    1 provinces  10k  0 claims
+  SMB rel            all  SMB  unrecognised kind    STATE_WEST_BORNEO        x6D4CDF    1 states    3 provinces  29k  0 claims
+  SMI                all  SMI  unrecognised kind    STATE_NORTHERN_NORWAY    xD31959    1 states    1 provinces  3k  0 claims
+  SMI rel            all  SMI  unrecognised kind    STATE_NORTHERN_NORWAY    xD31959    4 states  563 provinces  796k  0 claims
+  SML                all  SML  unrecognised kind    STATE_FLORIDA            x3CDD1A    1 states    1 provinces  3k  0 claims
+  SML rel            all  SML  unrecognised kind    STATE_FLORIDA            xF41CC0    1 states    5 provinces  13k  0 claims
+  SNA                all  SNA  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
+  SNA rel            all  SNA  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    2 states  122 provinces  2.5M  0 claims
+  SNG                all  SNG  unrecognised kind    STATE_LINDI              x41E095    1 states    1 provinces  7k  0 claims
+  SNG rel            all  SNG  unrecognised kind    STATE_LINDI              x41E095    1 states   13 provinces  95k  0 claims
+  SOK                all  SOK  unrecognised kind    STATE_HAUSALAND          xC76E76    1 states    1 provinces  40k  0 claims
+  SOK rel            all  SOK  unrecognised kind    STATE_HAUSALAND          xC76E76    5 states  159 provinces  5.1M  0 claims
+  SPA                all  SPA  recognised   kind    STATE_NEW_CASTILE        xDCD24C    1 states    1 provinces  88k  0 claims
+  SPA rel            all  SPA  recognised   kind    STATE_NEW_CASTILE        xDCD24C   15 states  148 provinces  12.6M  0 claims
+  SPC                all  SPC  recognised   kind    STATE_BASQUE_COUNTRY     xABE0B3    1 states    1 provinces  105k  0 claims
+  SPC rel            all  SPC  recognised   kind    STATE_BASQUE_COUNTRY     xABE0B3    3 states   13 provinces  1.2M  0 claims
+  SPU                all  SPU  recognised   kind    STATE_ICA                x98E058    1 states    1 provinces  7k  0 claims
+  SPU rel            all  SPU  recognised   kind    STATE_ICA                x98E058    3 states   77 provinces  615k  0 claims
+  SRA                all  SRA  unrecognised kind    STATE_UBANGI_SHARI       x964C06    1 states    1 provinces  3k  0 claims
+  SRA rel            all  SRA  unrecognised kind    STATE_UBANGI_SHARI       x964C06    2 states  194 provinces  710k  0 claims
+  SRB                all  SRB  recognised   kind    STATE_SAXONY             x169073    1 states    1 provinces  210k  0 claims
+  SRB rel            all  SRB  recognised   kind    STATE_SAXONY             x169073    1 states   11 provinces  2.3M  0 claims
+  SRK                all  SRK  unrecognised kind    STATE_CENTRAL_JAVA       x143969    1 states    1 provinces  200k  0 claims
+  SRK rel            all  SRK  unrecognised kind    STATE_CENTRAL_JAVA       x143969    1 states    1 provinces  200k  0 claims
+  SRR                all  SRR  unrecognised kind    STATE_SENEGAL            x186409    1 states    1 provinces  25k  0 claims
+  SRR rel            all  SRR  unrecognised kind    STATE_SENEGAL            x269443    1 states    7 provinces  172k  0 claims
+  SSU                all  SSU  unrecognised kind    STATE_GUINEA             x2000D0    1 states    1 provinces  18k  0 claims
+  SSU rel            all  SSU  unrecognised kind    STATE_GUINEA             x2000D0    1 states    9 provinces  162k  0 claims
+  STG                all  STG  unrecognised kind    STATE_WEST_BORNEO        x445D59    1 states    1 provinces  10k  0 claims
+  STG rel            all  STG  unrecognised kind    STATE_WEST_BORNEO        x445D59    1 states   11 provinces  107k  0 claims
+  SUD                all  SUD  unrecognised kind    STATE_BLUE_NILE          x058803    1 states    1 provinces  16k  0 claims
+  SUD rel            all  SUD  unrecognised kind    STATE_BLUE_NILE          x058803    3 states  287 provinces  2.0M  0 claims
+  SUL                all  SUL  unrecognised kind    STATE_MINDANAO           x0180F0    1 states    1 provinces  58k  0 claims
+  SUL rel            all  SUL  unrecognised kind    STATE_MINDANAO           x0180F0    1 states    2 provinces  117k  0 claims
+  SUR                all  SUR  unrecognised kind    STATE_BUNDELKHAND        x4605A8    1 states    1 provinces  104k  0 claims
+  SUR rel            all  SUR  unrecognised kind    STATE_BUNDELKHAND        x66337F    1 states    7 provinces  729k  0 claims
+  SVN                all  SVN  unrecognised kind    STATE_GREATER_CAUCASUS   xD65AC8    1 states    1 provinces  76k  0 claims
+  SVN rel            all  SVN  unrecognised kind    STATE_GREATER_CAUCASUS   xD65AC8    1 states    1 provinces  76k  0 claims
+  SWE                all  SWE  recognised   kind    STATE_SVEALAND           x9686A5    1 states    1 provinces  19k  0 claims
+  SWE rel            all  SWE  recognised   kind    STATE_SVEALAND           x9686A5    4 states  281 provinces  2.8M  0 claims
+  SWI                all  SWI  recognised   kind    STATE_WEST_SWITZERLAND   xED07F7    1 states    1 provinces  107k  0 claims
+  SWI rel            all  SWI  recognised   kind    STATE_WEST_SWITZERLAND   xED07F7    2 states   15 provinces  2.0M  0 claims
+  SWT                all  SWT  unrecognised kind    STATE_PASHTUNISTAN       x69B8C7    1 states    1 provinces  98k  0 claims
+  SWT rel            all  SWT  unrecognised kind    STATE_PASHTUNISTAN       xF8FE8B    1 states    1 provinces  98k  0 claims
+  SWZ                all  SWZ  unrecognised kind    STATE_TRANSVAAL          x884936    1 states    1 provinces  13k  0 claims
+  SWZ rel            all  SWZ  unrecognised kind    STATE_TRANSVAAL          xA30505    1 states    3 provinces  38k  0 claims
+  SYR                all  SYR  unrecognised kind    STATE_SYRIA              x186A43    1 states    1 provinces  30k  0 claims
+  SYR rel            all  SYR  unrecognised kind    STATE_SYRIA              x186A43    6 states   73 provinces  2.2M  0 claims
+  TAR                all  TAR  recognised   kind    STATE_KAZAN              x1FDAE5    1 states    1 provinces  29k  0 claims
+  TAR rel            all  TAR  recognised   kind    STATE_KAZAN              x1FDAE5    1 states   38 provinces  1.1M  0 claims
+  TAS                all  TAS  recognised   kind    STATE_VICTORIA           x1BC4A6    1 states    1 provinces  2k  0 claims
+  TAS rel            all  TAS  recognised   kind    STATE_TASMANIA           x4BBCDF    1 states   21 provinces  41k  0 claims
+  TBI                all  TBI  unrecognised kind    STATE_CHAD               x012580    1 states    1 provinces  2k  0 claims
+  TBI rel            all  TBI  unrecognised kind    STATE_CHAD               x0DD2DC    1 states   34 provinces  69k  0 claims
+  TEK                all  TEK  unrecognised kind    STATE_INNER_MOROCCO      x0FA44F    1 states    1 provinces  10k  0 claims
+  TEK rel            all  TEK  unrecognised kind    STATE_INNER_MOROCCO      x0FA44F    3 states   37 provinces  111k  0 claims
+  TEX                all  TEX  recognised   kind    STATE_TEXAS              x1B9E2A    1 states    1 provinces  1k  0 claims
+  TEX rel            all  TEX  recognised   kind    STATE_TEXAS              x1B9E2A    1 states  159 provinces  93k  0 claims
+  TGI                all  TGI  unrecognised kind    STATE_MOCAMBIQUE         x3D00BC    1 states    1 provinces  16k  0 claims
+  TGI rel            all  TGI  unrecognised kind    STATE_MOCAMBIQUE         x3D00BC    1 states    3 provinces  47k  0 claims
+  TGR                all  TGR  unrecognised kind    STATE_AMHARA             xB332F3    1 states    1 provinces  35k  0 claims
+  TGR rel            all  TGR  unrecognised kind    STATE_GONDER             x68239C    1 states   14 provinces  763k  0 claims
+  THL                all  THL  unrecognised kind    STATE_PATAGONIA          xB64102    1 states    1 provinces  0k  0 claims
+  THL rel            all  THL  unrecognised kind    STATE_PATAGONIA          xB64102    2 states  220 provinces  104k  0 claims
+  TIB                all  TIB  unrecognised kind    STATE_LHASA              x06698A    1 states    1 provinces  17k  0 claims
+  TIB rel            all  TIB  unrecognised kind    STATE_LHASA              x06698A    7 states  634 provinces  24.3M  0 claims
+  TID                all  TID  unrecognised kind    STATE_MOLUCCAS           xB346EB    1 states    1 provinces  30k  0 claims
+  TID rel            all  TID  unrecognised kind    STATE_MOLUCCAS           xAF6607    1 states   16 provinces  478k  0 claims
+  TIP                all  TIP  unrecognised kind    STATE_ASSAM              x408BEB    1 states    1 provinces  56k  0 claims
+  TIP rel            all  TIP  unrecognised kind    STATE_ASSAM              x9419F5    1 states    3 provinces  169k  0 claims
+  TIR                all  TIR  unrecognised kind    STATE_MAURITANIA         x2CBC0B    1 states    1 provinces  5k  0 claims
+  TIR rel            all  TIR  unrecognised kind    STATE_MAURITANIA         x2CBC0B    3 states  269 provinces  461k  0 claims
+  TIV                all  TIV  unrecognised kind    STATE_NIGERIA            xF8AD48    1 states    1 provinces  15k  0 claims
+  TIV rel            all  TIV  unrecognised kind    STATE_NIGERIA            xF8AD48    2 states   54 provinces  2.3M  0 claims
+  TJI                all  TJI  recognised   kind    STATE_TAJIKISTAN         x6DA038    1 states    1 provinces  16k  0 claims
+  TJI rel            all  TJI  recognised   kind    STATE_TAJIKISTAN         x6DA038    1 states   35 provinces  568k  0 claims
+  TKE                all  TKE  unrecognised kind    STATE_CONGO              xE383BC    1 states    1 provinces  2k  0 claims
+  TKE rel            all  TKE  unrecognised kind    STATE_CONGO              xE383BC    1 states   10 provinces  22k  0 claims
+  TKI                all  TKI  unrecognised kind    STATE_DAGESTAN           x72A1AB    1 states    1 provinces  31k  0 claims
+  TKI rel            all  TKI  unrecognised kind    STATE_DAGESTAN           x72A1AB    1 states    1 provinces  31k  0 claims
+  TMN                all  TMN  unrecognised kind    STATE_SIERRA_LEONE       xBBF47C    1 states    1 provinces  13k  0 claims
+  TMN rel            all  TMN  unrecognised kind    STATE_SIERRA_LEONE       xBBF47C    1 states    6 provinces  78k  0 claims
+  TNG                all  TNG  unrecognised kind    STATE_TONGA              x208030    1 states    1 provinces  10k  0 claims
+  TNG rel            all  TNG  unrecognised kind    STATE_TONGA              x208030    1 states    4 provinces  40k  0 claims
+  TNS                all  TNS  unrecognised kind    STATE_UPPER_YENISEYSK    x337D99    1 states    1 provinces  0k  0 claims
+  TNS rel            all  TNS  unrecognised kind    STATE_UPPER_YENISEYSK    x337D99    1 states 1559 provinces  44k  0 claims
+  TOB                all  TOB  unrecognised kind    STATE_NORTH_SUMATRA      xAE71B4    1 states    1 provinces  19k  0 claims
+  TOB rel            all  TOB  unrecognised kind    STATE_NORTH_SUMATRA      xAE71B4    1 states   37 provinces  708k  0 claims
+  TPI                all  TPI  unrecognised kind    STATE_BAHIA              x4695F8    1 states    1 provinces  7k  0 claims
+  TPI rel            all  TPI  unrecognised kind    STATE_BAHIA              x4695F8    6 states  370 provinces  1.3M  0 claims
+  TPS                all  TPS  unrecognised kind    STATE_EQUATORIA          x01C6DC    1 states    1 provinces  10k  0 claims
+  TPS rel            all  TPS  unrecognised kind    STATE_EQUATORIA          x3173A5    1 states   14 provinces  134k  0 claims
+  TRA                all  TRA  unrecognised kind    STATE_TRAVANCORE         x2121D0    1 states    1 provinces  297k  0 claims
+  TRA rel            all  TRA  unrecognised kind    STATE_TRAVANCORE         xCCDC34    1 states    9 provinces  2.7M  0 claims
+  TRC                all  TRC  recognised   kind    STATE_TURKMENIA          x3AE9D8    1 states    1 provinces  4k  0 claims
+  TRC rel            all  TRC  recognised   kind    STATE_TURKMENIA          x3AE9D8    2 states  134 provinces  655k  0 claims
+  TRE                all  TRE  recognised   kind    STATE_ISTRIA             x3060BF    1 states    1 provinces  113k  0 claims
+  TRE rel            all  TRE  recognised   kind    STATE_ISTRIA             x3060BF    1 states    6 provinces  680k  0 claims
+  TRI                all  TRI  unrecognised kind    STATE_TRIPOLI            x84D04D    1 states    1 provinces  8k  0 claims
+  TRI rel            all  TRI  unrecognised kind    STATE_TRIPOLI            x84D04D    3 states  367 provinces  1.0M  0 claims
+  TRK                all  TRK  unrecognised kind    STATE_RIFT_VALLEY        x63C8FD    1 states    1 provinces  11k  0 claims
+  TRK rel            all  TRK  unrecognised kind    STATE_RIFT_VALLEY        x63C8FD    1 states   11 provinces  117k  0 claims
+  TRM                all  TRM  unrecognised kind    STATE_TURKMENIA          x3AE9D8    1 states    1 provinces  4k  0 claims
+  TRM rel            all  TRM  unrecognised kind    STATE_TURKMENIA          x3AE9D8    1 states   91 provinces  402k  0 claims
+  TRN                all  TRN  unrecognised kind    STATE_TRANSVAAL          xCBC63D    1 states    1 provinces  13k  0 claims
+  TRN rel            all  TRN  unrecognised kind    STATE_TRANSVAAL          x04FA29    1 states   67 provinces  841k  0 claims
+  TRS                all  TRS  recognised   kind    STATE_SOUTHERN_TRANSYLVANIA xC17759    1 states    1 provinces  116k  0 claims
+  TRS rel            all  TRS  recognised   kind    STATE_SOUTHERN_TRANSYLVANIA xC17759    2 states   21 provinces  2.1M  0 claims
+  TRZ                all  TRZ  unrecognised kind    STATE_MAURITANIA         x32772F    1 states    1 provinces  5k  0 claims
+  TRZ rel            all  TRZ  unrecognised kind    STATE_MAURITANIA         x32772F    1 states   10 provinces  49k  0 claims
+  TSW                all  TSW  unrecognised kind    STATE_BOTSWANA           x958940    1 states    1 provinces  1k  0 claims
+  TSW rel            all  TSW  unrecognised kind    STATE_BOTSWANA           x958940    2 states   84 provinces  109k  0 claims
+  TUA                all  TUA  unrecognised kind    STATE_SAHARA             x09EC6F    1 states    1 provinces  0k  0 claims
+  TUA rel            all  TUA  unrecognised kind    STATE_SAHARA             x09EC6F    1 states  182 provinces  62k  0 claims
+  TUG                all  TUG  unrecognised kind    STATE_EAST_SAHARA        x17B5D5    1 states    1 provinces  0k  0 claims
+  TUG rel            all  TUG  unrecognised kind    STATE_EAST_SAHARA        x92685C    1 states   11 provinces  4k  0 claims
+  TUN                all  TUN  unrecognised kind    STATE_TUNISIA            x80D0A0    1 states    1 provinces  34k  0 claims
+  TUN rel            all  TUN  unrecognised kind    STATE_TUNISIA            x80D0A0    1 states   39 provinces  1.3M  0 claims
+  TUS                all  TUS  recognised   kind    STATE_TUSCANY            xFAFCD4    1 states    1 provinces  272k  0 claims
+  TUS rel            all  TUS  recognised   kind    STATE_TUSCANY            xFAFCD4    1 states    6 provinces  1.6M  0 claims
+  TUV                all  TUV  unrecognised kind    STATE_TUVA               x587F78    1 states    1 provinces  1k  0 claims
+  TUV rel            all  TUV  unrecognised kind    STATE_TUVA               x587F78    1 states   68 provinces  49k  0 claims
+  TWT                all  TWT  unrecognised kind    STATE_LIMA               x928ED8    1 states    1 provinces  9k  0 claims
+  TWT rel            all  TWT  unrecognised kind    STATE_LIMA               x928ED8    8 states  424 provinces  3.7M  0 claims
+  UBD                all  UBD  recognised   kind    STATE_RIGA               x00A0A0    1 states    1 provinces  38k  0 claims
+  UBD rel            all  UBD  recognised   kind    STATE_RIGA               x00A0A0    6 states   79 provinces  2.9M  0 claims
+  UCA                all  UCA  recognised   kind    STATE_SAN_SALVADOR       xB0D0C7    1 states    1 provinces  107k  0 claims
+  UCA rel            all  UCA  recognised   kind    STATE_SAN_SALVADOR       xB0D0C7    6 states  100 provinces  1.9M  0 claims
+  UDM                all  UDM  recognised   kind    STATE_VYATKA             x8BAC4A    1 states    1 provinces  22k  0 claims
+  UDM rel            all  UDM  recognised   kind    STATE_VYATKA             x8BAC4A    1 states   68 provinces  1.5M  0 claims
+  ULR                all  ULR  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
+  ULR rel            all  ULR  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    7 states 1692 provinces  806k  0 claims
+  ULS                all  ULS  recognised   kind    STATE_ULSTER             x688E79    1 states    1 provinces  294k  0 claims
+  ULS rel            all  ULS  recognised   kind    STATE_ULSTER             x688E79    1 states    8 provinces  2.4M  0 claims
+  ULT                all  ULT  unrecognised kind    STATE_SAKHALIN           x7608FE    1 states    1 provinces  1k  0 claims
+  ULT rel            all  ULT  unrecognised kind    STATE_SAKHALIN           x7608FE    1 states    7 provinces  4k  0 claims
+  UNT                all  UNT  unrecognised kind    STATE_NORTH_ISLAND       x0A9415    1 states    1 provinces  3k  0 claims
+  UNT rel            all  UNT  unrecognised kind    STATE_NORTH_ISLAND       x0A9415    1 states   22 provinces  58k  0 claims
+  UOM                all  UOM  recognised   kind    STATE_MICHIGAN           x6486DD    1 states    1 provinces  3k  0 claims
+  UOM rel            all  UOM  recognised   kind    STATE_MICHIGAN           x6486DD    1 states   50 provinces  152k  0 claims
+  URL                all  URL  recognised   kind    STATE_URAL               x79430B    1 states    1 provinces  3k  0 claims
+  URL rel            all  URL  recognised   kind    STATE_URAL               x79430B    4 states  318 provinces  2.0M  0 claims
+  URU                all  URU  recognised   kind    STATE_URUGUAY            x302DDA    1 states    1 provinces  3k  0 claims
+  URU rel            all  URU  recognised   kind    STATE_URUGUAY            x302DDA    1 states   44 provinces  140k  0 claims
+  UTE                all  UTE  unrecognised kind    STATE_UTAH               xA7E6DC    1 states    1 provinces  0k  0 claims
+  UTE rel            all  UTE  unrecognised kind    STATE_UTAH               xA7E6DC    2 states   60 provinces  19k  0 claims
+  UTR                all  UTR  unrecognised kind    STATE_CONGO_ORIENTALE    x485FF5    1 states    1 provinces  12k  0 claims
+  UTR rel            all  UTR  unrecognised kind    STATE_CONGO_ORIENTALE    x485FF5    1 states  131 provinces  1.6M  0 claims
+  UYA                all  UYA  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
+  UYA rel            all  UYA  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    2 states  156 provinces  1.8M  0 claims
+  UZB                all  UZB  recognised   kind    STATE_FERGANA            x3D854F    1 states    1 provinces  52k  0 claims
+  UZB rel            all  UZB  recognised   kind    STATE_FERGANA            x3D854F    3 states  123 provinces  2.8M  0 claims
+  UZH                all  UZH  unrecognised kind    STATE_AKMOLINSK          xD7671E    1 states    1 provinces  1k  0 claims
+  UZH rel            all  UZH  unrecognised kind    STATE_SYRDARYA           x78E5EA    1 states   41 provinces  87k  0 claims
+  VEN                all  VEN  recognised   kind    STATE_VENETIA            x3083C8    1 states    1 provinces  186k  0 claims
+  VEN rel            all  VEN  recognised   kind    STATE_VENETIA            x3083C8    1 states   10 provinces  1.9M  0 claims
+  VIE                all  VIE  unrecognised kind    STATE_LAOS               x1E6D3C    1 states    1 provinces  15k  0 claims
+  VIE rel            all  VIE  unrecognised kind    STATE_LAOS               x1E6D3C    1 states   47 provinces  712k  0 claims
+  VND                all  VND  unrecognised kind    STATE_TRANSVAAL          x24A528    1 states    1 provinces  13k  0 claims
+  VND rel            all  VND  unrecognised kind    STATE_TRANSVAAL          x5C4C78    1 states   14 provinces  176k  0 claims
+  VNT                all  VNT  unrecognised kind    STATE_VANUATU            x75A377    1 states    1 provinces  31k  0 claims
+  VNT rel            all  VNT  unrecognised kind    STATE_VANUATU            x75A377    1 states    3 provinces  92k  0 claims
+  VNZ                all  VNZ  recognised   kind    STATE_MIRANDA            xB0F080    1 states    1 provinces  7k  0 claims
+  VNZ rel            all  VNZ  recognised   kind    STATE_MIRANDA            xB0F080    3 states  167 provinces  988k  0 claims
+  WAD                all  WAD  unrecognised kind    STATE_WADDAI             x736C1E    1 states    1 provinces  4k  0 claims
+  WAD rel            all  WAD  unrecognised kind    STATE_WADDAI             x9B7EB0    2 states  256 provinces  711k  0 claims
+  WAL                all  WAL  recognised   kind    STATE_WALLACHIA          xD11E19    1 states    1 provinces  93k  0 claims
+  WAL rel            all  WAL  recognised   kind    STATE_WALLACHIA          xD11E19    1 states   24 provinces  2.2M  0 claims
+  WAS                all  WAS  recognised   kind    STATE_WESTERN_AUSTRALIA  x835810    1 states    1 provinces  0k  0 claims
+  WAS rel            all  WAS  recognised   kind    STATE_WESTERN_AUSTRALIA  x835810    1 states  549 provinces  118k  0 claims
+  WBL                all  WBL  unrecognised kind    STATE_NORTHERN_CAPE      x68B5E8    1 states    1 provinces  3k  0 claims
+  WBL rel            all  WBL  unrecognised kind    STATE_NORTHERN_CAPE      x68B5E8    1 states   10 provinces  33k  0 claims
+  WDJ                all  WDJ  unrecognised kind    STATE_NEW_SOUTH_WALES    x0274E2    1 states    1 provinces  1k  0 claims
+  WDJ rel            all  WDJ  unrecognised kind    STATE_NEW_SOUTH_WALES    x2D0386    2 states   76 provinces  79k  0 claims
+  WEI                all  WEI  recognised   kind    STATE_SAXONY             xC00A37    1 states    1 provinces  210k  0 claims
+  WEI rel            all  WEI  recognised   kind    STATE_SAXONY             xC00A37    1 states    1 provinces  210k  0 claims
+  WES                all  WES  recognised   kind    STATE_WESTPHALIA         xA08061    1 states    1 provinces  173k  0 claims
+  WES rel            all  WES  recognised   kind    STATE_WESTPHALIA         xA08061    3 states   18 provinces  3.3M  0 claims
+  WIN                all  WIN  recognised   kind    STATE_WEST_INDIES        x9C52CA    1 states    1 provinces  33k  0 claims
+  WIN rel            all  WIN  recognised   kind    STATE_WEST_INDIES        x9C52CA    2 states   21 provinces  974k  0 claims
+  WKB                all  WKB  unrecognised kind    STATE_QUEENSLAND         x047B8C    1 states    1 provinces  0k  0 claims
+  WKB rel            all  WKB  unrecognised kind    STATE_QUEENSLAND         x4E7523    1 states   24 provinces  6k  0 claims
+  WLD                all  WLD  recognised   kind    STATE_HESSE              x3E794B    1 states    1 provinces  176k  0 claims
+  WLD rel            all  WLD  recognised   kind    STATE_HESSE              x3E794B    1 states    1 provinces  176k  0 claims
+  WLG                all  WLG  unrecognised kind    STATE_AMHARA             x5D4889    1 states    1 provinces  35k  0 claims
+  WLG rel            all  WLG  unrecognised kind    STATE_AMHARA             x5D4889    1 states   12 provinces  419k  0 claims
+  WLL                all  WLL  recognised   kind    STATE_WALLONIA           x5180A0    1 states    1 provinces  208k  0 claims
+  WLL rel            all  WLL  recognised   kind    STATE_WALLONIA           x5180A0    1 states    8 provinces  1.7M  0 claims
+  WLO                all  WLO  unrecognised kind    STATE_AMHARA             xB332F3    1 states    1 provinces  35k  0 claims
+  WLO rel            all  WLO  unrecognised kind    STATE_GONDER             xC040E0    1 states   15 provinces  818k  0 claims
+  WLS                all  WLS  recognised   kind    STATE_WALES              x2020C0    1 states    1 provinces  108k  0 claims
+  WLS rel            all  WLS  recognised   kind    STATE_WALES              x2020C0    1 states    9 provinces  973k  0 claims
+  WLT                all  WLT  unrecognised kind    STATE_AMHARA             x345DC3    1 states    1 provinces  35k  0 claims
+  WLT rel            all  WLT  unrecognised kind    STATE_AMHARA             xBFDFCF    1 states    2 provinces  70k  0 claims
+  WRD                all  WRD  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
+  WRD rel            all  WRD  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states  292 provinces  105k  0 claims
+  WRR                all  WRR  unrecognised kind    STATE_WESTERN_AUSTRALIA  x11D6C6    1 states    1 provinces  0k  0 claims
+  WRR rel            all  WRR  unrecognised kind    STATE_WESTERN_AUSTRALIA  x591A6B    2 states   53 provinces  12k  0 claims
+  WSG                all  WSG  unrecognised kind    STATE_SOMALILAND         x0C544E    1 states    1 provinces  7k  0 claims
+  WSG rel            all  WSG  unrecognised kind    STATE_SOMALILAND         x7D4764    1 states   18 provinces  118k  0 claims
+  WTI                all  WTI  unrecognised kind    STATE_WESTERN_AUSTRALIA  x8D829F    1 states    1 provinces  0k  0 claims
+  WTI rel            all  WTI  unrecognised kind    STATE_WESTERN_AUSTRALIA  x8D829F    3 states  365 provinces  110k  0 claims
+  WTU                all  WTU  unrecognised kind    STATE_KENYA              x5C1ADA    1 states    1 provinces  9k  0 claims
+  WTU rel            all  WTU  unrecognised kind    STATE_KENYA              x5C1ADA    1 states    2 provinces  17k  0 claims
+  WUR                all  WUR  recognised   kind    STATE_WURTTEMBERG        x118060    1 states    1 provinces  297k  0 claims
+  WUR rel            all  WUR  recognised   kind    STATE_WURTTEMBERG        x118060    1 states    5 provinces  1.5M  0 claims
+  WYU                all  WYU  unrecognised kind    STATE_ANTIOQUIA          xD07040    1 states    1 provinces  9k  0 claims
+  WYU rel            all  WYU  unrecognised kind    STATE_ANTIOQUIA          xD07040    2 states   80 provinces  969k  0 claims
+  XHO                all  XHO  unrecognised kind    STATE_EASTERN_CAPE       x8B9EB1    1 states    1 provinces  7k  0 claims
+  XHO rel            all  XHO  unrecognised kind    STATE_EASTERN_CAPE       xC84364    1 states   38 provinces  268k  0 claims
+  XIB                all  XIB  unrecognised kind    STATE_NINGXIA            x769B1C    1 states    1 provinces  163k  0 claims
+  XIB rel            all  XIB  unrecognised kind    STATE_NINGXIA            x769B1C    1 states   54 provinces  8.8M  0 claims
+  XIN                all  XIN  unrecognised kind    STATE_TIANSHAN           x5EC106    1 states    1 provinces  2k  0 claims
+  XIN rel            all  XIN  unrecognised kind    STATE_TIANSHAN           x5EC106    3 states  595 provinces  744k  0 claims
+  YAK                all  YAK  unrecognised kind    STATE_YAKUTSK            xE77F10    1 states    1 provinces  0k  0 claims
+  YAK rel            all  YAK  unrecognised kind    STATE_YAKUTSK            xE77F10    2 states 2267 provinces  189k  0 claims
+  YEM                all  YEM  unrecognised kind    STATE_YEMEN              x319060    1 states    1 provinces  13k  0 claims
+  YEM rel            all  YEM  unrecognised kind    STATE_YEMEN              x319060    1 states   87 provinces  1.2M  0 claims
+  YGU                all  YGU  unrecognised kind    STATE_NORTHERN_TERRITORY x7ED764    1 states    1 provinces  0k  0 claims
+  YGU rel            all  YGU  unrecognised kind    STATE_NORTHERN_TERRITORY x7ED764    1 states    7 provinces  3k  0 claims
+  YKA                all  YKA  unrecognised kind    STATE_BAS_CONGO          x0F73A9    1 states    1 provinces  18k  0 claims
+  YKA rel            all  YKA  unrecognised kind    STATE_BAS_CONGO          x0F73A9    1 states   34 provinces  596k  0 claims
+  YOG                all  YOG  unrecognised kind    STATE_CENTRAL_JAVA       xD19D2E    1 states    1 provinces  200k  0 claims
+  YOG rel            all  YOG  unrecognised kind    STATE_CENTRAL_JAVA       xD19D2E    1 states    1 provinces  200k  0 claims
+  YUC                all  YUC  recognised   kind    STATE_YUCATAN            xA8DEBE    1 states    1 provinces  22k  0 claims
+  YUC rel            all  YUC  recognised   kind    STATE_YUCATAN            xA8DEBE    1 states   28 provinces  617k  0 claims
+  YUE                all  YUE  unrecognised kind    STATE_GUANGDONG          x2BDE7B    1 states    1 provinces  500k  0 claims
+  YUE rel            all  YUE  unrecognised kind    STATE_GUANGDONG          x2BDE7B    3 states  110 provinces  36.9M  0 claims
+  YUN                all  YUN  unrecognised kind    STATE_YUNNAN             x78DC66    1 states    1 provinces  75k  0 claims
+  YUN rel            all  YUN  unrecognised kind    STATE_YUNNAN             x78DC66    3 states  234 provinces  24.9M  0 claims
+  YUR                all  YUR  unrecognised kind    STATE_SOUTH_AUSTRALIA    x90DF50    1 states    1 provinces  1k  0 claims
+  YUR rel            all  YUR  unrecognised kind    STATE_SOUTH_AUSTRALIA    x90DF50    2 states   65 provinces  43k  0 claims
+  YUZ                all  YUZ  unrecognised kind    STATE_FORMOSA            x6DAB21    1 states    1 provinces  414k  0 claims
+  YUZ rel            all  YUZ  unrecognised kind    STATE_FORMOSA            x6DAB21    1 states    7 provinces  2.9M  0 claims
+  YYT                all  YYT  unrecognised kind    STATE_VICTORIA           x1BC4A6    1 states    1 provinces  2k  0 claims
+  YYT rel            all  YYT  unrecognised kind    STATE_VICTORIA           x1BC4A6    1 states   62 provinces  99k  0 claims
+  ZAI                all  ZAI  unrecognised kind    STATE_YEMEN              x49FCAB    1 states    1 provinces  13k  0 claims
+  ZAI rel            all  ZAI  unrecognised kind    STATE_YEMEN              x49FCAB    1 states   27 provinces  362k  0 claims
+  ZAN                all  ZAN  unrecognised kind    STATE_ZANZIBAR           xE020B0    1 states    1 provinces  78k  0 claims
+  ZAN rel            all  ZAN  unrecognised kind    STATE_ZANZIBAR           xE020B0    1 states   15 provinces  1.2M  0 claims
+  ZHI                all  ZHI  unrecognised kind    STATE_ZHILI              xF54194    1 states    1 provinces  304k  0 claims
+  ZHI rel            all  ZHI  unrecognised kind    STATE_ZHILI              xF54194    1 states   28 provinces  8.5M  0 claims
+  ZIM                all  ZIM  unrecognised kind    STATE_ZAMBEZIA           xF0ABE1    1 states    1 provinces  29k  0 claims
+  ZIM rel            all  ZIM  unrecognised kind    STATE_ZAMBEZI            x2A4E0D    1 states   80 provinces  424k  0 claims
+  ZND                all  ZND  unrecognised kind    STATE_CONGO_ORIENTALE    x0243AE    1 states    1 provinces  12k  0 claims
+  ZND rel            all  ZND  unrecognised kind    STATE_CONGO_ORIENTALE    xCC2E74    2 states   50 provinces  403k  0 claims
+  ZUL                all  ZUL  unrecognised kind    STATE_ZULULAND           x41C070    1 states    1 provinces  14k  0 claims
+  ZUL rel            all  ZUL  unrecognised kind    STATE_ZULULAND           x41C070    1 states   25 provinces  353k  0 claims
+  ZWY                all  ZWY  unrecognised kind    STATE_LIBYA              xC6DA6A    1 states    1 provinces  3k  0 claims
+  ZWY rel            all  ZWY  unrecognised kind    STATE_LIBYA              xC6DA6A    3 states  102 provinces  241k  0 claims
+  No land in v3-all-tags-releasable, so placed on their one province either way: MCO

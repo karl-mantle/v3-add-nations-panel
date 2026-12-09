@@ -18,11 +18,11 @@ keep vanilla's states and provinces. The one thing it knows of Decentralised Wor
 variable that mod sets (ONE_PROVINCE_GLOBAL_VARIABLE): while it is set, All Tags nations are placed on one
 province, and every placed nation gets Frontier Colonisation, to colonise the decentralised world.
 """
-import os, re, sys, glob, colorsys, hashlib, collections, shutil
+import os, re, sys, glob, colorsys, hashlib, collections, shutil, unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nations import (KINDS, ALL_TAGS_LAWS, ALL_TAGS_REPUBLICS, ALL_TAGS_SLAVERY_FROM_VANILLA,   # noqa: E402
-                     SLAVERY_OVERRIDES, POTENTIAL_NATIONS, ALL_TAGS)
+                     SLAVERY_OVERRIDES, POTENTIAL_NATIONS, ALL_TAGS, CATEGORIES)
 
 # ----------------------------------------------------------------- settings
 # An observer's scripted GUI commands are ignored, so for observers a row runs its spawn event from
@@ -37,6 +37,10 @@ CONSOLE_FALLBACK_TAGS = ["GBR", "FRA", "RUS", "AUS", "PRU", "USA", "CHI", "TUR",
 ONE_PROVINCE_GLOBAL_VARIABLE = "decentralised_world"
 DW_COLONIAL_LAW = "law_frontier_colonization"
 ALL_TAGS_RELEASABLE_FILE = "../v3-all-tags-releasable/common/country_creation/00_releasable_countries.txt"
+# The Nations tab is drawn like All Tags, from a list script fills (each item a flag naming the entry,
+# flag:AZB_commune). False writes its rows out instead (one copy per sort order), the old way, in
+# case the list fails in game.
+NATIONS_AS_LIST = True
 MOD_NAME = "Add Nations Panel"
 SUPPORTED_VERSION = "1.15.*"
 # -------------------------------------------------------------------------
@@ -398,10 +402,14 @@ def all_tags_setup(tag, kind):
 
 def dw_province(v):
     """An All Tags nation's one province: the given "province", else its own 1836 province in its capital state
-    ("capital_state" or the vanilla capital), city hub first, else that state's first hub."""
+    ("capital_state" or the vanilla capital, else, for a tag with none such as AFS, the largest state of
+    its releasable land), city hub first, else that state's first hub."""
     if v.get("province"):
         return [norm(v["province"])]
     s = v.get("capital_state") or defs[v["tag"]]["capital"]
+    if not s:
+        rel = collections.Counter(prov_state[p] for p in all_tags_land[v["tag"]] if p in prov_state)
+        s = rel.most_common(1)[0][0] if rel else None
     assert s in regions, "%s: capital state %s does not exist" % (v["id"], s)
     mine = vanilla_owned.get(v["tag"], [])
     cands = list(dict.fromkeys(regions[s]["hubs"] + regions[s]["provinces"]))
@@ -482,10 +490,11 @@ def land(vid, v, tag, provs, is_tag):
     return dict(provs=provs, by_state=by_state, cap=cap, cap_p=cap_p, pop=pop, claims=claims)
 
 
-# tabs: Historical and Fantasy (POTENTIAL_NATIONS, by "fantasy"), Empires (nothing yet) and All Tags
+# tabs: Nations (POTENTIAL_NATIONS), Empires (nothing yet) and All Tags
 # (ALL_TAGS). A row has one way of being placed ("lands"), except an All Tags row, which has two: on
 # one province while ONE_PROVINCE_GLOBAL_VARIABLE is set ("" ), else on its releasable land ("_rel").
 panel_rows = collections.OrderedDict()     # id -> row data
+all_tags_landless = []     # All Tags nations with no land in v3-all-tags-releasable: placed on their one province
 for group, entries in (("potential", POTENTIAL_NATIONS), ("tag", ALL_TAGS)):
     for v in entries:
         vid, tag, kind = v["id"], v["tag"], v.get("kind")
@@ -496,7 +505,7 @@ for group, entries in (("potential", POTENTIAL_NATIONS), ("tag", ALL_TAGS)):
             kind = "recognised" if defs[tag]["type"] in ("recognized", "colonial") else "unrecognised"
         assert kind in ("recognised", "unrecognised"), "%s: kind must be recognised or unrecognised" % vid
         assert v.get("subtitle") or is_tag, "%s: give a subtitle" % vid   # All Tags nations show their state
-        tab = "all" if is_tag else ("fant" if v.get("fantasy") else "hist")
+        tab = "all" if is_tag else "pn"
         setup = all_tags_setup(tag, kind) if is_tag else v
         assert setup.get("laws"), "%s: give its laws" % vid
         check_laws(vid, setup["laws"])
@@ -513,8 +522,12 @@ for group, entries in (("potential", POTENTIAL_NATIONS), ("tag", ALL_TAGS)):
         if is_tag:
             assert tag in all_tags_land, "%s: %s is not in v3-all-tags-releasable" % (vid, tag)
             one = dw_province(v)
+            rel_land = [p for p in all_tags_land[tag] if p in prov_state]
+            if not rel_land:      # e.g. MCO: use_culture_states, but its culture has no homeland
+                rel_land = one
+                all_tags_landless.append(vid)
             lands = collections.OrderedDict([("", land(vid, v, tag, one, True)),
-                                             ("_rel", land(vid, v, tag, all_tags_land[tag], True))])
+                                             ("_rel", land(vid, v, tag, rel_land, True))])
         else:
             lands = collections.OrderedDict([("", land(vid, v, tag, territory(v), False))])
         cults = v.get("cultures") or defs[tag]["cultures"]      # "cultures": its own primary cultures
@@ -687,10 +700,21 @@ SGO = "GetScriptedGui('anp_override_%s').%s( GuiScope.SetRoot( " + ROOT + ".Make
 OVERRIDE_ON = "GetVariableSystem.Exists('anp_override')"
 ONE_PROVINCE = "GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( " + ROOT + ".MakeScope ).End )"
 LAND_SHOWN = {"": ONE_PROVINCE, "_rel": "Not(%s)" % ONE_PROVINCE}
-SORTS = [("name", "ANP_COL_NAME", lambda e: e["v"]["name"].lower()),
+def fold(text):
+    """lower case without accents, for sorting (Ōita sorts with the Os)"""
+    return "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c)).lower()
+
+
+def first_letter(text):
+    """A name's first letter without its accent (Ōita -> O), else #"""
+    c = fold(text.strip())[:1].upper()
+    return c if c.isascii() and c.isalpha() else "#"
+
+
+SORTS = [("name", "ANP_COL_NAME", lambda e: fold(e["v"]["name"])),
          ("tag", "ANP_COL_TAG", lambda e: e["tag"]),
-         ("culture", "ANP_COL_CULTURE", lambda e: ", ".join(loc_text(c) for c in e["cults"]).lower()),
-         ("religion", "ANP_COL_RELIGION", lambda e: loc_text(e["rel"] or "").lower())]
+         ("culture", "ANP_COL_CULTURE", lambda e: [fold(loc_text(c)) for c in e["cults"]]),
+         ("religion", "ANP_COL_RELIGION", lambda e: fold(loc_text(e["rel"] or "")))]
 # vanilla's flag rank frame (gfx/interface/flag/flag_power_small.dds, 4 frames: unranked, minor,
 # major, great power), drawn around a flag of w x h like vanilla's small_flag (48x32 -> 62x46)
 FLAG_FRAME = ('button = {\n\t\t\t\t\ttexture = "gfx/interface/flag/flag_power_small.dds"\n'
@@ -730,88 +754,73 @@ def vis(cond, base=None):
     return 'visible = "[%s]"' % (cs[0] if len(cs) == 1 else "And(%s)" % ", ".join(cs))
 
 
-gui_types, panel_loc, panel_no_flag = [], [], []
-for vid, e in panel_rows.items():
-    r, g, b = (int(x) / 255.0 for x in e["rgb"].split())
-    # An observer's scripted GUI commands are ignored, so for observers the button runs the console
-    # instead: the hidden event with no target, then on CONSOLE_FALLBACK_TAGS in case that fails;
-    # the event ignores its target and checks again, so only the first one that runs places it.
-    console = ";".join(["event %s" % e["event"]] + ["event %s %s" % (e["event"], t) for t in CONSOLE_FALLBACK_TAGS])
-    # The flag: the UI cannot draw a non-existent tag's flag, so _tools/render_flags.py draws each
-    # entry's vanilla coat of arms into gfx/interface/anp_flags/<id>.dds; without one, a swatch of
-    # the tag's map colour.
-    flag_file = "gfx/interface/anp_flags/%s.dds" % vid
-    if os.path.exists(os.path.join(MOD, flag_file)):
-        flag = 'texture = "%s"\n\t\t\t\tusing = flag_overlay' % flag_file
-    else:
-        flag = 'texture = "gfx/interface/colors/white.dds"\n\t\t\t\tcolor = { %.3f %.3f %.3f 1 }' % (r, g, b)
-        panel_no_flag.append(vid)
-    valid, exe, shown = SG % (vid, "IsValid"), SG % (vid, "Execute"), SG % (vid, "IsShown")
-    # tag override mode: while the panel's checkbox is on and the tag is in use, the row runs its
-    # override scripted GUI (or console event) instead, applying the entry to the existing country
-    ovalid, oexe = SGO % (vid, "IsValid"), SGO % (vid, "Execute")
-    oconsole = ";".join(["event %s" % e["override_event"]] +
-                        ["event %s %s" % (e["override_event"], t) for t in CONSOLE_FALLBACK_TAGS])
-    in_use = "And(%s, Not(%s))" % (OVERRIDE_ON, shown)
-    player, observer = "Not(GetMetaPlayer.IsObserver)", "And(GetMetaPlayer.IsObserver, %s)" % HAS_ROOT
-    # Observing nothing, there is no country to run the scripted GUI's checks for, so the rows are
-    # hidden (the tab shows a note instead). An All Tags row has its buttons (each with the tooltip of
-    # its land), its capital and its state count twice, one of each shown for the land it will get.
-    button = """		button = {
-			using = clean_button
+# The rows are one shared component: anp_row (and anp_tooltip for their tooltips) holds the whole
+# layout, and each entry's own type (anp_row_<id>, anp_tooltip_<id>) only fills its slots (blocks):
+# its flag, name, lands, scripted GUIs and console commands. The panel lists each row once per sort
+# order, so the layout must not be repeated per entry: with it written out in full for 734 All Tags
+# nations the GUI came to 9 MB and the game crashed while loading.
+# An observer's scripted GUI commands are ignored, so for observers a row's button runs the console
+# instead: the hidden event with no target, then on CONSOLE_FALLBACK_TAGS in case that fails; the
+# event ignores its target and checks again, so only the first one that runs places it.
+# Tag override mode: while the panel's checkbox is on and the tag is in use, the row runs its
+# override scripted GUI (or console event) instead, applying the entry to the existing country.
+# Observing nothing, there is no country to run the scripted GUI's checks for, so the rows are
+# hidden (the tab shows a note instead).
+ROW_BUTTONS = """				button = {
+					using = clean_button
+					size = { 100%% 100%% }
+					visible = "[Not(GetMetaPlayer.IsObserver)]"
+					block "anp_%(p)svalid" {}
+					block "anp_%(p)sexecute" {}
+					block "anp_tooltip" {}
+				}
+				button = {
+					using = clean_button
+					size = { 100%% 100%% }
+					visible = "[And(GetMetaPlayer.IsObserver, %(root)s)]"
+					block "anp_%(p)svalid" {}
+					block "anp_%(p)sconsole" {}
+					block "anp_tooltip" {}
+				}"""
+gui_types = ["""	# the shared row: flag (with vanilla's cloth overlay and dark rank frame), name in bold, its
+	# subtitle or capital state under it, its state count on the right and "Tag in use" under that.
+	# Its slots: anp_flag, anp_name, anp_lands (anp_row_sub / anp_row_count per land), the scripted
+	# GUI calls (anp_valid, anp_execute, anp_console and the override's anp_o...), anp_shown and
+	# anp_taken (whether its tag is free or in use) and anp_tooltip.
+	type anp_row = widget {
+		size = { %(w)d 56 }
+		# override mode off: place it (greyed out while its tag is in use)
+		widget = {
 			size = { 100%% 100%% }
-			%(v)s
-			enabled = "[%(valid)s]"
-			onclick = "[%(click)s]"
-			tooltipwidget = {
-				anp_tooltip_%(id)s%(sfx)s = {}
+			visible = "[Not(%(ov)s)]"
+%(spawn)s
+		}
+		# override mode on: place it while its tag is free, else apply it to that country
+		widget = {
+			size = { 100%% 100%% }
+			visible = "[%(ov)s]"
+			widget = {
+				size = { 100%% 100%% }
+				block "anp_shown" {}
+%(spawn)s
+			}
+			widget = {
+				size = { 100%% 100%% }
+				block "anp_taken" {}
+%(override)s
 			}
 		}
-"""
-    buttons = "".join(per_land(e, lambda sfx, ld, c: "".join(button % dict(id=vid, sfx=sfx, v=vis(c, w), valid=va, click=cl) for w, va, cl in (
-        ("And(%s, Not(%s))" % (player, in_use), valid, exe),
-        ("And(%s, Not(%s))" % (observer, in_use), valid, "ExecuteConsoleCommands('%s')" % console),
-        ("And(%s, %s)" % (player, in_use), ovalid, oexe),
-        ("And(%s, %s)" % (observer, in_use), ovalid, "ExecuteConsoleCommands('%s')" % oconsole)))))
-    # All Tags nations show their state like the rank under a name in Diplomacy's Release Subject tab (plain
-    # text); potential nations their subtitle, in the weak style
-    subs = "".join(per_land(e, lambda sfx, ld, c: """		textbox = {
-			position = { 80 29 }
-			size = { 360 20 }
-			align = nobaseline
-			elide = right
-			%(style)s
-			%(v)s
-			alwaystransparent = yes
-			text = "anp_pn_%(id)s_sub%(sfx)s"
-		}
-""" % dict(id=vid, sfx=sfx, v=vis(c), style="" if e["group"] == "tag" else 'default_format = "#weak"')))
-    counts = "".join(per_land(e, lambda sfx, ld, c: """		textbox = {
-			position = { -12 6 }
-			parentanchor = right
-			size = { 80 24 }
-			align = right|nobaseline
-			using = fontsize_large
-			default_format = "#bold"
-			%(v)s
-			alwaystransparent = yes
-			raw_text = "%(n)d"
-			tooltip = "ANP_STATES_TT"
-		}
-""" % dict(n=len(ld["by_state"]), v=vis(c))))
-    gui_types.append("""	type anp_row_%(id)s = widget {
-		size = { %(w)d 56 }
-%(buttons)s		widget = {
+		widget = {
 			position = { 10 0 }
 			parentanchor = vcenter
 			size = { 57 38 }
 			alwaystransparent = yes
 			icon = {
 				size = { 100%% 100%% }
-				%(flag)s
+				block "anp_flag" {}
 				alwaystransparent = yes
 			}
-			%(frame_row)s
+			%(frame)s
 		}
 		textbox = {
 			position = { 80 6 }
@@ -821,56 +830,90 @@ for vid, e in panel_rows.items():
 			using = fontsize_large
 			default_format = "#bold"
 			alwaystransparent = yes
-			text = "anp_pn_%(id)s"
+			block "anp_name" {}
 		}
-%(subs)s%(counts)s		widget = {
+		block "anp_lands" {}
+		widget = {
 			position = { -12 29 }
 			parentanchor = right
 			size = { 80 20 }
 			visible = "[%(root)s]"
 			alwaystransparent = yes
-			textbox = {
+			widget = {
 				size = { 100%% 100%% }
-				align = right|nobaseline
-				alwaystransparent = yes
-				visible = "[And(Not(%(shown)s), Not(%(ov)s))]"
-				text = "ANP_STATUS_ON_MAP"
+				visible = "[Not(%(ov)s)]"
+				textbox = {
+					size = { 100%% 100%% }
+					align = right|nobaseline
+					alwaystransparent = yes
+					block "anp_taken" {}
+					text = "ANP_STATUS_ON_MAP"
+				}
 			}
-			textbox = {
+			widget = {
 				size = { 100%% 100%% }
-				align = right|nobaseline
-				alwaystransparent = yes
-				visible = "[And(Not(%(shown)s), %(ov)s)]"
-				text = "ANP_STATUS_ON_MAP_OVERRIDE"
+				visible = "[%(ov)s]"
+				textbox = {
+					size = { 100%% 100%% }
+					align = right|nobaseline
+					alwaystransparent = yes
+					block "anp_taken" {}
+					text = "ANP_STATUS_ON_MAP_OVERRIDE"
+				}
 			}
 		}
 	}
-""" % dict(id=vid, w=ROW_W, buttons=buttons, subs=subs, counts=counts, shown=shown, root=HAS_ROOT, ov=OVERRIDE_ON,
-           flag=flag, frame_row=FLAG_FRAME % (74, 55)))
-    # its tooltip, laid out like vanilla's country tooltip (FancyTooltipWidgetType): flag, name and tag
-    # in a header tinted with its map colour; government, cultures, religion, capital, states and
-    # provinces (game concepts, hoverable); then, for potential nations, a divider, its subtitle and
-    # its description. An All Tags row has one per land.
-    tt_flag = flag + "\n\t\t\t\t" + FLAG_FRAME % (62, 46)
-    laws = e["setup"]["laws"]
-    gov = next((l for l in laws if l in GOVERNANCE_LAWS), "law_monarchy")
-    power = next((l for l in laws if l in POWER_LAWS), None)
-    concept = lambda key, label: "[Concept('%s', '%s')]" % (key, label)    # a hoverable game concept
-    panel_loc += [
-        ' anp_pn_%s: "%s"' % (vid, e["v"]["name"]),
-        ' anp_pn_%s_tag: "#regular_size;bold;white %s#!"' % (vid, e["tag"]),    # bigger, bold and light
-        ' anp_pn_%s_desc: "%s"' % (vid, e["v"].get("description", "").replace('"', "'")),
-    ]
-    for sfx, ld in e["lands"].items():
-        gui_types.append("""	type anp_tooltip_%(id)s%(sfx)s = FancyTooltipWidgetType {
+
+	# under the name: a potential nation's subtitle (weak), an All Tags nation's capital state (plain,
+	# like the rank under a name in Diplomacy's Release Subject tab); _one and _rel are an All Tags
+	# row's two lands, one shown by the anp_one_province scripted GUI
+	type anp_row_sub = textbox {
+		position = { 80 29 }
+		size = { 360 20 }
+		align = nobaseline
+		elide = right
+		alwaystransparent = yes
+	}
+	type anp_row_sub_weak = anp_row_sub {
+		default_format = "#weak"
+	}
+	type anp_row_sub_one = anp_row_sub {
+		visible = "[%(one)s]"
+	}
+	type anp_row_sub_rel = anp_row_sub {
+		visible = "[%(rel)s]"
+	}
+	# its state count
+	type anp_row_count = textbox {
+		position = { -12 6 }
+		parentanchor = right
+		size = { 80 24 }
+		align = right|nobaseline
+		using = fontsize_large
+		default_format = "#bold"
+		alwaystransparent = yes
+		tooltip = "ANP_STATES_TT"
+	}
+	type anp_row_count_one = anp_row_count {
+		visible = "[%(one)s]"
+	}
+	type anp_row_count_rel = anp_row_count {
+		visible = "[%(rel)s]"
+	}
+
+	# the shared tooltip, laid out like vanilla's country tooltip (FancyTooltipWidgetType): flag, name
+	# and tag in a header tinted with its map colour, then its body (anp_body): government, cultures,
+	# religion, capital, states and provinces (game concepts, hoverable; an All Tags row has one text
+	# per land), and for potential nations anp_tt_story, its subtitle and description
+	type anp_tooltip = FancyTooltipWidgetType {
 		blockoverride "name" {
-			text = "anp_pn_%(id)s"
+			block "anp_name" {}
 		}
 		blockoverride "type" {
-			text = "anp_pn_%(id)s_tag"
+			block "anp_tag" {}
 		}
 		blockoverride "color" {
-			color = { %(r).3f %(g).3f %(b).3f 1 }
+			block "anp_color" {}
 		}
 		blockoverride "icon_background_texture" {}
 		blockoverride "icon_frame" {}
@@ -884,34 +927,116 @@ for vid, e in panel_rows.items():
 			icon = {
 				size = { 48 32 }
 				parentanchor = center
-				%(flag)s
+				block "anp_flag" {}
+				%(tt_frame)s
 			}
 		}
 		blockoverride "tooltip_content_before" {}
-		blockoverride "text" {
-			text = "anp_pn_%(id)s_tt%(sfx)s"
+		blockoverride "tooltip_content" {
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				block "anp_body" {}
+			}
 		}
-		blockoverride "tooltip_content_after" {%(after)s}
 	}
-""" % dict(id=vid, sfx=sfx, r=r, g=g, b=b, flag=tt_flag,
-           after="" if e["group"] == "tag" else """
-			tooltip_divider = {}
-			textbox = {
-				autoresize = yes
-				align = left|nobaseline
-				using = fontsize_large
-				default_format = "#bold"
-				text = "anp_pn_%(id)s_sub"
-			}
-			textbox = {
-				autoresize = yes
-				multiline = yes
-				maximumsize = { 400 -1 }
-				margin_top = 4
-				align = left|nobaseline
-				text = "anp_pn_%(id)s_desc"
-			}
-		""" % dict(id=vid)))
+	type anp_tt_text = DefaultTooltipTextBox {
+		autoresize = yes
+		multiline = yes
+		maximumsize = { 400 -1 }
+	}
+	type anp_tt_text_one = anp_tt_text {
+		visible = "[%(one)s]"
+	}
+	type anp_tt_text_rel = anp_tt_text {
+		visible = "[%(rel)s]"
+	}
+	type anp_tt_story = flowcontainer {
+		direction = vertical
+		tooltip_divider = {}
+		textbox = {
+			autoresize = yes
+			align = left|nobaseline
+			using = fontsize_large
+			default_format = "#bold"
+			block "anp_sub" {}
+		}
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			maximumsize = { 400 -1 }
+			margin_top = 4
+			align = left|nobaseline
+			block "anp_desc" {}
+		}
+	}
+""" % dict(w=ROW_W, ov=OVERRIDE_ON, root=HAS_ROOT, one=LAND_SHOWN[""], rel=LAND_SHOWN["_rel"],
+           spawn=ROW_BUTTONS % dict(p="", root=HAS_ROOT), override=ROW_BUTTONS % dict(p="o", root=HAS_ROOT),
+           frame=FLAG_FRAME % (74, 55), tt_frame=FLAG_FRAME % (62, 46))]
+panel_loc, panel_no_flag = [], []
+for vid, e in panel_rows.items():
+    r, g, b = (int(x) / 255.0 for x in e["rgb"].split())
+    console = ";".join(["event %s" % e["event"]] + ["event %s %s" % (e["event"], t) for t in CONSOLE_FALLBACK_TAGS])
+    oconsole = ";".join(["event %s" % e["override_event"]] +
+                        ["event %s %s" % (e["override_event"], t) for t in CONSOLE_FALLBACK_TAGS])
+    # rows drawn from a script-built list reach their console commands and state counts by id
+    panel_loc += [' anp_console_%s: "%s"' % (vid, console), ' anp_oconsole_%s: "%s"' % (vid, oconsole)]
+    panel_loc += [' anp_pn_%s_states%s: "%d"' % (vid, sfx, len(ld["by_state"])) for sfx, ld in e["lands"].items()]
+    if e["group"] == "tag":
+        panel_loc.append(' anp_id_%s: "%s"' % (vid, vid))     # a country definition's bare tag (anp_id)
+    if e["group"] != "tag":     # the flag, and (if the Nations tab is not a list) the row's own types
+        # The flag: the UI cannot draw a non-existent tag's flag, so _tools/render_flags.py draws each
+        # entry's vanilla coat of arms into gfx/interface/anp_flags/<id>.dds; without one, a swatch of
+        # the tag's map colour.
+        flag_file = "gfx/interface/anp_flags/%s.dds" % vid
+        if os.path.exists(os.path.join(MOD, flag_file)):
+            flag = 'texture = "%s"\n\t\t\tusing = flag_overlay' % flag_file
+        else:
+            flag = 'texture = "gfx/interface/colors/white.dds"\n\t\t\tcolor = { %.3f %.3f %.3f 1 }' % (r, g, b)
+            panel_no_flag.append(vid)
+        if not NATIONS_AS_LIST:     # else the Nations list draws it (anp_pn_row)
+            shown = SG % (vid, "IsShown")
+            # under the name and on the right: one subtitle and state count, or (All Tags) one per land
+            sub_type = "anp_row_sub" if e["group"] == "tag" else "anp_row_sub_weak"
+            lands = []
+            for sfx, ld in e["lands"].items():
+                land_sfx = "" if len(e["lands"]) == 1 else ("_rel" if sfx else "_one")
+                lands.append('\t\t\t%s%s = { text = "anp_pn_%s_sub%s" }' % (sub_type, land_sfx, vid, sfx))
+                lands.append('\t\t\tanp_row_count%s = { raw_text = "%d" }' % (land_sfx, len(ld["by_state"])))
+            blocks_ = [("anp_flag", flag), ("anp_name", 'text = "anp_pn_%s"' % vid), ("anp_lands", "\n".join(lands).strip()),
+                       ("anp_valid", 'enabled = "[%s]"' % SG % (vid, "IsValid")),
+                       ("anp_execute", 'onclick = "[%s]"' % SG % (vid, "Execute")),
+                       ("anp_console", 'onclick = "[ExecuteConsoleCommands(\'%s\')]"' % console),
+                       ("anp_ovalid", 'enabled = "[%s]"' % SGO % (vid, "IsValid")),
+                       ("anp_oexecute", 'onclick = "[%s]"' % SGO % (vid, "Execute")),
+                       ("anp_oconsole", 'onclick = "[ExecuteConsoleCommands(\'%s\')]"' % oconsole),
+                       ("anp_shown", 'visible = "[%s]"' % shown), ("anp_taken", 'visible = "[Not(%s)]"' % shown),
+                       ("anp_tooltip", "tooltipwidget = { anp_tooltip_%s = {} }" % vid)]
+            gui_types.append("\ttype anp_row_%s = anp_row {\n%s\n\t}\n" % (vid, "\n".join(
+                '\t\tblockoverride "%s" {\n\t\t\t%s\n\t\t}' % (k, v) for k, v in blocks_)))
+            # its tooltip: the shared anp_tooltip with its name, tag, map colour, flag and body
+            body = []
+            for sfx in e["lands"]:
+                land_sfx = "" if len(e["lands"]) == 1 else ("_rel" if sfx else "_one")
+                body.append('\t\t\tanp_tt_text%s = { text = "anp_pn_%s_tt%s" }' % (land_sfx, vid, sfx))
+            if e["group"] != "tag":
+                body.append('\t\t\tanp_tt_story = {\n\t\t\t\tblockoverride "anp_sub" { text = "anp_pn_%s_sub" }\n'
+                            '\t\t\t\tblockoverride "anp_desc" { text = "anp_pn_%s_desc" }\n\t\t\t}' % (vid, vid))
+            tt_blocks = [("anp_name", 'text = "anp_pn_%s"' % vid), ("anp_tag", 'text = "anp_pn_%s_tag"' % vid),
+                         ("anp_color", "color = { %.3f %.3f %.3f 1 }" % (r, g, b)), ("anp_flag", flag),
+                         ("anp_body", "\n".join(body).strip())]
+            gui_types.append("\ttype anp_tooltip_%s = anp_tooltip {\n%s\n\t}\n" % (vid, "\n".join(
+                '\t\tblockoverride "%s" {\n\t\t\t%s\n\t\t}' % (k, v) for k, v in tt_blocks)))
+    laws = e["setup"]["laws"]
+    gov = next((l for l in laws if l in GOVERNANCE_LAWS), "law_monarchy")
+    power = next((l for l in laws if l in POWER_LAWS), None)
+    concept = lambda key, label: "[Concept('%s', '%s')]" % (key, label)    # a hoverable game concept
+    panel_loc += [
+        ' anp_pn_%s: "%s"' % (vid, e["v"]["name"]),
+        ' anp_pn_%s_tag: "#regular_size;bold;white %s#!"' % (vid, e["tag"]),    # bigger, bold and light
+        ' anp_pn_%s_desc: "%s"' % (vid, e["v"].get("description", "").replace('"', "'")),
+    ]
+    for sfx, ld in e["lands"].items():
         panel_loc += [
             ' anp_pn_%s_sub%s: "%s"' % (vid, sfx, "$%s$" % ld["cap"] if e["group"] == "tag"   # All Tags nations: their state
                                         else e["v"]["subtitle"].replace('"', "'")),
@@ -943,10 +1068,9 @@ def sort_var_is(var, val, default):
     return "Or(%s, Not(GetVariableSystem.Exists('%s')))" % (c, var) if default else c
 
 
-# tabs: Historical (POTENTIAL_NATIONS, the default), Fantasy (those with "fantasy"), Empires
-# (nothing yet: it shows ANP_EMPIRES_SOON) and All Tags (ALL_TAGS)
-TABS = [("hist", "ANP_TAB_HISTORICAL"), ("fant", "ANP_TAB_FANTASY"), ("emp", "ANP_TAB_EMPIRES"),
-        ("all", "ANP_TAB_ALL_TAGS")]
+# tabs: Nations (POTENTIAL_NATIONS, the default), Empires (nothing yet: it shows ANP_EMPIRES_SOON)
+# and All Tags (ALL_TAGS)
+TABS = [("pn", "ANP_TAB_NATIONS"), ("emp", "ANP_TAB_EMPIRES"), ("all", "ANP_TAB_ALL_TAGS")]
 
 
 def tab_visible(t):
@@ -960,18 +1084,240 @@ def tab_visible(t):
     return "GetVariableSystem.HasValue('anp_spawn_tab', '%s')" % t
 
 
+# ---------------------------------------------------------------- lists built by script
+# Written out row by row (a copy of each list per sort order), All Tags (734 nations) made the game
+# crash while building the panel. So, like vanilla's Ledger, a tab draws one row template from a
+# list: script fills a global variable list in the order chosen, and the GUI reads it
+# (GetGlobalList). Each sort order is one event (<list>.N) that refills the list, which the
+# generator sorts beforehand; the sort buttons run it (a scripted GUI for players, the console for
+# observers), and while the list is empty the tab shows a button that fills it (name, A to Z).
+# Headers cannot go in such a list (each item must be a game object), so the lists have none.
+# A row reaches our text and scripted GUIs through its id: its loc keys (anp_pn_<id>,
+# anp_console_<id>...) and scripted GUI names (anp_spawn_<id>) are built from it.
+#  - All Tags: each item is a country definition (cd:TAG), so the game draws its flag
+#    (GetFlag('release')) and map colour. Its id, the bare tag, comes from a customizable
+#    localization scoped to the definition (anp_id, one entry per tag; GetTooltipTag gives an
+#    internal id, not the tag).
+#  - Nations: an entry is not a tag (a tag has several), so each item is a flag naming it
+#    (flag:AZB_commune, Scope.GetFlagName), its flag image is ours (gfx/interface/anp_flags/<id>.dds)
+#    and its map colour is its tag's, from a global variable per entry (anp_cd_<id> = cd:TAG) that the
+#    list's events set.
+LISTS = collections.OrderedDict()
+LISTS["all"] = dict(list="anp_all_list", show="ANP_ALL_SHOW",
+                    rows=[(vid, e) for vid, e in panel_rows.items() if e["tab"] == "all"],
+                    item=lambda vid, e: "cd:" + e["tag"], extra=None, cats=["all"],
+                    sorts=[k for k, _, _ in SORTS])
+if NATIONS_AS_LIST:
+    LISTS["pn"] = dict(list="anp_pn_list", show="ANP_PN_SHOW",
+                       rows=[(vid, e) for vid, e in panel_rows.items() if e["tab"] == "pn"],
+                       item=lambda vid, e: "flag:" + vid,
+                       extra=lambda vid, e: "set_global_variable = { name = anp_cd_%s value = cd:%s }" % (vid, e["tag"]),
+                       # its dropdown: All, then each of CATEGORIES (an entry's "category", default the first)
+                       cats=["all"] + [c for c, _ in CATEGORIES],
+                       sorts=["name", "tag"])      # the user dropped culture and religion here
+CAT_KEYS = [c for c, _ in CATEGORIES]
+for _v in POTENTIAL_NATIONS:
+    assert _v.get("category", CAT_KEYS[0]) in CAT_KEYS, "%s: category must be one of %s" % (_v["id"], CAT_KEYS)
+
+
+def in_cat(e, cat):
+    return cat == "all" or e["v"].get("category", CAT_KEYS[0]) == cat
+
+
+def list_event(tab, cat, key, d):
+    """the number of the event that fills a tab's list with a category in an order"""
+    orders = list_orders(tab)
+    return LISTS[tab]["cats"].index(cat) * len(orders) + orders.index((key, d)) + 1
+
+
+def list_orders(tab):
+    """a list's sort orders: (sort, direction) for each of its sorts"""
+    return [(key, d) for key in LISTS[tab]["sorts"] for d in ("asc", "desc")]
+
+
+ORDERS = [(key, d) for key, _, _ in SORTS for d in ("asc", "desc")]
+write("common/customizable_localization/anp_custom_loc.txt",
+      "# Generated by _tools/generate_nations_panel.py: a country definition's bare tag, for the All Tags list\n"
+      "anp_id = {\n\ttype = country_definition\n\trandom_valid = no\n%s\n}\n"
+      % "\n".join("\ttext = {\n\t\ttrigger = { this = cd:%s }\n\t\tlocalization_key = anp_id_%s\n\t}" % (e["tag"], vid)
+                  for vid, e in LISTS["all"]["rows"]))
+
+
+def list_order(rows, key, d):
+    keyf = next(f for k, _, f in SORTS if k == key)
+    order = sorted(rows, key=lambda kv: fold(kv[1]["v"]["name"]))
+    return sorted(order, key=lambda kv: keyf(kv[1]), reverse=(d == "desc"))
+
+
+list_sguis = []
+for tab, L in LISTS.items():
+    evs = ["namespace = %s" % L["list"], ""]
+    for cat in L["cats"]:
+        for key, d in list_orders(tab):
+            n = list_event(tab, cat, key, d)
+            lines = ["clear_global_variable_list = %s" % L["list"]]
+            if L["extra"]:
+                lines += [L["extra"](vid, e) for vid, e in L["rows"]]
+            lines += ["add_to_global_variable_list = { name = %s target = %s }" % (L["list"], L["item"](vid, e))
+                      for vid, e in list_order(L["rows"], key, d) if in_cat(e, cat)]
+            evs.append("# %s, sorted by %s, %s\n%s.%d = {\n\ttype = country_event\n\thidden = yes\n\timmediate = {\n%s\n\t}\n}\n"
+                       % (cat, key, d, L["list"], n, "\n".join("\t\t" + x for x in lines)))
+            list_sguis.append("%s_%s_%s_%s = {\n\tscope = country\n\teffect = {\n\t\ttrigger_event = { id = %s.%d }\n\t}\n}\n"
+                              % (L["list"], cat, key, d, L["list"], n))
+    write("events/%s_events.txt" % L["list"], "\n".join(evs))
+write("common/scripted_guis/zz_anp_list_sguis.txt",
+      "# Generated by _tools/generate_nations_panel.py: refill a tab's list in a sort order "
+      "(players; observers run <list>.N from the console)\n" + "\n".join(list_sguis))
+
+
+def cat_is(tab, cat):
+    """whether the tab's dropdown shows this category (All by default)"""
+    return sort_var_is("anp_%s_cat" % tab, cat, cat == "all")
+
+
+def list_fill(tab, key, d, observer, cat="all", choose_cat=False):
+    """onclick lines that show a tab's list of a category in that order (choose_cat: and pick that
+    category in the dropdown, closing it)"""
+    L, n = LISTS[tab], list_event(tab, cat, key, d)
+    run = ("ExecuteConsoleCommands('event %s.%d')" % (L["list"], n) if observer else
+           "GetScriptedGui('%s_%s_%s_%s').Execute( GuiScope.SetRoot( %s.MakeScope ).End )" % (L["list"], cat, key, d, ROOT))
+    lines = ['onclick = "[GetVariableSystem.Set( \'anp_%s_sort\', \'%s_%s\' )]"' % (tab, key, d)]
+    if choose_cat:
+        lines += ['onclick = "[GetVariableSystem.Set( \'anp_%s_cat\', \'%s\' )]"' % (tab, cat),
+                  'onclick = "[GetVariableSystem.Clear( \'anp_%s_cat_open\' )]"' % tab]
+    return "\n\t\t\t\t\t\t\t".join(lines + ['onclick = "[%s]"' % run])
+
+
+def id_loc(idx, sfx=""):
+    """our text for the row's id: anp_pn_<id><sfx>"""
+    return "[Localize(Concatenate3('anp_pn_', %s, '%s'))]" % (idx, sfx) if sfx else \
+        "[Localize(Concatenate('anp_pn_', %s))]" % idx
+
+
+def list_row_types(name, idx, datacontext, flag, color, lands, body):
+    """<name>_row and <name>_tooltip: the shared row and tooltip with every slot filled through the id"""
+    sg = lambda kind, fn: ("GetScriptedGui(Concatenate('anp_%s_', %s)).%s( GuiScope.SetRoot( %s.MakeScope ).End )"
+                           % (kind, idx, fn, ROOT))
+    console = lambda key: 'onclick = "[ExecuteConsoleCommands(Localize(Concatenate(\'%s_\', %s)))]"' % (key, idx)
+    row = [("anp_flag", flag), ("anp_name", 'text = "%s"' % id_loc(idx)), ("anp_lands", lands),
+           ("anp_valid", 'enabled = "[%s]"' % sg("spawn", "IsValid")),
+           ("anp_execute", 'onclick = "[%s]"' % sg("spawn", "Execute")),
+           ("anp_console", console("anp_console")),
+           ("anp_ovalid", 'enabled = "[%s]"' % sg("override", "IsValid")),
+           ("anp_oexecute", 'onclick = "[%s]"' % sg("override", "Execute")),
+           ("anp_oconsole", console("anp_oconsole")),
+           ("anp_shown", 'visible = "[%s]"' % sg("spawn", "IsShown")),
+           ("anp_taken", 'visible = "[Not(%s)]"' % sg("spawn", "IsShown")),
+           ("anp_tooltip", "tooltipwidget = { %s_tooltip = {} }" % name)]
+    tt = [("anp_name", 'text = "%s"' % id_loc(idx)), ("anp_tag", 'text = "%s"' % id_loc(idx, "_tag")),
+          ("anp_color", color), ("anp_flag", flag), ("anp_body", body)]
+    ob = lambda bl: "\n".join('\t\tblockoverride "%s" {\n\t\t\t%s\n\t\t}' % kv for kv in bl)
+    return "\ttype %s_row = anp_row {\n%s%s\n\t}\n\n\ttype %s_tooltip = anp_tooltip {\n%s\n\t}\n" % (
+        name, datacontext, ob(row), name, ob(tt))
+
+
+ALL_ID = "CountryDefinition.GetCustom('anp_id')"
+ALL_FLAG = ('texture = "[CountryDefinition.GetFlag(\'release\').GetMediumFlagTexture]"\n'
+            '\t\t\tframe = "[CountryDefinition.GetFlag(\'release\').GetMediumFlagFrame]"\n'
+            '\t\t\tframesize = "[GetMediumFlagFrameSize]"')
+gui_types.append("\t# All Tags: a row of the list (its item a Scope holding a country definition)\n" + list_row_types(
+    "anp_all", ALL_ID, '\t\tdatacontext = "[Scope.GetCountryDefinition]"\n', ALL_FLAG,
+    'color = "[CountryDefinition.GetColor]"',
+    "\n\t\t\t".join(['anp_row_sub_one = { text = "%s" }' % id_loc(ALL_ID, "_sub"),
+                     'anp_row_count_one = { text = "%s" }' % id_loc(ALL_ID, "_states"),
+                     'anp_row_sub_rel = { text = "%s" }' % id_loc(ALL_ID, "_sub_rel"),
+                     'anp_row_count_rel = { text = "%s" }' % id_loc(ALL_ID, "_states_rel")]),
+    'anp_tt_text_one = { text = "%s" }\n\t\t\tanp_tt_text_rel = { text = "%s" }' % (id_loc(ALL_ID, "_tt"),
+                                                                                  id_loc(ALL_ID, "_tt_rel"))))
+if NATIONS_AS_LIST:
+    PN_ID = "Scope.GetFlagName"
+    # its flag: a row built from a list cannot name its own texture (a path built with Concatenate
+    # draws nothing), so _tools/render_flags.py also draws every flag onto one sheet, and the row
+    # shows its frame, found by comparing its id with each in turn (frames count from 1)
+    # ("game" after an id: no coat of arms, so over its sheet frame the row draws the flag the game
+    # makes up for its tag, as All Tags rows do, through the tag's definition in anp_cd_<id>)
+    atlas = [l.split() for l in open(os.path.join(MOD, "_tools", "anp_flags_atlas.txt"), encoding="utf-8")
+             if l.strip() and not l.startswith("#")]
+    atlas_ids = [a[0] for a in atlas]
+    game_flag_ids = [a[0] for a in atlas if a[1:] == ["game"]]
+    assert sorted(atlas_ids) == sorted(vid for vid, _ in LISTS["pn"]["rows"]), \
+        "the flag sheet is out of date: rerun _tools/render_flags.py"
+    frame = "'(int32)1'"
+    for n, fid in reversed(list(enumerate(atlas_ids, 1))):
+        frame = "Select_int32(EqualTo_string(%s, '%s'), '(int32)%d', %s)" % (PN_ID, fid, n, frame)
+    PN_FLAG = ('texture = "gfx/interface/anp_flags/anp_flags_atlas.dds"\n\t\t\tframesize = { 144 96 }\n'
+               '\t\t\tframe = "[%s]"\n\t\t\tusing = flag_overlay' % frame)
+    if game_flag_ids:
+        cond = "EqualTo_string(%s, '%s')" % (PN_ID, game_flag_ids[0])
+        for fid in game_flag_ids[1:]:       # Or takes two arguments
+            cond = "Or(%s, EqualTo_string(%s, '%s'))" % (cond, PN_ID, fid)
+        game_flag = "GetGlobalVariable(Concatenate('anp_cd_', %s)).GetCountryDefinition.GetFlag('release')" % PN_ID
+        PN_FLAG += ('\n\t\t\ticon = {\n\t\t\t\tsize = { 100%% 100%% }\n\t\t\t\tvisible = "[%s]"\n'
+                    '\t\t\t\ttexture = "[%s.GetMediumFlagTexture]"\n\t\t\t\tframe = "[%s.GetMediumFlagFrame]"\n'
+                    '\t\t\t\tframesize = "[GetMediumFlagFrameSize]"\n\t\t\t\talwaystransparent = yes\n\t\t\t}'
+                    % (cond, game_flag, game_flag))
+    gui_types.append("\t# Nations: a row of the list (its item a flag naming the entry)\n" + list_row_types(
+        "anp_pn", PN_ID, "",
+        PN_FLAG,
+        'color = "[GetGlobalVariable(Concatenate(\'anp_cd_\', %s)).GetCountryDefinition.GetColor]"' % PN_ID,
+        'anp_row_sub_weak = { text = "%s" }\n\t\t\tanp_row_count = { text = "%s" }' % (id_loc(PN_ID, "_sub"),
+                                                                                    id_loc(PN_ID, "_states")),
+        'anp_tt_text = { text = "%s" }\n\t\t\tanp_tt_story = {\n\t\t\t\tblockoverride "anp_sub" { text = "%s" }\n'
+        '\t\t\t\tblockoverride "anp_desc" { text = "%s" }\n\t\t\t}' % (id_loc(PN_ID, "_tt"), id_loc(PN_ID, "_sub"),
+                                                                       id_loc(PN_ID, "_desc"))))
+LIST_LOC = [' ANP_ALL_SHOW: "Load all tags"', ' ANP_PN_SHOW: "Load nations"', ' ANP_SHOW: "Show"',
+            ' ANP_CAT_all: "All"'] + [' ANP_CAT_%s: "%s"' % c for c in CATEGORIES]
+
+
 def sort_header(tab):
-    """One line of sort buttons (SORTS); clicking the shown one again reverses it."""
+    """One line of sort buttons (SORTS); clicking the shown one again reverses it. In a list's tab
+    each refills the list in its order; else each shows one of the tab's pre-sorted lists."""
     var, cells = "anp_%s_sort" % tab, []
+    btn = ('\t\t\t\t\t\tsort_button = {\n\t\t\t\t\t\t\tsize = { 100%% 100%% }\n\t\t\t\t\t\t\ttext = "%s"\n'
+           '\t\t\t\t\t\t\tvisible = "[%s]"\n\t\t\t\t\t\t\t%s\n'
+           '\t\t\t\t\t\t\tblockoverride "selected_visibility" {\n\t\t\t\t\t\t\t\tvisible = "[%s]"\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}')
+    two = tab in LISTS and len(LISTS[tab]["cats"]) > 1      # with the dropdown on the same line
     for key, label, keyf in SORTS:
-        asc, desc = "%s_asc" % key, "%s_desc" % key
-        on_asc = sort_var_is(var, asc, key == "name")
-        sel = "Or(%s, GetVariableSystem.HasValue('%s', '%s'))" % (on_asc, var, desc)
-        btn = ('\t\t\t\t\t\tsort_button = {\n\t\t\t\t\t\t\tsize = { 100%% 100%% }\n\t\t\t\t\t\t\ttext = "%s"\n'
-               '\t\t\t\t\t\t\tvisible = "[%s]"\n\t\t\t\t\t\t\tonclick = "[GetVariableSystem.Set( \'%s\', \'%s\' )]"\n'
-               '\t\t\t\t\t\t\tblockoverride "selected_visibility" {\n\t\t\t\t\t\t\t\tvisible = "[%s]"\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}')
-        cells.append("\t\t\t\t\twidget = {\n\t\t\t\t\t\tsize = { 100 30 }\n%s\n%s\n\t\t\t\t\t}" % (
-            btn % (label, on_asc, var, desc, sel), btn % (label, "Not(%s)" % on_asc, var, asc, sel)))
+        if tab in LISTS and key not in LISTS[tab]["sorts"]:
+            continue
+        on_asc = sort_var_is(var, "%s_asc" % key, key == "name")
+        sel = "Or(%s, GetVariableSystem.HasValue('%s', '%s_desc'))" % (on_asc, var, key)
+        b = []
+        if tab in LISTS:
+            for cat in LISTS[tab]["cats"]:
+                for obs, who in ((False, "Not(GetMetaPlayer.IsObserver)"), (True, "GetMetaPlayer.IsObserver")):
+                    if len(LISTS[tab]["cats"]) > 1:
+                        who = "And(%s, %s)" % (who, cat_is(tab, cat))
+                    b.append(btn % (label, "And(%s, %s)" % (on_asc, who), list_fill(tab, key, "desc", obs, cat), sel))
+                    b.append(btn % (label, "And(Not(%s), %s)" % (on_asc, who), list_fill(tab, key, "asc", obs, cat), sel))
+        else:
+            for d, cond in (("desc", on_asc), ("asc", "Not(%s)" % on_asc)):
+                b.append(btn % (label, cond, "onclick = \"[GetVariableSystem.Set( '%s', '%s_%s' )]\"" % (var, key, d), sel))
+        cells.append("\t\t\t\t\twidget = {\n\t\t\t\t\t\tsize = { %d 30 }\n%s\n\t\t\t\t\t}" % (90 if two else 100, "\n".join(b)))
+    if two:
+        return """			hbox = {
+				visible = "[%s]"
+				layoutpolicy_horizontal = expanding
+				margin = { 4 4 }
+				margin_left = 22
+				spacing = 2
+				textbox = {
+					size = { %d 30 }
+					align = left|nobaseline
+					text = "ANP_SHOW"
+				}
+				widget = { size = { 6 30 } }
+%s
+				widget = { size = { 12 30 } }
+				textbox = {
+					size = { 60 30 }
+					align = left|nobaseline
+					text = "ANP_SORT_BY"
+				}
+				widget = { size = { 4 30 } }
+%s
+				expand = {}
+			}""" % (tab_visible(tab), SHOW_W, cat_dropdown(tab), "\n".join(cells))
     return """			hbox = {
 				visible = "[%s]"
 				layoutpolicy_horizontal = expanding
@@ -989,20 +1335,154 @@ def sort_header(tab):
 			}""" % (tab_visible(tab), "\n".join(cells))
 
 
+# The Nations tab's category dropdown, like vanilla's (expand_button_bg with its arrow): on the
+# header line, left of the sort buttons, with the category shown; clicking it opens a list of the
+# categories (cat_list, drawn over the top of the scroll area so it lies over the rows), and picking
+# one refills the list with that category, by name A to Z.
+SHOW_W, DROP_W = 45, 170
+CAT_X = 22 + SHOW_W + 2 + 6 + 2      # the dropdown's left edge: the line's margin, label and spacer
+CAT_Y = -16       # the open list's top, from the top of the scroll area: flush with the dropdown's bottom
+CAT_PAD = 8       # the open list's padding around its buttons
+CAT_FADE = 12     # the width of its fade on either side, outside the dropdown's width
+CAT_BG = "{ 0.204 0.165 0.173 1 }"   # vanilla's tooltip colour
+
+
+def cat_dropdown(tab):
+    cats = LISTS[tab]["cats"]
+    names = "\n".join("""						textbox = {
+							size = { 100%% 100%% }
+							margin_left = 35
+							margin_right = 10
+							align = vcenter|nobaseline
+							alwaystransparent = yes
+							visible = "[%s]"
+							text = "ANP_CAT_%s"
+						}""" % (cat_is(tab, c), c) for c in cats)
+    return """				widget = {
+					size = { %d 30 }
+					button = {
+						size = { 100%% 100%% }
+						using = expand_button_bg
+						onclick = "[GetVariableSystem.Toggle( 'anp_%s_cat_open' )]"
+						# the arrow on the left, pointing right while closed and down while open, as in
+						# vanilla's section_header_button (e.g. the laws in Reform Government)
+						button = {
+							using = expand_arrow
+							size = { 25 25 }
+							parentanchor = left|vcenter
+							position = { 5 0 }
+							alwaystransparent = yes
+							visible = "[Not(GetVariableSystem.Exists( 'anp_%s_cat_open' ))]"
+						}
+						button = {
+							using = expand_arrow_expanded
+							size = { 25 25 }
+							parentanchor = left|vcenter
+							position = { 5 0 }
+							alwaystransparent = yes
+							visible = "[GetVariableSystem.Exists( 'anp_%s_cat_open' )]"
+						}
+%s
+					}
+				}""" % (DROP_W, tab, tab, tab, names)
+
+
+def cat_list(tab):
+    cats = LISTS[tab]["cats"]
+    items = []
+    for c in cats:
+        for obs, who in ((False, "Not(GetMetaPlayer.IsObserver)"), (True, "GetMetaPlayer.IsObserver")):
+            items.append("""					button = {
+						size = { %d 30 }
+						using = clean_button
+						visible = "[%s]"
+						%s
+						textbox = {
+							size = { 100%% 100%% }
+							margin_left = 10
+							align = vcenter|nobaseline
+							alwaystransparent = yes
+							text = "ANP_CAT_%s"
+						}
+					}""" % (DROP_W - 2 * CAT_PAD, who, list_fill(tab, "name", "asc", obs, c, choose_cat=True), c))
+    fade = """				icon = {
+					size = { %d 100%% }
+					%s
+					texture = "gfx/interface/backgrounds/white.dds"
+					color = %s
+					modify_texture = {
+						texture = "gfx/interface/masks/fade_horizontal_%s.dds"
+						blend_mode = alphamultiply
+					}
+				}"""
+    return """			widget = {
+				position = { %d %d }
+				size = { %d %d }
+				visible = "[And(%s, GetVariableSystem.Exists( 'anp_%s_cat_open' ))]"
+				# a dark backing in a tooltip's colour (vanilla's tooltip_bg.dds is flat 52 42 44), as wide
+				# as the dropdown button, fading out on either side; vanilla's dropdown_background barely
+				# showed over the rows
+%s
+				icon = {
+					position = { %d 0 }
+					size = { %d 100%% }
+					texture = "gfx/interface/backgrounds/white.dds"
+					color = %s
+				}
+%s
+				flowcontainer = {
+					direction = vertical
+					position = { %d %d }
+					ignoreinvisible = yes
+%s
+				}
+			}""" % (CAT_X - CAT_FADE, CAT_Y, DROP_W + 2 * CAT_FADE, 30 * len(cats) + 2 * CAT_PAD,
+                    tab_visible(tab), tab,
+                    # each fade strip is twice the fade's width, over the solid middle by half: vanilla's
+                    # side masks are solid for about half their width, then fade out
+                    fade % (2 * CAT_FADE, "", CAT_BG, "left"), CAT_FADE, DROP_W, CAT_BG,
+                    fade % (2 * CAT_FADE, "parentanchor = right", CAT_BG, "right"),
+                    CAT_FADE + CAT_PAD, CAT_PAD, "\n".join(items))
+
+
 def tab_lists(tab):
-    """The pre-sorted row lists of one tab; the sort header picks which is shown."""
+    """A tab's rows: its script-built list, or its pre-sorted lists (the sort header picks which)."""
+    if tab in LISTS:
+        return """				fixedgridbox = {
+					visible = "[And(%s, %s)]"
+					datamodel = "[GetGlobalList('%s')]"
+					datamodel_reuse_widgets = yes
+					addcolumn = %d
+					addrow = 58
+					item = {
+						%s_row = {}
+					}
+				}""" % (tab_visible(tab), HAS_ROOT, LISTS[tab]["list"], ROW_W, "anp_" + tab)
     var, rows = "anp_%s_sort" % tab, [e for e in panel_rows.items() if e[1]["tab"] == tab]
     lists = []
-    for key, label, keyf in SORTS:
-        for d in ("asc", "desc"):
-            order = sorted(rows, key=lambda kv: kv[1]["v"]["name"].lower())
-            order = sorted(order, key=lambda kv: keyf(kv[1]), reverse=(d == "desc"))
-            lists.append("\t\t\t\t\tflowcontainer = {\n\t\t\t\t\t\tdirection = vertical\n\t\t\t\t\t\tvisible = \"[%s]\"\n\t\t\t\t\t\tspacing = 2\n%s\n\t\t\t\t\t}" % (
-                sort_var_is(var, "%s_%s" % (key, d), key == "name" and d == "asc"),
-                "\n".join("\t\t\t\t\t\tanp_row_%s = {}" % vid for vid, _ in order)))
-    if not rows:
-        lists.append('\t\t\t\t\ttextbox = {\n\t\t\t\t\t\tsize = { 500 40 }\n\t\t\t\t\t\talign = hcenter|nobaseline\n'
-                     '\t\t\t\t\t\ttext = "%s"\n\t\t\t\t\t}' % ("ANP_EMPIRES_SOON" if tab == "emp" else "ANP_EMPTY_LIST"))
+    for key, d in ORDERS:
+        items = ["\t\t\t\t\t\tanp_row_%s = {}" % vid for vid, e in list_order(rows, key, d)]
+        lists.append("\t\t\t\t\tflowcontainer = {\n\t\t\t\t\t\tdirection = vertical\n\t\t\t\t\t\tvisible = \"[%s]\"\n\t\t\t\t\t\tspacing = 2\n%s\n\t\t\t\t\t}" % (
+            sort_var_is(var, "%s_%s" % (key, d), key == "name" and d == "asc"), "\n".join(items)))
+    if not rows and tab != "emp":      # vanilla's section header and empty state
+        lists.append("""					default_header = {
+						blockoverride "size" {
+							size = { %d 38 }
+						}
+						blockoverride "text" {
+							text = "%s"
+						}
+					}
+					empty_state = {
+						blockoverride "margin" {
+							margin_top = 10
+							margin_bottom = 10
+						}
+						blockoverride "text" {
+							text = "%s"
+						}
+					}""" % ((ROW_W,) + (("ANP_TAB_EMPIRES", "ANP_EMPIRES_SOON") if tab == "emp"
+                                     else ("ANP_TAB_NATIONS", "ANP_EMPTY_LIST"))))
     # observing no country, rows cannot be placed (no scope for the scripted GUI or the console
     # event's checks), so the tab shows a note instead
     # flowcontainers, not vboxes: a vbox kept room for its hidden sort orders and centred the shown
@@ -1015,9 +1495,60 @@ def tab_lists(tab):
 				}""" % (tab_visible(tab), HAS_ROOT, "\n".join(lists))
 
 
+def empty_tab(tab):
+    """A tab with nothing in it yet (Empires): vanilla's section header and empty state, as in the
+    country panel's "No Active Wars", at the top of the panel under the tabs, full width and with no
+    border above it"""
+    return """			flowcontainer = {
+				direction = vertical
+				visible = "[%s]"
+				default_header = {
+					blockoverride "size" {
+						size = { 554 38 }
+					}
+					blockoverride "text" {
+						text = "%s"
+					}
+				}
+				empty_state = {
+					blockoverride "margin" {
+						margin_top = 10
+						margin_bottom = 10
+					}
+					blockoverride "text" {
+						text = "%s"
+					}
+				}
+			}""" % (tab_visible(tab), "ANP_TAB_EMPIRES", "ANP_EMPIRES_SOON")
+
+
+def list_load(tab):
+    """While a list's tab is empty: a button in the middle of the panel that fills it (name, A to Z)"""
+    buttons = []
+    for obs, who in ((False, "Not(GetMetaPlayer.IsObserver)"), (True, "GetMetaPlayer.IsObserver")):
+        buttons.append("""				button_standard = {
+					size = { 100%% 100%% }
+					visible = "[%s]"
+					%s
+					textbox = {
+						size = { 100%% 100%% }
+						align = center|nobaseline
+						alwaystransparent = yes
+						text = "%s"
+					}
+				}""" % (who, list_fill(tab, "name", "asc", obs, "all", len(LISTS[tab]["cats"]) > 1), LISTS[tab]["show"]))
+    return """			widget = {
+				size = { 240 40 }
+				parentanchor = center
+				visible = "[And(And(%s, %s), IsDataModelEmpty(GetGlobalList('%s')))]"
+%s
+			}""" % (tab_visible(tab), HAS_ROOT, LISTS[tab]["list"], "\n".join(buttons))
+
+
+
 tabs = []
 for n, (t, label) in enumerate(TABS):
-    pos = ("first", "second", "third", "fourth")[n]
+    pos = ("first", "second", "third", "fourth", "fifth")[n]
     tabs.append("""				blockoverride "%(p)s_button" {
 					text = "%(l)s"
 				}
@@ -1083,9 +1614,12 @@ types anp_spawn_panel_types {
 %(tabs)s
 			}
 %(heads)s
-			# a border above the list, as vanilla's panels draw it (the character panel's divider)
+%(empty)s
+			# a border above the list, as vanilla's panels draw it (the character panel's divider);
+			# not on the empty Empires tab, whose section header sits right under the tabs
 			divider_clean = {
 				size = { 554 4 }
+				visible = "[Not(%(emp)s)]"
 			}
 		}
 
@@ -1115,52 +1649,58 @@ types anp_spawn_panel_types {
 		# vanilla's scroll area asks for its content's height, which with many rows is taller than the
 		# screen; this one asks for none and takes the height left under the header, scrolling the rest
 		blockoverride "entire_scrollarea" {
-			scrollarea = {
-				name = "default_block_window_scrollarea"
+			# the scroll area, and over its middle the button that fills an empty list (list_load)
+			widget = {
 				size = { 554 0 }
 				layoutpolicy_vertical = expanding
 				layoutpolicy_horizontal = preferred
-				scrollbarpolicy_horizontal = always_off
-				scrollbar_vertical = {
-					using = vertical_scrollbar
-				}
-				scrollwidget = {
-					container = {
-						name = "content_container"
-						parentanchor = hcenter
-						state = {
-							name = show
-							duration = 0.2
-							alpha = 1
-							using = Animation_Curve_Default
-						}
-						state = {
-							name = hide
-							duration = 0
-							alpha = 0
-						}
-						flowcontainer = {
-							direction = vertical
-							ignoreinvisible = yes
-							margin_top = 4
-%(lists)s
-							textbox = {
-								visible = "[Not(%(root)s)]"
-								size = { 500 60 }
-								align = hcenter|nobaseline
-								multiline = yes
-								text = "ANP_NO_COUNTRY"
+				scrollarea = {
+					name = "default_block_window_scrollarea"
+					size = { 100%% 100%% }
+					scrollbarpolicy_horizontal = always_off
+					scrollbar_vertical = {
+						using = vertical_scrollbar
+					}
+					scrollwidget = {
+						container = {
+							name = "content_container"
+							parentanchor = hcenter
+							state = {
+								name = show
+								duration = 0.2
+								alpha = 1
+								using = Animation_Curve_Default
+							}
+							state = {
+								name = hide
+								duration = 0
+								alpha = 0
+							}
+							flowcontainer = {
+								direction = vertical
+								ignoreinvisible = yes
+								margin_top = 4
+	%(lists)s
+								textbox = {
+									visible = "[And(Not(%(root)s), Not(%(emp)s))]"
+									size = { 500 60 }
+									align = hcenter|nobaseline
+									multiline = yes
+									text = "ANP_NO_COUNTRY"
+								}
 							}
 						}
 					}
 				}
+%(loads)s
 			}
 		}
 	}
 }
 """ % dict(types="\n".join(gui_types), shown=PANEL_SHOWN, tabs="\n".join(tabs),
            heads="\n".join(sort_header(t) for t, _ in TABS if any(e["tab"] == t for e in panel_rows.values())),lists="\n".join(tab_lists(t) for t, _ in TABS),
-           root=HAS_ROOT, ov=OVERRIDE_ON))
+           loads="\n".join([list_load(t) for t in LISTS] + [cat_list(t) for t in LISTS if len(LISTS[t]["cats"]) > 1]),
+           root=HAS_ROOT, ov=OVERRIDE_ON, empty=empty_tab("emp"), emp=tab_visible("emp")))
 
 # the panel's place in the HUD: vanilla's ingame_hud.gui with it added after the Ledger panels
 hud = read(os.path.join(GAME, "gui", "ingame_hud.gui"))
@@ -1223,13 +1763,11 @@ panel_loc = ["l_english:",
              ' ANP_SPAWN_PANEL_LABEL: "Nations"',
              ' ANP_SPAWN_PANEL_TOOLTIP: "Open the panel to place nations on the map"',
              ' ANP_SPAWN_PANEL_TITLE: "Place Nations"',
-             ' ANP_TAB_HISTORICAL: "Historical"',
-             ' ANP_TAB_HISTORICAL_TT: "Nations that existed, with their own borders"',
-             ' ANP_TAB_FANTASY: "Fantasy"',
-             ' ANP_TAB_FANTASY_TT: "Nations that never were, with their own borders"',
+             ' ANP_TAB_NATIONS: "Nations"',
+             ' ANP_TAB_NATIONS_TT: "Nations that were or might have been, with their own borders"',
              ' ANP_TAB_EMPIRES: "Empires"',
              ' ANP_TAB_EMPIRES_TT: "Great empires and their realms"',
-             ' ANP_EMPIRES_SOON: "Empires are coming soon."',
+             ' ANP_EMPIRES_SOON: "Empires are coming soon"',
              ' ANP_TAB_ALL_TAGS: "All Tags"',
              ' ANP_TAB_ALL_TAGS_TT: "Nations placed on their own releasable land, or, in Decentralised World, on one province to colonise from"',
              ' ANP_NO_COUNTRY: "Play as or observe a country to place nations."',
@@ -1241,6 +1779,7 @@ panel_loc = ["l_english:",
              ' ANP_STATUS_ON_MAP_OVERRIDE: "#r Tag in use#!"',
              ' ANP_OVERRIDE_MODE: "Enable tag override mode"',
              ' ANP_OVERRIDE_MODE_TT: "Lets you place a nation whose tag is already in use. The existing country keeps its land, power bloc, diplomacy and technology, and takes this nation\'s laws, technology and land as well, whoever holds it."'] + panel_loc
+panel_loc += LIST_LOC
 write("localization/english/anp_panel_l_english.yml", "\n".join(panel_loc) + "\n")
 
 write(".metadata/metadata.json", """{
@@ -1272,6 +1811,9 @@ for vid, e in panel_rows.items():
         rep.append("  %-18s %-4s %s  %-12s %-7s %-24s %s  %3d states %4d provinces  %s  %d claims" % (
             vid + (" rel" if sfx else ""), e["tab"], e["tag"], e["kind"], tech, ld["cap"], ld["cap_p"],
             len(ld["by_state"]), len(ld["provs"]), fmt_pop(ld["pop"]), len(ld["claims"])))
+if all_tags_landless:
+    rep.append("  No land in v3-all-tags-releasable, so placed on their one province either way: "
+               + ", ".join(all_tags_landless))
 if panel_no_flag:
     rep.append("  No flag drawn (a colour swatch instead; give a \"flag\" or run _tools/render_flags.py): "
                + ", ".join(panel_no_flag))
