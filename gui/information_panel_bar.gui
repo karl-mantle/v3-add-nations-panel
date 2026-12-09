@@ -137,6 +137,22 @@ types information_panel_bar_types {
 					using = hud_shiny_effect
 				}
 			}
+
+			### ADD NATIONS PANEL: its button's ring, and the background's tail moved under it
+			icon = {
+				position = { 0 645 }
+				size = { 50 40 }
+				texture = "gfx/interface/main_hud/sidebar_skin_bg_4.dds"
+				using = hud_shiny_effect
+			}
+			icon = {
+				position = { 0 685 }
+				size = { 50 8 }
+				texture = "gfx/interface/main_hud/sidebar_skin_bg_5.dds"
+				framesize = { 100 16 }
+				frame = 14
+				using = hud_shiny_effect
+			}
 		}
 
 

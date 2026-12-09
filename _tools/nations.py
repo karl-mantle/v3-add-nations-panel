@@ -215,9 +215,13 @@ KINDS = {
 }
 
 # ---------------------------------------------------------------- the spawn panel
-# The Nations tab's categories (its dropdown shows All, then these): key -> name shown. Each potential
-# nation is in one ("category", default the first).
-CATEGORIES = [("historical", "Historical"), ("fantasy", "Fantasy")]
+# The Nations tab's categories (its dropdown shows All, then these, in this order: alphabetical):
+# key -> name shown. Each potential nation is in one: its "category", else worked out by the
+# generator (entry_category): a colony or chartered company is in Colonies, any other subject (an
+# "overlord") in Subjects, a nation whose subtitle's year is after 1836 in Post-1836, the rest in
+# Historical.
+CATEGORIES = [("colonies", "Colonies"), ("fantasy", "Fantasy"), ("historical", "Historical"),
+              ("post_1836", "Post-1836"), ("subjects", "Subjects")]
 # The panel opened by the button under the Ledger lists these; clicking a row places it. Tabs:
 # Nations (POTENTIAL_NATIONS), Empires (nothing yet) and All Tags (ALL_TAGS).
 # One entry per variant, so a tag can be listed more than once (1836 Russia and the USSR). A row is
@@ -235,7 +239,8 @@ CATEGORIES = [("historical", "Historical"), ("fantasy", "Fantasy")]
 #   "flag_canton_scale": optional: the definition's overlord_canton_scale, default [0.5, 0.5]
 #   "name":      the name shown in the list
 #   "category":  (POTENTIAL_NATIONS) one of CATEGORIES, chosen in the Nations tab's dropdown;
-#                default "historical" ("fantasy": a nation that never existed in this form)
+#                by default worked out from the entry (see CATEGORIES); "fantasy": a nation that
+#                never existed in this form
 #   "subtitle":  (POTENTIAL_NATIONS) any text shown under the name, and as the heading in its
 #                tooltip (e.g. "Meiji Restoration, 1868"). All Tags nations show their capital state instead.
 #   "description": (POTENTIAL_NATIONS) a few sentences on its context, shown under that heading in
@@ -547,7 +552,7 @@ POTENTIAL_NATIONS = [
          "law_poor_laws",                     # welfare
          "law_parliamentary_republic",        # governance_principles
      ]},
-    {"id": "AFS_CONGO", "tag": "AFS", "name": "Congo Free State", "subtitle": "Leopold II's Free State, 1885",
+    {"id": "AFS_CONGO", "tag": "AFS", "category": "colonies", "name": "Congo Free State", "subtitle": "Leopold II's Free State, 1885",
      "description": "The Berlin Conference recognised the Congo basin as the personal domain of Leopold II of the Belgians, a free-trade state in name. His Force Publique and the concession companies wrung rubber and ivory from its people by forced labour and mutilation, until an international outcry made Belgium annex it in 1908.",
      "flag": "AFS", "kind": "recognised", "tech_tier": 3, "capital_state": "STATE_BAS_CONGO",
      "overlord": "BEL", "subject_type": "personal_union",     # Leopold was king of both, as in vanilla's event
@@ -1120,7 +1125,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_mercantilism",                  # trade_policy
      ]},
-    {"id": "SAF_UNION", "tag": "SAF", "name": "Union of South Africa", "subtitle": "British dominion, 1910",
+    {"id": "SAF_UNION", "tag": "SAF", "category": "colonies", "name": "Union of South Africa", "subtitle": "British dominion, 1910",
      "description": "After the Boer War, Britain joined the Cape, Natal and the two conquered Boer republics into one self-governing dominion in 1910, ruled by a white electorate. It took German South West Africa in 1915 and governed it as a mandate.",
      "flag": "SAF", "variables": ["highest_on_highveld"], "overlord": "GBR", "subject_type": "dominion",
      "kind": "recognised", "tech_tier": 2, "capital_state": "STATE_CAPE_COLONY",

@@ -83,28 +83,28 @@ anp_pn_list_all_tag_desc = {
 	}
 }
 
-anp_pn_list_historical_name_asc = {
+anp_pn_list_colonies_name_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.5 }
 	}
 }
 
-anp_pn_list_historical_name_desc = {
+anp_pn_list_colonies_name_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.6 }
 	}
 }
 
-anp_pn_list_historical_tag_asc = {
+anp_pn_list_colonies_tag_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.7 }
 	}
 }
 
-anp_pn_list_historical_tag_desc = {
+anp_pn_list_colonies_tag_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.8 }
@@ -136,5 +136,89 @@ anp_pn_list_fantasy_tag_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.12 }
+	}
+}
+
+anp_pn_list_historical_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.13 }
+	}
+}
+
+anp_pn_list_historical_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.14 }
+	}
+}
+
+anp_pn_list_historical_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.15 }
+	}
+}
+
+anp_pn_list_historical_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.16 }
+	}
+}
+
+anp_pn_list_post_1836_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.17 }
+	}
+}
+
+anp_pn_list_post_1836_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.18 }
+	}
+}
+
+anp_pn_list_post_1836_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.19 }
+	}
+}
+
+anp_pn_list_post_1836_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.20 }
+	}
+}
+
+anp_pn_list_subjects_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.21 }
+	}
+}
+
+anp_pn_list_subjects_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.22 }
+	}
+}
+
+anp_pn_list_subjects_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.23 }
+	}
+}
+
+anp_pn_list_subjects_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.24 }
 	}
 }

@@ -1112,16 +1112,32 @@ if NATIONS_AS_LIST:
                        rows=[(vid, e) for vid, e in panel_rows.items() if e["tab"] == "pn"],
                        item=lambda vid, e: "flag:" + vid,
                        extra=lambda vid, e: "set_global_variable = { name = anp_cd_%s value = cd:%s }" % (vid, e["tag"]),
-                       # its dropdown: All, then each of CATEGORIES (an entry's "category", default the first)
+                       # its dropdown: All, then each of CATEGORIES (entry_category)
                        cats=["all"] + [c for c, _ in CATEGORIES],
                        sorts=["name", "tag"])      # the user dropped culture and religion here
 CAT_KEYS = [c for c, _ in CATEGORIES]
+
+
+def entry_category(v):
+    """a potential nation's category: its "category", else a colony or chartered company is in
+    Colonies, any other subject in Subjects, a nation whose subtitle's (last) year is after 1836 in
+    Post-1836, and the rest in Historical"""
+    if "category" in v:
+        return v["category"]
+    if v.get("subject_type") in ("colony", "chartered_company"):
+        return "colonies"
+    if v.get("overlord"):
+        return "subjects"
+    years = re.findall(r"\b(\d{3,4})\b", v.get("subtitle", ""))
+    return "post_1836" if years and int(years[-1]) > 1836 else "historical"
+
+
 for _v in POTENTIAL_NATIONS:
-    assert _v.get("category", CAT_KEYS[0]) in CAT_KEYS, "%s: category must be one of %s" % (_v["id"], CAT_KEYS)
+    assert entry_category(_v) in CAT_KEYS, "%s: category must be one of %s" % (_v["id"], CAT_KEYS)
 
 
 def in_cat(e, cat):
-    return cat == "all" or e["v"].get("category", CAT_KEYS[0]) == cat
+    return cat == "all" or entry_category(e["v"]) == cat
 
 
 def list_event(tab, cat, key, d):
@@ -1177,14 +1193,13 @@ def cat_is(tab, cat):
 
 def list_fill(tab, key, d, observer, cat="all", choose_cat=False):
     """onclick lines that show a tab's list of a category in that order (choose_cat: and pick that
-    category in the dropdown, closing it)"""
+    category in the dropdown, which stays open)"""
     L, n = LISTS[tab], list_event(tab, cat, key, d)
     run = ("ExecuteConsoleCommands('event %s.%d')" % (L["list"], n) if observer else
            "GetScriptedGui('%s_%s_%s_%s').Execute( GuiScope.SetRoot( %s.MakeScope ).End )" % (L["list"], cat, key, d, ROOT))
     lines = ['onclick = "[GetVariableSystem.Set( \'anp_%s_sort\', \'%s_%s\' )]"' % (tab, key, d)]
     if choose_cat:
-        lines += ['onclick = "[GetVariableSystem.Set( \'anp_%s_cat\', \'%s\' )]"' % (tab, cat),
-                  'onclick = "[GetVariableSystem.Clear( \'anp_%s_cat_open\' )]"' % tab]
+        lines += ['onclick = "[GetVariableSystem.Set( \'anp_%s_cat\', \'%s\' )]"' % (tab, cat)]
     return "\n\t\t\t\t\t\t\t".join(lines + ['onclick = "[%s]"' % run])
 
 
@@ -1265,8 +1280,9 @@ if NATIONS_AS_LIST:
         'anp_tt_text = { text = "%s" }\n\t\t\tanp_tt_story = {\n\t\t\t\tblockoverride "anp_sub" { text = "%s" }\n'
         '\t\t\t\tblockoverride "anp_desc" { text = "%s" }\n\t\t\t}' % (id_loc(PN_ID, "_tt"), id_loc(PN_ID, "_sub"),
                                                                        id_loc(PN_ID, "_desc"))))
-LIST_LOC = [' ANP_ALL_SHOW: "Load all tags"', ' ANP_PN_SHOW: "Load nations"', ' ANP_SHOW: "Show"',
-            ' ANP_CAT_all: "All"'] + [' ANP_CAT_%s: "%s"' % c for c in CATEGORIES]
+LIST_LOC = [' ANP_ALL_SHOW: "Load all tags"', ' ANP_PN_SHOW: "Load nations"',
+            ' ANP_CAT_all: "All"', ' ANP_SHOWING_all: "Showing All"'] + \
+    [' ANP_CAT_%s: "%s"' % c for c in CATEGORIES] + [' ANP_SHOWING_%s: "Showing %s"' % c for c in CATEGORIES]
 
 
 def sort_header(tab):
@@ -1301,12 +1317,6 @@ def sort_header(tab):
 				margin = { 4 4 }
 				margin_left = 22
 				spacing = 2
-				textbox = {
-					size = { %d 30 }
-					align = left|nobaseline
-					text = "ANP_SHOW"
-				}
-				widget = { size = { 6 30 } }
 %s
 				widget = { size = { 12 30 } }
 				textbox = {
@@ -1317,7 +1327,7 @@ def sort_header(tab):
 				widget = { size = { 4 30 } }
 %s
 				expand = {}
-			}""" % (tab_visible(tab), SHOW_W, cat_dropdown(tab), "\n".join(cells))
+			}""" % (tab_visible(tab), cat_dropdown(tab), "\n".join(cells))
     return """			hbox = {
 				visible = "[%s]"
 				layoutpolicy_horizontal = expanding
@@ -1339,11 +1349,10 @@ def sort_header(tab):
 # header line, left of the sort buttons, with the category shown; clicking it opens a list of the
 # categories (cat_list, drawn over the top of the scroll area so it lies over the rows), and picking
 # one refills the list with that category, by name A to Z.
-SHOW_W, DROP_W = 45, 170
-CAT_X = 22 + SHOW_W + 2 + 6 + 2      # the dropdown's left edge: the line's margin, label and spacer
-CAT_Y = -16       # the open list's top, from the top of the scroll area: flush with the dropdown's bottom
-CAT_PAD = 8       # the open list's padding around its buttons
-CAT_FADE = 12     # the width of its fade on either side, outside the dropdown's width
+DROP_W = 225      # it took the room of the "Show" label the user dropped; it reads "Showing <category>"
+CAT_PAD = 8       # the open dropdown's padding above and below its row of buttons
+CAT_GAP = 4       # the gap between category buttons
+CAT_LEFT = 13     # the rows' left edge in the panel (measured in game: 9 left of the header's margin of 22)
 CAT_BG = "{ 0.204 0.165 0.173 1 }"   # vanilla's tooltip colour
 
 
@@ -1356,7 +1365,7 @@ def cat_dropdown(tab):
 							align = vcenter|nobaseline
 							alwaystransparent = yes
 							visible = "[%s]"
-							text = "ANP_CAT_%s"
+							text = "ANP_SHOWING_%s"
 						}""" % (cat_is(tab, c), c) for c in cats)
     return """				widget = {
 					size = { %d 30 }
@@ -1388,61 +1397,70 @@ def cat_dropdown(tab):
 
 
 def cat_list(tab):
+    """The open dropdown: a row of its categories under the header's border, with the panel's border
+    under it too (in the fixed top, so the list moves down while it is open)"""
     cats = LISTS[tab]["cats"]
-    items = []
+    names = dict([("all", "All")] + CATEGORIES)
+    # each button fits its name (an estimate: 9 per letter plus its margins), and they wrap onto another line past the rows'
+    # width, from the rows' left edge (worked out here: a flowcontainer doesn't wrap)
+    lines, line_w = [[]], 0
     for c in cats:
-        for obs, who in ((False, "Not(GetMetaPlayer.IsObserver)"), (True, "GetMetaPlayer.IsObserver")):
-            items.append("""					button = {
-						size = { %d 30 }
-						using = clean_button
-						visible = "[%s]"
-						%s
-						textbox = {
-							size = { 100%% 100%% }
-							margin_left = 10
-							align = vcenter|nobaseline
-							alwaystransparent = yes
-							text = "ANP_CAT_%s"
-						}
-					}""" % (DROP_W - 2 * CAT_PAD, who, list_fill(tab, "name", "asc", obs, c, choose_cat=True), c))
-    fade = """				icon = {
-					size = { %d 100%% }
-					%s
-					texture = "gfx/interface/backgrounds/white.dds"
-					color = %s
-					modify_texture = {
-						texture = "gfx/interface/masks/fade_horizontal_%s.dds"
-						blend_mode = alphamultiply
-					}
-				}"""
-    return """			widget = {
-				position = { %d %d }
-				size = { %d %d }
-				visible = "[And(%s, GetVariableSystem.Exists( 'anp_%s_cat_open' ))]"
-				# a dark backing in a tooltip's colour (vanilla's tooltip_bg.dds is flat 52 42 44), as wide
-				# as the dropdown button, fading out on either side; vanilla's dropdown_background barely
-				# showed over the rows
+        w = 9 * len(names[c]) + 24
+        if lines[-1] and line_w + CAT_GAP + w > ROW_W:
+            lines.append([])
+            line_w = 0
+        line_w += (CAT_GAP if lines[-1] else 0) + w
+        lines[-1].append((c, w))
+    rows = []
+    for line in lines:
+        items = []
+        for c, w in line:
+            for obs, who in ((False, "Not(GetMetaPlayer.IsObserver)"), (True, "GetMetaPlayer.IsObserver")):
+                items.append(cat_button(tab, c, w, obs, who))
+        rows.append("""					flowcontainer = {
+						direction = horizontal
+						spacing = %d
+						ignoreinvisible = yes
 %s
+					}""" % (CAT_GAP, "\n".join(items)))
+    return """			widget = {
+				size = { 554 %d }
+				visible = "[And(%s, GetVariableSystem.Exists( 'anp_%s_cat_open' ))]"
+				# a dark backing in a tooltip's colour (vanilla's tooltip_bg.dds is flat 52 42 44)
 				icon = {
-					position = { %d 0 }
-					size = { %d 100%% }
+					size = { 100%% 100%% }
 					texture = "gfx/interface/backgrounds/white.dds"
 					color = %s
 				}
-%s
 				flowcontainer = {
 					direction = vertical
 					position = { %d %d }
-					ignoreinvisible = yes
+					spacing = %d
 %s
 				}
-			}""" % (CAT_X - CAT_FADE, CAT_Y, DROP_W + 2 * CAT_FADE, 30 * len(cats) + 2 * CAT_PAD,
-                    tab_visible(tab), tab,
-                    # each fade strip is twice the fade's width, over the solid middle by half: vanilla's
-                    # side masks are solid for about half their width, then fade out
-                    fade % (2 * CAT_FADE, "", CAT_BG, "left"), CAT_FADE, DROP_W, CAT_BG,
-                    fade % (2 * CAT_FADE, "parentanchor = right", CAT_BG, "right"),
-                    CAT_FADE + CAT_PAD, CAT_PAD, "\n".join(items))
+			}
+			divider_clean = {
+				size = { 554 4 }
+				visible = "[And(%s, GetVariableSystem.Exists( 'anp_%s_cat_open' ))]"
+			}""" % (30 * len(lines) + CAT_GAP * (len(lines) - 1) + 2 * CAT_PAD, tab_visible(tab), tab, CAT_BG,
+                    CAT_LEFT, CAT_PAD, CAT_GAP, "\n".join(rows), tab_visible(tab), tab)
+
+
+def cat_button(tab, c, w, obs, who):
+    return """						button = {
+							size = { %d 30 }
+							using = clean_button
+							visible = "[%s]"
+							%s
+							textbox = {
+								size = { 100%% 100%% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_%s"
+							}
+						}""" % (w, who, list_fill(tab, "name", "asc", obs, c, choose_cat=True), c)
 
 
 def tab_lists(tab):
@@ -1621,6 +1639,7 @@ types anp_spawn_panel_types {
 				size = { 554 4 }
 				visible = "[Not(%(emp)s)]"
 			}
+%(catrows)s
 		}
 
 		# a border under the list, then the tag override checkbox: off by default; on, a row whose tag
@@ -1699,7 +1718,8 @@ types anp_spawn_panel_types {
 }
 """ % dict(types="\n".join(gui_types), shown=PANEL_SHOWN, tabs="\n".join(tabs),
            heads="\n".join(sort_header(t) for t, _ in TABS if any(e["tab"] == t for e in panel_rows.values())),lists="\n".join(tab_lists(t) for t, _ in TABS),
-           loads="\n".join([list_load(t) for t in LISTS] + [cat_list(t) for t in LISTS if len(LISTS[t]["cats"]) > 1]),
+           loads="\n".join(list_load(t) for t in LISTS),
+           catrows="\n".join(cat_list(t) for t in LISTS if len(LISTS[t]["cats"]) > 1),
            root=HAS_ROOT, ov=OVERRIDE_ON, empty=empty_tab("emp"), emp=tab_visible("emp")))
 
 # the panel's place in the HUD: vanilla's ingame_hud.gui with it added after the Ledger panels
@@ -1715,6 +1735,31 @@ anchor_btn = '\t\t\t\t\ttooltip = "MAP_LIST_TOOLTIP"\n\t\t\t\t\tinput_action = m
 assert bar.count(anchor_pos) == 1 and bar.count(anchor_btn) == 1, \
     "information_panel_bar.gui changed: update the spawn panel button injection"
 bar = bar.replace(anchor_pos, anchor_pos + "\n@anp_spawn_panel_position = 620")
+# the gold ring behind our button: the buttons' rings are in the sidebar's background art, whose last
+# piece (sidebar_skin_bg_5, 128 high) ends with the Ledger's ring (its rows 64-104) and a short tail.
+# One more ring (sidebar_skin_bg_4 is exactly one, 40 high) goes 40 under the Ledger's, at
+# 171 + 50 + 50 + 230 + 40 + 104 = 645 in the background's stack, then bg_5's tail (its texture rows
+# 208-223: frame 14 of 16, 8 high each) under it
+anchor_bg = ('\t\t\t\t\ttexture = "gfx/interface/main_hud/sidebar_skin_bg_5.dds"\n\t\t\t\t\tsize = { 50 128 }\n\n'
+             '\t\t\t\t\tusing = hud_shiny_effect\n\t\t\t\t}\n\t\t\t}\n')
+assert bar.count(anchor_bg) == 1, "information_panel_bar.gui changed: update the spawn panel ring injection"
+bar = bar.replace(anchor_bg, anchor_bg + """
+			### ADD NATIONS PANEL: its button's ring, and the background's tail moved under it
+			icon = {
+				position = { 0 645 }
+				size = { 50 40 }
+				texture = "gfx/interface/main_hud/sidebar_skin_bg_4.dds"
+				using = hud_shiny_effect
+			}
+			icon = {
+				position = { 0 685 }
+				size = { 50 8 }
+				texture = "gfx/interface/main_hud/sidebar_skin_bg_5.dds"
+				framesize = { 100 16 }
+				frame = 14
+				using = hud_shiny_effect
+			}
+""")
 bar = bar.replace(anchor_btn, anchor_btn + """
 				### ADD NATIONS PANEL
 				sidebar_label_button_small = {

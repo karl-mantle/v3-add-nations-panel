@@ -497,14 +497,8 @@ types anp_spawn_panel_types {
 				margin = { 4 4 }
 				margin_left = 22
 				spacing = 2
-				textbox = {
-					size = { 45 30 }
-					align = left|nobaseline
-					text = "ANP_SHOW"
-				}
-				widget = { size = { 6 30 } }
 				widget = {
-					size = { 170 30 }
+					size = { 225 30 }
 					button = {
 						size = { 100% 100% }
 						using = expand_button_bg
@@ -534,7 +528,7 @@ types anp_spawn_panel_types {
 							align = vcenter|nobaseline
 							alwaystransparent = yes
 							visible = "[Or(GetVariableSystem.HasValue('anp_pn_cat', 'all'), Not(GetVariableSystem.Exists('anp_pn_cat')))]"
-							text = "ANP_CAT_all"
+							text = "ANP_SHOWING_all"
 						}
 						textbox = {
 							size = { 100% 100% }
@@ -542,8 +536,8 @@ types anp_spawn_panel_types {
 							margin_right = 10
 							align = vcenter|nobaseline
 							alwaystransparent = yes
-							visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'historical')]"
-							text = "ANP_CAT_historical"
+							visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'colonies')]"
+							text = "ANP_SHOWING_colonies"
 						}
 						textbox = {
 							size = { 100% 100% }
@@ -552,7 +546,34 @@ types anp_spawn_panel_types {
 							align = vcenter|nobaseline
 							alwaystransparent = yes
 							visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'fantasy')]"
-							text = "ANP_CAT_fantasy"
+							text = "ANP_SHOWING_fantasy"
+						}
+						textbox = {
+							size = { 100% 100% }
+							margin_left = 35
+							margin_right = 10
+							align = vcenter|nobaseline
+							alwaystransparent = yes
+							visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'historical')]"
+							text = "ANP_SHOWING_historical"
+						}
+						textbox = {
+							size = { 100% 100% }
+							margin_left = 35
+							margin_right = 10
+							align = vcenter|nobaseline
+							alwaystransparent = yes
+							visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'post_1836')]"
+							text = "ANP_SHOWING_post_1836"
+						}
+						textbox = {
+							size = { 100% 100% }
+							margin_left = 35
+							margin_right = 10
+							align = vcenter|nobaseline
+							alwaystransparent = yes
+							visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'subjects')]"
+							text = "ANP_SHOWING_subjects"
 						}
 					}
 				}
@@ -608,9 +629,9 @@ types anp_spawn_panel_types {
 						sort_button = {
 							size = { 100% 100% }
 							text = "ANP_COL_NAME"
-							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'colonies')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[GetScriptedGui('anp_pn_list_historical_name_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('anp_pn_list_colonies_name_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -618,9 +639,9 @@ types anp_spawn_panel_types {
 						sort_button = {
 							size = { 100% 100% }
 							text = "ANP_COL_NAME"
-							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'colonies')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[GetScriptedGui('anp_pn_list_historical_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('anp_pn_list_colonies_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -628,7 +649,7 @@ types anp_spawn_panel_types {
 						sort_button = {
 							size = { 100% 100% }
 							text = "ANP_COL_NAME"
-							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'colonies')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.6')]"
 							blockoverride "selected_visibility" {
@@ -638,7 +659,7 @@ types anp_spawn_panel_types {
 						sort_button = {
 							size = { 100% 100% }
 							text = "ANP_COL_NAME"
-							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'colonies')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.5')]"
 							blockoverride "selected_visibility" {
@@ -681,6 +702,126 @@ types anp_spawn_panel_types {
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'fantasy')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.9')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_historical_name_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_historical_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.14')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.13')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'post_1836')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_post_1836_name_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'post_1836')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_post_1836_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'post_1836')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.18')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'post_1836')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.17')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'subjects')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_subjects_name_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'subjects')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_subjects_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'subjects')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.22')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'subjects')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.21')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -731,9 +872,9 @@ types anp_spawn_panel_types {
 						sort_button = {
 							size = { 100% 100% }
 							text = "ANP_COL_TAG"
-							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'colonies')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[GetScriptedGui('anp_pn_list_historical_tag_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('anp_pn_list_colonies_tag_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -741,9 +882,9 @@ types anp_spawn_panel_types {
 						sort_button = {
 							size = { 100% 100% }
 							text = "ANP_COL_TAG"
-							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'colonies')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[GetScriptedGui('anp_pn_list_historical_tag_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('anp_pn_list_colonies_tag_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -751,7 +892,7 @@ types anp_spawn_panel_types {
 						sort_button = {
 							size = { 100% 100% }
 							text = "ANP_COL_TAG"
-							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'colonies')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.8')]"
 							blockoverride "selected_visibility" {
@@ -761,7 +902,7 @@ types anp_spawn_panel_types {
 						sort_button = {
 							size = { 100% 100% }
 							text = "ANP_COL_TAG"
-							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'colonies')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.7')]"
 							blockoverride "selected_visibility" {
@@ -804,6 +945,126 @@ types anp_spawn_panel_types {
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'fantasy')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.11')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_historical_tag_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_historical_tag_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.16')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'historical')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.15')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'post_1836')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_post_1836_tag_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'post_1836')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_post_1836_tag_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'post_1836')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.20')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'post_1836')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.19')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'subjects')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_subjects_tag_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'subjects')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_subjects_tag_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'subjects')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.24')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'subjects')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.23')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -1024,6 +1285,227 @@ types anp_spawn_panel_types {
 				size = { 554 4 }
 				visible = "[Not(GetVariableSystem.HasValue('anp_spawn_tab', 'emp'))]"
 			}
+			widget = {
+				size = { 554 80 }
+				visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_spawn_tab', 'emp'), GetVariableSystem.HasValue('anp_spawn_tab', 'all'))), GetVariableSystem.Exists( 'anp_pn_cat_open' ))]"
+				# a dark backing in a tooltip's colour (vanilla's tooltip_bg.dds is flat 52 42 44)
+				icon = {
+					size = { 100% 100% }
+					texture = "gfx/interface/backgrounds/white.dds"
+					color = { 0.204 0.165 0.173 1 }
+				}
+				flowcontainer = {
+					direction = vertical
+					position = { 13 8 }
+					spacing = 4
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
+						button = {
+							size = { 51 30 }
+							using = clean_button
+							visible = "[Not(GetMetaPlayer.IsObserver)]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'all' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_all_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_all"
+							}
+						}
+						button = {
+							size = { 51 30 }
+							using = clean_button
+							visible = "[GetMetaPlayer.IsObserver]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'all' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.1')]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_all"
+							}
+						}
+						button = {
+							size = { 96 30 }
+							using = clean_button
+							visible = "[Not(GetMetaPlayer.IsObserver)]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'colonies' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_colonies_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_colonies"
+							}
+						}
+						button = {
+							size = { 96 30 }
+							using = clean_button
+							visible = "[GetMetaPlayer.IsObserver]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'colonies' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.5')]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_colonies"
+							}
+						}
+						button = {
+							size = { 87 30 }
+							using = clean_button
+							visible = "[Not(GetMetaPlayer.IsObserver)]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'fantasy' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_fantasy_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_fantasy"
+							}
+						}
+						button = {
+							size = { 87 30 }
+							using = clean_button
+							visible = "[GetMetaPlayer.IsObserver]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'fantasy' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.9')]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_fantasy"
+							}
+						}
+						button = {
+							size = { 114 30 }
+							using = clean_button
+							visible = "[Not(GetMetaPlayer.IsObserver)]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'historical' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_historical_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_historical"
+							}
+						}
+						button = {
+							size = { 114 30 }
+							using = clean_button
+							visible = "[GetMetaPlayer.IsObserver]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'historical' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.13')]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_historical"
+							}
+						}
+						button = {
+							size = { 105 30 }
+							using = clean_button
+							visible = "[Not(GetMetaPlayer.IsObserver)]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'post_1836' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_post_1836_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_post_1836"
+							}
+						}
+						button = {
+							size = { 105 30 }
+							using = clean_button
+							visible = "[GetMetaPlayer.IsObserver]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'post_1836' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.17')]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_post_1836"
+							}
+						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
+						button = {
+							size = { 96 30 }
+							using = clean_button
+							visible = "[Not(GetMetaPlayer.IsObserver)]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'subjects' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_subjects_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_subjects"
+							}
+						}
+						button = {
+							size = { 96 30 }
+							using = clean_button
+							visible = "[GetMetaPlayer.IsObserver]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'subjects' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.21')]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_subjects"
+							}
+						}
+					}
+				}
+			}
+			divider_clean = {
+				size = { 554 4 }
+				visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_spawn_tab', 'emp'), GetVariableSystem.HasValue('anp_spawn_tab', 'all'))), GetVariableSystem.Exists( 'anp_pn_cat_open' ))]"
+			}
 		}
 
 		# a border under the list, then the tag override checkbox: off by default; on, a row whose tag
@@ -1205,7 +1687,6 @@ types anp_spawn_panel_types {
 					visible = "[Not(GetMetaPlayer.IsObserver)]"
 					onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'all' )]"
-							onclick = "[GetVariableSystem.Clear( 'anp_pn_cat_open' )]"
 							onclick = "[GetScriptedGui('anp_pn_list_all_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 					textbox = {
 						size = { 100% 100% }
@@ -1219,148 +1700,12 @@ types anp_spawn_panel_types {
 					visible = "[GetMetaPlayer.IsObserver]"
 					onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'all' )]"
-							onclick = "[GetVariableSystem.Clear( 'anp_pn_cat_open' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.1')]"
 					textbox = {
 						size = { 100% 100% }
 						align = center|nobaseline
 						alwaystransparent = yes
 						text = "ANP_PN_SHOW"
-					}
-				}
-			}
-			widget = {
-				position = { 65 -16 }
-				size = { 194 106 }
-				visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_spawn_tab', 'emp'), GetVariableSystem.HasValue('anp_spawn_tab', 'all'))), GetVariableSystem.Exists( 'anp_pn_cat_open' ))]"
-				# a dark backing in a tooltip's colour (vanilla's tooltip_bg.dds is flat 52 42 44), as wide
-				# as the dropdown button, fading out on either side; vanilla's dropdown_background barely
-				# showed over the rows
-				icon = {
-					size = { 24 100% }
-					
-					texture = "gfx/interface/backgrounds/white.dds"
-					color = { 0.204 0.165 0.173 1 }
-					modify_texture = {
-						texture = "gfx/interface/masks/fade_horizontal_left.dds"
-						blend_mode = alphamultiply
-					}
-				}
-				icon = {
-					position = { 12 0 }
-					size = { 170 100% }
-					texture = "gfx/interface/backgrounds/white.dds"
-					color = { 0.204 0.165 0.173 1 }
-				}
-				icon = {
-					size = { 24 100% }
-					parentanchor = right
-					texture = "gfx/interface/backgrounds/white.dds"
-					color = { 0.204 0.165 0.173 1 }
-					modify_texture = {
-						texture = "gfx/interface/masks/fade_horizontal_right.dds"
-						blend_mode = alphamultiply
-					}
-				}
-				flowcontainer = {
-					direction = vertical
-					position = { 20 8 }
-					ignoreinvisible = yes
-					button = {
-						size = { 154 30 }
-						using = clean_button
-						visible = "[Not(GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'all' )]"
-							onclick = "[GetVariableSystem.Clear( 'anp_pn_cat_open' )]"
-							onclick = "[GetScriptedGui('anp_pn_list_all_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-						textbox = {
-							size = { 100% 100% }
-							margin_left = 10
-							align = vcenter|nobaseline
-							alwaystransparent = yes
-							text = "ANP_CAT_all"
-						}
-					}
-					button = {
-						size = { 154 30 }
-						using = clean_button
-						visible = "[GetMetaPlayer.IsObserver]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'all' )]"
-							onclick = "[GetVariableSystem.Clear( 'anp_pn_cat_open' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.1')]"
-						textbox = {
-							size = { 100% 100% }
-							margin_left = 10
-							align = vcenter|nobaseline
-							alwaystransparent = yes
-							text = "ANP_CAT_all"
-						}
-					}
-					button = {
-						size = { 154 30 }
-						using = clean_button
-						visible = "[Not(GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'historical' )]"
-							onclick = "[GetVariableSystem.Clear( 'anp_pn_cat_open' )]"
-							onclick = "[GetScriptedGui('anp_pn_list_historical_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-						textbox = {
-							size = { 100% 100% }
-							margin_left = 10
-							align = vcenter|nobaseline
-							alwaystransparent = yes
-							text = "ANP_CAT_historical"
-						}
-					}
-					button = {
-						size = { 154 30 }
-						using = clean_button
-						visible = "[GetMetaPlayer.IsObserver]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'historical' )]"
-							onclick = "[GetVariableSystem.Clear( 'anp_pn_cat_open' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.5')]"
-						textbox = {
-							size = { 100% 100% }
-							margin_left = 10
-							align = vcenter|nobaseline
-							alwaystransparent = yes
-							text = "ANP_CAT_historical"
-						}
-					}
-					button = {
-						size = { 154 30 }
-						using = clean_button
-						visible = "[Not(GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'fantasy' )]"
-							onclick = "[GetVariableSystem.Clear( 'anp_pn_cat_open' )]"
-							onclick = "[GetScriptedGui('anp_pn_list_fantasy_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
-						textbox = {
-							size = { 100% 100% }
-							margin_left = 10
-							align = vcenter|nobaseline
-							alwaystransparent = yes
-							text = "ANP_CAT_fantasy"
-						}
-					}
-					button = {
-						size = { 154 30 }
-						using = clean_button
-						visible = "[GetMetaPlayer.IsObserver]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'fantasy' )]"
-							onclick = "[GetVariableSystem.Clear( 'anp_pn_cat_open' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.9')]"
-						textbox = {
-							size = { 100% 100% }
-							margin_left = 10
-							align = vcenter|nobaseline
-							alwaystransparent = yes
-							text = "ANP_CAT_fantasy"
-						}
 					}
 				}
 			}
