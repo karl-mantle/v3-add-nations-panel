@@ -1508,6 +1508,29 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_protectionism",                 # trade_policy
      ]},
+    {"id": "UBD_GOVERNORATES", "tag": "UBD", "name": "Baltic Governorates", "subtitle": "Ostsee Governorates, 1795",
+     "description": "With Courland's annexation in 1795 Russia held all three Baltic governorates, Estland, Livland and Courland. The Tsars left them to their German knighthoods, who kept their own diets, courts and Lutheran church, freed the Estonian and Latvian serfs without land in 1816-19, and ran the universities of Dorpat and the trade of Riga.",
+     "flag": "UBD_governorate", "overlord": "RUS", "subject_type": "crown_land", "kind": "recognised", "tech_tier": 3,
+     "cultures": ["east_german", "latvian", "estonian"],    # the Baltic German nobility beside the peasant peoples
+     "territory": {"states": ["STATE_TALINN", "STATE_TARTU", "STATE_RIGA", "STATE_COURLAND"]},
+     "laws": [                                # its name needs it to be Russia's crown land
+         "law_professional_army",             # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_oligarchy",                     # distribution_of_power
+         "law_agrarianism",                   # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_national_guard",                # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
     {"id": "YUG_ILLYRIA", "tag": "YUG", "name": "Illyria", "subtitle": "Illyrian Provinces, 1809",
      "description": "Napoleon took Carniola, Gorizia, Trieste, Istria, Croatia south of the Sava and Dalmatia from Austria in 1809 and ruled them from Ljubljana as the Illyrian Provinces of France. Marmont's schools in Slovene and Croatian helped wake the Illyrian movement that later dreamt of uniting the South Slavs.",
      "flag": "YUG", "overlord": "FRA", "subject_type": "puppet", "religion": "catholic",
@@ -1819,6 +1842,30 @@ POTENTIAL_NATIONS = [
          "law_local_police",                  # policing
          "law_no_womens_rights",              # rights_of_women
          "law_legacy_slavery",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "CHC_IMAMATE", "tag": "CHC", "name": "Caucasian Imamate", "subtitle": "Imamate of Shamil, 1848",
+     "description": "Imam Shamil united the Chechens and the Avars and other mountain peoples of Dagestan under the sharia and fought the Russian Empire for twenty-five years from his mountain strongholds, until his surrender at Gunib in 1859.",
+     "flag": "CHC_imamate", "kind": "unrecognised", "tech_tier": 3,
+     "cultures": ["chechen", "dagestani"],
+     "territory": {"vanilla_1836": "CHC", "releasable": "CHC"},
+     "laws": [                                # vanilla's 1836 CHC; a theocracy, which its name needs
+         "law_national_militia",              # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_people_of_the_book",            # church_and_state
+         "law_cultural_exclusion",            # citizenship
+         "law_oligarchy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_theocracy",                     # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_peasant_proprietorship",        # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
          "law_land_based_taxation",           # taxation
          "law_mercantilism",                  # trade_policy
      ]},

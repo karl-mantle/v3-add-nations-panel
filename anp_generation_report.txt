@@ -1,6 +1,6 @@
 Add Nations Panel - generation report
 
-Placed from the panel: 72 potential nations, 61 All Tags nations
+Placed from the panel: 74 potential nations, 61 All Tags nations
 
 Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,
 states, provinces, ~pops, claims); All Tags rows twice: on one province (decentralised_world set),
@@ -56,6 +56,7 @@ then on their releasable land (rel):
   ALK_YANKEE         fant ALK  recognised   tier 2  STATE_ALASKA             xD82BF2    1 states 1028 provinces  58k  0 claims
   ALK_RAC            hist ALK  recognised   tier 3  STATE_ALASKA             xD82BF2    1 states 1028 provinces  58k  0 claims
   CRO_SLAVONIA       hist CRO  recognised   tier 2  STATE_CROATIA            x71A041    2 states   15 provinces  1.2M  0 claims
+  UBD_GOVERNORATES   hist UBD  recognised   tier 3  STATE_RIGA               x00A0A0    4 states   53 provinces  1.8M  0 claims
   YUG_ILLYRIA        hist YUG  recognised   tier 2+1 STATE_SLOVENIA           x44F127    5 states   22 provinces  2.5M  0 claims
   AZB_SHIRVAN        hist AZB  unrecognised tier 4  STATE_AZERBAIJAN         x6EB08E    1 states   11 provinces  285k  0 claims
   MSH_ROZVI          hist MSH  unrecognised tier 6  STATE_ZAMBEZI            x2A4E0D    1 states   80 provinces  424k  0 claims
@@ -68,6 +69,7 @@ then on their releasable land (rel):
   SUD_MAHDIST        hist SUD  unrecognised tier 5  STATE_BLUE_NILE          x058803    5 states  473 provinces  3.1M  0 claims
   SUD_FUNJ           hist SUD  unrecognised tier 5  STATE_BLUE_NILE          x058803    3 states  179 provinces  1.5M  0 claims
   ZAI_QASIMID        hist ZAI  unrecognised tier 4  STATE_YEMEN              x319060    2 states   90 provinces  1.2M  0 claims
+  CHC_IMAMATE        hist CHC  unrecognised tier 3  STATE_NORTH_CAUCASUS     x9A6A44    2 states   11 provinces  266k  0 claims
   ALD_BARBARY        fant ALD  unrecognised tier 4  STATE_ALGIERS            x713C2F    5 states  532 provinces  4.2M  5 claims
   AFG_DURRANI        hist AFG  unrecognised tier 4  STATE_KABUL              xEF9ECA   13 states  476 provinces  17.0M  0 claims
   AFG_PERISTAN       fant AFG  unrecognised tier 5  STATE_KABUL              xEF9ECA    8 states  204 provinces  5.9M  0 claims
