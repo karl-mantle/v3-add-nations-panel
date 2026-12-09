@@ -174,9 +174,54 @@ for f in glob.glob(os.path.join(C, "country_definitions", "*.txt")):
         if k and isinstance(v, list):
             country_def[k] = v
 
+# Vanilla's 1836 start, for the canton an overlord puts on its subjects' flags (its flag as it was at
+# the start, e.g. GBR's 1801 Union Flag, as it holds Irish land): each country's laws (its history's
+# activate_law, and those of the scripted effects it runs, a later law replacing one of its group),
+# variables, and states held, with the homelands of each state.
+scripted_effects = {}
+for f in glob.glob(os.path.join(C, "scripted_effects", "*.txt")):
+    for k, v in script(f):
+        if k and isinstance(v, list):
+            scripted_effects[k] = v
+history_1836 = {}                     # tag -> {"laws": {group: law}, "variables": set, "states": set}
+
+
+def run_history(items, h, depth=0):
+    for k, v in items:
+        if k == "activate_law" and isinstance(v, str):
+            law = v.split(":")[-1]
+            h["laws"][law_group.get(law, law)] = law
+        elif k == "set_variable":
+            h["variables"].add(v if isinstance(v, str) else get(v, "name"))
+        elif k in scripted_effects and v == "yes" and depth < 5:
+            run_history(scripted_effects[k], h, depth + 1)
+        elif isinstance(v, list) and k not in ("limit", "trigger"):
+            run_history([x for x in v if isinstance(x, tuple)], h, depth)
+
+
+for f in glob.glob(os.path.join(C, "history", "countries", "*.txt")):
+    for top, body in script(f):
+        for k, v in (body if isinstance(body, list) else []):
+            if k and k.startswith("c:") and isinstance(v, list):
+                h = history_1836.setdefault(k[2:], {"laws": {}, "variables": set(), "states": set()})
+                run_history(v, h)
+state_homelands = {}
+for f in glob.glob(os.path.join(C, "history", "states", "*.txt")):
+    for top, body in script(f):
+        for k, v in (body if isinstance(body, list) else []):
+            if k and k.startswith("s:") and isinstance(v, list):
+                st = k[2:]
+                state_homelands.setdefault(st, set()).update(
+                    x.split(":")[-1] for x in get_all(v, "add_homeland") if isinstance(x, str))
+                for cs in get_all(v, "create_state"):
+                    owner = get(cs, "country") if isinstance(cs, list) else None
+                    if owner and owner[2:] in history_1836:
+                        history_1836[owner[2:]]["states"].add(st)
+
 
 def holds(items, ctx):
-    """Whether every item of a trigger block holds for ctx (dict: tag, laws, religion, cultures)."""
+    """Whether every item of a trigger block holds for ctx (dict: tag, laws, religion, cultures, and
+    for vanilla's 1836 start variables and states)."""
     return all(leaf(k, v, ctx) for k, v in items if k)
 
 
@@ -200,6 +245,14 @@ def leaf(k, v, ctx):
         return isinstance(v, str) and v.split(":")[-1] in ctx["cultures"]
     if k == "is_country_type":
         return v == ctx["country_type"]
+    if k == "has_variable":
+        return v in ctx.get("variables", ())
+    if k == "any_scope_state" and isinstance(v, list):       # the states it holds (1836 only)
+        return any(holds(v, dict(ctx, state=s)) for s in ctx.get("states", ()))
+    if k == "state_region" and isinstance(v, list) and ctx.get("state"):
+        return holds(v, ctx)
+    if k == "is_homeland" and ctx.get("state"):
+        return v.split(":")[-1] in state_homelands.get(ctx["state"], ())
     if k in scripted and v in ("yes", "no"):
         return holds(scripted[k], ctx) == (v == "yes")
     return v == "no"                             # something the panel cannot know: false
@@ -319,11 +372,27 @@ def render(key, w, h, overrides=None, is_sub=False):
     return canvas
 
 
+def flag_1836(tag):
+    """The flag vanilla gives tag at the 1836 start (None if it does not exist then): the
+    highest-priority definition whose trigger its 1836 laws, variables, states, religion and
+    cultures meet"""
+    h = history_1836.get(tag)
+    if not h or not h["states"]:
+        return None
+    d = country_def.get(tag, [])
+    ctx = {"laws": list(h["laws"].values()), "variables": h["variables"], "states": h["states"],
+           "religion": get(d, "religion"), "country_type": get(d, "country_type", "recognized"),
+           "cultures": get(d, "cultures") or []}
+    ok = [(p, coa) for p, trig, coa in flag_defs.get(tag, []) if coa in coas and (trig is None or holds(trig, ctx))]
+    return max(ok, key=lambda x: x[0])[1] if ok else None
+
+
 def overlord_canton(tag):
     """The canton an overlord puts on its subjects' flags: its own flag's subject_canton, its flag
-    being the one its All Tags entry shows, else its default."""
+    being the one vanilla gives it at the 1836 start (GBR's 1801 Union Flag), else the one its All
+    Tags entry shows, else its default."""
     entry = next((s for s in ALL_TAGS if s["tag"] == tag), None)
-    coa = flag_key(entry) if entry else flag_key({"tag": tag})
+    coa = flag_1836(tag) or (flag_key(entry) if entry else flag_key({"tag": tag}))
     return subject_cantons.get(coa, coa)
 
 
