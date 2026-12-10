@@ -8,7 +8,8 @@ Edit these lists, then rerun _tools/render_flags.py (if panel entries changed) a
 
 The panel, opened by the button under the Ledger, is meant for observers. It places the
 POTENTIAL_NATIONS (with their own borders) and the ALL_TAGS (on their releasable land from the
-v3-all-tags-releasable mod, or on one province to colonise from when Decentralised World is loaded).
+v3-all-tags-releasable mod). With the panel's "Place as OPM" checkbox, any of them is placed on one
+province instead.
 
 "technologies": every technology an All Tags nation of that kind gets when it is placed. Potential nations
         give a vanilla tier instead ("tech_tier", below).
@@ -280,9 +281,9 @@ CATEGORIES = [("colonies", "Colonies"), ("fantasy", "Fantasy"), ("historical", "
 #       "states":   [...]        whole state regions
 #       "provinces": [...]       single provinces ("x1A2B3C"), e.g. one culture's part of a state
 #       "exclude_states": [...], "exclude_provinces": [...]
-#                All Tags nations get one province instead when Decentralised World is loaded: their own 1836
-#                province in their capital state, city hub first (or "province": "x1A2B3C"); otherwise
-#                their land in the v3-all-tags-releasable mod.
+#                All Tags nations get their land in the v3-all-tags-releasable mod. With Place as OPM, a
+#                potential nation gets only its capital province, an All Tags nation its own 1836
+#                province in its capital state, city hub first (or "province": "x1A2B3C").
 #   "variables": optional country variables set when placed, e.g. ["ROM_united_principality"],
 #                which vanilla's dynamic names and flags of WAL test for "United Principalities"
 #   "overlord":  optional tag: the row is only usable while that tag exists, and the nation becomes
@@ -303,8 +304,7 @@ CATEGORIES = [("colonies", "Colonies"), ("fantasy", "Fantasy"), ("historical", "
 #                diplomacy, technology and other land); else it is created as that tag and changed
 #   "claims":    optional, its historical claims (state regions). Potential nations get no others,
 #                and All Tags nations get none.
-# It gets its tier's technology, these laws and the technology they need; on Decentralised World also
-# Frontier Colonisation.
+# It gets its tier's technology, these laws and the technology they need.
 POTENTIAL_NATIONS = [
     # ---- recognised
     {"id": "GER_RELEASE", "tag": "GER", "name": "German Empire", "subtitle": "Frankfurt National Assembly, 1848",
@@ -2419,7 +2419,7 @@ POTENTIAL_NATIONS = [
 ]
 
 # All Tags nations: the All Tags tab, in the same format (no territory): placed on their releasable land from
-# v3-all-tags-releasable, or on one province to colonise from when Decentralised World is loaded.
+# v3-all-tags-releasable, or with Place as OPM on one province.
 # Their kind is vanilla's (country_type: recognized or colonial -> recognised, else unrecognised);
 # give "kind" to override it.
 ALL_TAGS = [

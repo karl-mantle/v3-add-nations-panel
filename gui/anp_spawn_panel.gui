@@ -136,8 +136,8 @@ types anp_spawn_panel_types {
 	}
 
 	# under the name: a potential nation's subtitle (weak), an All Tags nation's capital state (plain,
-	# like the rank under a name in Diplomacy's Release Subject tab); _one and _rel are an All Tags
-	# row's two lands, one shown by the anp_one_province scripted GUI
+	# like the rank under a name in Diplomacy's Release Subject tab); _full and _opm are the row's two
+	# lands, shown by the Place as OPM checkbox
 	type anp_row_sub = textbox {
 		position = { 80 29 }
 		size = { 360 20 }
@@ -148,11 +148,17 @@ types anp_spawn_panel_types {
 	type anp_row_sub_weak = anp_row_sub {
 		default_format = "#weak"
 	}
-	type anp_row_sub_one = anp_row_sub {
-		visible = "[GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+	type anp_row_sub_weak_full = anp_row_sub_weak {
+		visible = "[Not(GetVariableSystem.Exists('anp_opm'))]"
 	}
-	type anp_row_sub_rel = anp_row_sub {
-		visible = "[Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
+	type anp_row_sub_weak_opm = anp_row_sub_weak {
+		visible = "[GetVariableSystem.Exists('anp_opm')]"
+	}
+	type anp_row_sub_full = anp_row_sub {
+		visible = "[Not(GetVariableSystem.Exists('anp_opm'))]"
+	}
+	type anp_row_sub_opm = anp_row_sub {
+		visible = "[GetVariableSystem.Exists('anp_opm')]"
 	}
 	# its state count
 	type anp_row_count = textbox {
@@ -165,11 +171,11 @@ types anp_spawn_panel_types {
 		alwaystransparent = yes
 		tooltip = "ANP_STATES_TT"
 	}
-	type anp_row_count_one = anp_row_count {
-		visible = "[GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+	type anp_row_count_full = anp_row_count {
+		visible = "[Not(GetVariableSystem.Exists('anp_opm'))]"
 	}
-	type anp_row_count_rel = anp_row_count {
-		visible = "[Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
+	type anp_row_count_opm = anp_row_count {
+		visible = "[GetVariableSystem.Exists('anp_opm')]"
 	}
 
 	# the shared tooltip, laid out like vanilla's country tooltip (FancyTooltipWidgetType): flag, name
@@ -223,11 +229,11 @@ types anp_spawn_panel_types {
 		multiline = yes
 		maximumsize = { 400 -1 }
 	}
-	type anp_tt_text_one = anp_tt_text {
-		visible = "[GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+	type anp_tt_text_full = anp_tt_text {
+		visible = "[Not(GetVariableSystem.Exists('anp_opm'))]"
 	}
-	type anp_tt_text_rel = anp_tt_text {
-		visible = "[Not(GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
+	type anp_tt_text_opm = anp_tt_text {
+		visible = "[GetVariableSystem.Exists('anp_opm')]"
 	}
 	type anp_tt_story = flowcontainer {
 		direction = vertical
@@ -261,34 +267,34 @@ types anp_spawn_panel_types {
 			text = "[Localize(Concatenate('anp_pn_', CountryDefinition.GetCustom('anp_id')))]"
 		}
 		blockoverride "anp_lands" {
-			anp_row_sub_one = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_sub'))]" }
-			anp_row_count_one = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_states'))]" }
-			anp_row_sub_rel = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_sub_rel'))]" }
-			anp_row_count_rel = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_states_rel'))]" }
+			anp_row_sub_full = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_sub'))]" }
+			anp_row_count_full = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_states'))]" }
+			anp_row_sub_opm = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_sub_opm'))]" }
+			anp_row_count_opm = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_states_opm'))]" }
 		}
 		blockoverride "anp_valid" {
-			enabled = "[GetScriptedGui(Concatenate('anp_spawn_', CountryDefinition.GetCustom('anp_id'))).IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			enabled = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_spawn_opm_', 'anp_spawn_'), CountryDefinition.GetCustom('anp_id'))).IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_execute" {
-			onclick = "[GetScriptedGui(Concatenate('anp_spawn_', CountryDefinition.GetCustom('anp_id'))).Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			onclick = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_spawn_opm_', 'anp_spawn_'), CountryDefinition.GetCustom('anp_id'))).Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_console" {
-			onclick = "[ExecuteConsoleCommands(Localize(Concatenate('anp_console_', CountryDefinition.GetCustom('anp_id'))))]"
+			onclick = "[ExecuteConsoleCommands(Localize(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_console_opm_', 'anp_console_'), CountryDefinition.GetCustom('anp_id'))))]"
 		}
 		blockoverride "anp_ovalid" {
-			enabled = "[GetScriptedGui(Concatenate('anp_override_', CountryDefinition.GetCustom('anp_id'))).IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			enabled = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_override_opm_', 'anp_override_'), CountryDefinition.GetCustom('anp_id'))).IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_oexecute" {
-			onclick = "[GetScriptedGui(Concatenate('anp_override_', CountryDefinition.GetCustom('anp_id'))).Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			onclick = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_override_opm_', 'anp_override_'), CountryDefinition.GetCustom('anp_id'))).Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_oconsole" {
-			onclick = "[ExecuteConsoleCommands(Localize(Concatenate('anp_oconsole_', CountryDefinition.GetCustom('anp_id'))))]"
+			onclick = "[ExecuteConsoleCommands(Localize(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_oconsole_opm_', 'anp_oconsole_'), CountryDefinition.GetCustom('anp_id'))))]"
 		}
 		blockoverride "anp_shown" {
-			visible = "[GetScriptedGui(Concatenate('anp_spawn_', CountryDefinition.GetCustom('anp_id'))).IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			visible = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_spawn_opm_', 'anp_spawn_'), CountryDefinition.GetCustom('anp_id'))).IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_taken" {
-			visible = "[Not(GetScriptedGui(Concatenate('anp_spawn_', CountryDefinition.GetCustom('anp_id'))).IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
+			visible = "[Not(GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_spawn_opm_', 'anp_spawn_'), CountryDefinition.GetCustom('anp_id'))).IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 		}
 		blockoverride "anp_tooltip" {
 			tooltipwidget = { anp_all_tooltip = {} }
@@ -311,8 +317,8 @@ types anp_spawn_panel_types {
 			framesize = "[GetMediumFlagFrameSize]"
 		}
 		blockoverride "anp_body" {
-			anp_tt_text_one = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_tt'))]" }
-			anp_tt_text_rel = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_tt_rel'))]" }
+			anp_tt_text_full = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_tt'))]" }
+			anp_tt_text_opm = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_tt_opm'))]" }
 		}
 	}
 
@@ -337,31 +343,32 @@ types anp_spawn_panel_types {
 		}
 		blockoverride "anp_lands" {
 			anp_row_sub_weak = { text = "[Localize(Concatenate3('anp_pn_', Scope.GetFlagName, '_sub'))]" }
-			anp_row_count = { text = "[Localize(Concatenate3('anp_pn_', Scope.GetFlagName, '_states'))]" }
+			anp_row_count_full = { text = "[Localize(Concatenate3('anp_pn_', Scope.GetFlagName, '_states'))]" }
+			anp_row_count_opm = { text = "[Localize(Concatenate3('anp_pn_', Scope.GetFlagName, '_states_opm'))]" }
 		}
 		blockoverride "anp_valid" {
-			enabled = "[GetScriptedGui(Concatenate('anp_spawn_', Scope.GetFlagName)).IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			enabled = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_spawn_opm_', 'anp_spawn_'), Scope.GetFlagName)).IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_execute" {
-			onclick = "[GetScriptedGui(Concatenate('anp_spawn_', Scope.GetFlagName)).Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			onclick = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_spawn_opm_', 'anp_spawn_'), Scope.GetFlagName)).Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_console" {
-			onclick = "[ExecuteConsoleCommands(Localize(Concatenate('anp_console_', Scope.GetFlagName)))]"
+			onclick = "[ExecuteConsoleCommands(Localize(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_console_opm_', 'anp_console_'), Scope.GetFlagName)))]"
 		}
 		blockoverride "anp_ovalid" {
-			enabled = "[GetScriptedGui(Concatenate('anp_override_', Scope.GetFlagName)).IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			enabled = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_override_opm_', 'anp_override_'), Scope.GetFlagName)).IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_oexecute" {
-			onclick = "[GetScriptedGui(Concatenate('anp_override_', Scope.GetFlagName)).Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			onclick = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_override_opm_', 'anp_override_'), Scope.GetFlagName)).Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_oconsole" {
-			onclick = "[ExecuteConsoleCommands(Localize(Concatenate('anp_oconsole_', Scope.GetFlagName)))]"
+			onclick = "[ExecuteConsoleCommands(Localize(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_oconsole_opm_', 'anp_oconsole_'), Scope.GetFlagName)))]"
 		}
 		blockoverride "anp_shown" {
-			visible = "[GetScriptedGui(Concatenate('anp_spawn_', Scope.GetFlagName)).IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			visible = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_spawn_opm_', 'anp_spawn_'), Scope.GetFlagName)).IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_taken" {
-			visible = "[Not(GetScriptedGui(Concatenate('anp_spawn_', Scope.GetFlagName)).IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
+			visible = "[Not(GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_spawn_opm_', 'anp_spawn_'), Scope.GetFlagName)).IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 		}
 		blockoverride "anp_tooltip" {
 			tooltipwidget = { anp_pn_tooltip = {} }
@@ -393,7 +400,8 @@ types anp_spawn_panel_types {
 			}
 		}
 		blockoverride "anp_body" {
-			anp_tt_text = { text = "[Localize(Concatenate3('anp_pn_', Scope.GetFlagName, '_tt'))]" }
+			anp_tt_text_full = { text = "[Localize(Concatenate3('anp_pn_', Scope.GetFlagName, '_tt'))]" }
+			anp_tt_text_opm = { text = "[Localize(Concatenate3('anp_pn_', Scope.GetFlagName, '_tt_opm'))]" }
 			anp_tt_story = {
 				blockoverride "anp_sub" { text = "[Localize(Concatenate3('anp_pn_', Scope.GetFlagName, '_sub'))]" }
 				blockoverride "anp_desc" { text = "[Localize(Concatenate3('anp_pn_', Scope.GetFlagName, '_desc'))]" }
@@ -1569,7 +1577,8 @@ types anp_spawn_panel_types {
 		}
 
 		# a border under the list, then the tag override checkbox: off by default; on, a row whose tag
-		# is in use can be placed too, applying the entry to that country (anp_override_<id>)
+		# is in use can be placed too, applying the entry to that country (anp_override_<id>); and
+		# Place as OPM: off by default; on, rows show and place their one-province land
 		blockoverride "fixed_bottom" {
 			divider_clean = {
 				size = { 554 4 }
@@ -1586,6 +1595,18 @@ types anp_spawn_panel_types {
 					}
 					blockoverride "text" {
 						text = "ANP_OVERRIDE_MODE"
+					}
+				}
+				button_checkbox_label = {
+					position = { 330 0 }
+					parentanchor = vcenter
+					tooltip = "ANP_OPM_MODE_TT"
+					onclick = "[GetVariableSystem.Toggle( 'anp_opm' )]"
+					blockoverride "checkbox" {
+						checked = "[GetVariableSystem.Exists('anp_opm')]"
+					}
+					blockoverride "text" {
+						text = "ANP_OPM_MODE"
 					}
 				}
 			}

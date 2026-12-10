@@ -14,9 +14,8 @@ Potential nations get one of vanilla's starting technology tiers ("tech_tier") p
 It only places nations: their land, laws and technology. It adds no decisions or buildings.
 The panel lists POTENTIAL_NATIONS, placed with their own borders (taking that land whoever holds
 it), and ALL_TAGS, placed on their releasable land. It works on the vanilla map and on map mods that
-keep vanilla's states and provinces. The one thing it knows of Decentralised World is the global
-variable that mod sets (ONE_PROVINCE_GLOBAL_VARIABLE): while it is set, All Tags nations are placed on one
-province, and every placed nation gets Frontier Colonisation, to colonise the decentralised world.
+keep vanilla's states and provinces. Its "Place as OPM" checkbox places any nation on one province
+(its capital) instead, to colonise from.
 """
 import os, re, sys, glob, colorsys, hashlib, collections, shutil, unicodedata
 
@@ -29,13 +28,9 @@ from nations import (KINDS, ALL_TAGS_LAWS, ALL_TAGS_REPUBLICS, ALL_TAGS_SLAVERY_
 # the console instead: first with no target (the console's own country), then on these tags in case
 # that fails. The event ignores its target and checks the tag is still absent, so only one places it.
 CONSOLE_FALLBACK_TAGS = ["GBR", "FRA", "RUS", "AUS", "PRU", "USA", "CHI", "TUR", "SPA", "JAP"]
-# While this global variable is set (Decentralised World sets it at game start), an All Tags nation
-# is placed on one province, to colonise from, and every placed nation gets DW_COLONIAL_LAW (and the
-# technology it needs). Otherwise All Tags nations get their land from the v3-all-tags-releasable mod's
-# country_creation, read from this file (relative to the mod folder) when generating, and placed
-# nations keep their own colonial law.
-ONE_PROVINCE_GLOBAL_VARIABLE = "decentralised_world"
-DW_COLONIAL_LAW = "law_frontier_colonization"
+# All Tags nations get their land from the v3-all-tags-releasable mod's country_creation, read from
+# this file (relative to the mod folder) when generating. With the panel's "Place as OPM" checkbox,
+# any nation is placed on one province instead (opm_province).
 ALL_TAGS_RELEASABLE_FILE = "../v3-all-tags-releasable/common/country_creation/00_releasable_countries.txt"
 # The Nations tab is drawn like All Tags, from a list script fills (each item a flag naming the entry,
 # flag:AZB_commune). False writes its rows out instead (one copy per sort order), the old way, in
@@ -310,9 +305,7 @@ def kind_lines(kind, setup):
     """Effect lines giving a placed nation its country type, technology (entry_techs), laws, effects
     and tax level. setup: a dict with "laws" and optionally "tax_level", "tech_tier" and
     "extra_technologies", e.g. a POTENTIAL_NATIONS entry. It also gets the technology its laws need,
-    with every prerequisite. While ONE_PROVINCE_GLOBAL_VARIABLE is set (Decentralised World), it
-    also gets Frontier Colonisation (DW_COLONIAL_LAW) and the technology it needs, to colonise the
-    decentralised world; otherwise it keeps its own colonial law (or the game's default)."""
+    with every prerequisite. It keeps its own colonial law (or the game's default)."""
     c = KINDS[kind]
     techs = entry_techs(kind, setup)
     laws = list(setup["laws"])
@@ -325,11 +318,6 @@ def kind_lines(kind, setup):
         assert ctype in ok, "%s: a %s must be %s, not %s" % (setup.get("id"), setup["subject_type"], "/".join(ok), ctype)
     lines = ["set_country_type = %s" % ctype] + ["add_technology_researched = %s" % x for x in techs]
     lines += ["activate_law = law_type:%s" % l for l in laws]
-    dw_techs = [] if set(law_techs[DW_COLONIAL_LAW]) & set(techs) else \
-        [x for x in with_prereqs(law_techs[DW_COLONIAL_LAW][:1]) if x not in techs]
-    lines += ["if = {", "\tlimit = { has_global_variable = %s }" % ONE_PROVINCE_GLOBAL_VARIABLE] + \
-        ["\tadd_technology_researched = %s" % x for x in dw_techs] + \
-        ["\tactivate_law = law_type:%s" % DW_COLONIAL_LAW, "}"]
     lines += ["%s = yes" % e for e in c["effects"]]
     tax = setup.get("tax_level", c.get("tax_level"))
     if tax:
@@ -413,8 +401,8 @@ def all_tags_setup(tag, kind):
     return dict(s, laws=laws)
 
 
-def dw_province(v):
-    """An All Tags nation's one province: the given "province", else its own 1836 province in its capital state
+def opm_province(v):
+    """An All Tags nation's one province (Place as OPM): the given "province", else its own 1836 province in its capital state
     ("capital_state" or the vanilla capital, else, for a tag with none such as AFS, the largest state of
     its releasable land), city hub first, else that state's first hub."""
     if v.get("province"):
@@ -459,7 +447,7 @@ def territory(v):
     return provs
 
 
-# All Tags land when Decentralised World is not loaded: the v3-all-tags-releasable mod's
+# All Tags land: the v3-all-tags-releasable mod's
 # country_creation (provinces, states, or its cultures' homelands for use_culture_states)
 all_tags_path = os.path.normpath(os.path.join(MOD, ALL_TAGS_RELEASABLE_FILE))
 assert os.path.exists(all_tags_path), "v3-all-tags-releasable not found at %s (ALL_TAGS_RELEASABLE_FILE)" % all_tags_path
@@ -504,10 +492,11 @@ def land(vid, v, tag, provs, is_tag):
 
 
 # tabs: Nations (POTENTIAL_NATIONS), Empires (nothing yet) and All Tags
-# (ALL_TAGS). A row has one way of being placed ("lands"), except an All Tags row, which has two: on
-# one province while ONE_PROVINCE_GLOBAL_VARIABLE is set ("" ), else on its releasable land ("_rel").
+# (ALL_TAGS). Every row has two ways of being placed ("lands"): its whole land ("", a potential
+# nation's territory, an All Tags nation's releasable land) and, with the panel's "Place as OPM"
+# checkbox, one province ("_opm": an All Tags nation's opm_province, a potential nation's capital).
 panel_rows = collections.OrderedDict()     # id -> row data
-all_tags_landless = []     # All Tags nations with no land in v3-all-tags-releasable: placed on their one province
+all_tags_landless = []     # All Tags nations with no land in v3-all-tags-releasable: placed on their one province either way
 for group, entries in (("potential", POTENTIAL_NATIONS), ("tag", ALL_TAGS)):
     for v in entries:
         vid, tag, kind = v["id"], v["tag"], v.get("kind")
@@ -534,15 +523,16 @@ for group, entries in (("potential", POTENTIAL_NATIONS), ("tag", ALL_TAGS)):
             assert v["overlord_subject_of"] in defs, "%s: %s is not a vanilla tag" % (vid, v["overlord_subject_of"])
         if is_tag:
             assert tag in all_tags_land, "%s: %s is not in v3-all-tags-releasable" % (vid, tag)
-            one = dw_province(v)
+            one = opm_province(v)
             rel_land = [p for p in all_tags_land[tag] if p in prov_state]
             if not rel_land:      # e.g. MCO: use_culture_states, but its culture has no homeland
                 rel_land = one
                 all_tags_landless.append(vid)
-            lands = collections.OrderedDict([("", land(vid, v, tag, one, True)),
-                                             ("_rel", land(vid, v, tag, rel_land, True))])
+            full = land(vid, v, tag, rel_land, True)
+            lands = collections.OrderedDict([("", full), ("_opm", land(vid, v, tag, one, True))])
         else:
-            lands = collections.OrderedDict([("", land(vid, v, tag, territory(v), False))])
+            full = land(vid, v, tag, territory(v), False)
+            lands = collections.OrderedDict([("", full), ("_opm", land(vid, v, tag, [full["cap_p"]], False))])
         cults = v.get("cultures") or defs[tag]["cultures"]      # "cultures": its own primary cultures
         bad = [c for c in cults + [v.get("ruler_culture") or cults[0]] if c not in culture_religion]
         assert not bad, "%s: no such culture %s" % (vid, bad)
@@ -555,15 +545,14 @@ for group, entries in (("potential", POTENTIAL_NATIONS), ("tag", ALL_TAGS)):
 # the scripted GUIs behind the rows, scoped to the played or observed country: shown and valid while
 # the tag does not exist. A click fires a hidden event (anp_panel.N) that does the spawn, as
 # create_country fails when run from a scripted GUI. A spawn takes its whole territory, whoever holds it.
-# anp_one_province tells the rows of All Tags which of their two lands they will get.
-sgui, panel_events = ["""anp_one_province = {
-	scope = country
-	is_shown = {
-		has_global_variable = %s
-	}
-}
-""" % ONE_PROVINCE_GLOBAL_VARIABLE], ["namespace = anp_panel", ""]
-sgui_override, override_events = [], ["namespace = anp_override", ""]
+# Each land has its own: anp_spawn_<id> / anp_panel.N and anp_override_<id> / anp_override.N for its
+# whole land, anp_spawn_opm_<id> / anp_opm.N and anp_override_opm_<id> / anp_opm_override.N for one
+# province (an observer's console cannot pass the checkbox's state, so they are separate events).
+LAND_EVENTS = {"": ("anp_panel", "anp_override"), "_opm": ("anp_opm", "anp_opm_override")}
+LAND_SGUI = {"": "", "_opm": "opm_"}
+sgui, sgui_override = [], []
+event_files = {ns: ["namespace = %s" % ns, ""] for pair in LAND_EVENTS.values() for ns in pair}
+n_row = 0
 for vid, e in panel_rows.items():
     on = kind_lines(e["kind"], e["setup"])
     on += ["set_variable = %s" % x for x in e["v"].get("variables", [])]   # e.g. for a dynamic name
@@ -632,21 +621,17 @@ for vid, e in panel_rows.items():
         return ["if = {", "\tlimit = { exists = c:%s }" % src] + ["\t" + l for l in apply(ld, True)] + \
             ["}", "else = {"] + ["\t" + l for l in create(ld)] + ["}"]
 
-    def by_land(make):
-        """the event body: make(land) for its one land, or (All Tags) for each, by the global variable"""
-        if len(e["lands"]) == 1:
-            return "\n".join("\t\t\t" + l for l in make(e["lands"][""]))
-        return "\t\t\tif = {\n\t\t\t\tlimit = { has_global_variable = %s }\n%s\n\t\t\t}\n\t\t\telse = {\n%s\n\t\t\t}" % (
-            ONE_PROVINCE_GLOBAL_VARIABLE, "\n".join("\t\t\t\t" + l for l in make(e["lands"][""])),
-            "\n".join("\t\t\t\t" + l for l in make(e["lands"]["_rel"])))
-
-    body = by_land(create_or_form if src else create)
-    e["event"] = "anp_panel.%d" % len(sgui)
-    e["override_event"] = "anp_override.%d" % len(sgui)
-    # tag override mode (the panel's checkbox): a row whose tag exists runs anp_override_<id>, which
-    # applies the entry to that country (its overlord conditions still hold; formed_from does not)
-    ov_need = need
-    sgui_override.append("""anp_override_%s = {
+    n_row += 1
+    e["events"], e["override_events"] = {}, {}
+    for sfx, ld in e["lands"].items():
+        pre = LAND_SGUI[sfx]
+        body = "\n".join("\t\t\t" + l for l in (create_or_form if src else create)(ld))
+        ev = e["events"][sfx] = "%s.%d" % (LAND_EVENTS[sfx][0], n_row)
+        oev = e["override_events"][sfx] = "%s.%d" % (LAND_EVENTS[sfx][1], n_row)
+        # tag override mode (the panel's checkbox): a row whose tag exists runs anp_override_<id>, which
+        # applies the entry to that country (its overlord conditions still hold; formed_from does not)
+        ov_need = need
+        sgui_override.append("""anp_override_%s%s = {
 	scope = country
 	is_valid = {
 		exists = c:%s%s
@@ -655,8 +640,8 @@ for vid, e in panel_rows.items():
 		trigger_event = { id = %s }
 	}
 }
-""" % (vid, e["tag"], ov_need, e["override_event"]))
-    override_events.append("""%s = {
+""" % (pre, vid, e["tag"], ov_need, oev))
+        event_files[LAND_EVENTS[sfx][1]].append("""%s = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -668,8 +653,9 @@ for vid, e in panel_rows.items():
 		}
 	}
 }
-""" % (e["override_event"], e["tag"], ov_need.replace("\n\t\t", "\n\t\t\t\t"), by_land(apply)))
-    sgui.append("""anp_spawn_%s = {
+""" % (oev, e["tag"], ov_need.replace("\n\t\t", "\n\t\t\t\t"),
+       "\n".join("\t\t\t" + l for l in apply(ld))))
+        sgui.append("""anp_spawn_%s%s = {
 	scope = country
 	is_shown = {
 		NOT = { exists = c:%s }
@@ -681,8 +667,8 @@ for vid, e in panel_rows.items():
 		trigger_event = { id = %s }
 	}
 }
-""" % (vid, e["tag"], e["tag"], need, e["event"]))
-    panel_events.append("""%s = {
+""" % (pre, vid, e["tag"], e["tag"], need, ev))
+        event_files[LAND_EVENTS[sfx][0]].append("""%s = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -694,10 +680,11 @@ for vid, e in panel_rows.items():
 		}
 	}
 }
-""" % (e["event"], e["tag"], need.replace("\n\t\t", "\n\t\t\t\t"), body))
+""" % (ev, e["tag"], need.replace("\n\t\t", "\n\t\t\t\t"), body))
 write("common/scripted_guis/zz_anp_spawn_sguis.txt", "\n".join(sgui + sgui_override))
-write("events/anp_panel_spawn_events.txt", "\n".join(panel_events))
-write("events/anp_override_events.txt", "\n".join(override_events))
+for ns, fname in (("anp_panel", "anp_panel_spawn_events"), ("anp_override", "anp_override_events"),
+                  ("anp_opm", "anp_opm_spawn_events"), ("anp_opm_override", "anp_opm_override_events")):
+    write("events/%s.txt" % fname, "\n".join(event_files[ns]))
 
 # The panel is a vanilla side panel: a default_block_window (block_windows.gui: vanilla's width,
 # header, back and close buttons, frame and animations) placed among the vanilla panels in
@@ -711,8 +698,12 @@ SG = "GetScriptedGui('anp_spawn_%s').%s( GuiScope.SetRoot( " + ROOT + ".MakeScop
 SGO = "GetScriptedGui('anp_override_%s').%s( GuiScope.SetRoot( " + ROOT + ".MakeScope ).End )"
 # tag override mode, the checkbox under the panel's list (off by default; a GUI variable, so per player)
 OVERRIDE_ON = "GetVariableSystem.Exists('anp_override')"
-ONE_PROVINCE = "GetScriptedGui('anp_one_province').IsShown( GuiScope.SetRoot( " + ROOT + ".MakeScope ).End )"
-LAND_SHOWN = {"": ONE_PROVINCE, "_rel": "Not(%s)" % ONE_PROVINCE}
+# Place as OPM, the other checkbox (off by default; a GUI variable, so per player): rows show and place
+# their one-province land ("_opm") instead of their whole land ("")
+OPM_ON = "GetVariableSystem.Exists('anp_opm')"
+LAND_SHOWN = {"": "Not(%s)" % OPM_ON, "_opm": OPM_ON}
+LAND_TYPE = {"": "_full", "_opm": "_opm"}
+OPM_X = 330          # the Place as OPM checkbox's left edge, right of tag override mode's (at 22)     # the row's per-land types, anp_row_count_full and the like
 def fold(text):
     """lower case without accents, for sorting (Ōita sorts with the Os)"""
     return "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c)).lower()
@@ -753,9 +744,7 @@ def expected_rank(e):
 
 
 def per_land(e, make):
-    """make(suffix, land, visible) for each of the row's lands; visible is None for a row with one"""
-    if len(e["lands"]) == 1:
-        return [make("", e["lands"][""], None)]
+    """make(suffix, land, visible) for each of the row's lands"""
     return [make(sfx, ld, LAND_SHOWN[sfx]) for sfx, ld in e["lands"].items()]
 
 
@@ -878,8 +867,8 @@ gui_types = ["""	# the shared row: flag (with vanilla's cloth overlay and dark r
 	}
 
 	# under the name: a potential nation's subtitle (weak), an All Tags nation's capital state (plain,
-	# like the rank under a name in Diplomacy's Release Subject tab); _one and _rel are an All Tags
-	# row's two lands, one shown by the anp_one_province scripted GUI
+	# like the rank under a name in Diplomacy's Release Subject tab); _full and _opm are the row's two
+	# lands, shown by the Place as OPM checkbox
 	type anp_row_sub = textbox {
 		position = { 80 29 }
 		size = { 360 20 }
@@ -890,11 +879,17 @@ gui_types = ["""	# the shared row: flag (with vanilla's cloth overlay and dark r
 	type anp_row_sub_weak = anp_row_sub {
 		default_format = "#weak"
 	}
-	type anp_row_sub_one = anp_row_sub {
-		visible = "[%(one)s]"
+	type anp_row_sub_weak_full = anp_row_sub_weak {
+		visible = "[%(full)s]"
 	}
-	type anp_row_sub_rel = anp_row_sub {
-		visible = "[%(rel)s]"
+	type anp_row_sub_weak_opm = anp_row_sub_weak {
+		visible = "[%(opm)s]"
+	}
+	type anp_row_sub_full = anp_row_sub {
+		visible = "[%(full)s]"
+	}
+	type anp_row_sub_opm = anp_row_sub {
+		visible = "[%(opm)s]"
 	}
 	# its state count
 	type anp_row_count = textbox {
@@ -907,11 +902,11 @@ gui_types = ["""	# the shared row: flag (with vanilla's cloth overlay and dark r
 		alwaystransparent = yes
 		tooltip = "ANP_STATES_TT"
 	}
-	type anp_row_count_one = anp_row_count {
-		visible = "[%(one)s]"
+	type anp_row_count_full = anp_row_count {
+		visible = "[%(full)s]"
 	}
-	type anp_row_count_rel = anp_row_count {
-		visible = "[%(rel)s]"
+	type anp_row_count_opm = anp_row_count {
+		visible = "[%(opm)s]"
 	}
 
 	# the shared tooltip, laid out like vanilla's country tooltip (FancyTooltipWidgetType): flag, name
@@ -958,11 +953,11 @@ gui_types = ["""	# the shared row: flag (with vanilla's cloth overlay and dark r
 		multiline = yes
 		maximumsize = { 400 -1 }
 	}
-	type anp_tt_text_one = anp_tt_text {
-		visible = "[%(one)s]"
+	type anp_tt_text_full = anp_tt_text {
+		visible = "[%(full)s]"
 	}
-	type anp_tt_text_rel = anp_tt_text {
-		visible = "[%(rel)s]"
+	type anp_tt_text_opm = anp_tt_text {
+		visible = "[%(opm)s]"
 	}
 	type anp_tt_story = flowcontainer {
 		direction = vertical
@@ -983,17 +978,20 @@ gui_types = ["""	# the shared row: flag (with vanilla's cloth overlay and dark r
 			block "anp_desc" {}
 		}
 	}
-""" % dict(w=ROW_W, ov=OVERRIDE_ON, root=HAS_ROOT, one=LAND_SHOWN[""], rel=LAND_SHOWN["_rel"],
+""" % dict(w=ROW_W, ov=OVERRIDE_ON, root=HAS_ROOT, full=LAND_SHOWN[""], opm=LAND_SHOWN["_opm"],
            spawn=ROW_BUTTONS % dict(p="", root=HAS_ROOT), override=ROW_BUTTONS % dict(p="o", root=HAS_ROOT),
            frame=FLAG_FRAME % (74, 55), tt_frame=FLAG_FRAME % (62, 46))]
 panel_loc, panel_no_flag = [], []
 for vid, e in panel_rows.items():
     r, g, b = (int(x) / 255.0 for x in e["rgb"].split())
-    console = ";".join(["event %s" % e["event"]] + ["event %s %s" % (e["event"], t) for t in CONSOLE_FALLBACK_TAGS])
-    oconsole = ";".join(["event %s" % e["override_event"]] +
-                        ["event %s %s" % (e["override_event"], t) for t in CONSOLE_FALLBACK_TAGS])
+    cmd = lambda ev: ";".join(["event %s" % ev] + ["event %s %s" % (ev, t) for t in CONSOLE_FALLBACK_TAGS])
+    console = {sfx: cmd(ev) for sfx, ev in e["events"].items()}
+    oconsole = {sfx: cmd(ev) for sfx, ev in e["override_events"].items()}
     # rows drawn from a script-built list reach their console commands and state counts by id
-    panel_loc += [' anp_console_%s: "%s"' % (vid, console), ' anp_oconsole_%s: "%s"' % (vid, oconsole)]
+    # (anp_console_<id>, anp_console_opm_<id>, and anp_oconsole_ the same for tag override mode)
+    for sfx in e["lands"]:
+        panel_loc += [' anp_console_%s%s: "%s"' % (LAND_SGUI[sfx], vid, console[sfx]),
+                      ' anp_oconsole_%s%s: "%s"' % (LAND_SGUI[sfx], vid, oconsole[sfx])]
     panel_loc += [' anp_pn_%s_states%s: "%d"' % (vid, sfx, len(ld["by_state"])) for sfx, ld in e["lands"].items()]
     if e["group"] == "tag":
         panel_loc.append(' anp_id_%s: "%s"' % (vid, vid))     # a country definition's bare tag (anp_id)
@@ -1008,21 +1006,24 @@ for vid, e in panel_rows.items():
             flag = 'texture = "gfx/interface/colors/white.dds"\n\t\t\tcolor = { %.3f %.3f %.3f 1 }' % (r, g, b)
             panel_no_flag.append(vid)
         if not NATIONS_AS_LIST:     # else the Nations list draws it (anp_pn_row)
-            shown = SG % (vid, "IsShown")
-            # under the name and on the right: one subtitle and state count, or (All Tags) one per land
+            # its scripted GUI and console command for the land the Place as OPM checkbox picks
+            sg_ = lambda kind, fn: ("GetScriptedGui(Select_CString(%s, 'anp_%s_opm_%s', 'anp_%s_%s')).%s( GuiScope.SetRoot( %s.MakeScope ).End )"
+                                    % (OPM_ON, kind, vid, kind, vid, fn, ROOT))
+            con_ = lambda c: 'onclick = "[ExecuteConsoleCommands(Select_CString(%s, \'%s\', \'%s\'))]"' % (OPM_ON, c["_opm"], c[""])
+            shown = sg_("spawn", "IsShown")
+            # under the name and on the right: a subtitle and state count per land
             sub_type = "anp_row_sub" if e["group"] == "tag" else "anp_row_sub_weak"
             lands = []
             for sfx, ld in e["lands"].items():
-                land_sfx = "" if len(e["lands"]) == 1 else ("_rel" if sfx else "_one")
-                lands.append('\t\t\t%s%s = { text = "anp_pn_%s_sub%s" }' % (sub_type, land_sfx, vid, sfx))
-                lands.append('\t\t\tanp_row_count%s = { raw_text = "%d" }' % (land_sfx, len(ld["by_state"])))
+                lands.append('\t\t\t%s%s = { text = "anp_pn_%s_sub%s" }' % (sub_type, LAND_TYPE[sfx], vid, sfx))
+                lands.append('\t\t\tanp_row_count%s = { raw_text = "%d" }' % (LAND_TYPE[sfx], len(ld["by_state"])))
             blocks_ = [("anp_flag", flag), ("anp_name", 'text = "anp_pn_%s"' % vid), ("anp_lands", "\n".join(lands).strip()),
-                       ("anp_valid", 'enabled = "[%s]"' % SG % (vid, "IsValid")),
-                       ("anp_execute", 'onclick = "[%s]"' % SG % (vid, "Execute")),
-                       ("anp_console", 'onclick = "[ExecuteConsoleCommands(\'%s\')]"' % console),
-                       ("anp_ovalid", 'enabled = "[%s]"' % SGO % (vid, "IsValid")),
-                       ("anp_oexecute", 'onclick = "[%s]"' % SGO % (vid, "Execute")),
-                       ("anp_oconsole", 'onclick = "[ExecuteConsoleCommands(\'%s\')]"' % oconsole),
+                       ("anp_valid", 'enabled = "[%s]"' % sg_("spawn", "IsValid")),
+                       ("anp_execute", 'onclick = "[%s]"' % sg_("spawn", "Execute")),
+                       ("anp_console", con_(console)),
+                       ("anp_ovalid", 'enabled = "[%s]"' % sg_("override", "IsValid")),
+                       ("anp_oexecute", 'onclick = "[%s]"' % sg_("override", "Execute")),
+                       ("anp_oconsole", con_(oconsole)),
                        ("anp_shown", 'visible = "[%s]"' % shown), ("anp_taken", 'visible = "[Not(%s)]"' % shown),
                        ("anp_tooltip", "tooltipwidget = { anp_tooltip_%s = {} }" % vid)]
             gui_types.append("\ttype anp_row_%s = anp_row {\n%s\n\t}\n" % (vid, "\n".join(
@@ -1030,8 +1031,7 @@ for vid, e in panel_rows.items():
             # its tooltip: the shared anp_tooltip with its name, tag, map colour, flag and body
             body = []
             for sfx in e["lands"]:
-                land_sfx = "" if len(e["lands"]) == 1 else ("_rel" if sfx else "_one")
-                body.append('\t\t\tanp_tt_text%s = { text = "anp_pn_%s_tt%s" }' % (land_sfx, vid, sfx))
+                body.append('\t\t\tanp_tt_text%s = { text = "anp_pn_%s_tt%s" }' % (LAND_TYPE[sfx], vid, sfx))
             if e["group"] != "tag":
                 body.append('\t\t\tanp_tt_story = {\n\t\t\t\tblockoverride "anp_sub" { text = "anp_pn_%s_sub" }\n'
                             '\t\t\t\tblockoverride "anp_desc" { text = "anp_pn_%s_desc" }\n\t\t\t}' % (vid, vid))
@@ -1224,9 +1224,11 @@ def id_loc(idx, sfx=""):
 
 def list_row_types(name, idx, datacontext, flag, color, lands, body):
     """<name>_row and <name>_tooltip: the shared row and tooltip with every slot filled through the id"""
-    sg = lambda kind, fn: ("GetScriptedGui(Concatenate('anp_%s_', %s)).%s( GuiScope.SetRoot( %s.MakeScope ).End )"
-                           % (kind, idx, fn, ROOT))
-    console = lambda key: 'onclick = "[ExecuteConsoleCommands(Localize(Concatenate(\'%s_\', %s)))]"' % (key, idx)
+    # the scripted GUI and console command of the land the Place as OPM checkbox picks
+    sg = lambda kind, fn: ("GetScriptedGui(Concatenate(Select_CString(%s, 'anp_%s_opm_', 'anp_%s_'), %s)).%s( GuiScope.SetRoot( %s.MakeScope ).End )"
+                           % (OPM_ON, kind, kind, idx, fn, ROOT))
+    console = lambda key: ('onclick = "[ExecuteConsoleCommands(Localize(Concatenate(Select_CString(%s, \'%s_opm_\', \'%s_\'), %s)))]"'
+                           % (OPM_ON, key, key, idx))
     row = [("anp_flag", flag), ("anp_name", 'text = "%s"' % id_loc(idx)), ("anp_lands", lands),
            ("anp_valid", 'enabled = "[%s]"' % sg("spawn", "IsValid")),
            ("anp_execute", 'onclick = "[%s]"' % sg("spawn", "Execute")),
@@ -1251,12 +1253,12 @@ ALL_FLAG = ('texture = "[CountryDefinition.GetFlag(\'release\').GetMediumFlagTex
 gui_types.append("\t# All Tags: a row of the list (its item a Scope holding a country definition)\n" + list_row_types(
     "anp_all", ALL_ID, '\t\tdatacontext = "[Scope.GetCountryDefinition]"\n', ALL_FLAG,
     'color = "[CountryDefinition.GetColor]"',
-    "\n\t\t\t".join(['anp_row_sub_one = { text = "%s" }' % id_loc(ALL_ID, "_sub"),
-                     'anp_row_count_one = { text = "%s" }' % id_loc(ALL_ID, "_states"),
-                     'anp_row_sub_rel = { text = "%s" }' % id_loc(ALL_ID, "_sub_rel"),
-                     'anp_row_count_rel = { text = "%s" }' % id_loc(ALL_ID, "_states_rel")]),
-    'anp_tt_text_one = { text = "%s" }\n\t\t\tanp_tt_text_rel = { text = "%s" }' % (id_loc(ALL_ID, "_tt"),
-                                                                                  id_loc(ALL_ID, "_tt_rel"))))
+    "\n\t\t\t".join(['anp_row_sub_full = { text = "%s" }' % id_loc(ALL_ID, "_sub"),
+                     'anp_row_count_full = { text = "%s" }' % id_loc(ALL_ID, "_states"),
+                     'anp_row_sub_opm = { text = "%s" }' % id_loc(ALL_ID, "_sub_opm"),
+                     'anp_row_count_opm = { text = "%s" }' % id_loc(ALL_ID, "_states_opm")]),
+    'anp_tt_text_full = { text = "%s" }\n\t\t\tanp_tt_text_opm = { text = "%s" }' % (id_loc(ALL_ID, "_tt"),
+                                                                                    id_loc(ALL_ID, "_tt_opm"))))
 if NATIONS_AS_LIST:
     PN_ID = "Scope.GetFlagName"
     # its flag: a row built from a list cannot name its own texture (a path built with Concatenate
@@ -1288,11 +1290,13 @@ if NATIONS_AS_LIST:
         "anp_pn", PN_ID, "",
         PN_FLAG,
         'color = "[GetGlobalVariable(Concatenate(\'anp_cd_\', %s)).GetCountryDefinition.GetColor]"' % PN_ID,
-        'anp_row_sub_weak = { text = "%s" }\n\t\t\tanp_row_count = { text = "%s" }' % (id_loc(PN_ID, "_sub"),
-                                                                                    id_loc(PN_ID, "_states")),
-        'anp_tt_text = { text = "%s" }\n\t\t\tanp_tt_story = {\n\t\t\t\tblockoverride "anp_sub" { text = "%s" }\n'
-        '\t\t\t\tblockoverride "anp_desc" { text = "%s" }\n\t\t\t}' % (id_loc(PN_ID, "_tt"), id_loc(PN_ID, "_sub"),
-                                                                       id_loc(PN_ID, "_desc"))))
+        'anp_row_sub_weak = { text = "%s" }\n\t\t\tanp_row_count_full = { text = "%s" }\n'
+        '\t\t\tanp_row_count_opm = { text = "%s" }' % (id_loc(PN_ID, "_sub"), id_loc(PN_ID, "_states"),
+                                                       id_loc(PN_ID, "_states_opm")),
+        'anp_tt_text_full = { text = "%s" }\n\t\t\tanp_tt_text_opm = { text = "%s" }\n'
+        '\t\t\tanp_tt_story = {\n\t\t\t\tblockoverride "anp_sub" { text = "%s" }\n'
+        '\t\t\t\tblockoverride "anp_desc" { text = "%s" }\n\t\t\t}' % (id_loc(PN_ID, "_tt"), id_loc(PN_ID, "_tt_opm"),
+                                                                       id_loc(PN_ID, "_sub"), id_loc(PN_ID, "_desc"))))
 LIST_LOC = [' ANP_ALL_SHOW: "Load all tags"', ' ANP_PN_SHOW: "Load nations"',
             ' ANP_CAT_all: "All"', ' ANP_SHOWING_all: "Showing All"'] + \
     [' ANP_CAT_%s: "%s"' % c for c in CATEGORIES] + [' ANP_SHOWING_%s: "Showing %s"' % c for c in CATEGORIES]
@@ -1661,7 +1665,8 @@ types anp_spawn_panel_types {
 		}
 
 		# a border under the list, then the tag override checkbox: off by default; on, a row whose tag
-		# is in use can be placed too, applying the entry to that country (anp_override_<id>)
+		# is in use can be placed too, applying the entry to that country (anp_override_<id>); and
+		# Place as OPM: off by default; on, rows show and place their one-province land
 		blockoverride "fixed_bottom" {
 			divider_clean = {
 				size = { 554 4 }
@@ -1678,6 +1683,18 @@ types anp_spawn_panel_types {
 					}
 					blockoverride "text" {
 						text = "ANP_OVERRIDE_MODE"
+					}
+				}
+				button_checkbox_label = {
+					position = { %(opm_x)d 0 }
+					parentanchor = vcenter
+					tooltip = "ANP_OPM_MODE_TT"
+					onclick = "[GetVariableSystem.Toggle( 'anp_opm' )]"
+					blockoverride "checkbox" {
+						checked = "[%(opm)s]"
+					}
+					blockoverride "text" {
+						text = "ANP_OPM_MODE"
 					}
 				}
 			}
@@ -1738,7 +1755,7 @@ types anp_spawn_panel_types {
            heads="\n".join(sort_header(t) for t, _ in TABS if any(e["tab"] == t for e in panel_rows.values())),lists="\n".join(tab_lists(t) for t, _ in TABS),
            loads="\n".join(list_load(t) for t in LISTS),
            catrows="\n".join(cat_list(t) for t in LISTS if len(LISTS[t]["cats"]) > 1),
-           root=HAS_ROOT, ov=OVERRIDE_ON, empty=empty_tab("emp"), emp=tab_visible("emp")))
+           root=HAS_ROOT, ov=OVERRIDE_ON, opm=OPM_ON, opm_x=OPM_X, empty=empty_tab("emp"), emp=tab_visible("emp")))
 
 # the panel's place in the HUD: vanilla's ingame_hud.gui with it added after the Ledger panels
 hud = read(os.path.join(GAME, "gui", "ingame_hud.gui"))
@@ -1841,7 +1858,9 @@ panel_loc = ["l_english:",
              ' ANP_STATUS_ON_MAP: "#g Tag in use#!"',
              ' ANP_STATUS_ON_MAP_OVERRIDE: "#r Tag in use#!"',
              ' ANP_OVERRIDE_MODE: "Enable tag override mode"',
-             ' ANP_OVERRIDE_MODE_TT: "Lets you place a nation whose tag is already in use. The existing country keeps its land, power bloc, diplomacy and technology, and takes this nation\'s laws, technology and land as well, whoever holds it."'] + panel_loc
+             ' ANP_OVERRIDE_MODE_TT: "Lets you place a nation whose tag is already in use. The existing country keeps its land, power bloc, diplomacy and technology, and takes this nation\'s laws, technology and land as well, whoever holds it."',
+             ' ANP_OPM_MODE: "Place as single province"',
+             ' ANP_OPM_MODE_TT: "Places a nation on one province, its capital, instead of all its land: a one-province minor, to grow or colonise from."'] + panel_loc
 panel_loc += LIST_LOC
 write("localization/english/anp_panel_l_english.yml", "\n".join(panel_loc) + "\n")
 
@@ -1864,15 +1883,14 @@ rep = ["Add Nations Panel - generation report", ""]
 rep.append("Placed from the panel: %d potential nations, %d All Tags nations" % (len(POTENTIAL_NATIONS), len(ALL_TAGS)))
 rep.append("")
 rep.append("Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,")
-rep.append("states, provinces, ~pops, claims); All Tags rows twice: on one province (%s set),"
-           % ONE_PROVINCE_GLOBAL_VARIABLE)
-rep.append("then on their releasable land (rel):")
+rep.append("states, provinces, ~pops, claims), each twice: on its whole land (a potential nation's territory,")
+rep.append("an All Tags nation's releasable land), then on one province, with Place as OPM (opm):")
 for vid, e in panel_rows.items():
     tech = ("tier %d%s" % (e["v"]["tech_tier"], "+%d" % len(e["v"]["extra_technologies"])
                            if e["v"].get("extra_technologies") else "")) if e["v"].get("tech_tier") else "kind"
     for sfx, ld in e["lands"].items():
         rep.append("  %-18s %-4s %s  %-12s %-7s %-24s %s  %3d states %4d provinces  %s  %d claims" % (
-            vid + (" rel" if sfx else ""), e["tab"], e["tag"], e["kind"], tech, ld["cap"], ld["cap_p"],
+            vid + (" opm" if sfx else ""), e["tab"], e["tag"], e["kind"], tech, ld["cap"], ld["cap_p"],
             len(ld["by_state"]), len(ld["provs"]), fmt_pop(ld["pop"]), len(ld["claims"])))
 if all_tags_landless:
     rep.append("  No land in v3-all-tags-releasable, so placed on their one province either way: "
