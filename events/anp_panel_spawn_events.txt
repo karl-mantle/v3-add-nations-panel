@@ -3253,6 +3253,942 @@ anp_panel.38 = {
 	immediate = {
 		if = {
 			limit = {
+				NOT = { exists = c:ZAN }
+			}
+			create_country = {
+				tag = ZAN
+				province = p:xE020B0
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					activate_law = law_type:law_professional_army
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_subjecthood
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_interventionism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_right_of_assembly
+					activate_law = law_type:law_monarchy
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_migration_controls
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slave_trade
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_mercantilism
+					set_tax_level = low
+					set_state_religion = rel:ibadi
+					add_primary_culture = cu:bedouin
+					remove_primary_culture = cu:swahili
+					set_variable = anp_nation_zan_1856
+					s:STATE_ZANZIBAR = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x16F859 x414325 x438029 x6021AF x60A0AF x65FD48 x6B7D25 x7D05E3 x93DC46 xA06030 xA50F53 xE0D920 xE60324 xF87B77 } } }
+					s:STATE_KENYA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x21A090 x6B52F1 x9E9F57 xA02190 xC52E48 xC53497 xE23000 } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.39 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:PRC }
+			}
+			create_country = {
+				tag = PRC
+				province = p:x71DA2E
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = recognized
+					add_technology_researched = academia
+					add_technology_researched = admiralty
+					add_technology_researched = army_reserves
+					add_technology_researched = artillery
+					add_technology_researched = banking
+					add_technology_researched = centralization
+					add_technology_researched = colonization
+					add_technology_researched = cotton_gin
+					add_technology_researched = currency_standards
+					add_technology_researched = democracy
+					add_technology_researched = distillation
+					add_technology_researched = drydocks
+					add_technology_researched = empiricism
+					add_technology_researched = enclosure
+					add_technology_researched = gunsmithing
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = lathe
+					add_technology_researched = law_enforcement
+					add_technology_researched = line_infantry
+					add_technology_researched = mandatory_service
+					add_technology_researched = manufacturies
+					add_technology_researched = mass_communication
+					add_technology_researched = medical_degrees
+					add_technology_researched = military_drill
+					add_technology_researched = napoleonic_warfare
+					add_technology_researched = navigation
+					add_technology_researched = paddle_steamer
+					add_technology_researched = prospecting
+					add_technology_researched = rationalism
+					add_technology_researched = romanticism
+					add_technology_researched = sericulture
+					add_technology_researched = shaft_mining
+					add_technology_researched = standing_army
+					add_technology_researched = steelworking
+					add_technology_researched = stock_exchange
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = urban_planning
+					add_technology_researched = urbanization
+					add_technology_researched = railways
+					add_technology_researched = intensive_agriculture
+					add_technology_researched = mechanical_tools
+					add_technology_researched = atmospheric_engine
+					add_technology_researched = screw_frigate
+					add_technology_researched = general_staff
+					add_technology_researched = percussion_cap
+					add_technology_researched = power_of_the_purse
+					add_technology_researched = dialectics
+					add_technology_researched = central_archives
+					add_technology_researched = central_banking
+					add_technology_researched = egalitarianism
+					add_technology_researched = corporate_charters
+					add_technology_researched = enlistment_offices
+					add_technology_researched = socialism
+					add_technology_researched = mutual_funds
+					add_technology_researched = human_rights
+					add_technology_researched = labor_movement
+					add_technology_researched = feminism
+					add_technology_researched = logistics
+					add_technology_researched = postal_savings
+					activate_law = law_type:law_revolutionary_guard
+					activate_law = law_type:law_communal_administration
+					activate_law = law_type:law_total_separation
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_universal_suffrage
+					activate_law = law_type:law_council_republic
+					activate_law = law_type:law_interventionism
+					activate_law = law_type:law_public_schools
+					activate_law = law_type:law_national_guard
+					activate_law = law_type:law_commercialized_agriculture
+					activate_law = law_type:law_dedicated_police
+					activate_law = law_type:law_proportional_taxation
+					activate_law = law_type:law_protectionism
+					activate_law = law_type:law_compulsory_primary_school
+					activate_law = law_type:law_right_of_assembly
+					activate_law = law_type:law_regulatory_bodies
+					activate_law = law_type:law_factory_councils
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_women_in_the_workplace
+					activate_law = law_type:law_slavery_banned
+					set_tax_level = medium
+					set_variable = anp_nation_prc_1871
+					s:STATE_ILE_DE_FRANCE = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x906000 } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.40 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:MCH }
+			}
+			create_country = {
+				tag = MCH
+				province = p:x09233D
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = law_enforcement
+					add_technology_researched = stock_exchange
+					add_technology_researched = urban_planning
+					activate_law = law_type:law_peasant_levies
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_traditionalism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_censorship
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slavery_banned
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_protectionism
+					set_tax_level = low
+					set_global_variable = china_shatters
+					set_variable = anp_nation_mch_clique
+					s:STATE_SOUTHERN_MANCHURIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x031AD1 x03AD32 x03E1AF x06053B x08DC34 x129A7C x13A54F x158FFA x174290 x1BD261 x1E8BA3 x220872 x265F85 x292695 x2C04E5 x301D5F x30FE34 x35396E x385E45 x38C135 x3B5528 x3F61E8 x484F86 x4CA710 x4FB11C x50B15B x5496F2 x54B71E x54C0A3 x54DA79 x559CBD x5BA3EB x5D6142 x5E4035 x5EDEC1 x67F10C x6AA436 x6C9779 x6DA92B x6F8CA9 x733A27 x7486DB x74C59F x76800C x778CFB x78B1C2 x7A9295 x7CDF50 x7D7703 x7F7474 x80A14D x83F3FD x840BF0 x842782 x867862 x8908A3 x8BA6E3 x8CAF49 x8D3DE0 x912C9D x92D43D x9B511F x9F89D1 xA05162 xA05180 xA05646 xA0D225 xA107B9 xA13E33 xA495CD xA638A8 xA7C578 xA83478 xA8ABC1 xABD7B4 xBAD550 xBE86F0 xBF39F0 xC3FFC1 xC4B939 xC8415B xCD1CCD xCD5324 xD0B04D xD44AC1 xD5000E xD5886D xD6BB53 xD8BB0E xDA5747 xDB90DD xDD15CE xDF828B xE2D5E0 xE43B63 xEB92A2 xEBCD20 xEC981A xEE0F4A xF0D8D0 xF2E062 xF471D5 xF6B0F3 xF7C217 xF956C5 } } }
+					s:STATE_SHENGJING = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x04FCF3 x167EE8 x169772 x20E6F2 x311D9E x474AF5 x5C7F26 x5DC943 x61D001 x6707A1 x68FAEC x709001 x7E008D x7F79DA x8D1556 x955331 x964A4F xA202E9 xB75C7A xC7B981 xCD72A9 xCEB565 xCF4570 xD0B789 xD7F9BA xE01101 xE05101 xE7363A xE9E896 xE9FEDB xEFCA02 xF6155A } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.41 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:ZHI }
+			}
+			create_country = {
+				tag = ZHI
+				province = p:xF54194
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = law_enforcement
+					add_technology_researched = stock_exchange
+					add_technology_researched = urban_planning
+					activate_law = law_type:law_peasant_levies
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_traditionalism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_censorship
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slavery_banned
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_protectionism
+					set_tax_level = low
+					set_global_variable = china_shatters
+					set_variable = anp_nation_zhi_clique
+					s:STATE_ZHILI = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x0970D9 x0FEECE x115101 x1AB7C6 x1F637F x215101 x43043A x480190 x4E770A x5CFC15 x5DA25B x5E5C94 x680507 x6850DA x76B0CC x81A01A x83E0CF x905101 xA08982 xAD4A5C xD09080 xD8F037 xDBD047 xE0D001 xE5DAD3 xF7D611 xF9A4A2 } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.42 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:AHU }
+			}
+			create_country = {
+				tag = AHU
+				province = p:x36029B
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = law_enforcement
+					add_technology_researched = stock_exchange
+					add_technology_researched = urban_planning
+					activate_law = law_type:law_peasant_levies
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_traditionalism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_censorship
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slavery_banned
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_protectionism
+					set_tax_level = low
+					set_global_variable = china_shatters
+					set_variable = anp_nation_ahu_clique
+					s:STATE_SOUTHERN_ANHUI = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x02C8C0 x109080 x329B9F x467DE2 x49873B x549051 x61A7A8 x6ECE83 x7030A0 x905157 x905180 xA5D78B xD5C59C xE585CC xFF11E6 xFF7C49 } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.43 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:SHN }
+			}
+			create_country = {
+				tag = SHN
+				province = p:xF87F8F
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = law_enforcement
+					add_technology_researched = stock_exchange
+					add_technology_researched = urban_planning
+					activate_law = law_type:law_peasant_levies
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_traditionalism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_censorship
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slavery_banned
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_protectionism
+					set_tax_level = low
+					set_global_variable = china_shatters
+					set_variable = anp_nation_shn_clique
+					s:STATE_SHANXI = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x04647B x092D9A x0F7841 x102702 x149A35 x1A2B77 x21C69F x2BAB5F x2E1AF5 x2E331F x352689 x406C38 x41D423 x554E31 x5DD6C0 x62F096 x6A2320 x703060 x71F0A0 x771E37 x778646 x7EECDC x7F5143 x9090C0 xA0F6F6 xA3D4C9 xA892F9 xB53053 xB63C5E xBBD804 xBDBFAF xBDF913 xC933A2 xD09041 xD29750 xE75A35 xE79EED xF141F6 xF45F74 xFA7945 } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.44 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:SHA }
+			}
+			create_country = {
+				tag = SHA
+				province = p:x9D1474
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = law_enforcement
+					add_technology_researched = stock_exchange
+					add_technology_researched = urban_planning
+					activate_law = law_type:law_peasant_levies
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_traditionalism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_censorship
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slavery_banned
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_protectionism
+					set_tax_level = low
+					set_global_variable = china_shatters
+					set_variable = anp_nation_sha_clique
+					s:STATE_SHANDONG = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x115180 x16E6F3 x175EC6 x1ABD79 x1D4C25 x2EF696 x32CFB2 x33490F x38A73B x39F708 x41FB70 x4724A9 x483CDB x498F0D x50D040 x55944E x599BC4 x6B8F67 x6BFF52 x6DA6F9 x71C085 x798677 x8064F0 x83EC09 x90D001 xA0CF65 xAB53A3 xAC24A6 xAEDF9B xB33A36 xBAA1D3 xC13552 xC14ECA xC55E74 xCF50BF xE01180 xE19708 xF07810 xF2D180 } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.45 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:GNG }
+			}
+			create_country = {
+				tag = GNG
+				province = p:x37E3AC
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = law_enforcement
+					add_technology_researched = stock_exchange
+					add_technology_researched = urban_planning
+					activate_law = law_type:law_peasant_levies
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_traditionalism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_censorship
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slavery_banned
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_protectionism
+					set_tax_level = low
+					set_global_variable = china_shatters
+					set_variable = anp_nation_gng_clique
+					s:STATE_GUANGXI = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x0359FB x0422AC x05C2CD x09D527 x0F948D x116561 x12B2EF x135B0F x1380FF x1E5C7E x201F22 x244859 x25EA31 x368CDE x3B542C x4269D4 x432FE3 x48D397 x505080 x5100A2 x53ABCA x58D3A8 x686CE7 x6D1ACD x6EB824 x702462 x84BD66 x84F9AF x8834F9 x8D45C0 x942ACA x94D1BC x9E2972 x9E70F2 x9F05B1 xA34E72 xA98A12 xB0B0E0 xB1309B xB71848 xBA0CC4 xBC6F1C xBE7B7A xC20E6A xC3BDF0 xC407AF xC776A0 xCC1018 xD8799B xDCC7E1 xDDB27C xE19EFE xE2A874 xE33EC4 xE38868 xF071A0 xF0F0A0 xF4850E xFA9280 xFF1286 } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.46 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:YUE }
+			}
+			create_country = {
+				tag = YUE
+				province = p:x2BDE7B
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = law_enforcement
+					add_technology_researched = stock_exchange
+					add_technology_researched = urban_planning
+					activate_law = law_type:law_peasant_levies
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_traditionalism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_censorship
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slavery_banned
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_protectionism
+					set_tax_level = low
+					set_global_variable = china_shatters
+					set_variable = anp_nation_yue_clique
+					s:STATE_GUANGDONG = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x156AC0 x19FD82 x260389 x2C4C48 x30B0E0 x3131E0 x475968 x477755 x489AB0 x4E581C x62BF42 x7131E0 x85E0D4 x8C9358 x9A21B1 xA92B88 xA9B6D4 xB031E0 xB0B061 xC77200 xCB457A xDC137A xF0B061 xF98B04 xFEBFD5 } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.47 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:YUN }
+			}
+			create_country = {
+				tag = YUN
+				province = p:x78DC66
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = law_enforcement
+					add_technology_researched = stock_exchange
+					add_technology_researched = urban_planning
+					activate_law = law_type:law_peasant_levies
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_traditionalism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_censorship
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slavery_banned
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_protectionism
+					set_tax_level = low
+					set_global_variable = china_shatters
+					set_variable = anp_nation_yun_clique
+					s:STATE_YUNNAN = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x006A4F x013B73 x0441DB x0DD716 x1030E0 x145038 x15778F x171D65 x182F15 x192036 x1A9B06 x1CB687 x1F78D6 x20105C x201A85 x208960 x21761F x258B0E x2C11A0 x30B020 x324DBC x361595 x380CC0 x3F1A1A x4371C1 x4BFD9D x560DE1 x58693A x596A3B x5B4D62 x620CDD x6A589B x6B38F7 x71C144 x7B64C3 x7D9D85 x7F74E1 x813682 x81C1EF x82A017 x82DE53 x869E15 x88F06D x8A64C4 x8DE825 x8F7B8D x90B060 x93373E x96953B x9CC299 x9F048D x9F3CF8 xA5EE2A xA76417 xAAC8DF xB2ED64 xB31532 xB44B2B xB6C5A6 xB75AA7 xB789C6 xB8B1E3 xBE3E11 xC0166A xC5D4FD xCEA509 xCEE3D4 xD050BA xD3FD34 xD77B27 xD7C8CD xDA3D4C xE4031D xE436A1 xE67199 xE7A2A1 xEB44C6 xF901AE xF979F9 xFA541A xFDF8D0 xFE5E24 } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.48 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:GUI }
+			}
+			create_country = {
+				tag = GUI
+				province = p:x096C00
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = law_enforcement
+					add_technology_researched = stock_exchange
+					add_technology_researched = urban_planning
+					activate_law = law_type:law_peasant_levies
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_traditionalism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_censorship
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slavery_banned
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_protectionism
+					set_tax_level = low
+					set_global_variable = china_shatters
+					set_variable = anp_nation_gui_clique
+					s:STATE_GUIZHOU = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x0398DE x053F4B x109000 x12DE54 x14F092 x2145E4 x21B519 x24BC36 x269610 x2DB649 x3254BE x392877 x3DD0C5 x4526DC x4C694B x4D64C0 x581D64 x6B9BF6 x70CB39 x735753 x785430 x7BC0E9 x88C50C x8B77B9 x8EF2F9 x909000 x91CCD7 x957B54 x97C139 x9DDD67 x9F6A1B xA61477 xAA4079 xAEBCB8 xC3B047 xC7612E xC80075 xCABB49 xDAD8AE xE0F060 xEBF671 xEE0374 xF1F862 xF38277 xF4DC23 xFCC7AF } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.49 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:SIH }
+			}
+			create_country = {
+				tag = SIH
+				province = p:x60E0D5
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = law_enforcement
+					add_technology_researched = stock_exchange
+					add_technology_researched = urban_planning
+					activate_law = law_type:law_peasant_levies
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_traditionalism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_censorship
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slavery_banned
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_protectionism
+					set_tax_level = low
+					set_global_variable = china_shatters
+					set_variable = anp_nation_sih_clique
+					s:STATE_SICHUAN = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x0502BE x05195F x092323 x09C8CB x0BAD6F x0D68E8 x102905 x11062E x11B3F7 x12B742 x143D50 x154288 x157E2E x162AC1 x1C5B2A x1C8A07 x2332C5 x24A95A x25C936 x28C7CA x2B4D74 x2CC651 x2F07EE x39A321 x3E073E x411CFE x41F76A x42DB73 x49C4AB x4BBCD9 x4BEFB9 x4C02B1 x5056A4 x509862 x5304E5 x59CA77 x5B7400 x5C8BAE x5D7F15 x5F792D x60B060 x654894 x66015E x6E1C89 x6FFCF0 x710D15 x735688 x745C03 x7511D0 x787852 x793905 x7D9239 x7F3356 x7F900E x82755F x83A248 x85F99B x87C535 x891A77 x8A6C0F x8B74E5 x8C298E x8D0615 x8F60D5 x8FC46D x93091D x98345A x9F1EF5 x9F88D3 xA1C52B xA5D674 xAD69D9 xAE99AF xAF900C xB391A8 xBAD952 xBB4B6C xBC9630 xBE3227 xBE3ADF xBF0445 xBFC5D3 xC38352 xC3C67F xC5FA12 xC943C3 xC97B8A xCAEF49 xCCB937 xD3C3F5 xD57DC5 xD7D182 xD91B4A xDDCBB6 xE0B060 xE9438D xEA3DB0 xF0F6C5 xF47E4A xF64FC1 xF6FED1 xF72ADD xFF933F } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.50 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:HNA }
+			}
+			create_country = {
+				tag = HNA
+				province = p:x425FDF
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = law_enforcement
+					add_technology_researched = stock_exchange
+					add_technology_researched = urban_planning
+					activate_law = law_type:law_peasant_levies
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_traditionalism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_censorship
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slavery_banned
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_protectionism
+					set_tax_level = low
+					set_global_variable = china_shatters
+					set_variable = anp_nation_hna_clique
+					s:STATE_HUNAN = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x0BC9A5 x0C3FAC x0E9E2E x0EE8CC x105040 x133EB5 x186F43 x232F8B x252DF2 x2FA4D2 x313A55 x337511 x3E0895 x4BD086 x4F1960 x61F84E x6823EC x6CD43B x72AB61 x838F91 x8AE2CB x8E92CB xA62BCD xBC0A62 xC2F0B2 xC8039B xC8CEB1 xC8EB76 xD010C0 xD05080 xD090C0 xEDEC87 xF1D0A3 xF8E062 } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.51 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = c:XIN }
+			}
+			create_country = {
+				tag = XIN
+				province = p:x5EC106
+				on_created = {
+					save_scope_as = anp_spawned
+					set_country_type = unrecognized
+					add_technology_researched = enclosure
+					add_technology_researched = manufacturies
+					add_technology_researched = steelworking
+					add_technology_researched = shaft_mining
+					add_technology_researched = distillation
+					add_technology_researched = prospecting
+					add_technology_researched = military_drill
+					add_technology_researched = standing_army
+					add_technology_researched = navigation
+					add_technology_researched = admiralty
+					add_technology_researched = gunsmithing
+					add_technology_researched = artillery
+					add_technology_researched = drydocks
+					add_technology_researched = urbanization
+					add_technology_researched = rationalism
+					add_technology_researched = tech_bureaucracy
+					add_technology_researched = centralization
+					add_technology_researched = democracy
+					add_technology_researched = international_relations
+					add_technology_researched = international_trade
+					add_technology_researched = law_enforcement
+					add_technology_researched = stock_exchange
+					add_technology_researched = urban_planning
+					activate_law = law_type:law_peasant_levies
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_national_supremacy
+					activate_law = law_type:law_autocracy
+					activate_law = law_type:law_traditionalism
+					activate_law = law_type:law_religious_schools
+					activate_law = law_type:law_censorship
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_no_home_affairs
+					activate_law = law_type:law_tenant_farmers
+					activate_law = law_type:law_closed_borders
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_womens_rights
+					activate_law = law_type:law_slavery_banned
+					activate_law = law_type:law_land_based_taxation
+					activate_law = law_type:law_protectionism
+					set_tax_level = low
+					set_global_variable = china_shatters
+					set_variable = anp_nation_xin_clique
+					s:STATE_TIANSHAN = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x0339C0 x03EC81 x06A413 x07E91C x08CA02 x0AFE38 x0C4C55 x0D13D1 x0D15F8 x0D33DF x0D47B1 x0E2C60 x0F3ABE x10D9D1 x12A496 x13D429 x147DD8 x15278E x15B49A x199C31 x19FCCA x1B4045 x1C00F2 x1E7822 x2070A0 x213B55 x21DA70 x223BAB x23279F x23DD55 x257BBD x261B25 x26E97C x279DDE x2854DA x2B2365 x2C01C8 x2E3B8A x2EAC48 x2EB1A7 x2FEB93 x2FEE48 x308C8B x32B61C x330DE3 x364919 x3697CB x36B398 x3840FB x38BCD8 x3A8F8E x3B508B x3BAFF7 x3BBD51 x3F7396 x40D14A x419A6F x41E3BC x448F36 x456F86 x461538 x476FB0 x47E5AB x4A761D x4A7852 x4AB679 x4C2C20 x4D8EF6 x4DD585 x4FBEAA x5141CA x523FA7 x5314CE x57D750 x585488 x598F14 x5A8BE8 x5B1F64 x5C0B7D x5CAA4E x5E8A7F x5EB777 x601FB9 x61561B x62A9EA x641782 x649460 x64AD20 x667869 x67149A x689684 x68CBAC x697F38 x6981A0 x6A9303 x6BB891 x6C3887 x6D7ECD x6F4ACC x7024DB x7042DF x707944 x70D165 x712DF6 x716667 x71FCED x73BFC6 x746D8E x757985 x78C076 x7B485E x7C27CC x7C531A x801667 x80DEE7 x81F793 x839042 x83B0D5 x853015 x867419 x870E58 x898252 x8A28FB x8A8795 x8B1A1A x8C461A x8DA34D x8E4A2A x8EDC38 x90086A x90469C x917660 x924F7D x92C173 x94A376 x94DC2B x950143 x95E6EF x963F3B x96A2EB x976B0B x9889E4 x989FD5 x99EBFE x9A6A43 x9DA059 x9ED1A7 x9EED60 x9F52BD x9FCBFC x9FE994 xA0149F xA0B060 xA0F020 xA1CAAB xA3748E xA41B06 xA57991 xA6A681 xA736E6 xA75E88 xA785E7 xA7C0B3 xA800C9 xA81260 xA97ADE xAAD08E xAB4ED3 xAB85DA xAC153D xAE04C9 xAE4A58 xB03804 xB1E9B6 xB1EEF9 xB2741F xB4123F xB6A5A0 xB6D07F xB83DDD xBADD19 xBBDAC2 xBC5B3C xC0119E xC08722 xC0915A xC13B45 xC6097A xC69FC5 xC78C2A xC809B4 xC8484F xCB2607 xCE1425 xCE69D5 xCF4835 xD00BF8 xD07ADA xD0D8AE xD49F72 xD552CD xD58F5B xD60FFE xD67C5B xD6C94F xD94A41 xD95BCD xD9F999 xDA42AC xDB7492 xDCB576 xDCF6B4 xDDB9A1 xE0A79F xE0F624 xE49710 xE61F74 xE6D691 xE7D675 xE7F888 xECED5B xEEC159 xEF1C08 xF4395C xF4445F xF500F8 xF7B036 xF7C508 xF7F181 xF8F920 xF96E95 xFB7575 xFBE031 xFD366A xFDC95F } } }
+				}
+			}
+		}
+	}
+}
+
+anp_panel.52 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
 				NOT = { exists = c:SAF }
 				exists = c:GBR
 			}
@@ -3340,7 +4276,7 @@ anp_panel.38 = {
 	}
 }
 
-anp_panel.39 = {
+anp_panel.53 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -3425,7 +4361,7 @@ anp_panel.39 = {
 	}
 }
 
-anp_panel.40 = {
+anp_panel.54 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -3511,7 +4447,7 @@ anp_panel.40 = {
 	}
 }
 
-anp_panel.41 = {
+anp_panel.55 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -3585,7 +4521,7 @@ anp_panel.41 = {
 	}
 }
 
-anp_panel.42 = {
+anp_panel.56 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -3666,7 +4602,7 @@ anp_panel.42 = {
 	}
 }
 
-anp_panel.43 = {
+anp_panel.57 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -3869,7 +4805,7 @@ anp_panel.43 = {
 	}
 }
 
-anp_panel.44 = {
+anp_panel.58 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -3956,7 +4892,7 @@ anp_panel.44 = {
 	}
 }
 
-anp_panel.45 = {
+anp_panel.59 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4039,7 +4975,7 @@ anp_panel.45 = {
 	}
 }
 
-anp_panel.46 = {
+anp_panel.60 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4109,7 +5045,7 @@ anp_panel.46 = {
 	}
 }
 
-anp_panel.47 = {
+anp_panel.61 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4179,7 +5115,7 @@ anp_panel.47 = {
 	}
 }
 
-anp_panel.48 = {
+anp_panel.62 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4252,7 +5188,7 @@ anp_panel.48 = {
 	}
 }
 
-anp_panel.49 = {
+anp_panel.63 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4326,7 +5262,7 @@ anp_panel.49 = {
 	}
 }
 
-anp_panel.50 = {
+anp_panel.64 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4398,7 +5334,7 @@ anp_panel.50 = {
 	}
 }
 
-anp_panel.51 = {
+anp_panel.65 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4471,7 +5407,7 @@ anp_panel.51 = {
 	}
 }
 
-anp_panel.52 = {
+anp_panel.66 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4551,7 +5487,7 @@ anp_panel.52 = {
 	}
 }
 
-anp_panel.53 = {
+anp_panel.67 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4628,7 +5564,7 @@ anp_panel.53 = {
 	}
 }
 
-anp_panel.54 = {
+anp_panel.68 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4708,7 +5644,7 @@ anp_panel.54 = {
 	}
 }
 
-anp_panel.55 = {
+anp_panel.69 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4781,7 +5717,7 @@ anp_panel.55 = {
 	}
 }
 
-anp_panel.56 = {
+anp_panel.70 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4852,7 +5788,7 @@ anp_panel.56 = {
 	}
 }
 
-anp_panel.57 = {
+anp_panel.71 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -4937,7 +5873,7 @@ anp_panel.57 = {
 	}
 }
 
-anp_panel.58 = {
+anp_panel.72 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5009,7 +5945,7 @@ anp_panel.58 = {
 	}
 }
 
-anp_panel.59 = {
+anp_panel.73 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5095,7 +6031,7 @@ anp_panel.59 = {
 	}
 }
 
-anp_panel.60 = {
+anp_panel.74 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5173,7 +6109,7 @@ anp_panel.60 = {
 	}
 }
 
-anp_panel.61 = {
+anp_panel.75 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5268,7 +6204,7 @@ anp_panel.61 = {
 	}
 }
 
-anp_panel.62 = {
+anp_panel.76 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5330,7 +6266,7 @@ anp_panel.62 = {
 	}
 }
 
-anp_panel.63 = {
+anp_panel.77 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5375,7 +6311,7 @@ anp_panel.63 = {
 	}
 }
 
-anp_panel.64 = {
+anp_panel.78 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5418,7 +6354,7 @@ anp_panel.64 = {
 	}
 }
 
-anp_panel.65 = {
+anp_panel.79 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5496,7 +6432,7 @@ anp_panel.65 = {
 	}
 }
 
-anp_panel.66 = {
+anp_panel.80 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5566,7 +6502,7 @@ anp_panel.66 = {
 	}
 }
 
-anp_panel.67 = {
+anp_panel.81 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5636,7 +6572,7 @@ anp_panel.67 = {
 	}
 }
 
-anp_panel.68 = {
+anp_panel.82 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5701,7 +6637,7 @@ anp_panel.68 = {
 	}
 }
 
-anp_panel.69 = {
+anp_panel.83 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5768,7 +6704,7 @@ anp_panel.69 = {
 	}
 }
 
-anp_panel.70 = {
+anp_panel.84 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5838,7 +6774,7 @@ anp_panel.70 = {
 	}
 }
 
-anp_panel.71 = {
+anp_panel.85 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5892,7 +6828,7 @@ anp_panel.71 = {
 	}
 }
 
-anp_panel.72 = {
+anp_panel.86 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -5955,7 +6891,7 @@ anp_panel.72 = {
 	}
 }
 
-anp_panel.73 = {
+anp_panel.87 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -6028,7 +6964,7 @@ anp_panel.73 = {
 	}
 }
 
-anp_panel.74 = {
+anp_panel.88 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -6102,7 +7038,7 @@ anp_panel.74 = {
 	}
 }
 
-anp_panel.75 = {
+anp_panel.89 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -6247,7 +7183,7 @@ anp_panel.75 = {
 	}
 }
 
-anp_panel.76 = {
+anp_panel.90 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -6363,7 +7299,7 @@ anp_panel.76 = {
 	}
 }
 
-anp_panel.77 = {
+anp_panel.91 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -6416,7 +7352,7 @@ anp_panel.77 = {
 	}
 }
 
-anp_panel.78 = {
+anp_panel.92 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -6481,7 +7417,7 @@ anp_panel.78 = {
 	}
 }
 
-anp_panel.79 = {
+anp_panel.93 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -6545,7 +7481,7 @@ anp_panel.79 = {
 	}
 }
 
-anp_panel.80 = {
+anp_panel.94 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -6588,7 +7524,7 @@ anp_panel.80 = {
 	}
 }
 
-anp_panel.81 = {
+anp_panel.95 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -6652,7 +7588,7 @@ anp_panel.81 = {
 	}
 }
 
-anp_panel.82 = {
+anp_panel.96 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -6716,7 +7652,7 @@ anp_panel.82 = {
 	}
 }
 
-anp_panel.83 = {
+anp_panel.97 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -6822,7 +7758,7 @@ anp_panel.83 = {
 	}
 }
 
-anp_panel.84 = {
+anp_panel.98 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -6950,7 +7886,7 @@ anp_panel.84 = {
 	}
 }
 
-anp_panel.85 = {
+anp_panel.99 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -7048,7 +7984,7 @@ anp_panel.85 = {
 	}
 }
 
-anp_panel.86 = {
+anp_panel.100 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -7162,7 +8098,7 @@ anp_panel.86 = {
 	}
 }
 
-anp_panel.87 = {
+anp_panel.101 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -7306,7 +8242,7 @@ anp_panel.87 = {
 	}
 }
 
-anp_panel.88 = {
+anp_panel.102 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -7409,7 +8345,7 @@ anp_panel.88 = {
 	}
 }
 
-anp_panel.89 = {
+anp_panel.103 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -7497,7 +8433,7 @@ anp_panel.89 = {
 	}
 }
 
-anp_panel.90 = {
+anp_panel.104 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -7570,7 +8506,7 @@ anp_panel.90 = {
 	}
 }
 
-anp_panel.91 = {
+anp_panel.105 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -7630,7 +8566,7 @@ anp_panel.91 = {
 	}
 }
 
-anp_panel.92 = {
+anp_panel.106 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -7692,7 +8628,7 @@ anp_panel.92 = {
 	}
 }
 
-anp_panel.93 = {
+anp_panel.107 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -7834,7 +8770,7 @@ anp_panel.93 = {
 	}
 }
 
-anp_panel.94 = {
+anp_panel.108 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -7948,7 +8884,7 @@ anp_panel.94 = {
 	}
 }
 
-anp_panel.95 = {
+anp_panel.109 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -8071,7 +9007,7 @@ anp_panel.95 = {
 	}
 }
 
-anp_panel.96 = {
+anp_panel.110 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -8149,7 +9085,7 @@ anp_panel.96 = {
 	}
 }
 
-anp_panel.97 = {
+anp_panel.111 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -8256,7 +9192,7 @@ anp_panel.97 = {
 	}
 }
 
-anp_panel.98 = {
+anp_panel.112 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -8367,7 +9303,7 @@ anp_panel.98 = {
 	}
 }
 
-anp_panel.99 = {
+anp_panel.113 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -8494,7 +9430,7 @@ anp_panel.99 = {
 	}
 }
 
-anp_panel.100 = {
+anp_panel.114 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -8603,7 +9539,7 @@ anp_panel.100 = {
 	}
 }
 
-anp_panel.101 = {
+anp_panel.115 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -8668,7 +9604,7 @@ anp_panel.101 = {
 	}
 }
 
-anp_panel.102 = {
+anp_panel.116 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -8794,7 +9730,7 @@ anp_panel.102 = {
 	}
 }
 
-anp_panel.103 = {
+anp_panel.117 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -8855,7 +9791,7 @@ anp_panel.103 = {
 	}
 }
 
-anp_panel.104 = {
+anp_panel.118 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -8981,7 +9917,7 @@ anp_panel.104 = {
 	}
 }
 
-anp_panel.105 = {
+anp_panel.119 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -9084,7 +10020,7 @@ anp_panel.105 = {
 	}
 }
 
-anp_panel.106 = {
+anp_panel.120 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -9169,7 +10105,7 @@ anp_panel.106 = {
 	}
 }
 
-anp_panel.107 = {
+anp_panel.121 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -9285,7 +10221,7 @@ anp_panel.107 = {
 	}
 }
 
-anp_panel.108 = {
+anp_panel.122 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -9351,7 +10287,7 @@ anp_panel.108 = {
 	}
 }
 
-anp_panel.109 = {
+anp_panel.123 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -9458,7 +10394,7 @@ anp_panel.109 = {
 	}
 }
 
-anp_panel.110 = {
+anp_panel.124 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -9570,7 +10506,7 @@ anp_panel.110 = {
 	}
 }
 
-anp_panel.111 = {
+anp_panel.125 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -9637,7 +10573,7 @@ anp_panel.111 = {
 	}
 }
 
-anp_panel.112 = {
+anp_panel.126 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -9710,7 +10646,7 @@ anp_panel.112 = {
 	}
 }
 
-anp_panel.113 = {
+anp_panel.127 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -9771,7 +10707,7 @@ anp_panel.113 = {
 	}
 }
 
-anp_panel.114 = {
+anp_panel.128 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -9834,7 +10770,7 @@ anp_panel.114 = {
 	}
 }
 
-anp_panel.115 = {
+anp_panel.129 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -9940,7 +10876,7 @@ anp_panel.115 = {
 	}
 }
 
-anp_panel.116 = {
+anp_panel.130 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -10046,7 +10982,7 @@ anp_panel.116 = {
 	}
 }
 
-anp_panel.117 = {
+anp_panel.131 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -10119,7 +11055,7 @@ anp_panel.117 = {
 	}
 }
 
-anp_panel.118 = {
+anp_panel.132 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -10225,7 +11161,7 @@ anp_panel.118 = {
 	}
 }
 
-anp_panel.119 = {
+anp_panel.133 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -10336,7 +11272,7 @@ anp_panel.119 = {
 	}
 }
 
-anp_panel.120 = {
+anp_panel.134 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -10436,7 +11372,7 @@ anp_panel.120 = {
 	}
 }
 
-anp_panel.121 = {
+anp_panel.135 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -10503,7 +11439,7 @@ anp_panel.121 = {
 	}
 }
 
-anp_panel.122 = {
+anp_panel.136 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -10620,7 +11556,7 @@ anp_panel.122 = {
 	}
 }
 
-anp_panel.123 = {
+anp_panel.137 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -10690,7 +11626,7 @@ anp_panel.123 = {
 	}
 }
 
-anp_panel.124 = {
+anp_panel.138 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -10791,7 +11727,7 @@ anp_panel.124 = {
 	}
 }
 
-anp_panel.125 = {
+anp_panel.139 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -10903,7 +11839,7 @@ anp_panel.125 = {
 	}
 }
 
-anp_panel.126 = {
+anp_panel.140 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -11003,7 +11939,7 @@ anp_panel.126 = {
 	}
 }
 
-anp_panel.127 = {
+anp_panel.141 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -11062,7 +11998,7 @@ anp_panel.127 = {
 	}
 }
 
-anp_panel.128 = {
+anp_panel.142 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -11161,7 +12097,7 @@ anp_panel.128 = {
 	}
 }
 
-anp_panel.129 = {
+anp_panel.143 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -11258,7 +12194,7 @@ anp_panel.129 = {
 	}
 }
 
-anp_panel.130 = {
+anp_panel.144 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -11362,7 +12298,7 @@ anp_panel.130 = {
 	}
 }
 
-anp_panel.131 = {
+anp_panel.145 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -11474,7 +12410,7 @@ anp_panel.131 = {
 	}
 }
 
-anp_panel.132 = {
+anp_panel.146 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -11592,7 +12528,7 @@ anp_panel.132 = {
 	}
 }
 
-anp_panel.133 = {
+anp_panel.147 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -11688,7 +12624,7 @@ anp_panel.133 = {
 	}
 }
 
-anp_panel.134 = {
+anp_panel.148 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -11787,7 +12723,7 @@ anp_panel.134 = {
 	}
 }
 
-anp_panel.135 = {
+anp_panel.149 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -11852,7 +12788,7 @@ anp_panel.135 = {
 	}
 }
 
-anp_panel.136 = {
+anp_panel.150 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -11915,7 +12851,7 @@ anp_panel.136 = {
 	}
 }
 
-anp_panel.137 = {
+anp_panel.151 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12027,7 +12963,7 @@ anp_panel.137 = {
 	}
 }
 
-anp_panel.138 = {
+anp_panel.152 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12128,7 +13064,7 @@ anp_panel.138 = {
 	}
 }
 
-anp_panel.139 = {
+anp_panel.153 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12232,7 +13168,7 @@ anp_panel.139 = {
 	}
 }
 
-anp_panel.140 = {
+anp_panel.154 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12328,7 +13264,7 @@ anp_panel.140 = {
 	}
 }
 
-anp_panel.141 = {
+anp_panel.155 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12386,7 +13322,7 @@ anp_panel.141 = {
 	}
 }
 
-anp_panel.142 = {
+anp_panel.156 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12445,7 +13381,7 @@ anp_panel.142 = {
 	}
 }
 
-anp_panel.143 = {
+anp_panel.157 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12547,7 +13483,7 @@ anp_panel.143 = {
 	}
 }
 
-anp_panel.144 = {
+anp_panel.158 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12605,7 +13541,7 @@ anp_panel.144 = {
 	}
 }
 
-anp_panel.145 = {
+anp_panel.159 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12664,7 +13600,7 @@ anp_panel.145 = {
 	}
 }
 
-anp_panel.146 = {
+anp_panel.160 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12723,7 +13659,7 @@ anp_panel.146 = {
 	}
 }
 
-anp_panel.147 = {
+anp_panel.161 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12782,7 +13718,7 @@ anp_panel.147 = {
 	}
 }
 
-anp_panel.148 = {
+anp_panel.162 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12841,7 +13777,7 @@ anp_panel.148 = {
 	}
 }
 
-anp_panel.149 = {
+anp_panel.163 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12900,7 +13836,7 @@ anp_panel.149 = {
 	}
 }
 
-anp_panel.150 = {
+anp_panel.164 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -12961,7 +13897,7 @@ anp_panel.150 = {
 	}
 }
 
-anp_panel.151 = {
+anp_panel.165 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13022,7 +13958,7 @@ anp_panel.151 = {
 	}
 }
 
-anp_panel.152 = {
+anp_panel.166 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13121,7 +14057,7 @@ anp_panel.152 = {
 	}
 }
 
-anp_panel.153 = {
+anp_panel.167 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13180,7 +14116,7 @@ anp_panel.153 = {
 	}
 }
 
-anp_panel.154 = {
+anp_panel.168 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13279,7 +14215,7 @@ anp_panel.154 = {
 	}
 }
 
-anp_panel.155 = {
+anp_panel.169 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13338,7 +14274,7 @@ anp_panel.155 = {
 	}
 }
 
-anp_panel.156 = {
+anp_panel.170 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13397,7 +14333,7 @@ anp_panel.156 = {
 	}
 }
 
-anp_panel.157 = {
+anp_panel.171 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13456,7 +14392,7 @@ anp_panel.157 = {
 	}
 }
 
-anp_panel.158 = {
+anp_panel.172 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13515,7 +14451,7 @@ anp_panel.158 = {
 	}
 }
 
-anp_panel.159 = {
+anp_panel.173 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13574,7 +14510,7 @@ anp_panel.159 = {
 	}
 }
 
-anp_panel.160 = {
+anp_panel.174 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13635,7 +14571,7 @@ anp_panel.160 = {
 	}
 }
 
-anp_panel.161 = {
+anp_panel.175 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13694,7 +14630,7 @@ anp_panel.161 = {
 	}
 }
 
-anp_panel.162 = {
+anp_panel.176 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13791,7 +14727,7 @@ anp_panel.162 = {
 	}
 }
 
-anp_panel.163 = {
+anp_panel.177 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13887,7 +14823,7 @@ anp_panel.163 = {
 	}
 }
 
-anp_panel.164 = {
+anp_panel.178 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -13949,7 +14885,7 @@ anp_panel.164 = {
 	}
 }
 
-anp_panel.165 = {
+anp_panel.179 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14045,7 +14981,7 @@ anp_panel.165 = {
 	}
 }
 
-anp_panel.166 = {
+anp_panel.180 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14103,7 +15039,7 @@ anp_panel.166 = {
 	}
 }
 
-anp_panel.167 = {
+anp_panel.181 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14199,7 +15135,7 @@ anp_panel.167 = {
 	}
 }
 
-anp_panel.168 = {
+anp_panel.182 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14257,7 +15193,7 @@ anp_panel.168 = {
 	}
 }
 
-anp_panel.169 = {
+anp_panel.183 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14323,7 +15259,7 @@ anp_panel.169 = {
 	}
 }
 
-anp_panel.170 = {
+anp_panel.184 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14419,7 +15355,7 @@ anp_panel.170 = {
 	}
 }
 
-anp_panel.171 = {
+anp_panel.185 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14478,7 +15414,7 @@ anp_panel.171 = {
 	}
 }
 
-anp_panel.172 = {
+anp_panel.186 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14575,7 +15511,7 @@ anp_panel.172 = {
 	}
 }
 
-anp_panel.173 = {
+anp_panel.187 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14634,7 +15570,7 @@ anp_panel.173 = {
 	}
 }
 
-anp_panel.174 = {
+anp_panel.188 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14693,7 +15629,7 @@ anp_panel.174 = {
 	}
 }
 
-anp_panel.175 = {
+anp_panel.189 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14752,7 +15688,7 @@ anp_panel.175 = {
 	}
 }
 
-anp_panel.176 = {
+anp_panel.190 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14858,7 +15794,7 @@ anp_panel.176 = {
 	}
 }
 
-anp_panel.177 = {
+anp_panel.191 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14916,7 +15852,7 @@ anp_panel.177 = {
 	}
 }
 
-anp_panel.178 = {
+anp_panel.192 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -14974,7 +15910,7 @@ anp_panel.178 = {
 	}
 }
 
-anp_panel.179 = {
+anp_panel.193 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15070,7 +16006,7 @@ anp_panel.179 = {
 	}
 }
 
-anp_panel.180 = {
+anp_panel.194 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15129,7 +16065,7 @@ anp_panel.180 = {
 	}
 }
 
-anp_panel.181 = {
+anp_panel.195 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15188,7 +16124,7 @@ anp_panel.181 = {
 	}
 }
 
-anp_panel.182 = {
+anp_panel.196 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15247,7 +16183,7 @@ anp_panel.182 = {
 	}
 }
 
-anp_panel.183 = {
+anp_panel.197 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15348,7 +16284,7 @@ anp_panel.183 = {
 	}
 }
 
-anp_panel.184 = {
+anp_panel.198 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15407,7 +16343,7 @@ anp_panel.184 = {
 	}
 }
 
-anp_panel.185 = {
+anp_panel.199 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15465,7 +16401,7 @@ anp_panel.185 = {
 	}
 }
 
-anp_panel.186 = {
+anp_panel.200 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15561,7 +16497,7 @@ anp_panel.186 = {
 	}
 }
 
-anp_panel.187 = {
+anp_panel.201 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15619,7 +16555,7 @@ anp_panel.187 = {
 	}
 }
 
-anp_panel.188 = {
+anp_panel.202 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15678,7 +16614,7 @@ anp_panel.188 = {
 	}
 }
 
-anp_panel.189 = {
+anp_panel.203 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15737,7 +16673,7 @@ anp_panel.189 = {
 	}
 }
 
-anp_panel.190 = {
+anp_panel.204 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15795,7 +16731,7 @@ anp_panel.190 = {
 	}
 }
 
-anp_panel.191 = {
+anp_panel.205 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15855,7 +16791,7 @@ anp_panel.191 = {
 	}
 }
 
-anp_panel.192 = {
+anp_panel.206 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15914,7 +16850,7 @@ anp_panel.192 = {
 	}
 }
 
-anp_panel.193 = {
+anp_panel.207 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -15976,7 +16912,7 @@ anp_panel.193 = {
 	}
 }
 
-anp_panel.194 = {
+anp_panel.208 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16073,7 +17009,7 @@ anp_panel.194 = {
 	}
 }
 
-anp_panel.195 = {
+anp_panel.209 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16169,7 +17105,7 @@ anp_panel.195 = {
 	}
 }
 
-anp_panel.196 = {
+anp_panel.210 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16227,7 +17163,7 @@ anp_panel.196 = {
 	}
 }
 
-anp_panel.197 = {
+anp_panel.211 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16323,7 +17259,7 @@ anp_panel.197 = {
 	}
 }
 
-anp_panel.198 = {
+anp_panel.212 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16382,7 +17318,7 @@ anp_panel.198 = {
 	}
 }
 
-anp_panel.199 = {
+anp_panel.213 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16440,7 +17376,7 @@ anp_panel.199 = {
 	}
 }
 
-anp_panel.200 = {
+anp_panel.214 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16537,7 +17473,7 @@ anp_panel.200 = {
 	}
 }
 
-anp_panel.201 = {
+anp_panel.215 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16633,7 +17569,7 @@ anp_panel.201 = {
 	}
 }
 
-anp_panel.202 = {
+anp_panel.216 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16691,7 +17627,7 @@ anp_panel.202 = {
 	}
 }
 
-anp_panel.203 = {
+anp_panel.217 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16789,7 +17725,7 @@ anp_panel.203 = {
 	}
 }
 
-anp_panel.204 = {
+anp_panel.218 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16848,7 +17784,7 @@ anp_panel.204 = {
 	}
 }
 
-anp_panel.205 = {
+anp_panel.219 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16906,7 +17842,7 @@ anp_panel.205 = {
 	}
 }
 
-anp_panel.206 = {
+anp_panel.220 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -16965,7 +17901,7 @@ anp_panel.206 = {
 	}
 }
 
-anp_panel.207 = {
+anp_panel.221 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17024,7 +17960,7 @@ anp_panel.207 = {
 	}
 }
 
-anp_panel.208 = {
+anp_panel.222 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17083,7 +18019,7 @@ anp_panel.208 = {
 	}
 }
 
-anp_panel.209 = {
+anp_panel.223 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17179,7 +18115,7 @@ anp_panel.209 = {
 	}
 }
 
-anp_panel.210 = {
+anp_panel.224 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17238,7 +18174,7 @@ anp_panel.210 = {
 	}
 }
 
-anp_panel.211 = {
+anp_panel.225 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17296,7 +18232,7 @@ anp_panel.211 = {
 	}
 }
 
-anp_panel.212 = {
+anp_panel.226 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17354,7 +18290,7 @@ anp_panel.212 = {
 	}
 }
 
-anp_panel.213 = {
+anp_panel.227 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17412,7 +18348,7 @@ anp_panel.213 = {
 	}
 }
 
-anp_panel.214 = {
+anp_panel.228 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17470,7 +18406,7 @@ anp_panel.214 = {
 	}
 }
 
-anp_panel.215 = {
+anp_panel.229 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17549,7 +18485,7 @@ anp_panel.215 = {
 	}
 }
 
-anp_panel.216 = {
+anp_panel.230 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17607,7 +18543,7 @@ anp_panel.216 = {
 	}
 }
 
-anp_panel.217 = {
+anp_panel.231 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17666,7 +18602,7 @@ anp_panel.217 = {
 	}
 }
 
-anp_panel.218 = {
+anp_panel.232 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17725,7 +18661,7 @@ anp_panel.218 = {
 	}
 }
 
-anp_panel.219 = {
+anp_panel.233 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17784,7 +18720,7 @@ anp_panel.219 = {
 	}
 }
 
-anp_panel.220 = {
+anp_panel.234 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17880,7 +18816,7 @@ anp_panel.220 = {
 	}
 }
 
-anp_panel.221 = {
+anp_panel.235 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17938,7 +18874,7 @@ anp_panel.221 = {
 	}
 }
 
-anp_panel.222 = {
+anp_panel.236 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -17998,7 +18934,7 @@ anp_panel.222 = {
 	}
 }
 
-anp_panel.223 = {
+anp_panel.237 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18057,7 +18993,7 @@ anp_panel.223 = {
 	}
 }
 
-anp_panel.224 = {
+anp_panel.238 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18117,7 +19053,7 @@ anp_panel.224 = {
 	}
 }
 
-anp_panel.225 = {
+anp_panel.239 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18175,7 +19111,7 @@ anp_panel.225 = {
 	}
 }
 
-anp_panel.226 = {
+anp_panel.240 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18235,7 +19171,7 @@ anp_panel.226 = {
 	}
 }
 
-anp_panel.227 = {
+anp_panel.241 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18294,7 +19230,7 @@ anp_panel.227 = {
 	}
 }
 
-anp_panel.228 = {
+anp_panel.242 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18353,7 +19289,7 @@ anp_panel.228 = {
 	}
 }
 
-anp_panel.229 = {
+anp_panel.243 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18412,7 +19348,7 @@ anp_panel.229 = {
 	}
 }
 
-anp_panel.230 = {
+anp_panel.244 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18471,7 +19407,7 @@ anp_panel.230 = {
 	}
 }
 
-anp_panel.231 = {
+anp_panel.245 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18531,7 +19467,7 @@ anp_panel.231 = {
 	}
 }
 
-anp_panel.232 = {
+anp_panel.246 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18628,7 +19564,7 @@ anp_panel.232 = {
 	}
 }
 
-anp_panel.233 = {
+anp_panel.247 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18687,7 +19623,7 @@ anp_panel.233 = {
 	}
 }
 
-anp_panel.234 = {
+anp_panel.248 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18747,7 +19683,7 @@ anp_panel.234 = {
 	}
 }
 
-anp_panel.235 = {
+anp_panel.249 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18844,7 +19780,7 @@ anp_panel.235 = {
 	}
 }
 
-anp_panel.236 = {
+anp_panel.250 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -18944,7 +19880,7 @@ anp_panel.236 = {
 	}
 }
 
-anp_panel.237 = {
+anp_panel.251 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19006,7 +19942,7 @@ anp_panel.237 = {
 	}
 }
 
-anp_panel.238 = {
+anp_panel.252 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19102,7 +20038,7 @@ anp_panel.238 = {
 	}
 }
 
-anp_panel.239 = {
+anp_panel.253 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19198,7 +20134,7 @@ anp_panel.239 = {
 	}
 }
 
-anp_panel.240 = {
+anp_panel.254 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19257,7 +20193,7 @@ anp_panel.240 = {
 	}
 }
 
-anp_panel.241 = {
+anp_panel.255 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19353,7 +20289,7 @@ anp_panel.241 = {
 	}
 }
 
-anp_panel.242 = {
+anp_panel.256 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19413,7 +20349,7 @@ anp_panel.242 = {
 	}
 }
 
-anp_panel.243 = {
+anp_panel.257 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19509,7 +20445,7 @@ anp_panel.243 = {
 	}
 }
 
-anp_panel.244 = {
+anp_panel.258 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19568,7 +20504,7 @@ anp_panel.244 = {
 	}
 }
 
-anp_panel.245 = {
+anp_panel.259 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19627,7 +20563,7 @@ anp_panel.245 = {
 	}
 }
 
-anp_panel.246 = {
+anp_panel.260 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19686,7 +20622,7 @@ anp_panel.246 = {
 	}
 }
 
-anp_panel.247 = {
+anp_panel.261 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19782,7 +20718,7 @@ anp_panel.247 = {
 	}
 }
 
-anp_panel.248 = {
+anp_panel.262 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19840,7 +20776,7 @@ anp_panel.248 = {
 	}
 }
 
-anp_panel.249 = {
+anp_panel.263 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19899,7 +20835,7 @@ anp_panel.249 = {
 	}
 }
 
-anp_panel.250 = {
+anp_panel.264 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -19957,7 +20893,7 @@ anp_panel.250 = {
 	}
 }
 
-anp_panel.251 = {
+anp_panel.265 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20016,7 +20952,7 @@ anp_panel.251 = {
 	}
 }
 
-anp_panel.252 = {
+anp_panel.266 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20075,7 +21011,7 @@ anp_panel.252 = {
 	}
 }
 
-anp_panel.253 = {
+anp_panel.267 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20134,7 +21070,7 @@ anp_panel.253 = {
 	}
 }
 
-anp_panel.254 = {
+anp_panel.268 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20234,7 +21170,7 @@ anp_panel.254 = {
 	}
 }
 
-anp_panel.255 = {
+anp_panel.269 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20292,7 +21228,7 @@ anp_panel.255 = {
 	}
 }
 
-anp_panel.256 = {
+anp_panel.270 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20355,7 +21291,7 @@ anp_panel.256 = {
 	}
 }
 
-anp_panel.257 = {
+anp_panel.271 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20454,7 +21390,7 @@ anp_panel.257 = {
 	}
 }
 
-anp_panel.258 = {
+anp_panel.272 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20550,7 +21486,7 @@ anp_panel.258 = {
 	}
 }
 
-anp_panel.259 = {
+anp_panel.273 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20610,7 +21546,7 @@ anp_panel.259 = {
 	}
 }
 
-anp_panel.260 = {
+anp_panel.274 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20716,7 +21652,7 @@ anp_panel.260 = {
 	}
 }
 
-anp_panel.261 = {
+anp_panel.275 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20775,7 +21711,7 @@ anp_panel.261 = {
 	}
 }
 
-anp_panel.262 = {
+anp_panel.276 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20873,7 +21809,7 @@ anp_panel.262 = {
 	}
 }
 
-anp_panel.263 = {
+anp_panel.277 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -20971,7 +21907,7 @@ anp_panel.263 = {
 	}
 }
 
-anp_panel.264 = {
+anp_panel.278 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21030,7 +21966,7 @@ anp_panel.264 = {
 	}
 }
 
-anp_panel.265 = {
+anp_panel.279 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21090,7 +22026,7 @@ anp_panel.265 = {
 	}
 }
 
-anp_panel.266 = {
+anp_panel.280 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21148,7 +22084,7 @@ anp_panel.266 = {
 	}
 }
 
-anp_panel.267 = {
+anp_panel.281 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21207,7 +22143,7 @@ anp_panel.267 = {
 	}
 }
 
-anp_panel.268 = {
+anp_panel.282 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21271,7 +22207,7 @@ anp_panel.268 = {
 	}
 }
 
-anp_panel.269 = {
+anp_panel.283 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21330,7 +22266,7 @@ anp_panel.269 = {
 	}
 }
 
-anp_panel.270 = {
+anp_panel.284 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21427,7 +22363,7 @@ anp_panel.270 = {
 	}
 }
 
-anp_panel.271 = {
+anp_panel.285 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21486,7 +22422,7 @@ anp_panel.271 = {
 	}
 }
 
-anp_panel.272 = {
+anp_panel.286 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21546,7 +22482,7 @@ anp_panel.272 = {
 	}
 }
 
-anp_panel.273 = {
+anp_panel.287 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21642,7 +22578,7 @@ anp_panel.273 = {
 	}
 }
 
-anp_panel.274 = {
+anp_panel.288 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21703,7 +22639,7 @@ anp_panel.274 = {
 	}
 }
 
-anp_panel.275 = {
+anp_panel.289 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21762,7 +22698,7 @@ anp_panel.275 = {
 	}
 }
 
-anp_panel.276 = {
+anp_panel.290 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21858,7 +22794,7 @@ anp_panel.276 = {
 	}
 }
 
-anp_panel.277 = {
+anp_panel.291 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -21955,7 +22891,7 @@ anp_panel.277 = {
 	}
 }
 
-anp_panel.278 = {
+anp_panel.292 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22054,7 +22990,7 @@ anp_panel.278 = {
 	}
 }
 
-anp_panel.279 = {
+anp_panel.293 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22114,7 +23050,7 @@ anp_panel.279 = {
 	}
 }
 
-anp_panel.280 = {
+anp_panel.294 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22173,7 +23109,7 @@ anp_panel.280 = {
 	}
 }
 
-anp_panel.281 = {
+anp_panel.295 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22269,7 +23205,7 @@ anp_panel.281 = {
 	}
 }
 
-anp_panel.282 = {
+anp_panel.296 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22364,7 +23300,7 @@ anp_panel.282 = {
 	}
 }
 
-anp_panel.283 = {
+anp_panel.297 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22421,7 +23357,7 @@ anp_panel.283 = {
 	}
 }
 
-anp_panel.284 = {
+anp_panel.298 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22517,7 +23453,7 @@ anp_panel.284 = {
 	}
 }
 
-anp_panel.285 = {
+anp_panel.299 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22578,7 +23514,7 @@ anp_panel.285 = {
 	}
 }
 
-anp_panel.286 = {
+anp_panel.300 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22637,7 +23573,7 @@ anp_panel.286 = {
 	}
 }
 
-anp_panel.287 = {
+anp_panel.301 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22694,7 +23630,7 @@ anp_panel.287 = {
 	}
 }
 
-anp_panel.288 = {
+anp_panel.302 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22790,7 +23726,7 @@ anp_panel.288 = {
 	}
 }
 
-anp_panel.289 = {
+anp_panel.303 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22886,7 +23822,7 @@ anp_panel.289 = {
 	}
 }
 
-anp_panel.290 = {
+anp_panel.304 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -22982,7 +23918,7 @@ anp_panel.290 = {
 	}
 }
 
-anp_panel.291 = {
+anp_panel.305 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23040,7 +23976,7 @@ anp_panel.291 = {
 	}
 }
 
-anp_panel.292 = {
+anp_panel.306 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23138,7 +24074,7 @@ anp_panel.292 = {
 	}
 }
 
-anp_panel.293 = {
+anp_panel.307 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23200,7 +24136,7 @@ anp_panel.293 = {
 	}
 }
 
-anp_panel.294 = {
+anp_panel.308 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23261,7 +24197,7 @@ anp_panel.294 = {
 	}
 }
 
-anp_panel.295 = {
+anp_panel.309 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23357,7 +24293,7 @@ anp_panel.295 = {
 	}
 }
 
-anp_panel.296 = {
+anp_panel.310 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23455,7 +24391,7 @@ anp_panel.296 = {
 	}
 }
 
-anp_panel.297 = {
+anp_panel.311 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23551,7 +24487,7 @@ anp_panel.297 = {
 	}
 }
 
-anp_panel.298 = {
+anp_panel.312 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23609,7 +24545,7 @@ anp_panel.298 = {
 	}
 }
 
-anp_panel.299 = {
+anp_panel.313 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23708,7 +24644,7 @@ anp_panel.299 = {
 	}
 }
 
-anp_panel.300 = {
+anp_panel.314 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23804,7 +24740,7 @@ anp_panel.300 = {
 	}
 }
 
-anp_panel.301 = {
+anp_panel.315 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23863,7 +24799,7 @@ anp_panel.301 = {
 	}
 }
 
-anp_panel.302 = {
+anp_panel.316 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23924,7 +24860,7 @@ anp_panel.302 = {
 	}
 }
 
-anp_panel.303 = {
+anp_panel.317 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -23983,7 +24919,7 @@ anp_panel.303 = {
 	}
 }
 
-anp_panel.304 = {
+anp_panel.318 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24090,7 +25026,7 @@ anp_panel.304 = {
 	}
 }
 
-anp_panel.305 = {
+anp_panel.319 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24188,7 +25124,7 @@ anp_panel.305 = {
 	}
 }
 
-anp_panel.306 = {
+anp_panel.320 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24284,7 +25220,7 @@ anp_panel.306 = {
 	}
 }
 
-anp_panel.307 = {
+anp_panel.321 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24343,7 +25279,7 @@ anp_panel.307 = {
 	}
 }
 
-anp_panel.308 = {
+anp_panel.322 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24402,7 +25338,7 @@ anp_panel.308 = {
 	}
 }
 
-anp_panel.309 = {
+anp_panel.323 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24460,7 +25396,7 @@ anp_panel.309 = {
 	}
 }
 
-anp_panel.310 = {
+anp_panel.324 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24519,7 +25455,7 @@ anp_panel.310 = {
 	}
 }
 
-anp_panel.311 = {
+anp_panel.325 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24578,7 +25514,7 @@ anp_panel.311 = {
 	}
 }
 
-anp_panel.312 = {
+anp_panel.326 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24637,7 +25573,7 @@ anp_panel.312 = {
 	}
 }
 
-anp_panel.313 = {
+anp_panel.327 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24695,7 +25631,7 @@ anp_panel.313 = {
 	}
 }
 
-anp_panel.314 = {
+anp_panel.328 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24759,7 +25695,7 @@ anp_panel.314 = {
 	}
 }
 
-anp_panel.315 = {
+anp_panel.329 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24818,7 +25754,7 @@ anp_panel.315 = {
 	}
 }
 
-anp_panel.316 = {
+anp_panel.330 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24878,7 +25814,7 @@ anp_panel.316 = {
 	}
 }
 
-anp_panel.317 = {
+anp_panel.331 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24936,7 +25872,7 @@ anp_panel.317 = {
 	}
 }
 
-anp_panel.318 = {
+anp_panel.332 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -24995,7 +25931,7 @@ anp_panel.318 = {
 	}
 }
 
-anp_panel.319 = {
+anp_panel.333 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -25091,7 +26027,7 @@ anp_panel.319 = {
 	}
 }
 
-anp_panel.320 = {
+anp_panel.334 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -25189,7 +26125,7 @@ anp_panel.320 = {
 	}
 }
 
-anp_panel.321 = {
+anp_panel.335 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -25247,7 +26183,7 @@ anp_panel.321 = {
 	}
 }
 
-anp_panel.322 = {
+anp_panel.336 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -25343,7 +26279,7 @@ anp_panel.322 = {
 	}
 }
 
-anp_panel.323 = {
+anp_panel.337 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -25440,7 +26376,7 @@ anp_panel.323 = {
 	}
 }
 
-anp_panel.324 = {
+anp_panel.338 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -25504,7 +26440,7 @@ anp_panel.324 = {
 	}
 }
 
-anp_panel.325 = {
+anp_panel.339 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -25600,7 +26536,7 @@ anp_panel.325 = {
 	}
 }
 
-anp_panel.326 = {
+anp_panel.340 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -25701,7 +26637,7 @@ anp_panel.326 = {
 	}
 }
 
-anp_panel.327 = {
+anp_panel.341 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -25759,7 +26695,7 @@ anp_panel.327 = {
 	}
 }
 
-anp_panel.328 = {
+anp_panel.342 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -25860,7 +26796,7 @@ anp_panel.328 = {
 	}
 }
 
-anp_panel.329 = {
+anp_panel.343 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -25919,7 +26855,7 @@ anp_panel.329 = {
 	}
 }
 
-anp_panel.330 = {
+anp_panel.344 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26016,7 +26952,7 @@ anp_panel.330 = {
 	}
 }
 
-anp_panel.331 = {
+anp_panel.345 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26075,7 +27011,7 @@ anp_panel.331 = {
 	}
 }
 
-anp_panel.332 = {
+anp_panel.346 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26133,7 +27069,7 @@ anp_panel.332 = {
 	}
 }
 
-anp_panel.333 = {
+anp_panel.347 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26197,7 +27133,7 @@ anp_panel.333 = {
 	}
 }
 
-anp_panel.334 = {
+anp_panel.348 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26297,7 +27233,7 @@ anp_panel.334 = {
 	}
 }
 
-anp_panel.335 = {
+anp_panel.349 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26355,7 +27291,7 @@ anp_panel.335 = {
 	}
 }
 
-anp_panel.336 = {
+anp_panel.350 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26452,7 +27388,7 @@ anp_panel.336 = {
 	}
 }
 
-anp_panel.337 = {
+anp_panel.351 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26548,7 +27484,7 @@ anp_panel.337 = {
 	}
 }
 
-anp_panel.338 = {
+anp_panel.352 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26608,7 +27544,7 @@ anp_panel.338 = {
 	}
 }
 
-anp_panel.339 = {
+anp_panel.353 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26703,7 +27639,7 @@ anp_panel.339 = {
 	}
 }
 
-anp_panel.340 = {
+anp_panel.354 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26761,7 +27697,7 @@ anp_panel.340 = {
 	}
 }
 
-anp_panel.341 = {
+anp_panel.355 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26820,7 +27756,7 @@ anp_panel.341 = {
 	}
 }
 
-anp_panel.342 = {
+anp_panel.356 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26880,7 +27816,7 @@ anp_panel.342 = {
 	}
 }
 
-anp_panel.343 = {
+anp_panel.357 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -26939,7 +27875,7 @@ anp_panel.343 = {
 	}
 }
 
-anp_panel.344 = {
+anp_panel.358 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27036,7 +27972,7 @@ anp_panel.344 = {
 	}
 }
 
-anp_panel.345 = {
+anp_panel.359 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27097,7 +28033,7 @@ anp_panel.345 = {
 	}
 }
 
-anp_panel.346 = {
+anp_panel.360 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27156,7 +28092,7 @@ anp_panel.346 = {
 	}
 }
 
-anp_panel.347 = {
+anp_panel.361 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27215,7 +28151,7 @@ anp_panel.347 = {
 	}
 }
 
-anp_panel.348 = {
+anp_panel.362 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27274,7 +28210,7 @@ anp_panel.348 = {
 	}
 }
 
-anp_panel.349 = {
+anp_panel.363 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27333,7 +28269,7 @@ anp_panel.349 = {
 	}
 }
 
-anp_panel.350 = {
+anp_panel.364 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27429,7 +28365,7 @@ anp_panel.350 = {
 	}
 }
 
-anp_panel.351 = {
+anp_panel.365 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27493,7 +28429,7 @@ anp_panel.351 = {
 	}
 }
 
-anp_panel.352 = {
+anp_panel.366 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27551,7 +28487,7 @@ anp_panel.352 = {
 	}
 }
 
-anp_panel.353 = {
+anp_panel.367 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27617,7 +28553,7 @@ anp_panel.353 = {
 	}
 }
 
-anp_panel.354 = {
+anp_panel.368 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27727,7 +28663,7 @@ anp_panel.354 = {
 	}
 }
 
-anp_panel.355 = {
+anp_panel.369 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27823,7 +28759,7 @@ anp_panel.355 = {
 	}
 }
 
-anp_panel.356 = {
+anp_panel.370 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27889,7 +28825,7 @@ anp_panel.356 = {
 	}
 }
 
-anp_panel.357 = {
+anp_panel.371 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -27985,7 +28921,7 @@ anp_panel.357 = {
 	}
 }
 
-anp_panel.358 = {
+anp_panel.372 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28044,7 +28980,7 @@ anp_panel.358 = {
 	}
 }
 
-anp_panel.359 = {
+anp_panel.373 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28140,7 +29076,7 @@ anp_panel.359 = {
 	}
 }
 
-anp_panel.360 = {
+anp_panel.374 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28198,7 +29134,7 @@ anp_panel.360 = {
 	}
 }
 
-anp_panel.361 = {
+anp_panel.375 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28256,7 +29192,7 @@ anp_panel.361 = {
 	}
 }
 
-anp_panel.362 = {
+anp_panel.376 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28314,7 +29250,7 @@ anp_panel.362 = {
 	}
 }
 
-anp_panel.363 = {
+anp_panel.377 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28373,7 +29309,7 @@ anp_panel.363 = {
 	}
 }
 
-anp_panel.364 = {
+anp_panel.378 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28469,7 +29405,7 @@ anp_panel.364 = {
 	}
 }
 
-anp_panel.365 = {
+anp_panel.379 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28564,7 +29500,7 @@ anp_panel.365 = {
 	}
 }
 
-anp_panel.366 = {
+anp_panel.380 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28660,7 +29596,7 @@ anp_panel.366 = {
 	}
 }
 
-anp_panel.367 = {
+anp_panel.381 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28719,7 +29655,7 @@ anp_panel.367 = {
 	}
 }
 
-anp_panel.368 = {
+anp_panel.382 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28778,7 +29714,7 @@ anp_panel.368 = {
 	}
 }
 
-anp_panel.369 = {
+anp_panel.383 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28836,7 +29772,7 @@ anp_panel.369 = {
 	}
 }
 
-anp_panel.370 = {
+anp_panel.384 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28900,7 +29836,7 @@ anp_panel.370 = {
 	}
 }
 
-anp_panel.371 = {
+anp_panel.385 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -28959,7 +29895,7 @@ anp_panel.371 = {
 	}
 }
 
-anp_panel.372 = {
+anp_panel.386 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29018,7 +29954,7 @@ anp_panel.372 = {
 	}
 }
 
-anp_panel.373 = {
+anp_panel.387 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29114,7 +30050,7 @@ anp_panel.373 = {
 	}
 }
 
-anp_panel.374 = {
+anp_panel.388 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29173,7 +30109,7 @@ anp_panel.374 = {
 	}
 }
 
-anp_panel.375 = {
+anp_panel.389 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29269,7 +30205,7 @@ anp_panel.375 = {
 	}
 }
 
-anp_panel.376 = {
+anp_panel.390 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29328,7 +30264,7 @@ anp_panel.376 = {
 	}
 }
 
-anp_panel.377 = {
+anp_panel.391 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29386,7 +30322,7 @@ anp_panel.377 = {
 	}
 }
 
-anp_panel.378 = {
+anp_panel.392 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29445,7 +30381,7 @@ anp_panel.378 = {
 	}
 }
 
-anp_panel.379 = {
+anp_panel.393 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29503,7 +30439,7 @@ anp_panel.379 = {
 	}
 }
 
-anp_panel.380 = {
+anp_panel.394 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29561,7 +30497,7 @@ anp_panel.380 = {
 	}
 }
 
-anp_panel.381 = {
+anp_panel.395 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29656,7 +30592,7 @@ anp_panel.381 = {
 	}
 }
 
-anp_panel.382 = {
+anp_panel.396 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29752,7 +30688,7 @@ anp_panel.382 = {
 	}
 }
 
-anp_panel.383 = {
+anp_panel.397 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29848,7 +30784,7 @@ anp_panel.383 = {
 	}
 }
 
-anp_panel.384 = {
+anp_panel.398 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29907,7 +30843,7 @@ anp_panel.384 = {
 	}
 }
 
-anp_panel.385 = {
+anp_panel.399 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -29965,7 +30901,7 @@ anp_panel.385 = {
 	}
 }
 
-anp_panel.386 = {
+anp_panel.400 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30069,7 +31005,7 @@ anp_panel.386 = {
 	}
 }
 
-anp_panel.387 = {
+anp_panel.401 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30127,7 +31063,7 @@ anp_panel.387 = {
 	}
 }
 
-anp_panel.388 = {
+anp_panel.402 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30185,7 +31121,7 @@ anp_panel.388 = {
 	}
 }
 
-anp_panel.389 = {
+anp_panel.403 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30243,7 +31179,7 @@ anp_panel.389 = {
 	}
 }
 
-anp_panel.390 = {
+anp_panel.404 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30302,7 +31238,7 @@ anp_panel.390 = {
 	}
 }
 
-anp_panel.391 = {
+anp_panel.405 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30398,7 +31334,7 @@ anp_panel.391 = {
 	}
 }
 
-anp_panel.392 = {
+anp_panel.406 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30456,7 +31392,7 @@ anp_panel.392 = {
 	}
 }
 
-anp_panel.393 = {
+anp_panel.407 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30514,7 +31450,7 @@ anp_panel.393 = {
 	}
 }
 
-anp_panel.394 = {
+anp_panel.408 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30610,7 +31546,7 @@ anp_panel.394 = {
 	}
 }
 
-anp_panel.395 = {
+anp_panel.409 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30669,7 +31605,7 @@ anp_panel.395 = {
 	}
 }
 
-anp_panel.396 = {
+anp_panel.410 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30727,7 +31663,7 @@ anp_panel.396 = {
 	}
 }
 
-anp_panel.397 = {
+anp_panel.411 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30826,7 +31762,7 @@ anp_panel.397 = {
 	}
 }
 
-anp_panel.398 = {
+anp_panel.412 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30922,7 +31858,7 @@ anp_panel.398 = {
 	}
 }
 
-anp_panel.399 = {
+anp_panel.413 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -30982,7 +31918,7 @@ anp_panel.399 = {
 	}
 }
 
-anp_panel.400 = {
+anp_panel.414 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31041,7 +31977,7 @@ anp_panel.400 = {
 	}
 }
 
-anp_panel.401 = {
+anp_panel.415 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31137,7 +32073,7 @@ anp_panel.401 = {
 	}
 }
 
-anp_panel.402 = {
+anp_panel.416 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31237,7 +32173,7 @@ anp_panel.402 = {
 	}
 }
 
-anp_panel.403 = {
+anp_panel.417 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31296,7 +32232,7 @@ anp_panel.403 = {
 	}
 }
 
-anp_panel.404 = {
+anp_panel.418 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31354,7 +32290,7 @@ anp_panel.404 = {
 	}
 }
 
-anp_panel.405 = {
+anp_panel.419 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31450,7 +32386,7 @@ anp_panel.405 = {
 	}
 }
 
-anp_panel.406 = {
+anp_panel.420 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31545,7 +32481,7 @@ anp_panel.406 = {
 	}
 }
 
-anp_panel.407 = {
+anp_panel.421 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31603,7 +32539,7 @@ anp_panel.407 = {
 	}
 }
 
-anp_panel.408 = {
+anp_panel.422 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31663,7 +32599,7 @@ anp_panel.408 = {
 	}
 }
 
-anp_panel.409 = {
+anp_panel.423 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31721,7 +32657,7 @@ anp_panel.409 = {
 	}
 }
 
-anp_panel.410 = {
+anp_panel.424 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31779,7 +32715,7 @@ anp_panel.410 = {
 	}
 }
 
-anp_panel.411 = {
+anp_panel.425 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31838,7 +32774,7 @@ anp_panel.411 = {
 	}
 }
 
-anp_panel.412 = {
+anp_panel.426 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31897,7 +32833,7 @@ anp_panel.412 = {
 	}
 }
 
-anp_panel.413 = {
+anp_panel.427 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -31955,7 +32891,7 @@ anp_panel.413 = {
 	}
 }
 
-anp_panel.414 = {
+anp_panel.428 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32014,7 +32950,7 @@ anp_panel.414 = {
 	}
 }
 
-anp_panel.415 = {
+anp_panel.429 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32072,7 +33008,7 @@ anp_panel.415 = {
 	}
 }
 
-anp_panel.416 = {
+anp_panel.430 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32131,7 +33067,7 @@ anp_panel.416 = {
 	}
 }
 
-anp_panel.417 = {
+anp_panel.431 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32190,7 +33126,7 @@ anp_panel.417 = {
 	}
 }
 
-anp_panel.418 = {
+anp_panel.432 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32249,7 +33185,7 @@ anp_panel.418 = {
 	}
 }
 
-anp_panel.419 = {
+anp_panel.433 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32308,7 +33244,7 @@ anp_panel.419 = {
 	}
 }
 
-anp_panel.420 = {
+anp_panel.434 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32367,7 +33303,7 @@ anp_panel.420 = {
 	}
 }
 
-anp_panel.421 = {
+anp_panel.435 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32426,7 +33362,7 @@ anp_panel.421 = {
 	}
 }
 
-anp_panel.422 = {
+anp_panel.436 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32485,7 +33421,7 @@ anp_panel.422 = {
 	}
 }
 
-anp_panel.423 = {
+anp_panel.437 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32543,7 +33479,7 @@ anp_panel.423 = {
 	}
 }
 
-anp_panel.424 = {
+anp_panel.438 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32602,7 +33538,7 @@ anp_panel.424 = {
 	}
 }
 
-anp_panel.425 = {
+anp_panel.439 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32661,7 +33597,7 @@ anp_panel.425 = {
 	}
 }
 
-anp_panel.426 = {
+anp_panel.440 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32721,7 +33657,7 @@ anp_panel.426 = {
 	}
 }
 
-anp_panel.427 = {
+anp_panel.441 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32781,7 +33717,7 @@ anp_panel.427 = {
 	}
 }
 
-anp_panel.428 = {
+anp_panel.442 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32841,7 +33777,7 @@ anp_panel.428 = {
 	}
 }
 
-anp_panel.429 = {
+anp_panel.443 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32899,7 +33835,7 @@ anp_panel.429 = {
 	}
 }
 
-anp_panel.430 = {
+anp_panel.444 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -32957,7 +33893,7 @@ anp_panel.430 = {
 	}
 }
 
-anp_panel.431 = {
+anp_panel.445 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33015,7 +33951,7 @@ anp_panel.431 = {
 	}
 }
 
-anp_panel.432 = {
+anp_panel.446 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33073,7 +34009,7 @@ anp_panel.432 = {
 	}
 }
 
-anp_panel.433 = {
+anp_panel.447 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33133,7 +34069,7 @@ anp_panel.433 = {
 	}
 }
 
-anp_panel.434 = {
+anp_panel.448 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33191,7 +34127,7 @@ anp_panel.434 = {
 	}
 }
 
-anp_panel.435 = {
+anp_panel.449 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33250,7 +34186,7 @@ anp_panel.435 = {
 	}
 }
 
-anp_panel.436 = {
+anp_panel.450 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33308,7 +34244,7 @@ anp_panel.436 = {
 	}
 }
 
-anp_panel.437 = {
+anp_panel.451 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33368,7 +34304,7 @@ anp_panel.437 = {
 	}
 }
 
-anp_panel.438 = {
+anp_panel.452 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33426,7 +34362,7 @@ anp_panel.438 = {
 	}
 }
 
-anp_panel.439 = {
+anp_panel.453 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33486,7 +34422,7 @@ anp_panel.439 = {
 	}
 }
 
-anp_panel.440 = {
+anp_panel.454 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33582,7 +34518,7 @@ anp_panel.440 = {
 	}
 }
 
-anp_panel.441 = {
+anp_panel.455 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33643,7 +34579,7 @@ anp_panel.441 = {
 	}
 }
 
-anp_panel.442 = {
+anp_panel.456 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33703,7 +34639,7 @@ anp_panel.442 = {
 	}
 }
 
-anp_panel.443 = {
+anp_panel.457 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33761,7 +34697,7 @@ anp_panel.443 = {
 	}
 }
 
-anp_panel.444 = {
+anp_panel.458 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33819,7 +34755,7 @@ anp_panel.444 = {
 	}
 }
 
-anp_panel.445 = {
+anp_panel.459 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33916,7 +34852,7 @@ anp_panel.445 = {
 	}
 }
 
-anp_panel.446 = {
+anp_panel.460 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -33976,7 +34912,7 @@ anp_panel.446 = {
 	}
 }
 
-anp_panel.447 = {
+anp_panel.461 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34035,7 +34971,7 @@ anp_panel.447 = {
 	}
 }
 
-anp_panel.448 = {
+anp_panel.462 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34097,7 +35033,7 @@ anp_panel.448 = {
 	}
 }
 
-anp_panel.449 = {
+anp_panel.463 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34155,7 +35091,7 @@ anp_panel.449 = {
 	}
 }
 
-anp_panel.450 = {
+anp_panel.464 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34213,7 +35149,7 @@ anp_panel.450 = {
 	}
 }
 
-anp_panel.451 = {
+anp_panel.465 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34308,7 +35244,7 @@ anp_panel.451 = {
 	}
 }
 
-anp_panel.452 = {
+anp_panel.466 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34367,7 +35303,7 @@ anp_panel.452 = {
 	}
 }
 
-anp_panel.453 = {
+anp_panel.467 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34426,7 +35362,7 @@ anp_panel.453 = {
 	}
 }
 
-anp_panel.454 = {
+anp_panel.468 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34522,7 +35458,7 @@ anp_panel.454 = {
 	}
 }
 
-anp_panel.455 = {
+anp_panel.469 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34580,7 +35516,7 @@ anp_panel.455 = {
 	}
 }
 
-anp_panel.456 = {
+anp_panel.470 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34639,7 +35575,7 @@ anp_panel.456 = {
 	}
 }
 
-anp_panel.457 = {
+anp_panel.471 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34698,7 +35634,7 @@ anp_panel.457 = {
 	}
 }
 
-anp_panel.458 = {
+anp_panel.472 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34757,7 +35693,7 @@ anp_panel.458 = {
 	}
 }
 
-anp_panel.459 = {
+anp_panel.473 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34817,7 +35753,7 @@ anp_panel.459 = {
 	}
 }
 
-anp_panel.460 = {
+anp_panel.474 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34876,7 +35812,7 @@ anp_panel.460 = {
 	}
 }
 
-anp_panel.461 = {
+anp_panel.475 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34934,7 +35870,7 @@ anp_panel.461 = {
 	}
 }
 
-anp_panel.462 = {
+anp_panel.476 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -34993,7 +35929,7 @@ anp_panel.462 = {
 	}
 }
 
-anp_panel.463 = {
+anp_panel.477 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35051,7 +35987,7 @@ anp_panel.463 = {
 	}
 }
 
-anp_panel.464 = {
+anp_panel.478 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35109,7 +36045,7 @@ anp_panel.464 = {
 	}
 }
 
-anp_panel.465 = {
+anp_panel.479 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35205,7 +36141,7 @@ anp_panel.465 = {
 	}
 }
 
-anp_panel.466 = {
+anp_panel.480 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35269,7 +36205,7 @@ anp_panel.466 = {
 	}
 }
 
-anp_panel.467 = {
+anp_panel.481 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35328,7 +36264,7 @@ anp_panel.467 = {
 	}
 }
 
-anp_panel.468 = {
+anp_panel.482 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35387,7 +36323,7 @@ anp_panel.468 = {
 	}
 }
 
-anp_panel.469 = {
+anp_panel.483 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35446,7 +36382,7 @@ anp_panel.469 = {
 	}
 }
 
-anp_panel.470 = {
+anp_panel.484 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35504,7 +36440,7 @@ anp_panel.470 = {
 	}
 }
 
-anp_panel.471 = {
+anp_panel.485 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35562,7 +36498,7 @@ anp_panel.471 = {
 	}
 }
 
-anp_panel.472 = {
+anp_panel.486 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35659,7 +36595,7 @@ anp_panel.472 = {
 	}
 }
 
-anp_panel.473 = {
+anp_panel.487 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35720,7 +36656,7 @@ anp_panel.473 = {
 	}
 }
 
-anp_panel.474 = {
+anp_panel.488 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35778,7 +36714,7 @@ anp_panel.474 = {
 	}
 }
 
-anp_panel.475 = {
+anp_panel.489 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35838,7 +36774,7 @@ anp_panel.475 = {
 	}
 }
 
-anp_panel.476 = {
+anp_panel.490 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35896,7 +36832,7 @@ anp_panel.476 = {
 	}
 }
 
-anp_panel.477 = {
+anp_panel.491 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -35994,7 +36930,7 @@ anp_panel.477 = {
 	}
 }
 
-anp_panel.478 = {
+anp_panel.492 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36053,7 +36989,7 @@ anp_panel.478 = {
 	}
 }
 
-anp_panel.479 = {
+anp_panel.493 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36112,7 +37048,7 @@ anp_panel.479 = {
 	}
 }
 
-anp_panel.480 = {
+anp_panel.494 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36207,7 +37143,7 @@ anp_panel.480 = {
 	}
 }
 
-anp_panel.481 = {
+anp_panel.495 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36302,7 +37238,7 @@ anp_panel.481 = {
 	}
 }
 
-anp_panel.482 = {
+anp_panel.496 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36399,7 +37335,7 @@ anp_panel.482 = {
 	}
 }
 
-anp_panel.483 = {
+anp_panel.497 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36462,7 +37398,7 @@ anp_panel.483 = {
 	}
 }
 
-anp_panel.484 = {
+anp_panel.498 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36520,7 +37456,7 @@ anp_panel.484 = {
 	}
 }
 
-anp_panel.485 = {
+anp_panel.499 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36580,7 +37516,7 @@ anp_panel.485 = {
 	}
 }
 
-anp_panel.486 = {
+anp_panel.500 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36640,7 +37576,7 @@ anp_panel.486 = {
 	}
 }
 
-anp_panel.487 = {
+anp_panel.501 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36736,7 +37672,7 @@ anp_panel.487 = {
 	}
 }
 
-anp_panel.488 = {
+anp_panel.502 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36832,7 +37768,7 @@ anp_panel.488 = {
 	}
 }
 
-anp_panel.489 = {
+anp_panel.503 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36890,7 +37826,7 @@ anp_panel.489 = {
 	}
 }
 
-anp_panel.490 = {
+anp_panel.504 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -36949,7 +37885,7 @@ anp_panel.490 = {
 	}
 }
 
-anp_panel.491 = {
+anp_panel.505 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37044,7 +37980,7 @@ anp_panel.491 = {
 	}
 }
 
-anp_panel.492 = {
+anp_panel.506 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37139,7 +38075,7 @@ anp_panel.492 = {
 	}
 }
 
-anp_panel.493 = {
+anp_panel.507 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37198,7 +38134,7 @@ anp_panel.493 = {
 	}
 }
 
-anp_panel.494 = {
+anp_panel.508 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37256,7 +38192,7 @@ anp_panel.494 = {
 	}
 }
 
-anp_panel.495 = {
+anp_panel.509 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37351,7 +38287,7 @@ anp_panel.495 = {
 	}
 }
 
-anp_panel.496 = {
+anp_panel.510 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37412,7 +38348,7 @@ anp_panel.496 = {
 	}
 }
 
-anp_panel.497 = {
+anp_panel.511 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37472,7 +38408,7 @@ anp_panel.497 = {
 	}
 }
 
-anp_panel.498 = {
+anp_panel.512 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37531,7 +38467,7 @@ anp_panel.498 = {
 	}
 }
 
-anp_panel.499 = {
+anp_panel.513 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37590,7 +38526,7 @@ anp_panel.499 = {
 	}
 }
 
-anp_panel.500 = {
+anp_panel.514 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37649,7 +38585,7 @@ anp_panel.500 = {
 	}
 }
 
-anp_panel.501 = {
+anp_panel.515 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37709,7 +38645,7 @@ anp_panel.501 = {
 	}
 }
 
-anp_panel.502 = {
+anp_panel.516 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37768,7 +38704,7 @@ anp_panel.502 = {
 	}
 }
 
-anp_panel.503 = {
+anp_panel.517 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37828,7 +38764,7 @@ anp_panel.503 = {
 	}
 }
 
-anp_panel.504 = {
+anp_panel.518 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37886,7 +38822,7 @@ anp_panel.504 = {
 	}
 }
 
-anp_panel.505 = {
+anp_panel.519 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -37945,7 +38881,7 @@ anp_panel.505 = {
 	}
 }
 
-anp_panel.506 = {
+anp_panel.520 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38007,7 +38943,7 @@ anp_panel.506 = {
 	}
 }
 
-anp_panel.507 = {
+anp_panel.521 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38067,7 +39003,7 @@ anp_panel.507 = {
 	}
 }
 
-anp_panel.508 = {
+anp_panel.522 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38126,7 +39062,7 @@ anp_panel.508 = {
 	}
 }
 
-anp_panel.509 = {
+anp_panel.523 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38184,7 +39120,7 @@ anp_panel.509 = {
 	}
 }
 
-anp_panel.510 = {
+anp_panel.524 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38243,7 +39179,7 @@ anp_panel.510 = {
 	}
 }
 
-anp_panel.511 = {
+anp_panel.525 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38339,7 +39275,7 @@ anp_panel.511 = {
 	}
 }
 
-anp_panel.512 = {
+anp_panel.526 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38435,7 +39371,7 @@ anp_panel.512 = {
 	}
 }
 
-anp_panel.513 = {
+anp_panel.527 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38493,7 +39429,7 @@ anp_panel.513 = {
 	}
 }
 
-anp_panel.514 = {
+anp_panel.528 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38552,7 +39488,7 @@ anp_panel.514 = {
 	}
 }
 
-anp_panel.515 = {
+anp_panel.529 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38610,7 +39546,7 @@ anp_panel.515 = {
 	}
 }
 
-anp_panel.516 = {
+anp_panel.530 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38669,7 +39605,7 @@ anp_panel.516 = {
 	}
 }
 
-anp_panel.517 = {
+anp_panel.531 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38728,7 +39664,7 @@ anp_panel.517 = {
 	}
 }
 
-anp_panel.518 = {
+anp_panel.532 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38787,7 +39723,7 @@ anp_panel.518 = {
 	}
 }
 
-anp_panel.519 = {
+anp_panel.533 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38846,7 +39782,7 @@ anp_panel.519 = {
 	}
 }
 
-anp_panel.520 = {
+anp_panel.534 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38905,7 +39841,7 @@ anp_panel.520 = {
 	}
 }
 
-anp_panel.521 = {
+anp_panel.535 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -38963,7 +39899,7 @@ anp_panel.521 = {
 	}
 }
 
-anp_panel.522 = {
+anp_panel.536 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39059,7 +39995,7 @@ anp_panel.522 = {
 	}
 }
 
-anp_panel.523 = {
+anp_panel.537 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39118,7 +40054,7 @@ anp_panel.523 = {
 	}
 }
 
-anp_panel.524 = {
+anp_panel.538 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39178,7 +40114,7 @@ anp_panel.524 = {
 	}
 }
 
-anp_panel.525 = {
+anp_panel.539 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39236,7 +40172,7 @@ anp_panel.525 = {
 	}
 }
 
-anp_panel.526 = {
+anp_panel.540 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39333,7 +40269,7 @@ anp_panel.526 = {
 	}
 }
 
-anp_panel.527 = {
+anp_panel.541 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39390,7 +40326,7 @@ anp_panel.527 = {
 	}
 }
 
-anp_panel.528 = {
+anp_panel.542 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39448,7 +40384,7 @@ anp_panel.528 = {
 	}
 }
 
-anp_panel.529 = {
+anp_panel.543 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39544,7 +40480,7 @@ anp_panel.529 = {
 	}
 }
 
-anp_panel.530 = {
+anp_panel.544 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39640,7 +40576,7 @@ anp_panel.530 = {
 	}
 }
 
-anp_panel.531 = {
+anp_panel.545 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39736,7 +40672,7 @@ anp_panel.531 = {
 	}
 }
 
-anp_panel.532 = {
+anp_panel.546 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39798,7 +40734,7 @@ anp_panel.532 = {
 	}
 }
 
-anp_panel.533 = {
+anp_panel.547 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39857,7 +40793,7 @@ anp_panel.533 = {
 	}
 }
 
-anp_panel.534 = {
+anp_panel.548 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39915,7 +40851,7 @@ anp_panel.534 = {
 	}
 }
 
-anp_panel.535 = {
+anp_panel.549 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -39973,7 +40909,7 @@ anp_panel.535 = {
 	}
 }
 
-anp_panel.536 = {
+anp_panel.550 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40069,7 +41005,7 @@ anp_panel.536 = {
 	}
 }
 
-anp_panel.537 = {
+anp_panel.551 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40165,7 +41101,7 @@ anp_panel.537 = {
 	}
 }
 
-anp_panel.538 = {
+anp_panel.552 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40223,7 +41159,7 @@ anp_panel.538 = {
 	}
 }
 
-anp_panel.539 = {
+anp_panel.553 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40282,7 +41218,7 @@ anp_panel.539 = {
 	}
 }
 
-anp_panel.540 = {
+anp_panel.554 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40341,7 +41277,7 @@ anp_panel.540 = {
 	}
 }
 
-anp_panel.541 = {
+anp_panel.555 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40400,7 +41336,7 @@ anp_panel.541 = {
 	}
 }
 
-anp_panel.542 = {
+anp_panel.556 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40460,7 +41396,7 @@ anp_panel.542 = {
 	}
 }
 
-anp_panel.543 = {
+anp_panel.557 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40519,7 +41455,7 @@ anp_panel.543 = {
 	}
 }
 
-anp_panel.544 = {
+anp_panel.558 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40579,7 +41515,7 @@ anp_panel.544 = {
 	}
 }
 
-anp_panel.545 = {
+anp_panel.559 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40675,7 +41611,7 @@ anp_panel.545 = {
 	}
 }
 
-anp_panel.546 = {
+anp_panel.560 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40734,7 +41670,7 @@ anp_panel.546 = {
 	}
 }
 
-anp_panel.547 = {
+anp_panel.561 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40794,7 +41730,7 @@ anp_panel.547 = {
 	}
 }
 
-anp_panel.548 = {
+anp_panel.562 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40854,7 +41790,7 @@ anp_panel.548 = {
 	}
 }
 
-anp_panel.549 = {
+anp_panel.563 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40912,7 +41848,7 @@ anp_panel.549 = {
 	}
 }
 
-anp_panel.550 = {
+anp_panel.564 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -40970,7 +41906,7 @@ anp_panel.550 = {
 	}
 }
 
-anp_panel.551 = {
+anp_panel.565 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41028,7 +41964,7 @@ anp_panel.551 = {
 	}
 }
 
-anp_panel.552 = {
+anp_panel.566 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41086,7 +42022,7 @@ anp_panel.552 = {
 	}
 }
 
-anp_panel.553 = {
+anp_panel.567 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41145,7 +42081,7 @@ anp_panel.553 = {
 	}
 }
 
-anp_panel.554 = {
+anp_panel.568 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41203,7 +42139,7 @@ anp_panel.554 = {
 	}
 }
 
-anp_panel.555 = {
+anp_panel.569 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41266,7 +42202,7 @@ anp_panel.555 = {
 	}
 }
 
-anp_panel.556 = {
+anp_panel.570 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41362,7 +42298,7 @@ anp_panel.556 = {
 	}
 }
 
-anp_panel.557 = {
+anp_panel.571 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41421,7 +42357,7 @@ anp_panel.557 = {
 	}
 }
 
-anp_panel.558 = {
+anp_panel.572 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41479,7 +42415,7 @@ anp_panel.558 = {
 	}
 }
 
-anp_panel.559 = {
+anp_panel.573 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41575,7 +42511,7 @@ anp_panel.559 = {
 	}
 }
 
-anp_panel.560 = {
+anp_panel.574 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41671,7 +42607,7 @@ anp_panel.560 = {
 	}
 }
 
-anp_panel.561 = {
+anp_panel.575 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41729,7 +42665,7 @@ anp_panel.561 = {
 	}
 }
 
-anp_panel.562 = {
+anp_panel.576 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41789,7 +42725,7 @@ anp_panel.562 = {
 	}
 }
 
-anp_panel.563 = {
+anp_panel.577 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41885,7 +42821,7 @@ anp_panel.563 = {
 	}
 }
 
-anp_panel.564 = {
+anp_panel.578 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -41981,7 +42917,7 @@ anp_panel.564 = {
 	}
 }
 
-anp_panel.565 = {
+anp_panel.579 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -42077,7 +43013,7 @@ anp_panel.565 = {
 	}
 }
 
-anp_panel.566 = {
+anp_panel.580 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -42136,7 +43072,7 @@ anp_panel.566 = {
 	}
 }
 
-anp_panel.567 = {
+anp_panel.581 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -42237,7 +43173,7 @@ anp_panel.567 = {
 	}
 }
 
-anp_panel.568 = {
+anp_panel.582 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -42296,7 +43232,7 @@ anp_panel.568 = {
 	}
 }
 
-anp_panel.569 = {
+anp_panel.583 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -42392,7 +43328,7 @@ anp_panel.569 = {
 	}
 }
 
-anp_panel.570 = {
+anp_panel.584 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -42450,7 +43386,7 @@ anp_panel.570 = {
 	}
 }
 
-anp_panel.571 = {
+anp_panel.585 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -42564,7 +43500,7 @@ anp_panel.571 = {
 	}
 }
 
-anp_panel.572 = {
+anp_panel.586 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -42622,7 +43558,7 @@ anp_panel.572 = {
 	}
 }
 
-anp_panel.573 = {
+anp_panel.587 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -42718,7 +43654,7 @@ anp_panel.573 = {
 	}
 }
 
-anp_panel.574 = {
+anp_panel.588 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -42776,7 +43712,7 @@ anp_panel.574 = {
 	}
 }
 
-anp_panel.575 = {
+anp_panel.589 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -42837,7 +43773,7 @@ anp_panel.575 = {
 	}
 }
 
-anp_panel.576 = {
+anp_panel.590 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -42935,7 +43871,7 @@ anp_panel.576 = {
 	}
 }
 
-anp_panel.577 = {
+anp_panel.591 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43033,7 +43969,7 @@ anp_panel.577 = {
 	}
 }
 
-anp_panel.578 = {
+anp_panel.592 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43091,7 +44027,7 @@ anp_panel.578 = {
 	}
 }
 
-anp_panel.579 = {
+anp_panel.593 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43187,7 +44123,7 @@ anp_panel.579 = {
 	}
 }
 
-anp_panel.580 = {
+anp_panel.594 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43245,7 +44181,7 @@ anp_panel.580 = {
 	}
 }
 
-anp_panel.581 = {
+anp_panel.595 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43303,7 +44239,7 @@ anp_panel.581 = {
 	}
 }
 
-anp_panel.582 = {
+anp_panel.596 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43362,7 +44298,7 @@ anp_panel.582 = {
 	}
 }
 
-anp_panel.583 = {
+anp_panel.597 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43422,7 +44358,7 @@ anp_panel.583 = {
 	}
 }
 
-anp_panel.584 = {
+anp_panel.598 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43481,7 +44417,7 @@ anp_panel.584 = {
 	}
 }
 
-anp_panel.585 = {
+anp_panel.599 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43577,7 +44513,7 @@ anp_panel.585 = {
 	}
 }
 
-anp_panel.586 = {
+anp_panel.600 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43635,7 +44571,7 @@ anp_panel.586 = {
 	}
 }
 
-anp_panel.587 = {
+anp_panel.601 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43694,7 +44630,7 @@ anp_panel.587 = {
 	}
 }
 
-anp_panel.588 = {
+anp_panel.602 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43753,7 +44689,7 @@ anp_panel.588 = {
 	}
 }
 
-anp_panel.589 = {
+anp_panel.603 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43811,7 +44747,7 @@ anp_panel.589 = {
 	}
 }
 
-anp_panel.590 = {
+anp_panel.604 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43908,7 +44844,7 @@ anp_panel.590 = {
 	}
 }
 
-anp_panel.591 = {
+anp_panel.605 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -43966,7 +44902,7 @@ anp_panel.591 = {
 	}
 }
 
-anp_panel.592 = {
+anp_panel.606 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44024,7 +44960,7 @@ anp_panel.592 = {
 	}
 }
 
-anp_panel.593 = {
+anp_panel.607 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44125,7 +45061,7 @@ anp_panel.593 = {
 	}
 }
 
-anp_panel.594 = {
+anp_panel.608 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44184,7 +45120,7 @@ anp_panel.594 = {
 	}
 }
 
-anp_panel.595 = {
+anp_panel.609 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44280,7 +45216,7 @@ anp_panel.595 = {
 	}
 }
 
-anp_panel.596 = {
+anp_panel.610 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44339,7 +45275,7 @@ anp_panel.596 = {
 	}
 }
 
-anp_panel.597 = {
+anp_panel.611 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44398,7 +45334,7 @@ anp_panel.597 = {
 	}
 }
 
-anp_panel.598 = {
+anp_panel.612 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44494,7 +45430,7 @@ anp_panel.598 = {
 	}
 }
 
-anp_panel.599 = {
+anp_panel.613 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44553,7 +45489,7 @@ anp_panel.599 = {
 	}
 }
 
-anp_panel.600 = {
+anp_panel.614 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44652,7 +45588,7 @@ anp_panel.600 = {
 	}
 }
 
-anp_panel.601 = {
+anp_panel.615 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44710,7 +45646,7 @@ anp_panel.601 = {
 	}
 }
 
-anp_panel.602 = {
+anp_panel.616 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44769,7 +45705,7 @@ anp_panel.602 = {
 	}
 }
 
-anp_panel.603 = {
+anp_panel.617 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44830,7 +45766,7 @@ anp_panel.603 = {
 	}
 }
 
-anp_panel.604 = {
+anp_panel.618 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44890,7 +45826,7 @@ anp_panel.604 = {
 	}
 }
 
-anp_panel.605 = {
+anp_panel.619 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -44950,7 +45886,7 @@ anp_panel.605 = {
 	}
 }
 
-anp_panel.606 = {
+anp_panel.620 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45009,7 +45945,7 @@ anp_panel.606 = {
 	}
 }
 
-anp_panel.607 = {
+anp_panel.621 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45068,7 +46004,7 @@ anp_panel.607 = {
 	}
 }
 
-anp_panel.608 = {
+anp_panel.622 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45130,7 +46066,7 @@ anp_panel.608 = {
 	}
 }
 
-anp_panel.609 = {
+anp_panel.623 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45190,7 +46126,7 @@ anp_panel.609 = {
 	}
 }
 
-anp_panel.610 = {
+anp_panel.624 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45249,7 +46185,7 @@ anp_panel.610 = {
 	}
 }
 
-anp_panel.611 = {
+anp_panel.625 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45345,7 +46281,7 @@ anp_panel.611 = {
 	}
 }
 
-anp_panel.612 = {
+anp_panel.626 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45405,7 +46341,7 @@ anp_panel.612 = {
 	}
 }
 
-anp_panel.613 = {
+anp_panel.627 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45503,7 +46439,7 @@ anp_panel.613 = {
 	}
 }
 
-anp_panel.614 = {
+anp_panel.628 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45599,7 +46535,7 @@ anp_panel.614 = {
 	}
 }
 
-anp_panel.615 = {
+anp_panel.629 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45658,7 +46594,7 @@ anp_panel.615 = {
 	}
 }
 
-anp_panel.616 = {
+anp_panel.630 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45758,7 +46694,7 @@ anp_panel.616 = {
 	}
 }
 
-anp_panel.617 = {
+anp_panel.631 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45856,7 +46792,7 @@ anp_panel.617 = {
 	}
 }
 
-anp_panel.618 = {
+anp_panel.632 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45915,7 +46851,7 @@ anp_panel.618 = {
 	}
 }
 
-anp_panel.619 = {
+anp_panel.633 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -45973,7 +46909,7 @@ anp_panel.619 = {
 	}
 }
 
-anp_panel.620 = {
+anp_panel.634 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -46031,7 +46967,7 @@ anp_panel.620 = {
 	}
 }
 
-anp_panel.621 = {
+anp_panel.635 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -46089,7 +47025,7 @@ anp_panel.621 = {
 	}
 }
 
-anp_panel.622 = {
+anp_panel.636 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -46185,7 +47121,7 @@ anp_panel.622 = {
 	}
 }
 
-anp_panel.623 = {
+anp_panel.637 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -46281,7 +47217,7 @@ anp_panel.623 = {
 	}
 }
 
-anp_panel.624 = {
+anp_panel.638 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -46385,7 +47321,7 @@ anp_panel.624 = {
 	}
 }
 
-anp_panel.625 = {
+anp_panel.639 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -46481,7 +47417,7 @@ anp_panel.625 = {
 	}
 }
 
-anp_panel.626 = {
+anp_panel.640 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -46540,7 +47476,7 @@ anp_panel.626 = {
 	}
 }
 
-anp_panel.627 = {
+anp_panel.641 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -46599,7 +47535,7 @@ anp_panel.627 = {
 	}
 }
 
-anp_panel.628 = {
+anp_panel.642 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -46697,7 +47633,7 @@ anp_panel.628 = {
 	}
 }
 
-anp_panel.629 = {
+anp_panel.643 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -46793,7 +47729,7 @@ anp_panel.629 = {
 	}
 }
 
-anp_panel.630 = {
+anp_panel.644 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -46890,7 +47826,7 @@ anp_panel.630 = {
 	}
 }
 
-anp_panel.631 = {
+anp_panel.645 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -46949,7 +47885,7 @@ anp_panel.631 = {
 	}
 }
 
-anp_panel.632 = {
+anp_panel.646 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47013,7 +47949,7 @@ anp_panel.632 = {
 	}
 }
 
-anp_panel.633 = {
+anp_panel.647 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47072,7 +48008,7 @@ anp_panel.633 = {
 	}
 }
 
-anp_panel.634 = {
+anp_panel.648 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47130,7 +48066,7 @@ anp_panel.634 = {
 	}
 }
 
-anp_panel.635 = {
+anp_panel.649 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47187,7 +48123,7 @@ anp_panel.635 = {
 	}
 }
 
-anp_panel.636 = {
+anp_panel.650 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47246,7 +48182,7 @@ anp_panel.636 = {
 	}
 }
 
-anp_panel.637 = {
+anp_panel.651 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47305,7 +48241,7 @@ anp_panel.637 = {
 	}
 }
 
-anp_panel.638 = {
+anp_panel.652 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47363,7 +48299,7 @@ anp_panel.638 = {
 	}
 }
 
-anp_panel.639 = {
+anp_panel.653 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47460,7 +48396,7 @@ anp_panel.639 = {
 	}
 }
 
-anp_panel.640 = {
+anp_panel.654 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47519,7 +48455,7 @@ anp_panel.640 = {
 	}
 }
 
-anp_panel.641 = {
+anp_panel.655 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47581,7 +48517,7 @@ anp_panel.641 = {
 	}
 }
 
-anp_panel.642 = {
+anp_panel.656 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47679,7 +48615,7 @@ anp_panel.642 = {
 	}
 }
 
-anp_panel.643 = {
+anp_panel.657 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47776,7 +48712,7 @@ anp_panel.643 = {
 	}
 }
 
-anp_panel.644 = {
+anp_panel.658 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -47872,7 +48808,7 @@ anp_panel.644 = {
 	}
 }
 
-anp_panel.645 = {
+anp_panel.659 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48016,7 +48952,7 @@ anp_panel.645 = {
 	}
 }
 
-anp_panel.646 = {
+anp_panel.660 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48075,7 +49011,7 @@ anp_panel.646 = {
 	}
 }
 
-anp_panel.647 = {
+anp_panel.661 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48133,7 +49069,7 @@ anp_panel.647 = {
 	}
 }
 
-anp_panel.648 = {
+anp_panel.662 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48231,7 +49167,7 @@ anp_panel.648 = {
 	}
 }
 
-anp_panel.649 = {
+anp_panel.663 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48290,7 +49226,7 @@ anp_panel.649 = {
 	}
 }
 
-anp_panel.650 = {
+anp_panel.664 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48349,7 +49285,7 @@ anp_panel.650 = {
 	}
 }
 
-anp_panel.651 = {
+anp_panel.665 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48411,7 +49347,7 @@ anp_panel.651 = {
 	}
 }
 
-anp_panel.652 = {
+anp_panel.666 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48509,7 +49445,7 @@ anp_panel.652 = {
 	}
 }
 
-anp_panel.653 = {
+anp_panel.667 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48605,7 +49541,7 @@ anp_panel.653 = {
 	}
 }
 
-anp_panel.654 = {
+anp_panel.668 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48663,7 +49599,7 @@ anp_panel.654 = {
 	}
 }
 
-anp_panel.655 = {
+anp_panel.669 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48760,7 +49696,7 @@ anp_panel.655 = {
 	}
 }
 
-anp_panel.656 = {
+anp_panel.670 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48856,7 +49792,7 @@ anp_panel.656 = {
 	}
 }
 
-anp_panel.657 = {
+anp_panel.671 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -48979,7 +49915,7 @@ anp_panel.657 = {
 	}
 }
 
-anp_panel.658 = {
+anp_panel.672 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -49082,7 +50018,7 @@ anp_panel.658 = {
 	}
 }
 
-anp_panel.659 = {
+anp_panel.673 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -49190,7 +50126,7 @@ anp_panel.659 = {
 	}
 }
 
-anp_panel.660 = {
+anp_panel.674 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -49299,7 +50235,7 @@ anp_panel.660 = {
 	}
 }
 
-anp_panel.661 = {
+anp_panel.675 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -49395,7 +50331,7 @@ anp_panel.661 = {
 	}
 }
 
-anp_panel.662 = {
+anp_panel.676 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -49490,7 +50426,7 @@ anp_panel.662 = {
 	}
 }
 
-anp_panel.663 = {
+anp_panel.677 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -49586,7 +50522,7 @@ anp_panel.663 = {
 	}
 }
 
-anp_panel.664 = {
+anp_panel.678 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -49683,7 +50619,7 @@ anp_panel.664 = {
 	}
 }
 
-anp_panel.665 = {
+anp_panel.679 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -49779,7 +50715,7 @@ anp_panel.665 = {
 	}
 }
 
-anp_panel.666 = {
+anp_panel.680 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -49838,7 +50774,7 @@ anp_panel.666 = {
 	}
 }
 
-anp_panel.667 = {
+anp_panel.681 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -49933,7 +50869,7 @@ anp_panel.667 = {
 	}
 }
 
-anp_panel.668 = {
+anp_panel.682 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -49992,7 +50928,7 @@ anp_panel.668 = {
 	}
 }
 
-anp_panel.669 = {
+anp_panel.683 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50051,7 +50987,7 @@ anp_panel.669 = {
 	}
 }
 
-anp_panel.670 = {
+anp_panel.684 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50110,7 +51046,7 @@ anp_panel.670 = {
 	}
 }
 
-anp_panel.671 = {
+anp_panel.685 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50215,7 +51151,7 @@ anp_panel.671 = {
 	}
 }
 
-anp_panel.672 = {
+anp_panel.686 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50322,7 +51258,7 @@ anp_panel.672 = {
 	}
 }
 
-anp_panel.673 = {
+anp_panel.687 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50381,7 +51317,7 @@ anp_panel.673 = {
 	}
 }
 
-anp_panel.674 = {
+anp_panel.688 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50439,7 +51375,7 @@ anp_panel.674 = {
 	}
 }
 
-anp_panel.675 = {
+anp_panel.689 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50497,7 +51433,7 @@ anp_panel.675 = {
 	}
 }
 
-anp_panel.676 = {
+anp_panel.690 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50556,7 +51492,7 @@ anp_panel.676 = {
 	}
 }
 
-anp_panel.677 = {
+anp_panel.691 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50616,7 +51552,7 @@ anp_panel.677 = {
 	}
 }
 
-anp_panel.678 = {
+anp_panel.692 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50690,7 +51626,7 @@ anp_panel.678 = {
 	}
 }
 
-anp_panel.679 = {
+anp_panel.693 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50786,7 +51722,7 @@ anp_panel.679 = {
 	}
 }
 
-anp_panel.680 = {
+anp_panel.694 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50844,7 +51780,7 @@ anp_panel.680 = {
 	}
 }
 
-anp_panel.681 = {
+anp_panel.695 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50902,7 +51838,7 @@ anp_panel.681 = {
 	}
 }
 
-anp_panel.682 = {
+anp_panel.696 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -50998,7 +51934,7 @@ anp_panel.682 = {
 	}
 }
 
-anp_panel.683 = {
+anp_panel.697 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51057,7 +51993,7 @@ anp_panel.683 = {
 	}
 }
 
-anp_panel.684 = {
+anp_panel.698 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51115,7 +52051,7 @@ anp_panel.684 = {
 	}
 }
 
-anp_panel.685 = {
+anp_panel.699 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51175,7 +52111,7 @@ anp_panel.685 = {
 	}
 }
 
-anp_panel.686 = {
+anp_panel.700 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51234,7 +52170,7 @@ anp_panel.686 = {
 	}
 }
 
-anp_panel.687 = {
+anp_panel.701 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51292,7 +52228,7 @@ anp_panel.687 = {
 	}
 }
 
-anp_panel.688 = {
+anp_panel.702 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51389,7 +52325,7 @@ anp_panel.688 = {
 	}
 }
 
-anp_panel.689 = {
+anp_panel.703 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51448,7 +52384,7 @@ anp_panel.689 = {
 	}
 }
 
-anp_panel.690 = {
+anp_panel.704 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51545,7 +52481,7 @@ anp_panel.690 = {
 	}
 }
 
-anp_panel.691 = {
+anp_panel.705 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51603,7 +52539,7 @@ anp_panel.691 = {
 	}
 }
 
-anp_panel.692 = {
+anp_panel.706 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51662,7 +52598,7 @@ anp_panel.692 = {
 	}
 }
 
-anp_panel.693 = {
+anp_panel.707 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51723,7 +52659,7 @@ anp_panel.693 = {
 	}
 }
 
-anp_panel.694 = {
+anp_panel.708 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51781,7 +52717,7 @@ anp_panel.694 = {
 	}
 }
 
-anp_panel.695 = {
+anp_panel.709 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51840,7 +52776,7 @@ anp_panel.695 = {
 	}
 }
 
-anp_panel.696 = {
+anp_panel.710 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51899,7 +52835,7 @@ anp_panel.696 = {
 	}
 }
 
-anp_panel.697 = {
+anp_panel.711 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -51962,7 +52898,7 @@ anp_panel.697 = {
 	}
 }
 
-anp_panel.698 = {
+anp_panel.712 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52072,7 +53008,7 @@ anp_panel.698 = {
 	}
 }
 
-anp_panel.699 = {
+anp_panel.713 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52170,7 +53106,7 @@ anp_panel.699 = {
 	}
 }
 
-anp_panel.700 = {
+anp_panel.714 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52268,7 +53204,7 @@ anp_panel.700 = {
 	}
 }
 
-anp_panel.701 = {
+anp_panel.715 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52327,7 +53263,7 @@ anp_panel.701 = {
 	}
 }
 
-anp_panel.702 = {
+anp_panel.716 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52423,7 +53359,7 @@ anp_panel.702 = {
 	}
 }
 
-anp_panel.703 = {
+anp_panel.717 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52481,7 +53417,7 @@ anp_panel.703 = {
 	}
 }
 
-anp_panel.704 = {
+anp_panel.718 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52540,7 +53476,7 @@ anp_panel.704 = {
 	}
 }
 
-anp_panel.705 = {
+anp_panel.719 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52599,7 +53535,7 @@ anp_panel.705 = {
 	}
 }
 
-anp_panel.706 = {
+anp_panel.720 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52658,7 +53594,7 @@ anp_panel.706 = {
 	}
 }
 
-anp_panel.707 = {
+anp_panel.721 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52718,7 +53654,7 @@ anp_panel.707 = {
 	}
 }
 
-anp_panel.708 = {
+anp_panel.722 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52777,7 +53713,7 @@ anp_panel.708 = {
 	}
 }
 
-anp_panel.709 = {
+anp_panel.723 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52835,7 +53771,7 @@ anp_panel.709 = {
 	}
 }
 
-anp_panel.710 = {
+anp_panel.724 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52892,7 +53828,7 @@ anp_panel.710 = {
 	}
 }
 
-anp_panel.711 = {
+anp_panel.725 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -52991,7 +53927,7 @@ anp_panel.711 = {
 	}
 }
 
-anp_panel.712 = {
+anp_panel.726 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53088,7 +54024,7 @@ anp_panel.712 = {
 	}
 }
 
-anp_panel.713 = {
+anp_panel.727 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53145,7 +54081,7 @@ anp_panel.713 = {
 	}
 }
 
-anp_panel.714 = {
+anp_panel.728 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53204,7 +54140,7 @@ anp_panel.714 = {
 	}
 }
 
-anp_panel.715 = {
+anp_panel.729 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53267,7 +54203,7 @@ anp_panel.715 = {
 	}
 }
 
-anp_panel.716 = {
+anp_panel.730 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53363,7 +54299,7 @@ anp_panel.716 = {
 	}
 }
 
-anp_panel.717 = {
+anp_panel.731 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53459,7 +54395,7 @@ anp_panel.717 = {
 	}
 }
 
-anp_panel.718 = {
+anp_panel.732 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53518,7 +54454,7 @@ anp_panel.718 = {
 	}
 }
 
-anp_panel.719 = {
+anp_panel.733 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53579,7 +54515,7 @@ anp_panel.719 = {
 	}
 }
 
-anp_panel.720 = {
+anp_panel.734 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53675,7 +54611,7 @@ anp_panel.720 = {
 	}
 }
 
-anp_panel.721 = {
+anp_panel.735 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53734,7 +54670,7 @@ anp_panel.721 = {
 	}
 }
 
-anp_panel.722 = {
+anp_panel.736 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53793,7 +54729,7 @@ anp_panel.722 = {
 	}
 }
 
-anp_panel.723 = {
+anp_panel.737 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53852,7 +54788,7 @@ anp_panel.723 = {
 	}
 }
 
-anp_panel.724 = {
+anp_panel.738 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53916,7 +54852,7 @@ anp_panel.724 = {
 	}
 }
 
-anp_panel.725 = {
+anp_panel.739 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -53975,7 +54911,7 @@ anp_panel.725 = {
 	}
 }
 
-anp_panel.726 = {
+anp_panel.740 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54033,7 +54969,7 @@ anp_panel.726 = {
 	}
 }
 
-anp_panel.727 = {
+anp_panel.741 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54093,7 +55029,7 @@ anp_panel.727 = {
 	}
 }
 
-anp_panel.728 = {
+anp_panel.742 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54152,7 +55088,7 @@ anp_panel.728 = {
 	}
 }
 
-anp_panel.729 = {
+anp_panel.743 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54248,7 +55184,7 @@ anp_panel.729 = {
 	}
 }
 
-anp_panel.730 = {
+anp_panel.744 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54307,7 +55243,7 @@ anp_panel.730 = {
 	}
 }
 
-anp_panel.731 = {
+anp_panel.745 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54364,7 +55300,7 @@ anp_panel.731 = {
 	}
 }
 
-anp_panel.732 = {
+anp_panel.746 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54423,7 +55359,7 @@ anp_panel.732 = {
 	}
 }
 
-anp_panel.733 = {
+anp_panel.747 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54481,7 +55417,7 @@ anp_panel.733 = {
 	}
 }
 
-anp_panel.734 = {
+anp_panel.748 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54539,7 +55475,7 @@ anp_panel.734 = {
 	}
 }
 
-anp_panel.735 = {
+anp_panel.749 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54597,7 +55533,7 @@ anp_panel.735 = {
 	}
 }
 
-anp_panel.736 = {
+anp_panel.750 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54660,7 +55596,7 @@ anp_panel.736 = {
 	}
 }
 
-anp_panel.737 = {
+anp_panel.751 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54719,7 +55655,7 @@ anp_panel.737 = {
 	}
 }
 
-anp_panel.738 = {
+anp_panel.752 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54777,7 +55713,7 @@ anp_panel.738 = {
 	}
 }
 
-anp_panel.739 = {
+anp_panel.753 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54874,7 +55810,7 @@ anp_panel.739 = {
 	}
 }
 
-anp_panel.740 = {
+anp_panel.754 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -54970,7 +55906,7 @@ anp_panel.740 = {
 	}
 }
 
-anp_panel.741 = {
+anp_panel.755 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55031,7 +55967,7 @@ anp_panel.741 = {
 	}
 }
 
-anp_panel.742 = {
+anp_panel.756 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55090,7 +56026,7 @@ anp_panel.742 = {
 	}
 }
 
-anp_panel.743 = {
+anp_panel.757 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55149,7 +56085,7 @@ anp_panel.743 = {
 	}
 }
 
-anp_panel.744 = {
+anp_panel.758 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55208,7 +56144,7 @@ anp_panel.744 = {
 	}
 }
 
-anp_panel.745 = {
+anp_panel.759 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55305,7 +56241,7 @@ anp_panel.745 = {
 	}
 }
 
-anp_panel.746 = {
+anp_panel.760 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55364,7 +56300,7 @@ anp_panel.746 = {
 	}
 }
 
-anp_panel.747 = {
+anp_panel.761 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55424,7 +56360,7 @@ anp_panel.747 = {
 	}
 }
 
-anp_panel.748 = {
+anp_panel.762 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55483,7 +56419,7 @@ anp_panel.748 = {
 	}
 }
 
-anp_panel.749 = {
+anp_panel.763 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55542,7 +56478,7 @@ anp_panel.749 = {
 	}
 }
 
-anp_panel.750 = {
+anp_panel.764 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55601,7 +56537,7 @@ anp_panel.750 = {
 	}
 }
 
-anp_panel.751 = {
+anp_panel.765 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55697,7 +56633,7 @@ anp_panel.751 = {
 	}
 }
 
-anp_panel.752 = {
+anp_panel.766 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55755,7 +56691,7 @@ anp_panel.752 = {
 	}
 }
 
-anp_panel.753 = {
+anp_panel.767 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55820,7 +56756,7 @@ anp_panel.753 = {
 	}
 }
 
-anp_panel.754 = {
+anp_panel.768 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -55921,7 +56857,7 @@ anp_panel.754 = {
 	}
 }
 
-anp_panel.755 = {
+anp_panel.769 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56022,7 +56958,7 @@ anp_panel.755 = {
 	}
 }
 
-anp_panel.756 = {
+anp_panel.770 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56118,7 +57054,7 @@ anp_panel.756 = {
 	}
 }
 
-anp_panel.757 = {
+anp_panel.771 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56182,7 +57118,7 @@ anp_panel.757 = {
 	}
 }
 
-anp_panel.758 = {
+anp_panel.772 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56278,7 +57214,7 @@ anp_panel.758 = {
 	}
 }
 
-anp_panel.759 = {
+anp_panel.773 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56336,7 +57272,7 @@ anp_panel.759 = {
 	}
 }
 
-anp_panel.760 = {
+anp_panel.774 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56394,7 +57330,7 @@ anp_panel.760 = {
 	}
 }
 
-anp_panel.761 = {
+anp_panel.775 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56490,7 +57426,7 @@ anp_panel.761 = {
 	}
 }
 
-anp_panel.762 = {
+anp_panel.776 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56589,7 +57525,7 @@ anp_panel.762 = {
 	}
 }
 
-anp_panel.763 = {
+anp_panel.777 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56685,7 +57621,7 @@ anp_panel.763 = {
 	}
 }
 
-anp_panel.764 = {
+anp_panel.778 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56744,7 +57680,7 @@ anp_panel.764 = {
 	}
 }
 
-anp_panel.765 = {
+anp_panel.779 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56802,7 +57738,7 @@ anp_panel.765 = {
 	}
 }
 
-anp_panel.766 = {
+anp_panel.780 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56861,7 +57797,7 @@ anp_panel.766 = {
 	}
 }
 
-anp_panel.767 = {
+anp_panel.781 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -56959,7 +57895,7 @@ anp_panel.767 = {
 	}
 }
 
-anp_panel.768 = {
+anp_panel.782 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57018,7 +57954,7 @@ anp_panel.768 = {
 	}
 }
 
-anp_panel.769 = {
+anp_panel.783 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57114,7 +58050,7 @@ anp_panel.769 = {
 	}
 }
 
-anp_panel.770 = {
+anp_panel.784 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57172,7 +58108,7 @@ anp_panel.770 = {
 	}
 }
 
-anp_panel.771 = {
+anp_panel.785 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57231,7 +58167,7 @@ anp_panel.771 = {
 	}
 }
 
-anp_panel.772 = {
+anp_panel.786 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57289,7 +58225,7 @@ anp_panel.772 = {
 	}
 }
 
-anp_panel.773 = {
+anp_panel.787 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57387,7 +58323,7 @@ anp_panel.773 = {
 	}
 }
 
-anp_panel.774 = {
+anp_panel.788 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57447,7 +58383,7 @@ anp_panel.774 = {
 	}
 }
 
-anp_panel.775 = {
+anp_panel.789 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57543,7 +58479,7 @@ anp_panel.775 = {
 	}
 }
 
-anp_panel.776 = {
+anp_panel.790 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57639,7 +58575,7 @@ anp_panel.776 = {
 	}
 }
 
-anp_panel.777 = {
+anp_panel.791 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57698,7 +58634,7 @@ anp_panel.777 = {
 	}
 }
 
-anp_panel.778 = {
+anp_panel.792 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57757,7 +58693,7 @@ anp_panel.778 = {
 	}
 }
 
-anp_panel.779 = {
+anp_panel.793 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57852,7 +58788,7 @@ anp_panel.779 = {
 	}
 }
 
-anp_panel.780 = {
+anp_panel.794 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -57950,7 +58886,7 @@ anp_panel.780 = {
 	}
 }
 
-anp_panel.781 = {
+anp_panel.795 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58047,7 +58983,7 @@ anp_panel.781 = {
 	}
 }
 
-anp_panel.782 = {
+anp_panel.796 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58105,7 +59041,7 @@ anp_panel.782 = {
 	}
 }
 
-anp_panel.783 = {
+anp_panel.797 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58200,7 +59136,7 @@ anp_panel.783 = {
 	}
 }
 
-anp_panel.784 = {
+anp_panel.798 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58259,7 +59195,7 @@ anp_panel.784 = {
 	}
 }
 
-anp_panel.785 = {
+anp_panel.799 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58355,7 +59291,7 @@ anp_panel.785 = {
 	}
 }
 
-anp_panel.786 = {
+anp_panel.800 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58413,7 +59349,7 @@ anp_panel.786 = {
 	}
 }
 
-anp_panel.787 = {
+anp_panel.801 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58509,7 +59445,7 @@ anp_panel.787 = {
 	}
 }
 
-anp_panel.788 = {
+anp_panel.802 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58568,7 +59504,7 @@ anp_panel.788 = {
 	}
 }
 
-anp_panel.789 = {
+anp_panel.803 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58626,7 +59562,7 @@ anp_panel.789 = {
 	}
 }
 
-anp_panel.790 = {
+anp_panel.804 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58685,7 +59621,7 @@ anp_panel.790 = {
 	}
 }
 
-anp_panel.791 = {
+anp_panel.805 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58744,7 +59680,7 @@ anp_panel.791 = {
 	}
 }
 
-anp_panel.792 = {
+anp_panel.806 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58804,7 +59740,7 @@ anp_panel.792 = {
 	}
 }
 
-anp_panel.793 = {
+anp_panel.807 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58863,7 +59799,7 @@ anp_panel.793 = {
 	}
 }
 
-anp_panel.794 = {
+anp_panel.808 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -58959,7 +59895,7 @@ anp_panel.794 = {
 	}
 }
 
-anp_panel.795 = {
+anp_panel.809 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59018,7 +59954,7 @@ anp_panel.795 = {
 	}
 }
 
-anp_panel.796 = {
+anp_panel.810 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59077,7 +60013,7 @@ anp_panel.796 = {
 	}
 }
 
-anp_panel.797 = {
+anp_panel.811 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59135,7 +60071,7 @@ anp_panel.797 = {
 	}
 }
 
-anp_panel.798 = {
+anp_panel.812 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59195,7 +60131,7 @@ anp_panel.798 = {
 	}
 }
 
-anp_panel.799 = {
+anp_panel.813 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59254,7 +60190,7 @@ anp_panel.799 = {
 	}
 }
 
-anp_panel.800 = {
+anp_panel.814 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59312,7 +60248,7 @@ anp_panel.800 = {
 	}
 }
 
-anp_panel.801 = {
+anp_panel.815 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59370,7 +60306,7 @@ anp_panel.801 = {
 	}
 }
 
-anp_panel.802 = {
+anp_panel.816 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59429,7 +60365,7 @@ anp_panel.802 = {
 	}
 }
 
-anp_panel.803 = {
+anp_panel.817 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59487,7 +60423,7 @@ anp_panel.803 = {
 	}
 }
 
-anp_panel.804 = {
+anp_panel.818 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59583,7 +60519,7 @@ anp_panel.804 = {
 	}
 }
 
-anp_panel.805 = {
+anp_panel.819 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59643,7 +60579,7 @@ anp_panel.805 = {
 	}
 }
 
-anp_panel.806 = {
+anp_panel.820 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59703,7 +60639,7 @@ anp_panel.806 = {
 	}
 }
 
-anp_panel.807 = {
+anp_panel.821 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59762,7 +60698,7 @@ anp_panel.807 = {
 	}
 }
 
-anp_panel.808 = {
+anp_panel.822 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59820,7 +60756,7 @@ anp_panel.808 = {
 	}
 }
 
-anp_panel.809 = {
+anp_panel.823 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59878,7 +60814,7 @@ anp_panel.809 = {
 	}
 }
 
-anp_panel.810 = {
+anp_panel.824 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59937,7 +60873,7 @@ anp_panel.810 = {
 	}
 }
 
-anp_panel.811 = {
+anp_panel.825 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -59995,7 +60931,7 @@ anp_panel.811 = {
 	}
 }
 
-anp_panel.812 = {
+anp_panel.826 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -60053,7 +60989,7 @@ anp_panel.812 = {
 	}
 }
 
-anp_panel.813 = {
+anp_panel.827 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -60111,7 +61047,7 @@ anp_panel.813 = {
 	}
 }
 
-anp_panel.814 = {
+anp_panel.828 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -60171,7 +61107,7 @@ anp_panel.814 = {
 	}
 }
 
-anp_panel.815 = {
+anp_panel.829 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -60230,7 +61166,7 @@ anp_panel.815 = {
 	}
 }
 
-anp_panel.816 = {
+anp_panel.830 = {
 	type = country_event
 	hidden = yes
 	immediate = {

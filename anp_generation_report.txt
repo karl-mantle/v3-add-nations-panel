@@ -1,6 +1,6 @@
 Add Nations Panel - generation report
 
-Placed from the panel: 82 potential nations, 734 All Tags nations
+Placed from the panel: 96 potential nations, 734 All Tags nations
 
 Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,
 states, provinces, ~pops, claims), each twice: on its whole land (a potential nation's territory,
@@ -79,6 +79,34 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   BYZ_1180 opm       pn   BYZ  recognised   tier 3  STATE_EASTERN_THRACE     xF0A020    1 states    1 provinces  192k  0 claims
   BYZ_HELLENES       pn   BYZ  recognised   tier 3  STATE_EASTERN_THRACE     xF0A020   14 states  100 provinces  8.8M  0 claims
   BYZ_HELLENES opm   pn   BYZ  recognised   tier 3  STATE_EASTERN_THRACE     xF0A020    1 states    1 provinces  192k  0 claims
+  ZAN_1856           pn   ZAN  unrecognised tier 4  STATE_ZANZIBAR           xE020B0    2 states   22 provinces  1.2M  0 claims
+  ZAN_1856 opm       pn   ZAN  unrecognised tier 4  STATE_ZANZIBAR           xE020B0    1 states    1 provinces  78k  0 claims
+  PRC_1871           pn   PRC  recognised   tier 1  STATE_ILE_DE_FRANCE      x71DA2E    1 states    2 provinces  941k  0 claims
+  PRC_1871 opm       pn   PRC  recognised   tier 1  STATE_ILE_DE_FRANCE      x71DA2E    1 states    1 provinces  471k  0 claims
+  MCH_CLIQUE         pn   MCH  unrecognised tier 4  STATE_SOUTHERN_MANCHURIA x09233D    2 states  138 provinces  11.0M  0 claims
+  MCH_CLIQUE opm     pn   MCH  unrecognised tier 4  STATE_SOUTHERN_MANCHURIA x09233D    1 states    1 provinces  83k  0 claims
+  ZHI_CLIQUE         pn   ZHI  unrecognised tier 4  STATE_ZHILI              xF54194    1 states   28 provinces  8.5M  0 claims
+  ZHI_CLIQUE opm     pn   ZHI  unrecognised tier 4  STATE_ZHILI              xF54194    1 states    1 provinces  304k  0 claims
+  AHU_CLIQUE         pn   AHU  unrecognised tier 4  STATE_SOUTHERN_ANHUI     x36029B    1 states   17 provinces  22.8M  0 claims
+  AHU_CLIQUE opm     pn   AHU  unrecognised tier 4  STATE_SOUTHERN_ANHUI     x36029B    1 states    1 provinces  1.3M  0 claims
+  SHN_CLIQUE         pn   SHN  unrecognised tier 4  STATE_SHANXI             xF87F8F    1 states   41 provinces  14.8M  0 claims
+  SHN_CLIQUE opm     pn   SHN  unrecognised tier 4  STATE_SHANXI             xF87F8F    1 states    1 provinces  362k  0 claims
+  SHA_CLIQUE         pn   SHA  unrecognised tier 4  STATE_SHANDONG           x9D1474    1 states   40 provinces  15.2M  0 claims
+  SHA_CLIQUE opm     pn   SHA  unrecognised tier 4  STATE_SHANDONG           x9D1474    1 states    1 provinces  379k  0 claims
+  GNG_CLIQUE         pn   GNG  unrecognised tier 4  STATE_GUANGXI            x37E3AC    1 states   61 provinces  14.9M  0 claims
+  GNG_CLIQUE opm     pn   GNG  unrecognised tier 4  STATE_GUANGXI            x37E3AC    1 states    1 provinces  245k  0 claims
+  YUE_CLIQUE         pn   YUE  unrecognised tier 4  STATE_GUANGDONG          x2BDE7B    1 states   26 provinces  13.0M  0 claims
+  YUE_CLIQUE opm     pn   YUE  unrecognised tier 4  STATE_GUANGDONG          x2BDE7B    1 states    1 provinces  500k  0 claims
+  YUN_CLIQUE         pn   YUN  unrecognised tier 4  STATE_YUNNAN             x78DC66    1 states   83 provinces  6.2M  0 claims
+  YUN_CLIQUE opm     pn   YUN  unrecognised tier 4  STATE_YUNNAN             x78DC66    1 states    1 provinces  75k  0 claims
+  GUI_CLIQUE         pn   GUI  unrecognised tier 4  STATE_GUIZHOU            x096C00    1 states   47 provinces  4.6M  0 claims
+  GUI_CLIQUE opm     pn   GUI  unrecognised tier 4  STATE_GUIZHOU            x096C00    1 states    1 provinces  99k  0 claims
+  SIH_CLIQUE         pn   SIH  unrecognised tier 4  STATE_SICHUAN            x60E0D5    1 states  104 provinces  14.0M  0 claims
+  SIH_CLIQUE opm     pn   SIH  unrecognised tier 4  STATE_SICHUAN            x60E0D5    1 states    1 provinces  135k  0 claims
+  HNA_CLIQUE         pn   HNA  unrecognised tier 4  STATE_HUNAN              x425FDF    1 states   35 provinces  13.4M  0 claims
+  HNA_CLIQUE opm     pn   HNA  unrecognised tier 4  STATE_HUNAN              x425FDF    1 states    1 provinces  383k  0 claims
+  XIN_CLIQUE         pn   XIN  unrecognised tier 4  STATE_TIANSHAN           x5EC106    1 states  236 provinces  370k  0 claims
+  XIN_CLIQUE opm     pn   XIN  unrecognised tier 4  STATE_TIANSHAN           x5EC106    1 states    1 provinces  2k  0 claims
   SAF_UNION          pn   SAF  recognised   tier 2  STATE_CAPE_COLONY        x826376    8 states  461 provinces  2.6M  0 claims
   SAF_UNION opm      pn   SAF  recognised   tier 2  STATE_CAPE_COLONY        x826376    1 states    1 provinces  11k  0 claims
   TRN_COLONY         pn   TRN  recognised   tier 2  STATE_TRANSVAAL          x04FA29    1 states   67 provinces  841k  0 claims

@@ -43,6 +43,20 @@ anp_pn_list.1 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -90,6 +104,7 @@ anp_pn_list.1 = {
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALK_YANKEE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALK_ALYASKA }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AHU_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_CILICIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_TIGRANES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_ADR }
@@ -119,12 +134,17 @@ anp_pn_list.1 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_HELLENES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TUS_ETRURIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SHS_FEDERATED }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MCH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UKR_FREE_TERRITORY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUE_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GNG_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GUI_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TPG_1853 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:HBC_COMPANY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:HNA_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:YUG_ILLYRIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAS_JAMMU }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KLT_KALIMANTAN }
@@ -141,6 +161,7 @@ anp_pn_list.1 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MTB_MTHWAKAZI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAF_NURISTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ORA_SOVEREIGNTY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_PERISTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PEU_VICEROYALTY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TRN_POTCHEFSTROOM }
@@ -156,7 +177,10 @@ anp_pn_list.1 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:NEJ_SAUDI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BNT_VOIVODESHIP }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHA_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHN_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_SHIRVAN }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SIH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_SRIVIJAYA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TRN_SUID_AFRIKA }
@@ -170,6 +194,10 @@ anp_pn_list.1 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BOL_UPPER_PERU }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TAS_VDL }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ORA_WINBURG }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:XIN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAN_1856 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZHI_CLIQUE }
 	}
 }
 
@@ -216,6 +244,20 @@ anp_pn_list.2 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -261,6 +303,10 @@ anp_pn_list.2 = {
 		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZHI_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAN_1856 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:XIN_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ORA_WINBURG }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TAS_VDL }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BOL_UPPER_PERU }
@@ -274,7 +320,10 @@ anp_pn_list.2 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TRN_SUID_AFRIKA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_SRIVIJAYA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_REPUBLIC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SIH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_SHIRVAN }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHA_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BNT_VOIVODESHIP }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:NEJ_SAUDI }
@@ -290,6 +339,7 @@ anp_pn_list.2 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TRN_POTCHEFSTROOM }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PEU_VICEROYALTY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_PERISTAN }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ORA_SOVEREIGNTY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAF_NURISTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MTB_MTHWAKAZI }
@@ -306,12 +356,17 @@ anp_pn_list.2 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KLT_KALIMANTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAS_JAMMU }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:YUG_ILLYRIA }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:HNA_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:HBC_COMPANY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TPG_1853 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GUI_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GNG_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUE_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UKR_FREE_TERRITORY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MCH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SHS_FEDERATED }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TUS_ETRURIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_HELLENES }
@@ -341,6 +396,7 @@ anp_pn_list.2 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_ADR }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_CILICIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_TIGRANES }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AHU_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALK_ALYASKA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALK_YANKEE }
 	}
@@ -389,6 +445,20 @@ anp_pn_list.3 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -437,6 +507,7 @@ anp_pn_list.3 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_DURRANI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_PERISTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFS_CONGO }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AHU_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_BARBARY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALK_YANKEE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALK_ALYASKA }
@@ -465,7 +536,10 @@ anp_pn_list.3 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ECU_QUITO }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GNG_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GUI_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:HBC_COMPANY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:HNA_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_MAJAPAHIT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_SRIVIJAYA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAF_NURISTAN }
@@ -473,6 +547,7 @@ anp_pn_list.3 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KLT_KALIMANTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:LAN_BONI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:LAT_COURLAND }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MCH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MOL_MOLDOVA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_1836 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_ROZVI }
@@ -485,6 +560,7 @@ anp_pn_list.3 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAP_ROMAN_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PEU_VICEROYALTY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PNI_RIOGRANDENSE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:RHN_1806 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_CAPE }
@@ -494,9 +570,12 @@ anp_pn_list.3 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCA_KALMAR }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHA_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHN_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SHS_FEDERATED }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SIH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_MAHDIST }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TAS_VDL }
@@ -514,8 +593,13 @@ anp_pn_list.3 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:VNZ_KLEIN_VENEDIG }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:WAL_1859 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:XIN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUE_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:YUG_ILLYRIA }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUN_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAI_QASIMID }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAN_1856 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZHI_CLIQUE }
 	}
 }
 
@@ -562,6 +646,20 @@ anp_pn_list.4 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -607,8 +705,13 @@ anp_pn_list.4 = {
 		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZHI_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAN_1856 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAI_QASIMID }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUN_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:YUG_ILLYRIA }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUE_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:XIN_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:WAL_1859 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:VNZ_KLEIN_VENEDIG }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
@@ -626,9 +729,12 @@ anp_pn_list.4 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TAS_VDL }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_MAHDIST }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SIH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SHS_FEDERATED }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHA_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCA_KALMAR }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_LYON }
@@ -638,6 +744,7 @@ anp_pn_list.4 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_UNION }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:RHN_1806 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PNI_RIOGRANDENSE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PEU_VICEROYALTY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAP_ROMAN_REPUBLIC }
@@ -650,6 +757,7 @@ anp_pn_list.4 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_1836 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_ROZVI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MOL_MOLDOVA }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MCH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:LAT_COURLAND }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:LAN_BONI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KLT_KALIMANTAN }
@@ -657,7 +765,10 @@ anp_pn_list.4 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAF_NURISTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_MAJAPAHIT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_SRIVIJAYA }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:HNA_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:HBC_COMPANY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GUI_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GNG_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ECU_QUITO }
@@ -686,6 +797,7 @@ anp_pn_list.4 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALK_ALYASKA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALK_RAC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_BARBARY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AHU_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFS_CONGO }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_DURRANI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_PERISTAN }
@@ -735,6 +847,20 @@ anp_pn_list.5 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -844,6 +970,20 @@ anp_pn_list.6 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -953,6 +1093,20 @@ anp_pn_list.7 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -1062,6 +1216,20 @@ anp_pn_list.8 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -1171,6 +1339,20 @@ anp_pn_list.9 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -1274,6 +1456,20 @@ anp_pn_list.10 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -1377,6 +1573,20 @@ anp_pn_list.11 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -1480,6 +1690,20 @@ anp_pn_list.12 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -1583,6 +1807,20 @@ anp_pn_list.13 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -1695,6 +1933,20 @@ anp_pn_list.14 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -1807,6 +2059,20 @@ anp_pn_list.15 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -1919,6 +2185,20 @@ anp_pn_list.16 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -2031,6 +2311,20 @@ anp_pn_list.17 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -2076,26 +2370,40 @@ anp_pn_list.17 = {
 		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AHU_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_ADR }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_COMMUNE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CTR_JULIANA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CHC_IMAMATE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MCH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UKR_FREE_TERRITORY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUE_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GNG_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GUI_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TPG_1853 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:HNA_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAN_SIKH }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_MAHDIST }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MOL_MOLDOVA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MTB_MTHWAKAZI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAF_NURISTAN }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TRN_POTCHEFSTROOM }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAP_ROMAN_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:NEJ_SAUDI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHA_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SIH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CAU_1918 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:WAL_1859 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ORA_WINBURG }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:XIN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAN_1856 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZHI_CLIQUE }
 	}
 }
 
@@ -2142,6 +2450,20 @@ anp_pn_list.18 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -2187,26 +2509,40 @@ anp_pn_list.18 = {
 		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZHI_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAN_1856 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:XIN_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ORA_WINBURG }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:WAL_1859 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CAU_1918 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_REPUBLIC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SIH_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHA_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:NEJ_SAUDI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAP_ROMAN_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TRN_POTCHEFSTROOM }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAF_NURISTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MTB_MTHWAKAZI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MOL_MOLDOVA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_MAHDIST }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAN_SIKH }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:HNA_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TPG_1853 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GUI_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GNG_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUE_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UKR_FREE_TERRITORY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MCH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CHC_IMAMATE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CTR_JULIANA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_COMMUNE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_ADR }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AHU_CLIQUE }
 	}
 }
 
@@ -2253,6 +2589,20 @@ anp_pn_list.19 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -2298,26 +2648,40 @@ anp_pn_list.19 = {
 		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AHU_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_ADR }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_COMMUNE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CAU_1918 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CHC_IMAMATE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CTR_JULIANA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GNG_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GUI_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:HNA_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAF_NURISTAN }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MCH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MOL_MOLDOVA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MTB_MTHWAKAZI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:NEJ_SAUDI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ORA_WINBURG }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAN_SIKH }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAP_ROMAN_REPUBLIC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHA_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHN_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_REPUBLIC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SIH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_MAHDIST }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TPG_1853 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TRN_POTCHEFSTROOM }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UKR_FREE_TERRITORY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:WAL_1859 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:XIN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUE_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAN_1856 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZHI_CLIQUE }
 	}
 }
 
@@ -2364,6 +2728,20 @@ anp_pn_list.20 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -2409,26 +2787,40 @@ anp_pn_list.20 = {
 		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZHI_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAN_1856 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:YUE_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:XIN_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:WAL_1859 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UKR_FREE_TERRITORY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TRN_POTCHEFSTROOM }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TPG_1853 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_MAHDIST }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SIH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_REPUBLIC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHN_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SHA_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAP_ROMAN_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAN_SIKH }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ORA_WINBURG }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:NEJ_SAUDI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MTB_MTHWAKAZI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MOL_MOLDOVA }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MCH_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAF_NURISTAN }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:HNA_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GUI_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GNG_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CTR_JULIANA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CHC_IMAMATE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CAU_1918 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_ADR }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_COMMUNE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AHU_CLIQUE }
 	}
 }
 
@@ -2475,6 +2867,20 @@ anp_pn_list.21 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -2577,6 +2983,20 @@ anp_pn_list.22 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -2679,6 +3099,20 @@ anp_pn_list.23 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
@@ -2781,6 +3215,20 @@ anp_pn_list.24 = {
 		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
 		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }

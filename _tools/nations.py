@@ -286,6 +286,9 @@ CATEGORIES = [("colonies", "Colonies"), ("fantasy", "Fantasy"), ("historical", "
 #                province in its capital state, city hub first (or "province": "x1A2B3C").
 #   "variables": optional country variables set when placed, e.g. ["ROM_united_principality"],
 #                which vanilla's dynamic names and flags of WAL test for "United Principalities"
+#   "global_variables": optional global variables set when placed, for dynamic names that test one
+#                (the warlord cliques need china_shatters, which also gives every Han and Manchu
+#                country vanilla's Reunify China journal entry, as in its warlord era: the user's choice)
 #   "overlord":  optional tag: the row is only usable while that tag exists, and the nation becomes
 #                its subject when placed ("subject_type", default "protectorate")
 #   "overlord_subject_of": optional tag: the row is also only usable while the overlord is that tag's
@@ -1327,6 +1330,377 @@ POTENTIAL_NATIONS = [
          "law_slavery_banned",                # slavery
          "law_land_based_taxation",           # taxation
          "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "ZAN_1856", "tag": "ZAN", "name": "Zanzibar", "subtitle": "Sultanate of Zanzibar, 1856",
+     "description": "Sultan Said of Oman moved his court to Zanzibar in 1840 to rule the clove plantations and the caravan trade of the Swahili coast. When he died in 1856 his sons split the realm: Majid took Zanzibar and the African coast, an Omani Arab sultanate over a Swahili land, and Britain confirmed the partition in 1861.",
+     "flag": "ZAN", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's zanzibar.1 makes it: Oman's African land (its 1836 parts of the Zanzibar and Kenya
+     # states; it held none of Tanganyika, Lindi or the Rift Valley), an Arab Ibadi ruling class
+     "cultures": ["bedouin"], "religion": "ibadi",
+     "capital_state": "STATE_ZANZIBAR", "capital_province": "xE020B0",   # Zanzibar town
+     "territory": {"provinces": [
+         "x16F859", "x414325", "x438029", "x6021AF", "x60A0AF", "x65FD48", "x6B7D25", "x7D05E3", "x93DC46",
+         "xA06030", "xA50F53", "xE020B0", "xE0D920", "xE60324", "xF87B77",   # Zanzibar
+         "x21A090", "x6B52F1", "x9E9F57", "xA02190", "xC52E48", "xC53497", "xE23000"]},   # the Kenyan coast
+     "laws": [                                # Oman's 1836 laws, which create_country's origin passes on
+         "law_professional_army",             # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_subjecthood",                   # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_interventionism",               # economic_system
+         "law_religious_schools",             # education_system
+         "law_right_of_assembly",             # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slave_trade",                   # slavery: the East African slave trade
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "PRC_1871", "tag": "PRC", "name": "Paris Commune", "subtitle": "Commune of Paris, 1871",
+     "description": "After France's defeat by Prussia, the National Guard of Paris refused to give up its cannon and the city elected its own Commune in March 1871. For two months it separated church and state, ran abandoned workshops as cooperatives and let women organise, until the Versailles army retook Paris in the Bloody Week of May.",
+     "flag": "PRC_communist", "kind": "recognised", "tech_tier": 1,
+     # as vanilla's paris_commune.1 makes it: the city's two provinces and the Commune's laws
+     "capital_state": "STATE_ILE_DE_FRANCE", "capital_province": "x71DA2E",
+     "territory": {"provinces": ["x71DA2E", "x906000"]},
+     "laws": [
+         "law_revolutionary_guard",           # army_model: the National Guard
+         "law_communal_administration",       # bureaucracy
+         "law_total_separation",              # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_universal_suffrage",            # distribution_of_power
+         "law_council_republic",              # governance_principles: the socialist council (vanilla's
+                                              # event makes it one during a socialist revolution)
+         "law_interventionism",               # economic_system
+         "law_public_schools",                # education_system
+         "law_national_guard",                # internal_security
+         "law_commercialized_agriculture",    # land_reform
+         "law_dedicated_police",              # policing
+         "law_proportional_taxation",         # taxation
+         "law_protectionism",                 # trade_policy
+         "law_compulsory_primary_school",     # childrens_rights
+         "law_right_of_assembly",             # free_speech
+         "law_regulatory_bodies",             # labor_rights
+         "law_factory_councils",              # labour_associations
+         "law_closed_borders",                # migration
+         "law_women_in_the_workplace",        # rights_of_women
+         "law_slavery_banned",                # slavery
+     ]},
+    {"id": "MCH_CLIQUE", "tag": "MCH", "name": "Fengtian Clique", "subtitle": "Warlord Era, 1916",
+     "description": "Zhang Zuolin's Manchurian army ruled the Three Eastern Provinces from Mukden, fought its way into Beijing twice and fell apart when the Japanese killed him in 1928.",
+     "flag": "MCH", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
+     # republic, and china_shatters, which the clique names need
+     "global_variables": ["china_shatters"],
+     "territory": {"states": ["STATE_SOUTHERN_MANCHURIA", "STATE_SHENGJING"]},   # the name needs Mukden's state
+     "laws": [                                # as vanilla's warlord_setup_effect leaves them: Qing's laws under a general
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_closed_borders",                # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "ZHI_CLIQUE", "tag": "ZHI", "name": "Zhili Clique", "subtitle": "Warlord Era, 1916",
+     "description": "Feng Guozhang's and Cao Kun's generals of the Beiyang Army held the capital province round Beijing and, between 1920 and 1924, the Beiyang government itself.",
+     "flag": "ZHI", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
+     # republic, and china_shatters, which the clique names need
+     "global_variables": ["china_shatters"],
+     "territory": {"states": ["STATE_ZHILI"]},
+     "laws": [                                # as vanilla's warlord_setup_effect leaves them: Qing's laws under a general
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_closed_borders",                # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "AHU_CLIQUE", "tag": "AHU", "name": "Anhui Clique", "subtitle": "Warlord Era, 1916",
+     "description": "Duan Qirui's faction of the Beiyang Army ran the Beijing government with Japanese loans until the Zhili-Anhui War of 1920 broke it.",
+     "flag": "AHU", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
+     # republic, and china_shatters, which the clique names need
+     "global_variables": ["china_shatters"],
+     "territory": {"states": ["STATE_SOUTHERN_ANHUI"]},
+     "laws": [                                # as vanilla's warlord_setup_effect leaves them: Qing's laws under a general
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_closed_borders",                # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "SHN_CLIQUE", "tag": "SHN", "name": "Shanxi Clique", "subtitle": "Warlord Era, 1916",
+     "description": "Yan Xishan, the 'model governor', ruled mountainous Shanxi from 1911 to 1949, the longest of all the warlords, building railways and arsenals of his own.",
+     "flag": "SHN", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
+     # republic, and china_shatters, which the clique names need
+     "global_variables": ["china_shatters"],
+     "territory": {"states": ["STATE_SHANXI"]},
+     "laws": [                                # as vanilla's warlord_setup_effect leaves them: Qing's laws under a general
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_closed_borders",                # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "SHA_CLIQUE", "tag": "SHA", "name": "Shandong Clique", "subtitle": "Warlord Era, 1916",
+     "description": "Zhang Zongchang, the 'Dogmeat General', held Shandong for the Fengtian Clique in the mid-1920s, notorious even among warlords.",
+     "flag": "SHA", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
+     # republic, and china_shatters, which the clique names need
+     "global_variables": ["china_shatters"],
+     "territory": {"states": ["STATE_SHANDONG"]},
+     "laws": [                                # as vanilla's warlord_setup_effect leaves them: Qing's laws under a general
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_closed_borders",                # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "GNG_CLIQUE", "tag": "GNG", "name": "Guangxi Clique", "subtitle": "Warlord Era, 1916",
+     "description": "Lu Rongting's Old Guangxi Clique and then Li Zongren's and Bai Chongxi's New one made Guangxi the strongest army of the south.",
+     "flag": "GNG", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
+     # republic, and china_shatters, which the clique names need
+     "global_variables": ["china_shatters"],
+     "territory": {"states": ["STATE_GUANGXI"]},
+     "laws": [                                # as vanilla's warlord_setup_effect leaves them: Qing's laws under a general
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_closed_borders",                # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "YUE_CLIQUE", "tag": "YUE", "name": "Guangdong Clique", "subtitle": "Warlord Era, 1916",
+     "description": "Chen Jiongming's Guangdong army made Canton the base of Sun Yat-sen's southern governments, then turned on Sun in 1922.",
+     "flag": "YUE", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
+     # republic, and china_shatters, which the clique names need
+     "global_variables": ["china_shatters"],
+     "territory": {"states": ["STATE_GUANGDONG"]},
+     "laws": [                                # as vanilla's warlord_setup_effect leaves them: Qing's laws under a general
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_closed_borders",                # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "YUN_CLIQUE", "tag": "YUN", "name": "Yunnan Clique", "subtitle": "Warlord Era, 1916",
+     "description": "Cai E and Tang Jiyao's Yunnan army rose against Yuan Shikai's empire in 1915 and kept the southwest province its own.",
+     "flag": "YUN", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
+     # republic, and china_shatters, which the clique names need
+     "global_variables": ["china_shatters"],
+     "territory": {"states": ["STATE_YUNNAN"]},
+     "laws": [                                # as vanilla's warlord_setup_effect leaves them: Qing's laws under a general
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_closed_borders",                # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "GUI_CLIQUE", "tag": "GUI", "name": "Guizhou Clique", "subtitle": "Warlord Era, 1916",
+     "description": "Guizhou's poor highland generals, often clients of Yunnan, ruled the province through the opium trade.",
+     "flag": "GUI", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
+     # republic, and china_shatters, which the clique names need
+     "global_variables": ["china_shatters"],
+     "territory": {"states": ["STATE_GUIZHOU"]},
+     "laws": [                                # as vanilla's warlord_setup_effect leaves them: Qing's laws under a general
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_closed_borders",                # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "SIH_CLIQUE", "tag": "SIH", "name": "Sichuan Clique", "subtitle": "Warlord Era, 1916",
+     "description": "Liu Xiang, Liu Wenhui and a dozen rival generals divided rich Sichuan among themselves and fought over it for twenty years.",
+     "flag": "SIH", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
+     # republic, and china_shatters, which the clique names need
+     "global_variables": ["china_shatters"],
+     "territory": {"states": ["STATE_SICHUAN"]},
+     "laws": [                                # as vanilla's warlord_setup_effect leaves them: Qing's laws under a general
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_closed_borders",                # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "HNA_CLIQUE", "tag": "HNA", "name": "Hunan Clique", "subtitle": "Warlord Era, 1916",
+     "description": "Tan Yankai's and Zhao Hengti's Hunan, caught between north and south, declared its own provincial constitution in 1922.",
+     "flag": "HNA", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
+     # republic, and china_shatters, which the clique names need
+     "global_variables": ["china_shatters"],
+     "territory": {"states": ["STATE_HUNAN"]},
+     "laws": [                                # as vanilla's warlord_setup_effect leaves them: Qing's laws under a general
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_closed_borders",                # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "XIN_CLIQUE", "tag": "XIN", "name": "Xinjiang Clique", "subtitle": "Warlord Era, 1916",
+     "description": "Yang Zengxin ruled Xinjiang from Urumqi as a near-independent satrapy from 1912, keeping it out of the civil wars until his murder in 1928.",
+     "flag": "XIN", "kind": "unrecognised", "tech_tier": 4,
+     # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
+     # republic, and china_shatters, which the clique names need
+     "global_variables": ["china_shatters"],
+     "territory": {"states": ["STATE_TIANSHAN"]},
+     "laws": [                                # as vanilla's warlord_setup_effect leaves them: Qing's laws under a general
+         "law_peasant_levies",                # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_closed_borders",                # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
      ]},
     {"id": "SAF_UNION", "tag": "SAF", "category": "colonies", "name": "Union of South Africa", "subtitle": "British dominion, 1910",
      "description": "After the Boer War, Britain joined the Cape, Natal and the two conquered Boer republics into one self-governing dominion in 1910, ruled by a white electorate. It took German South West Africa in 1915 and governed it as a mandate.",

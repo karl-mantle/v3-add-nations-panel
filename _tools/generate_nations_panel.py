@@ -556,6 +556,8 @@ n_row = 0
 for vid, e in panel_rows.items():
     on = kind_lines(e["kind"], e["setup"])
     on += ["set_variable = %s" % x for x in e["v"].get("variables", [])]   # e.g. for a dynamic name
+    # global variables a dynamic name needs (the warlord cliques' china_shatters)
+    on += ["set_global_variable = %s" % x for x in e["v"].get("global_variables", [])]
     src = e["v"].get("formed_from")
     if src:      # spawned as that tag, then changed to its own, for names testing was_formed_from
         on.insert(0, "change_tag = %s" % e["tag"])
