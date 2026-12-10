@@ -234,6 +234,15 @@ for f in glob.glob(os.path.join(C, "cultures", "*.txt")):
 
 # ---------------------------------------------------------------- placed nations' setup
 COUNTRY_TYPE = {"recognised": "recognized", "unrecognised": "unrecognized"}
+# a subject's own country type must be one its subject type allows (vanilla's valid_subject_country_types):
+# colonies, dominions and chartered companies cannot be recognized, or the game drops the pact at once
+SUBJECT_COUNTRY_TYPE = {"colony": "colonial", "dominion": "colonial", "chartered_company": "company"}
+SUBJECT_TYPES = {}   # subject type -> the country types its subject may have
+for f in glob.glob(os.path.join(C, "subject_types", "*.txt")):
+    for k, b in blocks(strip_comments(read(f))):
+        v = dict(blocks(b)).get("valid_subject_country_types")
+        if v is not None:
+            SUBJECT_TYPES[k] = v.split()
 
 # technologies and laws: what each law needs, so placed nations always get the technology their laws
 # require (and every prerequisite of it)
@@ -310,7 +319,11 @@ def kind_lines(kind, setup):
     # the first technology unlocking each law, unless one of them is already there
     techs += [law_techs[l][0] for l in laws if law_techs.get(l) and not set(law_techs[l]) & set(techs)]
     techs = with_prereqs(techs)
-    lines = ["set_country_type = %s" % COUNTRY_TYPE[kind]] + ["add_technology_researched = %s" % x for x in techs]
+    ctype = SUBJECT_COUNTRY_TYPE.get(setup.get("subject_type"), COUNTRY_TYPE[kind])
+    if setup.get("subject_type"):
+        ok = SUBJECT_TYPES["subject_type_" + setup["subject_type"]]
+        assert ctype in ok, "%s: a %s must be %s, not %s" % (setup.get("id"), setup["subject_type"], "/".join(ok), ctype)
+    lines = ["set_country_type = %s" % ctype] + ["add_technology_researched = %s" % x for x in techs]
     lines += ["activate_law = law_type:%s" % l for l in laws]
     dw_techs = [] if set(law_techs[DW_COLONIAL_LAW]) & set(techs) else \
         [x for x in with_prereqs(law_techs[DW_COLONIAL_LAW][:1]) if x not in techs]
@@ -1460,7 +1473,12 @@ def cat_button(tab, c, w, obs, who):
 								alwaystransparent = yes
 								text = "ANP_CAT_%s"
 							}
-						}""" % (w, who, list_fill(tab, "name", "asc", obs, c, choose_cat=True), c)
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[%s]"
+								alwaystransparent = yes
+							}
+						}""" % (w, who, list_fill(tab, "name", "asc", obs, c, choose_cat=True), c, cat_is(tab, c))
 
 
 def tab_lists(tab):

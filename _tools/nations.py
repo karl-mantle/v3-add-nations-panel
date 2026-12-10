@@ -214,6 +214,18 @@ KINDS = {
     },
 }
 
+# The Illyrian Provinces of 1809: Carniola, Gorizia, Trieste and Istria, Croatia south of the Sava, Dalmatia with
+# Ragusa, and Kotor, plus Upper Carinthia (Villach) and, from 1810, East Tyrol (Lienz). Austria kept Lower Styria
+# (Ptuj, Maribor) and Croatia north of the Sava (Zagreb, Varazdin).
+ILLYRIAN_STATES = ["STATE_ISTRIA", "STATE_DALMATIA"]
+ILLYRIAN_PROVINCES = [
+    "x44F127", "xB0E040", "x792B8A",                          # Slovenia's Ljubljana and Novo Mesto, not Ptuj
+    "xF021C0", "xB39050", "xB339EC", "x71A0C0", "x70DF00", "x6D8BC6",   # Croatia south of the Sava: Karlovac, Sisak
+    "xB4D292",                                                # Styria's Upper Carinthia (Villach)
+    "xF0E0C0",                                                # Tyrol's Lienz
+    "x90A0E0",                                                # Montenegro's Cattaro (Kotor)
+]
+
 # ---------------------------------------------------------------- the spawn panel
 # The Nations tab's categories (its dropdown shows All, then these, in this order: alphabetical):
 # key -> name shown. Each potential nation is in one: its "category", else worked out by the
@@ -341,13 +353,13 @@ POTENTIAL_NATIONS = [
          "law_protectionism",                 # trade_policy
      ]},
     {"id": "MOL_MOLDOVA", "tag": "MOL", "name": "Moldova", "subtitle": "Republic of Moldova, 1994",
-     "description": "Bessarabia, the land between the Prut and the Dniester that Russia took from Moldavia in 1812, declared its independence from the Soviet Union in 1991 and adopted its constitution in 1994. It holds the left-bank strip of Transnistria but not the north of Khotyn or the southern Budjak, which went to Ukraine.",
+     "description": "Bessarabia, the land between the Prut and the Dniester that Russia took from Moldavia in 1812, declared its independence from the Soviet Union in 1991 and adopted its constitution in 1994. It holds Bessarabia without the southern Budjak, Izmail, Bolhrad and Akkerman, which went to Ukraine.",
      "kind": "recognised", "tech_tier": 3, "capital_state": "STATE_BESSARABIA",
      "territory": {"states": ["STATE_BESSARABIA"],
-                   # Khotyn (the north-west tip) and the Budjak (Bolgrad, Akkerman, Izmail) are Ukraine's
-                   "exclude_provinces": ["x79D62E", "x5F2259", "x23621B", "xB0E0A0"],
-                   "provinces": [   # Cherson's Transnistria: Ribnita, Dubasari, Tiraspol
-                           "x0E1864", "xA81C77", "x3E66A1"]},
+                   # the Budjak, Ukraine's: Sarata and Artsyz, Akkerman, Kiliya and Tatarbunary, Izmail with Reni and
+                   # Bolhrad (Moldova's few metres of Danube at Giurgiulesti are in Izmail's province)
+                   "exclude_provinces": ["x5F2259", "x23621B", "xB0E0A0", "x6BF7B8"]},
+                   # no Transnistria: its left-bank provinces are in Cherson (Odessa's state region)
      "laws": [                                # a republic, which vanilla's Moldova name needs
          "law_professional_army",             # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -455,7 +467,7 @@ POTENTIAL_NATIONS = [
          "law_parliamentary_republic",        # governance_principles
      ]},
     {"id": "FRA_EMPIRE", "tag": "FRA", "name": "French Empire", "subtitle": "Empire of the 130 departments, 1812",
-     "description": "At its height in 1812 Napoleon's Empire ruled directly from Hamburg and Lubeck to Rome, with the Low Countries, the left bank of the Rhine, Piedmont, Tuscany, the Illyrian Provinces and Catalonia all made French departments, and the Confederation of the Rhine, Italy, Naples and the Duchy of Warsaw as its satellites.",
+     "description": "At its height in 1812 Napoleon's Empire ruled directly from Hamburg and Lubeck to Rome, with the Low Countries, the left bank of the Rhine, Piedmont, Tuscany, Rome and Catalonia made French departments and the Illyrian Provinces ruled from Ljubljana as part of the Empire, and the Confederation of the Rhine, Italy, Naples and the Duchy of Warsaw as its satellites.",
      "flag": "FRA_second_empire", "kind": "recognised", "tech_tier": 1, "capital_state": "STATE_ILE_DE_FRANCE",
      "variables": ["bonapartist_restoration_var", "one_true_french_dynasty"],   # vanilla's French Empire name
      "territory": {"states": [
@@ -465,9 +477,8 @@ POTENTIAL_NATIONS = [
          "STATE_LORRAINE", "STATE_AQUITAINE", "STATE_ORLEANS", "STATE_MAINE_ANJOU", "STATE_CORSICA",
          "STATE_HOLLAND", "STATE_FRIESLAND", "STATE_GELRE", "STATE_WALLONIA", "STATE_FLANDERS",   # the Low Countries
          "STATE_RHINELAND", "STATE_ELBE",                     # the left bank; Bremen, Hamburg, Stade, Luneburg
-         "STATE_PIEDMONT", "STATE_SAVOY", "STATE_TUSCANY", "STATE_LAZIO", "STATE_UMBRIA",
-         "STATE_CATALONIA",                                   # annexed in 1812
-         "STATE_SLOVENIA", "STATE_ISTRIA", "STATE_CROATIA", "STATE_DALMATIA"],   # the Illyrian Provinces
+         "STATE_PIEDMONT", "STATE_SAVOY", "STATE_TUSCANY", "STATE_LAZIO",
+         "STATE_CATALONIA"] + ILLYRIAN_STATES,                # Catalonia annexed in 1812
                    "provinces": [
                            # Hannover's East Frisia, Emsland, Oldenburg, Osnabruck and Hoya (the Hanseatic
                            # departments of 1810)
@@ -478,7 +489,10 @@ POTENTIAL_NATIONS = [
                            "x486F6A", "x8001E0", "x834B66", "x29CCD6", "x9F4072",   # North Rhine's left bank
                            "xA042B5", "x9041E0", "x7ACC0B", "x9080E0",   # West Switzerland's Geneva, Valais, Jura
                            "x0B3B43", "x700120",              # Emilia's Parma and Piacenza (Taro)
-                           "xB4D292"]},                       # Styria's Slovene
+                           # Umbria's Perugia, Foligno and Spoleto (Trasimene); its Marche, Pesaro, Ancona and
+                           # Ascoli, went to the Kingdom of Italy
+                           "x6E8D07", "xD8F07B", "xE782CC",
+                           ] + ILLYRIAN_PROVINCES},
      "laws": [                                # a monarchy with the Bonapartist variables, for its name
          "law_mass_conscription",             # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -757,7 +771,9 @@ POTENTIAL_NATIONS = [
      "description": "Ruled by its Doge, Great Council and the feared Council of Ten, Venice was the great sea power of the Mediterranean. Around 1500 it held the Terraferma from Friuli to Bergamo and Brescia, and a Stato da Mar of Istria, Dalmatia, the Ionian Islands, Crete and Cyprus.",
      "flag": "VEN", "kind": "recognised", "tech_tier": 3, "capital_province": "xB001A0",
      "territory": {"states": ["STATE_VENETIA", "STATE_DALMATIA", "STATE_IONIAN_ISLANDS", "STATE_CRETE", "STATE_CYPRUS"],
-                   "provinces": ["x3060BF", "x36B2E3",                 # Istria's North Italian coast
+                   "provinces": ["x3060BF", "x36B2E3", "xB061C0",      # Istria: Koper, Pula, Cres and Losinj
+                                 "x108021",                            # Friuli's Udine (Gorizia was Habsburg)
+                                 "x90A0E0",                            # Cattaro (Kotor), Venetian Albania
                                  "x867A90", "x4713EE", "x9AC196"]},    # Brescia, Bergamo, Valcamonica,
      "laws": [
          "law_professional_army",             # army_model
@@ -1218,11 +1234,9 @@ POTENTIAL_NATIONS = [
     {"id": "UKR_FREE_TERRITORY", "tag": "UKR", "name": "Free Territory", "subtitle": "Makhnovshchina, 1918",
      "description": "Nestor Makhno's Revolutionary Insurgent Army held the steppe around Huliaipole from 1918 to 1921 as a stateless territory of free soviets and peasant communes, fighting Whites, nationalists and finally the Bolsheviks who destroyed it.",
      "flag": "UKR_free_state", "kind": "recognised", "tech_tier": 3, "capital_state": "STATE_TAURIDA",
-     "territory": {"states": ["STATE_TAURIDA"], "provinces": [   # Cherson's Ukrainian
-             "x0E1864", "x13997A", "x29EE58", "x305004", "x3DA304", "x3E5AF0", "x421B54", "x4ABD60",
-             "x5BE6ED", "x652CE8", "x71E021", "x71E061", "x726291", "x73216A", "x7FC1CF", "x924D7E",
-             "x925815", "x9E24DE", "xA669E7", "xB285AE", "xB5123B", "xCC0D93", "xD7E3C1", "xDCE378",
-             "xE315A3", "xE4AA78", "xF0E0A0", "xF60A93", "xFD6659", "xFDD2CF"]},
+     # as in vanilla's Russian civil war, which gives the anarchists all of Cherson and Taurida
+     # (rcw_reserve_black_heartland in 05_russian_civil_war_scripted_effects)
+     "territory": {"states": ["STATE_CHERSON", "STATE_TAURIDA"]},
      "laws": [
          "law_national_militia",              # army_model
          "law_elected_bureaucrats",           # bureaucracy
@@ -1364,14 +1378,14 @@ POTENTIAL_NATIONS = [
     {"id": "ARG_RIVER_PLATE", "tag": "ARG", "name": "River Plate", "subtitle": "British invasions, 1806",
      "description": "In 1806 and 1807 British expeditions seized Buenos Aires and then Montevideo, hoping to open the Spanish River Plate to British trade. The creole militias drove them out, and the victory fed the push for independence.",
      "flag": "ARG_subject", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony", "kind": "recognised", "tech_tier": 3,
-     "territory": {"provinces": [   # Buenos Aires's Platinean, Uruguay's Platinean
-             "xB42CFD", "xB0C090", "x365A5B", "xBE8BB1", "x522FE7", "x257F09", "x9FC353", "xD4A781",
-             "xD60BE9", "x9BF036", "x8D241F", "x273D46", "x1BC602", "x3724A0", "x264684", "xB04190",
-             "x693145", "x672B93", "xD51453", "xD36F75", "x76B3DE", "xAF5FC7", "x43859F", "xDF0343",
-             "xCA746C", "x302DDA", "x490187", "x4934E2", "xA46ED2", "xE69F06", "x46C43D", "x4E1442",
-             "x65E74D", "xE25670", "x104529", "x3D3A57", "xEE9484", "x7764E0", "x466506", "x3F05CB",
-             "xA7EB2E", "xCB8D8C", "x449F06", "x754BF8", "x3588C8", "x139DC8", "xD8A185", "xD5325F",
-             "x49D0F9", "xFEBAD0", "xD45E0C", "xD8A44F", "x3EA75C"]},
+     # what the British held, Buenos Aires (1806) and Montevideo, Maldonado and Colonia (1807), widened into two
+     # solid blocks for play: the city's hinterland from San Isidro and Lujan to Quilmes and Ensenada, and the
+     # Uruguayan coast from Colonia through San Jose, Montevideo and Canelones to Maldonado
+     "territory": {"provinces": [
+             "x365A5B", "xB42CFD", "xB0C090", "x43859F", "x257F09", "xAF5FC7", "x9FC353", "xCA746C", "x3724A0",
+             "xBE8BB1",
+             "x302DDA", "x4934E2", "xA46ED2", "x490187", "x449F06", "x4E1442", "x49D0F9", "xE69F06", "x3588C8",
+             "xFEBAD0", "x3EA75C", "xE25670", "x104529", "x3F05CB", "xD45E0C", "x754BF8"]},
      "laws": [
          "law_professional_army",             # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -1435,10 +1449,16 @@ POTENTIAL_NATIONS = [
          "law_mercantilism",                  # trade_policy
      ]},
     {"id": "URU_BANDA_ORIENTAL", "tag": "URU", "name": "Banda Oriental", "subtitle": "Spanish east bank of the Uruguay",
-     "description": "The east bank of the Uruguay river was a Spanish borderland against Portuguese Brazil, ruled from Montevideo, founded in 1724, with the Jesuit Seven Missions to the north until they were lost in 1801.",
+     "description": "The east bank of the Uruguay river was a Spanish borderland against Portuguese Brazil, ruled from Montevideo, founded in 1724, and under the 1777 treaty of San Ildefonso it reached north over the plains of the Ibicuí to the Jesuit Seven Missions, until Portugal took them in 1801.",
      "flag": "URU_subject_SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised", "tech_tier": 3,
-     "territory": {"states": ["STATE_URUGUAY"], "provinces": [   # Rio Grande Do Sul's Guarani
-             "x38A72A", "x7678F5", "x5F39AB", "x161E6F", "x16C462", "x782568", "x7F701B"]},
+     "territory": {"states": ["STATE_URUGUAY"], "provinces": [   # the Seven Missions, Sao Borja to Santo Angelo
+             "x783434", "x38A72A", "x7678F5", "x5F39AB", "x161E6F", "x16C462", "x7F701B",
+             # and between them and the Uruguay state, the land the 1777 treaty of San Ildefonso gave Spain, which
+             # drains to the Uruguay: Itaqui, Uruguaiana, Alegrete, Manoel Viana, Santiago, Sao Francisco de Assis,
+             # Jaguari, Quarai, Rosario do Sul, Santana do Livramento, Dom Pedrito, Sao Gabriel (Spain's Batovi),
+             # Bage (Santa Tecla) and Acegua; not Santa Maria, Lavras, Cacapava or Jaguarao, on Portugal's side
+             "x8F1635", "x0445FE", "x9D8150", "x6E0564", "xB88B11", "xE5C3BD", "xE933B3", "xA41E15",
+             "xED55D2", "xF0F96F", "x38328C", "x118F07", "x1956D3", "x5F9728", "xD9D235"]},
      "laws": [
          "law_peasant_levies",                # army_model
          "law_appointed_bureaucrats",         # bureaucracy
@@ -1660,9 +1680,7 @@ POTENTIAL_NATIONS = [
      "description": "Napoleon took Carniola, Gorizia, Trieste, Istria, Croatia south of the Sava and Dalmatia from Austria in 1809 and ruled them from Ljubljana as the Illyrian Provinces of France. Marmont's schools in Slovene and Croatian helped wake the Illyrian movement that later dreamt of uniting the South Slavs.",
      "flag": "YUG", "overlord": "FRA", "subject_type": "puppet", "religion": "catholic",
      "kind": "recognised", "tech_tier": 2, "extra_technologies": ["napoleonic_warfare"], "capital_state": "STATE_SLOVENIA",
-     "territory": {"states": ["STATE_SLOVENIA", "STATE_ISTRIA", "STATE_CROATIA", "STATE_DALMATIA"],
-                   "provinces": [   # Styria's Slovene
-                           "xB4D292"]},
+     "territory": {"states": ILLYRIAN_STATES, "provinces": ILLYRIAN_PROVINCES},
      "laws": [
          "law_mass_conscription",             # army_model
          "law_appointed_bureaucrats",         # bureaucracy

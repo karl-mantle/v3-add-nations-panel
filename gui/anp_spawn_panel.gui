@@ -1317,6 +1317,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 								text = "ANP_CAT_all"
 							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_cat', 'all'), Not(GetVariableSystem.Exists('anp_pn_cat')))]"
+								alwaystransparent = yes
+							}
 						}
 						button = {
 							size = { 51 30 }
@@ -1332,6 +1337,11 @@ types anp_spawn_panel_types {
 								align = center|nobaseline
 								alwaystransparent = yes
 								text = "ANP_CAT_all"
+							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_cat', 'all'), Not(GetVariableSystem.Exists('anp_pn_cat')))]"
+								alwaystransparent = yes
 							}
 						}
 						button = {
@@ -1349,6 +1359,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 								text = "ANP_CAT_colonies"
 							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'colonies')]"
+								alwaystransparent = yes
+							}
 						}
 						button = {
 							size = { 96 30 }
@@ -1364,6 +1379,11 @@ types anp_spawn_panel_types {
 								align = center|nobaseline
 								alwaystransparent = yes
 								text = "ANP_CAT_colonies"
+							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'colonies')]"
+								alwaystransparent = yes
 							}
 						}
 						button = {
@@ -1381,6 +1401,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 								text = "ANP_CAT_fantasy"
 							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'fantasy')]"
+								alwaystransparent = yes
+							}
 						}
 						button = {
 							size = { 87 30 }
@@ -1396,6 +1421,11 @@ types anp_spawn_panel_types {
 								align = center|nobaseline
 								alwaystransparent = yes
 								text = "ANP_CAT_fantasy"
+							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'fantasy')]"
+								alwaystransparent = yes
 							}
 						}
 						button = {
@@ -1413,6 +1443,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 								text = "ANP_CAT_historical"
 							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'historical')]"
+								alwaystransparent = yes
+							}
 						}
 						button = {
 							size = { 114 30 }
@@ -1428,6 +1463,11 @@ types anp_spawn_panel_types {
 								align = center|nobaseline
 								alwaystransparent = yes
 								text = "ANP_CAT_historical"
+							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'historical')]"
+								alwaystransparent = yes
 							}
 						}
 						button = {
@@ -1445,6 +1485,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 								text = "ANP_CAT_post_1836"
 							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'post_1836')]"
+								alwaystransparent = yes
+							}
 						}
 						button = {
 							size = { 105 30 }
@@ -1460,6 +1505,11 @@ types anp_spawn_panel_types {
 								align = center|nobaseline
 								alwaystransparent = yes
 								text = "ANP_CAT_post_1836"
+							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'post_1836')]"
+								alwaystransparent = yes
 							}
 						}
 					}
@@ -1482,6 +1532,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 								text = "ANP_CAT_subjects"
 							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'subjects')]"
+								alwaystransparent = yes
+							}
 						}
 						button = {
 							size = { 96 30 }
@@ -1497,6 +1552,11 @@ types anp_spawn_panel_types {
 								align = center|nobaseline
 								alwaystransparent = yes
 								text = "ANP_CAT_subjects"
+							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'subjects')]"
+								alwaystransparent = yes
 							}
 						}
 					}

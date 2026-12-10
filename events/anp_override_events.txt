@@ -260,8 +260,7 @@ anp_override.3 = {
 				}
 				set_tax_level = medium
 				set_variable = anp_nation_mol_moldova
-				s:STATE_BESSARABIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x1E1DEF x53D7E0 x622837 x6BF7B8 x712161 x8955DF x8ACA9B xE7274A xFC9EFE xFDE796 } } }
-				s:STATE_CHERSON = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x0E1864 xA81C77 x3E66A1 } } }
+				s:STATE_BESSARABIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x1E1DEF x53D7E0 x622837 x712161 x79D62E x8955DF x8ACA9B xE7274A xFC9EFE xFDE796 } } }
 				set_capital = STATE_BESSARABIA
 			}
 		}
@@ -655,11 +654,8 @@ anp_override.7 = {
 				s:STATE_SAVOY = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x56B04B x6B4BA4 xD000E0 xDDDD3B } } }
 				s:STATE_TUSCANY = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x32BA1A x6A7662 x7080A0 xB04020 xF12431 xFAFCD4 } } }
 				s:STATE_LAZIO = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x3040A0 xB040A0 xB0C0A0 xB5726E } } }
-				s:STATE_UMBRIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x30C021 x6E8D07 x72531E xD3A384 xD8F07B xE782CC } } }
 				s:STATE_CATALONIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x08B4D6 x0C64AC x11E041 x2914C3 x890622 x906040 x936FF3 x945748 xC2FFD9 xD616D2 xE0C020 } } }
-				s:STATE_SLOVENIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x31E041 x44F127 x792B8A xB0E040 } } }
 				s:STATE_ISTRIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x108021 x3060BF x36B2E3 x56C78A xB061C0 xF0A040 } } }
-				s:STATE_CROATIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x458E4C x6D8BC6 x70DF00 x71A041 x71A0C0 xB339EC xB39050 xF021C0 } } }
 				s:STATE_DALMATIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x11A0E0 xEFA0C0 xF9421B } } }
 				s:STATE_HANNOVER = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { xF9DCA2 x784B8E x8080E0 x4D62A0 x4101E0 xECC3B4 xC00161 xBF00DF xBBA504 } } }
 				s:STATE_WESTPHALIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x1DD141 x910095 } } }
@@ -667,7 +663,12 @@ anp_override.7 = {
 				s:STATE_NORTH_RHINE = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x486F6A x8001E0 x834B66 x29CCD6 x9F4072 } } }
 				s:STATE_WEST_SWITZERLAND = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { xA042B5 x9041E0 x7ACC0B x9080E0 } } }
 				s:STATE_EMILIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x0B3B43 x700120 } } }
+				s:STATE_UMBRIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x6E8D07 xD8F07B xE782CC } } }
+				s:STATE_SLOVENIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x44F127 xB0E040 x792B8A } } }
+				s:STATE_CROATIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { xF021C0 xB39050 xB339EC x71A0C0 x70DF00 x6D8BC6 } } }
 				s:STATE_STYRIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { xB4D292 } } }
+				s:STATE_TYROL = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { xF0E0C0 } } }
+				s:STATE_MONTENEGRO = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x90A0E0 } } }
 				set_capital = STATE_ILE_DE_FRANCE
 			}
 		}
@@ -967,7 +968,7 @@ anp_override.11 = {
 			}
 			c:BIC = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = academia
 				add_technology_researched = admiralty
 				add_technology_researched = army_reserves
@@ -1086,7 +1087,7 @@ anp_override.12 = {
 			}
 			c:BIC = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = company
 				add_technology_researched = academia
 				add_technology_researched = admiralty
 				add_technology_researched = army_reserves
@@ -1651,7 +1652,8 @@ anp_override.18 = {
 				s:STATE_IONIAN_ISLANDS = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x405060 x4B79CA } } }
 				s:STATE_CRETE = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x0B9BBE x6010A0 } } }
 				s:STATE_CYPRUS = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x40B020 x79685E xBF3020 } } }
-				s:STATE_ISTRIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x3060BF x36B2E3 } } }
+				s:STATE_ISTRIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x3060BF x36B2E3 xB061C0 x108021 } } }
+				s:STATE_MONTENEGRO = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x90A0E0 } } }
 				s:STATE_LOMBARDY = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x867A90 x4713EE x9AC196 } } }
 				set_capital = STATE_VENETIA
 			}
@@ -1670,7 +1672,7 @@ anp_override.19 = {
 			}
 			c:HBC = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = company
 				add_technology_researched = academia
 				add_technology_researched = admiralty
 				add_technology_researched = army_reserves
@@ -1767,7 +1769,7 @@ anp_override.20 = {
 			}
 			c:SAF = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = academia
 				add_technology_researched = admiralty
 				add_technology_researched = army_reserves
@@ -1933,7 +1935,7 @@ anp_override.22 = {
 			}
 			c:ORA = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = enclosure
 				add_technology_researched = manufacturies
 				add_technology_researched = shaft_mining
@@ -2006,7 +2008,7 @@ anp_override.23 = {
 			}
 			c:ORG = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = academia
 				add_technology_researched = admiralty
 				add_technology_researched = army_reserves
@@ -2894,7 +2896,7 @@ anp_override.34 = {
 			}
 			c:SAF = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = academia
 				add_technology_researched = admiralty
 				add_technology_researched = army_reserves
@@ -2988,7 +2990,7 @@ anp_override.35 = {
 			}
 			c:TRN = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = academia
 				add_technology_researched = admiralty
 				add_technology_researched = army_reserves
@@ -3074,7 +3076,7 @@ anp_override.36 = {
 			}
 			c:TAS = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = academia
 				add_technology_researched = admiralty
 				add_technology_researched = army_reserves
@@ -3299,8 +3301,8 @@ anp_override.38 = {
 				}
 				set_tax_level = medium
 				set_variable = anp_nation_ukr_free_territory
+				s:STATE_CHERSON = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x0E1864 x13997A x29EE58 x305004 x3DA304 x3E5AF0 x3E66A1 x421B54 x4ABD60 x5BE6ED x652CE8 x716121 x71E021 x71E061 x726291 x73216A x7FC1CF x89CE7C x924D7E x925815 x9E24DE xA669E7 xA81C77 xB02161 xB285AE xB5123B xCC0D93 xD7E3C1 xDCE378 xE315A3 xE4AA78 xF0E0A0 xF60A93 xFD6659 xFDD2CF } } }
 				s:STATE_TAURIDA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x000AE0 x055C67 x0EBC1D x135B1E x19213B x35FCF1 x4202ED x580D2A x58331B x5AB195 x637D8D x7020DF x7141E0 x71E0E0 x76E2A3 x87109C x8A09FD xA1BAF7 xAD4F1C xB06935 xB69E4B xC262E0 xCFBD13 xE6C06A xF06161 xF0E061 } } }
-				s:STATE_CHERSON = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x0E1864 x13997A x29EE58 x305004 x3DA304 x3E5AF0 x421B54 x4ABD60 x5BE6ED x652CE8 x71E021 x71E061 x726291 x73216A x7FC1CF x924D7E x925815 x9E24DE xA669E7 xB285AE xB5123B xCC0D93 xD7E3C1 xDCE378 xE315A3 xE4AA78 xF0E0A0 xF60A93 xFD6659 xFDD2CF } } }
 				set_capital = STATE_TAURIDA
 			}
 		}
@@ -3739,7 +3741,7 @@ anp_override.44 = {
 			}
 			c:ARG = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = enclosure
 				add_technology_researched = manufacturies
 				add_technology_researched = shaft_mining
@@ -3794,8 +3796,8 @@ anp_override.44 = {
 				set_tax_level = medium
 				set_variable = anp_nation_arg_river_plate
 				if = { limit = { NOT = { is_subject_of = c:GBR } } c:GBR = { create_diplomatic_pact = { country = scope:anp_spawned type = colony } } }
-				s:STATE_BUENOS_AIRES = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { xB42CFD xB0C090 x365A5B xBE8BB1 x522FE7 x257F09 x9FC353 xD4A781 xD60BE9 x9BF036 x8D241F x273D46 x1BC602 x3724A0 x264684 xB04190 x693145 x672B93 xD51453 xD36F75 x76B3DE xAF5FC7 x43859F xDF0343 xCA746C } } }
-				s:STATE_URUGUAY = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x302DDA x490187 x4934E2 xA46ED2 xE69F06 x46C43D x4E1442 x65E74D xE25670 x104529 x3D3A57 xEE9484 x7764E0 x466506 x3F05CB xA7EB2E xCB8D8C x449F06 x754BF8 x3588C8 x139DC8 xD8A185 xD5325F x49D0F9 xFEBAD0 xD45E0C xD8A44F x3EA75C } } }
+				s:STATE_BUENOS_AIRES = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x365A5B xB42CFD xB0C090 x43859F x257F09 xAF5FC7 x9FC353 xCA746C x3724A0 xBE8BB1 } } }
+				s:STATE_URUGUAY = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x302DDA x4934E2 xA46ED2 x490187 x449F06 x4E1442 x49D0F9 xE69F06 x3588C8 xFEBAD0 x3EA75C xE25670 x104529 x3F05CB xD45E0C x754BF8 } } }
 				set_capital = STATE_BUENOS_AIRES
 			}
 		}
@@ -3813,7 +3815,7 @@ anp_override.45 = {
 			}
 			c:ECU = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = enclosure
 				add_technology_researched = manufacturies
 				add_technology_researched = shaft_mining
@@ -3961,7 +3963,7 @@ anp_override.47 = {
 			}
 			c:URU = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = enclosure
 				add_technology_researched = manufacturies
 				add_technology_researched = shaft_mining
@@ -4017,7 +4019,7 @@ anp_override.47 = {
 				set_variable = anp_nation_uru_banda_oriental
 				if = { limit = { NOT = { is_subject_of = c:SPA } } c:SPA = { create_diplomatic_pact = { country = scope:anp_spawned type = colony } } }
 				s:STATE_URUGUAY = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x02C6DE x061EE6 x08CCA6 x104529 x139DC8 x302DDA x3588C8 x3AF263 x3D3A57 x3EA75C x3F05CB x449F06 x44A7CD x466506 x46C43D x490187 x4934E2 x49D0F9 x4E1442 x65E74D x754BF8 x7764E0 x7AADBF x8136C4 x9C6453 xA282BC xA46ED2 xA7EB2E xABC305 xC2A28B xC53004 xC707C7 xCB8D8C xD45E0C xD5325F xD8A185 xD8A44F xDD1206 xE25670 xE2BE85 xE2D434 xE69F06 xEE9484 xFEBAD0 } } }
-				s:STATE_RIO_GRANDE_DO_SUL = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x38A72A x7678F5 x5F39AB x161E6F x16C462 x782568 x7F701B } } }
+				s:STATE_RIO_GRANDE_DO_SUL = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x783434 x38A72A x7678F5 x5F39AB x161E6F x16C462 x7F701B x8F1635 x0445FE x9D8150 x6E0564 xB88B11 xE5C3BD xE933B3 xA41E15 xED55D2 xF0F96F x38328C x118F07 x1956D3 x5F9728 xD9D235 } } }
 				set_capital = STATE_URUGUAY
 			}
 		}
@@ -4035,7 +4037,7 @@ anp_override.48 = {
 			}
 			c:BOL = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = enclosure
 				add_technology_researched = manufacturies
 				add_technology_researched = shaft_mining
@@ -4116,7 +4118,7 @@ anp_override.49 = {
 			}
 			c:PEU = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = enclosure
 				add_technology_researched = manufacturies
 				add_technology_researched = shaft_mining
@@ -4195,7 +4197,7 @@ anp_override.50 = {
 			}
 			c:BOL = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = colonial
 				add_technology_researched = enclosure
 				add_technology_researched = manufacturies
 				add_technology_researched = shaft_mining
@@ -4275,7 +4277,7 @@ anp_override.51 = {
 			}
 			c:VNZ = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = company
 				add_technology_researched = enclosure
 				add_technology_researched = manufacturies
 				add_technology_researched = shaft_mining
@@ -4507,7 +4509,7 @@ anp_override.54 = {
 			}
 			c:ALK = {
 				save_scope_as = anp_spawned
-				set_country_type = recognized
+				set_country_type = company
 				add_technology_researched = enclosure
 				add_technology_researched = manufacturies
 				add_technology_researched = shaft_mining
@@ -4820,11 +4822,13 @@ anp_override.57 = {
 				set_state_religion = rel:catholic
 				set_variable = anp_nation_yug_illyria
 				if = { limit = { NOT = { is_subject_of = c:FRA } } c:FRA = { create_diplomatic_pact = { country = scope:anp_spawned type = puppet } } }
-				s:STATE_SLOVENIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x31E041 x44F127 x792B8A xB0E040 } } }
 				s:STATE_ISTRIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x108021 x3060BF x36B2E3 x56C78A xB061C0 xF0A040 } } }
-				s:STATE_CROATIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x458E4C x6D8BC6 x70DF00 x71A041 x71A0C0 xB339EC xB39050 xF021C0 } } }
 				s:STATE_DALMATIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x11A0E0 xEFA0C0 xF9421B } } }
+				s:STATE_SLOVENIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x44F127 xB0E040 x792B8A } } }
+				s:STATE_CROATIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { xF021C0 xB39050 xB339EC x71A0C0 x70DF00 x6D8BC6 } } }
 				s:STATE_STYRIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { xB4D292 } } }
+				s:STATE_TYROL = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { xF0E0C0 } } }
+				s:STATE_MONTENEGRO = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x90A0E0 } } }
 				set_capital = STATE_SLOVENIA
 			}
 		}
