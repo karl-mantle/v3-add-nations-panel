@@ -372,12 +372,74 @@ POTENTIAL_NATIONS = [
          "law_presidential_republic",         # governance_principles
          "law_national_guard",                # internal_security
          "law_homesteading",                  # land_reform
-         "law_no_migration_controls",         # migration
+         "law_migration_controls",            # migration
          "law_dedicated_police",              # policing
          "law_womens_suffrage",               # rights_of_women
          "law_slavery_banned",                # slavery
          "law_proportional_taxation",         # taxation
          "law_free_trade",                    # trade_policy
+     ]},
+    {"id": "ARM_CILICIA", "tag": "ARM", "name": "Armenia", "subtitle": "Kingdom of Cilicia, 1199",
+     "description": "Armenian lords who fled the Seljuks built a new state in the Cilician Taurus, and in 1198 Leo I was crowned its king with crowns sent by the Pope and the Holy Roman Emperor. Little Armenia, ruled from Sis and trading through the port of Ayas, allied with the crusaders and later the Mongols until the Mamluks overran it in 1375.",
+     "flag": "ARM", "kind": "recognised", "tech_tier": 4,
+     "capital_state": "STATE_ADANA", "capital_province": "xA4523A",   # Sis
+     "territory": {"states": [
+],
+                   "provinces": [   # the held parts of Adana, Aleppo
+         "x2111E0", "x39CBF7", "x63E9DB", "x8517E9", "x909463", "xA09060", "xA4523A", "xB0E060", "xE8DCC5",
+         "xFA9C84", "x14AB01"]},   # split below to Leo I's kingdom
+     "laws": [                                # a crusader-style feudal kingdom
+         "law_peasant_levies",                # army_model: the barons' levies
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state: the Armenian Church
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_serfdom",                       # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_free_trade",                    # trade_policy: Ayas, Genoese and Venetian privileges
+     ]},
+    {"id": "ARM_TIGRANES", "tag": "ARM", "name": "Armenia", "subtitle": "Empire of Tigranes the Great, 70 BC",
+     "description": "Tigranes II, the King of Kings, made Armenia for a few years the greatest power in the Near East: from Artaxata he took Sophene, Gordyene and northern Mesopotamia from the Parthians, then Syria, Cilicia and Phoenicia from the fading Seleucids, and built a new capital, Tigranocerta. Lucullus and Pompey cut the empire back to Armenia by 66 BC.",
+     "flag": "ARM", "kind": "recognised", "tech_tier": 4,
+     "capital_state": "STATE_DIYARBAKIR", "capital_province": "xA57AFA",   # Tigranocerta
+     "territory": {"states": [
+         "STATE_ARMENIA", "STATE_ERZURUM", "STATE_ALEPPO", "STATE_SYRIA", "STATE_LEBANON"],
+                   "provinces": [   # the held parts of Kars, Urmia, Elizavetpol, Diyarbakir, Deir Ez Zor, Mosul, Adana, Palestine
+         "x009000", "x327755", "x467F92", "x8A9689", "xB8481F", "xC09080", "x0256AF", "x7F1958", "x9B1366",
+         "xA010DF", "xADF8DB", "x0E70E4", "x2F7A57", "x747318", "x809040", "x80D041", "x9195D4", "xDFB2B0",
+         "x00D000", "x0FD328", "x1D287B", "x319F6B", "x31F004", "x376F7A", "x3CB54F", "x47DD99", "x510E91",
+         "x55EC85", "x60D4AE", "x665380", "x6E2D49", "x86D676", "x8A4F16", "x9457C4", "x95EA60", "x9E2132",
+         "xA090E0", "xA57AFA", "xC33C0F", "xD8B670", "xF3EE0A", "xFB66D7", "x19152C", "x1F78F4", "x205956",
+         "x56095E", "x97B814", "x9A097B", "xCE5C9A", "x0A79A0", "x130A78", "xA2BD38", "xB09D9C", "xC11149",
+         "x2111E0", "x39CBF7", "x4DA0F1", "x63E9DB", "x7DD48B", "x8517E9", "x909463", "xA4523A", "xB0E060",
+         "xCCBD19", "xDAD836", "xF657D8", "xFA9C84", "x365E8F"]},
+     "laws": [                                # a Hellenistic king of kings
+         "law_peasant_levies",                # army_model: the nakharars' levies and cataphracts
+         "law_hereditary_bureaucrats",        # bureaucracy: the nakharar houses
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system: the temples and Greek tutors
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_serfdom",                       # land_reform
+         "law_migration_controls",            # migration: Tigranes moved whole Greek cities
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_legacy_slavery",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
      ]},
     {"id": "AZB_COMMUNE", "tag": "AZB", "name": "Baku Commune", "subtitle": "Baku Soviet, 1918",
      "flag": "AZB_communist",
@@ -617,7 +679,7 @@ POTENTIAL_NATIONS = [
          "law_colonial_administration",       # governance_principles
          "law_national_guard",                # internal_security
          "law_tenant_farmers",                # land_reform
-         "law_no_migration_controls",         # migration
+         "law_migration_controls",            # migration
          "law_dedicated_police",              # policing
          "law_slavery_banned",                # slavery
          "law_land_based_taxation",           # taxation
@@ -1116,13 +1178,138 @@ POTENTIAL_NATIONS = [
          "law_per_capita_based_taxation",     # taxation
          "law_mercantilism",                  # trade_policy
      ]},
-    {"id": "BYZ_1444", "tag": "BYZ", "name": "Byzantium", "subtitle": "Eastern Roman Empire, 1444",
-     "description": "On the eve of its fall the Empire of the Romans was the city of Constantinople behind its walls and the Despotate of the Morea, ruled by the emperor's brothers from Mystras, where Plethon taught Plato. In 1453 Mehmed II took the city, and the Morea fell seven years later.",
+    {"id": "BYZ_565", "tag": "BYZ", "name": "Byzantium", "subtitle": "Empire of Justinian, 565",
+     "description": "When Justinian died in 565 his generals Belisarius and Narses had won back Africa from the Vandals, Italy from the Ostrogoths and the south of Spain from the Visigoths, and the Mediterranean was again a Roman lake. He codified Roman law, raised the Hagia Sophia and closed the Academy at Athens; three years later the Lombards poured into Italy.",
      "flag": "BYZ", "kind": "recognised", "tech_tier": 3,
      "capital_state": "STATE_EASTERN_THRACE", "capital_province": "xF0A020",   # Constantinople
-     "territory": {"states": ["STATE_PELOPONNESE"],         # the Despotate of the Morea
-                   "provinces": ["xF0A020"]},               # Eastern Thrace's Constantinople
-     "laws": [                                # an Orthodox autocracy, like vanilla's 1836 Russia
+     # the Mediterranean rim just before the Lombards came in 568: all of Italy and its islands with
+     # Istria and Dalmatia, the Balkans to the Danube (Pannonia's Sirmium was still the Gepids'),
+     # Greece and the islands, Anatolia to Theodosiopolis and Amida (Kars was Persarmenia's), Syria,
+     # Palestine and Arabia Petraea, Egypt's Nile valley, Cyrenaica, Tripolitania, Africa and Numidia
+     # (the Mauretanian coast was held only in forts), Spania (Andalusia and Cartagena, the states being
+     # coarser than its coast) and the Balearics, and the Crimea's Chersonesus and Bosporus
+     "territory": {"states": [
+         "STATE_EASTERN_THRACE", "STATE_NORTHERN_THRACE", "STATE_WESTERN_THRACE", "STATE_BULGARIA",
+         "STATE_DOBRUDJA", "STATE_MACEDONIA", "STATE_SKOPIA", "STATE_ALBANIA", "STATE_KOSOVO",
+         "STATE_EASTERN_SERBIA", "STATE_WESTERN_SERBIA", "STATE_BOSNIA", "STATE_MONTENEGRO",
+         "STATE_DALMATIA", "STATE_ISTRIA", "STATE_THESSALIA", "STATE_ATTICA", "STATE_PELOPONNESE",
+         "STATE_IONIAN_ISLANDS", "STATE_WEST_AEGEAN_ISLANDS", "STATE_EAST_AEGEAN_ISLANDS", "STATE_CRETE",
+         "STATE_VENETIA", "STATE_PIEDMONT", "STATE_EMILIA", "STATE_ROMAGNA", "STATE_TUSCANY",
+         "STATE_UMBRIA", "STATE_LAZIO", "STATE_ABRUZZO", "STATE_CAMPANIA", "STATE_APULIA",
+         "STATE_CALABRIA", "STATE_SICILY", "STATE_SARDINIA", "STATE_CORSICA", "STATE_MALTA",
+         "STATE_HUDAVENDIGAR", "STATE_AYDIN", "STATE_KONYA", "STATE_KASTAMONU", "STATE_ANKARA",
+         "STATE_TRABZON", "STATE_ADANA", "STATE_ALEPPO", "STATE_LEBANON", "STATE_PALESTINE", "STATE_SINAI",
+         "STATE_CYPRUS", "STATE_MIDDLE_EGYPT", "STATE_BALEARIC_ISLANDS"],
+                   "provinces": [   # the held parts of Lower Andalusia, Upper Andalusia, Murcia, Al Rif, Croatia, Tunisia, Constantine, Tripoli, Libya, Matruh, Upper Egypt, Egyptian Desert, Transjordan, Syria, Deir Ez Zor, Diyarbakir, Erzurum, Crimea
+         "x4E5464", "xB1108A", "x099199", "x2030C0", "x20B040", "x27E575", "xA0B040", "xBC6ED3", "xEE7F54",
+         "x626878", "x71158B", "xB03776", "xA0B0C0", "x71A0C0", "xB339EC", "xB39050", "xF021C0", "x063C9A",
+         "x063CAB", "x15695C", "x1799E8", "x18A545", "x1C0C13", "x237231", "x3DAE05", "x40D021", "x491AE9",
+         "x4DF111", "x6016DA", "x67FF86", "x751D37", "x7A3A59", "x7B9842", "x80D0A0", "x8923FD", "x988C08",
+         "x9F15B8", "xA42759", "xA77517", "xC05020", "xC9AE6E", "xCF7B71", "xF69D0A", "x0050A0", "x0090A0",
+         "x01D0A0", "x0C5C65", "x137E91", "x1AF7B7", "x265E07", "x2DF9DB", "x3A0E38", "x3AD789", "x429B12",
+         "x7C6240", "x8050A0", "x8090DF", "x8E7690", "x9AF6A4", "xA12B39", "xA31194", "xA39A15", "xB5486B",
+         "xC65997", "xDC0687", "xDF1F38", "xFCF985", "x00AA38", "x1E8A25", "x3293BF", "x37034A", "x40CFA0",
+         "x43C678", "x4C7050", "x505BF8", "x77D1BA", "x84D04D", "x85204C", "x8E70B1", "x8EDC4D", "x909C77",
+         "x96B6AF", "x976D70", "xA3B5DA", "xACF78C", "xADD677", "xB01814", "xBD52A2", "xC050A0", "xC49FA7",
+         "xC6722B", "xFAB002", "x025170", "x04DAA1", "x1189D2", "x13063D", "x1898D8", "x209020", "x2B40DE",
+         "x31EA8A", "x34A20C", "x40D0E0", "x4FB39B", "x55361C", "x574B81", "x800FBB", "x8D408F", "x97E206",
+         "x99D6C9", "xA01020", "xA645B8", "xAD6337", "xB0EEAE", "xBCB1A5", "xBDFE7F", "xC74D58", "xCC14A4",
+         "xD7040F", "xDF191B", "xE123F5", "xE19FB8", "xE2D391", "xEEE9E6", "xFA4247", "x06DF39", "x0C6712",
+         "x20CF20", "x25523D", "x87D6C4", "x8AC4E0", "x93D215", "xA05020", "xB5420C", "xB5969E", "xBFC9C0",
+         "xD83883", "x01735F", "x04D622", "x0E8E92", "x25D78E", "x2A731C", "x3B8FDC", "x3EE61D", "x44702D",
+         "x465ACA", "x675F3B", "x7B5BED", "x7B75E6", "x7E0628", "x906720", "xA75EBA", "xB22B9E", "xC83592",
+         "xD0D060", "xD26E7A", "xE0A0AC", "xEDE183", "xF32C0A", "x1106F7", "x1403CE", "x150086", "x1741F9",
+         "x1B8AFB", "x1C0C7D", "x1CDFF0", "x1F1C45", "x20FBA0", "x221888", "x22B654", "x2578C4", "x27571E",
+         "x27C39D", "x2B6F28", "x2FA8B3", "x331A56", "x36E64E", "x3940DA", "x3C21A0", "x3FFE56", "x448F8B",
+         "x46C8F9", "x48152A", "x559DD9", "x5D6A34", "x66AEE5", "x6AF576", "x6C5890", "x6D12E3", "x741E9E",
+         "x7514D7", "x7CEEDA", "x807EFF", "x811823", "x83E020", "x88E19F", "x8BEC52", "x8F31B0", "x9130F8",
+         "x91BF54", "x941E53", "x99610C", "x9A6DB5", "x9D3831", "xA14C64", "xA8FA0A", "xAA1826", "xACEBEA",
+         "xB23CCA", "xB2E150", "xB32C4A", "xB5BED4", "xB9EBE6", "xBA5529", "xBBEAA1", "xBCE332", "xBD1C16",
+         "xBD5993", "xC48A06", "xC87A53", "xC943B1", "xCA855F", "xCAE0D2", "xCC0432", "xCE519C", "xD91602",
+         "xE03FA1", "xE12C26", "xE18FD5", "xE1F55D", "xE21A78", "xE565E4", "xE853CA", "xF0B8A3", "xF21A84",
+         "xF3B9CD", "xF55182", "xF63E3C", "xF87E36", "xFA85DD", "xFF4484", "x0C8C1E", "x104A1B", "x32C1E8",
+         "x599378", "x5BDBD7", "x60D0E0", "x720E3F", "xA25988", "xC2B483", "xE050E0", "x0F0BCB", "x186A43",
+         "x2FDA89", "x3E0347", "x499A08", "x6905BC", "x7A1679", "x80B020", "x8EF895", "x99646E", "x9A258F",
+         "xCB0113", "xD1C9DA", "xE009D7", "xE011E0", "xE09060", "xE2C7D1", "x19152C", "x1ECFDA", "x24B968",
+         "x6BDF5C", "x849047", "x969057", "x97B814", "x9A097B", "xBF549D", "xC414B6", "xF5D646", "x0FD328",
+         "x1D287B", "x319F6B", "x376F7A", "x3CB54F", "x55EC85", "x5E4B3A", "x60D4AE", "x665380", "x86D676",
+         "x8A4F16", "x9457C4", "x95EA60", "xA090E0", "xA57AFA", "xC9CF24", "xD8B670", "xF3EE0A", "xFB66D7",
+         "x52EB9A", "x59E513", "x669A31", "x740ED1", "x795751", "x895074", "x8F5A6A", "x90BA49", "xC01080",
+         "xC41BC3", "x31E0E0", "x706060", "xB0DFDF"]},
+     "laws": [                                # Justinian's autocracy
+         "law_professional_army",             # army_model: the paid field armies
+         "law_appointed_bureaucrats",         # bureaucracy: salaried officials
+         "law_caesaropapism",                 # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_outlawed_dissent",              # free_speech: pagans, heretics and the Academy
+         "law_monarchy",                      # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform: the coloni
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_legacy_slavery",                # slavery: legal, but the Code eased manumission
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "BYZ_1180", "tag": "BYZ", "name": "Byzantium", "subtitle": "Empire of Manuel I Komnenos, 1180",
+     "description": "The Komnenian emperors rebuilt the empire after Manzikert: when Manuel I died in 1180 it held the Balkans from Sirmium and Dalmatia to Greece, Crete and Cyprus, and wrapped round Anatolia's western and northern coasts, while the Seljuk Sultanate of Rum held the plateau from Iconium and the Armenians the Cilician Taurus. Within a generation the Fourth Crusade took Constantinople.",
+     "flag": "BYZ", "kind": "recognised", "tech_tier": 3,
+     "capital_state": "STATE_EASTERN_THRACE", "capital_province": "xF0A020",   # Constantinople
+     # at Manuel's death: the Balkans to the Danube and the Sava with Bosnia, Sirmium and Dalmatia
+     # (Hungary took them back in 1181; Raska and Duklja were Serbian vassals), Greece, the islands,
+     # Crete and Cyprus, and Anatolia's coasts (see the split states below)
+     "territory": {"states": [
+         "STATE_EASTERN_THRACE", "STATE_NORTHERN_THRACE", "STATE_WESTERN_THRACE", "STATE_BULGARIA",
+         "STATE_DOBRUDJA", "STATE_MACEDONIA", "STATE_SKOPIA", "STATE_ALBANIA", "STATE_KOSOVO",
+         "STATE_EASTERN_SERBIA", "STATE_BOSNIA", "STATE_THESSALIA", "STATE_ATTICA", "STATE_PELOPONNESE",
+         "STATE_IONIAN_ISLANDS", "STATE_WEST_AEGEAN_ISLANDS", "STATE_EAST_AEGEAN_ISLANDS", "STATE_CRETE",
+         "STATE_CYPRUS", "STATE_HUDAVENDIGAR", "STATE_AYDIN"],
+                   "provinces": [   # the held parts of Dalmatia, Slavonia, Konya, Kastamonu, Trabzon, Crimea
+         "x11A0E0", "xF9421B", "x1A4DF9", "x902161", "x04C595", "x1D4A61", "x375BA2", "x401060", "x47B8CA",
+         "x55148F", "x56087A", "x601020", "x661DB3", "x669397", "x76C0DF", "x8505DE", "x8F7C3D", "xA4ED5C",
+         "xB54481", "xC0A9EB", "xCB2093", "xE090A0", "xE8D503", "xF28CC2", "xF7871B", "xFA1AEF", "x449057",
+         "x747BB5", "x7A7E06", "xBEBB3F", "xC1C893", "xE1E090", "xF040E0", "x001080", "x146DD9", "x9655BD",
+         "xB526B3", "xB0DFDF"]},
+     "laws": [                                # the Komnenian family state
+         "law_peasant_levies",                # army_model: pronoia holders and mercenaries
+         "law_hereditary_bureaucrats",        # bureaucracy: the Komnenian clan and its kin
+         "law_caesaropapism",                 # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_serfdom",                       # land_reform: the paroikoi
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_no_womens_rights",              # rights_of_women
+         "law_legacy_slavery",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "BYZ_HELLENES", "tag": "BYZ", "category": "fantasy", "name": "Empire of the Hellenes", "subtitle": "Catherine the Great's Greek Project, 1782",
+     "description": "In 1782 Catherine the Great proposed to Joseph II that they drive the Ottomans from Europe and restore the Byzantine Empire at Constantinople under her grandson Constantine, named and schooled in Greek for the throne. Austria was to take Serbia, Bosnia and Dalmatia, and the new Greek empire everything south of them, bound to Russia under the Romanovs.",
+     # vanilla's own version: Russia's Greek Project (tsarpoints_events.7) creates BYZ with Russian as a
+     # second primary culture and empire_of_the_hellenes_var, in personal union with Russia, which
+     # makes the monarchy "Empire of the Hellenes" with the Russian-eagle flag BYZ_rus
+     "flag": "BYZ_rus", "variables": ["empire_of_the_hellenes_var"], "cultures": ["greek", "russian"],
+     "overlord": "RUS", "subject_type": "personal_union",
+     "kind": "recognised", "tech_tier": 3,
+     "capital_state": "STATE_EASTERN_THRACE", "capital_province": "xF0A020",   # Constantinople
+     # the plan's share of European Turkey: Rumelia, Bulgaria, Macedonia, Albania, Greece and the
+     # Ottoman islands; Serbia, Bosnia and Kosovo were Austria's share, the Ionian Islands Venice's
+     "territory": {"states": [
+         "STATE_EASTERN_THRACE", "STATE_NORTHERN_THRACE", "STATE_WESTERN_THRACE", "STATE_BULGARIA",
+         "STATE_DOBRUDJA", "STATE_MACEDONIA", "STATE_SKOPIA", "STATE_ALBANIA", "STATE_THESSALIA",
+         "STATE_ATTICA", "STATE_PELOPONNESE", "STATE_WEST_AEGEAN_ISLANDS", "STATE_EAST_AEGEAN_ISLANDS",
+         "STATE_CRETE"]},
+     "laws": [                                # Catherine's Russia
          "law_peasant_levies",                # army_model
          "law_hereditary_bureaucrats",        # bureaucracy
          "law_caesaropapism",                 # church_and_state
@@ -1203,7 +1390,7 @@ POTENTIAL_NATIONS = [
          "law_colonial_administration",       # governance_principles
          "law_secret_police",                 # internal_security
          "law_tenant_farmers",                # land_reform
-         "law_no_migration_controls",         # migration
+         "law_migration_controls",            # migration
          "law_dedicated_police",              # policing
          "law_slavery_banned",                # slavery
          "law_land_based_taxation",           # taxation
@@ -1249,7 +1436,7 @@ POTENTIAL_NATIONS = [
          "law_council_republic",              # governance_principles
          "law_no_home_affairs",               # internal_security
          "law_peasant_proprietorship",        # land_reform
-         "law_no_migration_controls",         # migration
+         "law_migration_controls",            # migration
          "law_local_police",                  # policing
          "law_women_in_the_workplace",        # rights_of_women
          "law_slavery_banned",                # slavery
@@ -1711,7 +1898,7 @@ POTENTIAL_NATIONS = [
          "law_subjecthood",                   # citizenship
          "law_autocracy",                     # distribution_of_power
          "law_traditionalism",                # economic_system
-         "law_no_schools",                    # education_system
+         "law_religious_schools",             # education_system: the temples and Greek tutors
          "law_no_home_affairs",               # internal_security
          "law_serfdom",                       # land_reform
          "law_local_police",                  # policing
@@ -1733,7 +1920,7 @@ POTENTIAL_NATIONS = [
          "law_subjecthood",                   # citizenship
          "law_autocracy",                     # distribution_of_power
          "law_traditionalism",                # economic_system
-         "law_no_schools",                    # education_system
+         "law_religious_schools",             # education_system: the temples and Greek tutors
          "law_no_home_affairs",               # internal_security
          "law_serfdom",                       # land_reform
          "law_no_police",                     # policing
@@ -1754,7 +1941,7 @@ POTENTIAL_NATIONS = [
          "law_subjecthood",                   # citizenship
          "law_elder_council",                 # distribution_of_power
          "law_traditionalism",                # economic_system
-         "law_no_schools",                    # education_system
+         "law_religious_schools",             # education_system: the temples and Greek tutors
          "law_no_home_affairs",               # internal_security
          "law_serfdom",                       # land_reform
          "law_no_police",                     # policing
@@ -1783,7 +1970,7 @@ POTENTIAL_NATIONS = [
          "law_no_home_affairs",               # internal_security
          "law_no_workers_rights",             # labor_rights
          "law_peasant_proprietorship",        # land_reform
-         "law_no_migration_controls",         # migration
+         "law_migration_controls",            # migration
          "law_local_police",                  # policing
          "law_women_own_property",            # rights_of_women
          "law_slavery_banned",                # slavery
@@ -1847,7 +2034,7 @@ POTENTIAL_NATIONS = [
          "law_presidential_republic",         # governance_principles
          "law_no_home_affairs",               # internal_security
          "law_tenant_farmers",                # land_reform
-         "law_no_migration_controls",         # migration
+         "law_migration_controls",            # migration
          "law_local_police",                  # policing
          "law_debt_slavery",                  # slavery
          "law_per_capita_based_taxation",     # taxation
@@ -2173,7 +2360,7 @@ POTENTIAL_NATIONS = [
          "law_subjecthood",                   # citizenship
          "law_autocracy",                     # distribution_of_power
          "law_traditionalism",                # economic_system
-         "law_no_schools",                    # education_system
+         "law_religious_schools",             # education_system: the temples and Greek tutors
          "law_no_home_affairs",               # internal_security
          "law_serfdom",                       # land_reform
          "law_no_police",                     # policing

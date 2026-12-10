@@ -1,6 +1,6 @@
 Add Nations Panel - generation report
 
-Placed from the panel: 78 potential nations, 734 All Tags nations
+Placed from the panel: 82 potential nations, 734 All Tags nations
 
 Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,
 states, provinces, ~pops, claims); All Tags rows twice: on one province (decentralised_world set),
@@ -8,6 +8,8 @@ then on their releasable land (rel):
   GER_RELEASE        pn   GER  recognised   tier 2+1 STATE_BRANDENBURG        xF8D457   31 states  293 provinces  41.8M  0 claims
   WAL_1859           pn   WAL  recognised   tier 3  STATE_WALLACHIA          xD11E19    2 states   38 provinces  3.6M  0 claims
   MOL_MOLDOVA        pn   MOL  recognised   tier 3  STATE_BESSARABIA         xFC9EFE    1 states   10 provinces  389k  0 claims
+  ARM_CILICIA        pn   ARM  recognised   tier 4  STATE_ADANA              xA4523A    2 states   11 provinces  320k  0 claims
+  ARM_TIGRANES       pn   ARM  recognised   tier 4  STATE_DIYARBAKIR         xA57AFA   13 states  133 provinces  4.5M  0 claims
   AZB_COMMUNE        pn   AZB  recognised   tier 3  STATE_AZERBAIJAN         x6EB08E    1 states   11 provinces  285k  0 claims
   AZB_CENTROCASPIAN  pn   AZB  recognised   tier 3  STATE_AZERBAIJAN         x6EB08E    1 states    2 provinces  52k  0 claims
   AZB_ADR            pn   AZB  recognised   tier 3  STATE_AZERBAIJAN         x6EB08E    3 states   24 provinces  618k  0 claims
@@ -37,7 +39,9 @@ then on their releasable land (rel):
   PAP_ROMAN_REPUBLIC pn   PAP  recognised   tier 3  STATE_LAZIO              xB5726E    3 states   14 provinces  2.6M  0 claims
   SCH_1848           pn   SCH  recognised   tier 2  STATE_SCHLESWIG_HOLSTEIN x64824C    1 states    8 provinces  825k  0 claims
   PRU_PROPER         pn   PRU  recognised   tier 1  STATE_EAST_PRUSSIA       x1E73B9    2 states   28 provinces  1.7M  0 claims
-  BYZ_1444           pn   BYZ  recognised   tier 3  STATE_EASTERN_THRACE     xF0A020    2 states    6 provinces  414k  0 claims
+  BYZ_565            pn   BYZ  recognised   tier 3  STATE_EASTERN_THRACE     xF0A020   69 states  751 provinces  45.5M  0 claims
+  BYZ_1180           pn   BYZ  recognised   tier 3  STATE_EASTERN_THRACE     xF0A020   27 states  196 provinces  14.5M  0 claims
+  BYZ_HELLENES       pn   BYZ  recognised   tier 3  STATE_EASTERN_THRACE     xF0A020   14 states  100 provinces  8.8M  0 claims
   SAF_UNION          pn   SAF  recognised   tier 2  STATE_CAPE_COLONY        x826376    8 states  461 provinces  2.6M  0 claims
   TRN_COLONY         pn   TRN  recognised   tier 2  STATE_TRANSVAAL          x04FA29    1 states   67 provinces  841k  0 claims
   TAS_VDL            pn   TAS  recognised   tier 2  STATE_TASMANIA           x4BBCDF    1 states   21 provinces  41k  0 claims
@@ -932,7 +936,7 @@ then on their releasable land (rel):
   MCH                all  MCH  unrecognised kind    STATE_SOUTHERN_MANCHURIA x09233D    1 states    1 provinces  83k  0 claims
   MCH rel            all  MCH  unrecognised kind    STATE_SOUTHERN_MANCHURIA x09233D    5 states  706 provinces  14.2M  0 claims
   MCO                all  MCO  unrecognised kind    STATE_JALISCO            xE34EE3    1 states    1 provinces  34k  0 claims
-  MCO rel            all  MCO  unrecognised kind    STATE_JALISCO            xE34EE3    1 states    1 provinces  34k  0 claims
+  MCO rel            all  MCO  unrecognised kind    STATE_JALISCO            xE34EE3    3 states   70 provinces  2.4M  0 claims
   MCR                all  MCR  unrecognised kind    STATE_EAST_MICRONESIA    x808011    1 states    1 provinces  4k  0 claims
   MCR rel            all  MCR  unrecognised kind    STATE_EAST_MICRONESIA    x808011    2 states   11 provinces  57k  0 claims
   MDI                all  MDI  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
@@ -1551,4 +1555,3 @@ then on their releasable land (rel):
   ZUL rel            all  ZUL  unrecognised kind    STATE_ZULULAND           x41C070    1 states   25 provinces  353k  0 claims
   ZWY                all  ZWY  unrecognised kind    STATE_LIBYA              xC6DA6A    1 states    1 provinces  3k  0 claims
   ZWY rel            all  ZWY  unrecognised kind    STATE_LIBYA              xC6DA6A    3 states  102 provinces  241k  0 claims
-  No land in v3-all-tags-releasable, so placed on their one province either way: MCO
