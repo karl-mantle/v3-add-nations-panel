@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 _tools/.venv/
 _previews/
+_tools/borders/centroids.csv

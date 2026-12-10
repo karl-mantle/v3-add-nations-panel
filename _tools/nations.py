@@ -385,7 +385,7 @@ POTENTIAL_NATIONS = [
      "capital_state": "STATE_ADANA", "capital_province": "xA4523A",   # Sis
      "territory": {"states": [
 ],
-                   "provinces": [   # the held parts of Adana, Aleppo
+                   "provinces": [   # the held parts of Adana, Aleppo (_tools/borders/split.py)
          "x2111E0", "x39CBF7", "x63E9DB", "x8517E9", "x909463", "xA09060", "xA4523A", "xB0E060", "xE8DCC5",
          "xFA9C84", "x14AB01"]},   # split below to Leo I's kingdom
      "laws": [                                # a crusader-style feudal kingdom
@@ -413,7 +413,7 @@ POTENTIAL_NATIONS = [
      "capital_state": "STATE_DIYARBAKIR", "capital_province": "xA57AFA",   # Tigranocerta
      "territory": {"states": [
          "STATE_ARMENIA", "STATE_ERZURUM", "STATE_ALEPPO", "STATE_SYRIA", "STATE_LEBANON"],
-                   "provinces": [   # the held parts of Kars, Urmia, Elizavetpol, Diyarbakir, Deir Ez Zor, Mosul, Adana, Palestine
+                   "provinces": [   # the held parts of Kars, Urmia, Elizavetpol, Diyarbakir, Deir Ez Zor, Mosul, Adana, Palestine (_tools/borders/split.py)
          "x009000", "x327755", "x467F92", "x8A9689", "xB8481F", "xC09080", "x0256AF", "x7F1958", "x9B1366",
          "xA010DF", "xADF8DB", "x0E70E4", "x2F7A57", "x747318", "x809040", "x80D041", "x9195D4", "xDFB2B0",
          "x00D000", "x0FD328", "x1D287B", "x319F6B", "x31F004", "x376F7A", "x3CB54F", "x47DD99", "x510E91",
@@ -1200,7 +1200,7 @@ POTENTIAL_NATIONS = [
          "STATE_HUDAVENDIGAR", "STATE_AYDIN", "STATE_KONYA", "STATE_KASTAMONU", "STATE_ANKARA",
          "STATE_TRABZON", "STATE_ADANA", "STATE_ALEPPO", "STATE_LEBANON", "STATE_PALESTINE", "STATE_SINAI",
          "STATE_CYPRUS", "STATE_MIDDLE_EGYPT", "STATE_BALEARIC_ISLANDS"],
-                   "provinces": [   # the held parts of Lower Andalusia, Upper Andalusia, Murcia, Al Rif, Croatia, Tunisia, Constantine, Tripoli, Libya, Matruh, Upper Egypt, Egyptian Desert, Transjordan, Syria, Deir Ez Zor, Diyarbakir, Erzurum, Crimea
+                   "provinces": [   # the held parts of Lower Andalusia, Upper Andalusia, Murcia, Al Rif, Croatia, Tunisia, Constantine, Tripoli, Libya, Matruh, Upper Egypt, Egyptian Desert, Transjordan, Syria, Deir Ez Zor, Diyarbakir, Erzurum, Crimea (_tools/borders/split.py)
          "x4E5464", "xB1108A", "x099199", "x2030C0", "x20B040", "x27E575", "xA0B040", "xBC6ED3", "xEE7F54",
          "x626878", "x71158B", "xB03776", "xA0B0C0", "x71A0C0", "xB339EC", "xB39050", "xF021C0", "x063C9A",
          "x063CAB", "x15695C", "x1799E8", "x18A545", "x1C0C13", "x237231", "x3DAE05", "x40D021", "x491AE9",
@@ -1268,7 +1268,7 @@ POTENTIAL_NATIONS = [
          "STATE_EASTERN_SERBIA", "STATE_BOSNIA", "STATE_THESSALIA", "STATE_ATTICA", "STATE_PELOPONNESE",
          "STATE_IONIAN_ISLANDS", "STATE_WEST_AEGEAN_ISLANDS", "STATE_EAST_AEGEAN_ISLANDS", "STATE_CRETE",
          "STATE_CYPRUS", "STATE_HUDAVENDIGAR", "STATE_AYDIN"],
-                   "provinces": [   # the held parts of Dalmatia, Slavonia, Konya, Kastamonu, Trabzon, Crimea
+                   "provinces": [   # the held parts of Dalmatia, Slavonia, Konya, Kastamonu, Trabzon, Crimea (_tools/borders/split.py)
          "x11A0E0", "xF9421B", "x1A4DF9", "x902161", "x04C595", "x1D4A61", "x375BA2", "x401060", "x47B8CA",
          "x55148F", "x56087A", "x601020", "x661DB3", "x669397", "x76C0DF", "x8505DE", "x8F7C3D", "xA4ED5C",
          "xB54481", "xC0A9EB", "xCB2093", "xE090A0", "xE8D503", "xF28CC2", "xF7871B", "xFA1AEF", "x449057",
