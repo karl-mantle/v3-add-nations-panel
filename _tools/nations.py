@@ -57,6 +57,25 @@ ALL_TAGS_LAWS = {
         "law_land_based_taxation",           # taxation
         "law_canton_system",                 # trade_policy
     ]},
+    # vanilla's effect_starting_politics_traditional for a decentralized country (an Islamic one gets People
+    # of the Book instead of State Religion); each tag's own 1836 laws (debt slavery, elder councils...)
+    # replace these law by law group, as vanilla's history does
+    "decentralised": {"laws": [
+        "law_peasant_levies",                # army_model
+        "law_hereditary_bureaucrats",        # bureaucracy
+        "law_state_religion",                # church_and_state
+        "law_subjecthood",                   # citizenship
+        "law_autocracy",                     # distribution_of_power
+        "law_traditionalism",                # economic_system
+        "law_right_of_assembly",             # free_speech
+        "law_chiefdom",                      # governance_principles
+        "law_serfdom",                       # land_reform
+        "law_closed_borders",                # migration
+        "law_consumption_based_taxation",    # taxation
+        "law_isolationism",                  # trade_policy
+        "law_no_workers_rights",             # labor_rights
+        "law_guild_system",                  # labour_associations
+    ]},
 }
 
 # All Tags nations of these tags are republics, not monarchies: the law replaces their law set's governance law.
@@ -212,6 +231,13 @@ KINDS = {
         ],
         "effects": [],
         "tax_level": "low",
+    },
+    # All Tags nations that vanilla's 1836 start has as decentralised (country_type = decentralized and
+    # holding land in 1836): placed as decentralised, as vanilla has them, with their own vanilla tier
+    # (6 or 7 for most) instead of a list here. A decentralised tag absent in 1836 is unrecognised.
+    "decentralised": {
+        "technologies": [],
+        "effects": [],
     },
 }
 
@@ -1701,6 +1727,88 @@ POTENTIAL_NATIONS = [
          "law_slavery_banned",                # slavery
          "law_land_based_taxation",           # taxation
          "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "COM_COMANCHERIA", "tag": "COM", "category": "fantasy", "name": "Comancheria", "subtitle": "The Comanche empire as a state",
+     "description": "At their height in the 1840s the Comanche ruled the southern plains from the Arkansas River to the Texas hill country, raiding deep into Mexico and trading horses, captives and buffalo hides across the West. Here the bands' council becomes a standing state, recognised by no one but its own.",
+     "flag": "COM", "kind": "unrecognised", "tech_tier": 6,
+     # its name needs only a country that is not decentralised; its land is vanilla's 1836 Comancheria
+     "territory": {"vanilla_1836": "COM"},
+     "laws": [
+         "law_peasant_levies",                # army_model: the warriors
+         "law_hereditary_bureaucrats",        # bureaucracy: the chiefs' kin
+         "law_state_religion",                # church_and_state
+         "law_subjecthood",                   # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_right_of_assembly",             # free_speech
+         "law_monarchy",                      # governance_principles (vanilla's chiefdom is for
+                                              # decentralised countries only)
+         "law_serfdom",                       # land_reform
+         "law_closed_borders",                # migration
+         "law_consumption_based_taxation",    # taxation
+         "law_isolationism",                  # trade_policy
+         "law_slave_trade",                   # slavery: the captive trade
+     ]},
+    {"id": "HRO_MAHARERO", "tag": "HRO", "name": "Hereroland", "subtitle": "Maharero's paramountcy, 1870",
+     "description": "After the Herero broke the Nama Orlam's hold at Otjimbingwe in 1863, Maharero of Okahandja made himself paramount chief over the cattle-herding Herero of central Namibia, the strongest power between the Kunene and the Orange until he signed a German treaty of protection in 1885.",
+     "flag": "HRO", "kind": "unrecognised", "tech_tier": 7,
+     # its name needs only a country that is not decentralised; its land is vanilla's 1836 Herero
+     "capital_state": "STATE_HEREROLAND",
+     "territory": {"vanilla_1836": "HRO"},
+     "laws": [
+         "law_peasant_levies",                # army_model: the warriors
+         "law_hereditary_bureaucrats",        # bureaucracy: the chiefs' kin
+         "law_state_religion",                # church_and_state
+         "law_subjecthood",                   # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_right_of_assembly",             # free_speech
+         "law_monarchy",                      # governance_principles (vanilla's chiefdom is for
+                                              # decentralised countries only)
+         "law_serfdom",                       # land_reform
+         "law_closed_borders",                # migration
+         "law_consumption_based_taxation",    # taxation
+         "law_isolationism",                  # trade_policy
+         "law_debt_slavery",                  # slavery: as vanilla's 1836 history
+     ]},
+    {"id": "TSW_BOTSWANA", "tag": "TSW", "name": "Botswana", "subtitle": "Republic of Botswana, 1966",
+     "description": "The Bechuanaland Protectorate, which Khama III and the Tswana chiefs had asked Britain for in 1885 to keep out the Boers and Rhodes, became independent as the Republic of Botswana in 1966 under Seretse Khama, a multiracial democracy that found diamonds a year later.",
+     "flag": "TSW", "kind": "recognised", "tech_tier": 7,
+     "capital_state": "STATE_BOTSWANA",
+     "territory": {"states": [
+],
+                   "provinces": [   # the held parts of Botswana (_tools/borders/split.py)
+         "x036F2B", "x03C203", "x054B00", "x05B2DE", "x06D1B1", "x0906CA", "x0B6737", "x0C4D4C", "x0CC806",
+         "x0CE0FB", "x0D58B5", "x1109D2", "x128E49", "x14CE63", "x158E45", "x15A746", "x167727", "x1707CC",
+         "x1745CC", "x17960C", "x19247C", "x19C463", "x19C97C", "x1BCFD6", "x1DC5C0", "x1DD5DD", "x223C4F",
+         "x246D93", "x2578E8", "x26D55C", "x2FE2E3", "x306DC9", "x31A92F", "x32C840", "x38C967", "x3AE92B",
+         "x3C20FD", "x3CE6FF", "x3D52E8", "x40B84D", "x44CA8D", "x459352", "x462BFC", "x4C8326", "x573D63",
+         "x59431C", "x594654", "x5A7E71", "x698277", "x700CC8", "x71C0D0", "x760E05", "x76FB79", "x78A346",
+         "x7B96B9", "x7D59A8", "x7DB4A4", "x7DE725", "x7FBDCE", "x819206", "x8271F9", "x832BB2", "x83A6B2",
+         "x858909", "x8B4085", "x8BAD21", "x8C89B3", "x8DD21F", "x902564", "x911967", "x925066", "x958940",
+         "x987179", "x9F9C56", "x9FFC78", "xA3BC0B", "xA522F8", "xA557D2", "xA77BC0", "xA8ACE2", "xA8DF8B",
+         "xAB3B20", "xABB3BC", "xABDEAA", "xB041D0", "xB0FE54", "xB11821", "xB1E75E", "xB6F8AE", "xB71BD8",
+         "xB82E36", "xBEEEE8", "xBF4BD6", "xBF54DA", "xC0E1AD", "xC4A648", "xC5B1D0", "xC820AA", "xCA6EA0",
+         "xCCEEA1", "xD043BF", "xD15F17", "xD297E1", "xD552F5", "xD6F5C7", "xD8ACEF", "xDAF4AF", "xDB264E",
+         "xDB6DB3", "xDC9F54", "xDF3B0C", "xDFBC7F", "xE225A2", "xEA71CE", "xEF0542", "xF0C0D0", "xF311B5",
+         "xF335C3", "xF4C429", "xF94C98", "xFC89C7", "xFF8C04", "xFFAA21"]},   # split in _tools/borders/split.py: not the Caprivi Strip
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_total_separation",              # church_and_state
+         "law_multicultural",                 # citizenship: Seretse Khama's non-racialism
+         "law_universal_suffrage",            # distribution_of_power
+         "law_interventionism",               # economic_system
+         "law_public_schools",                # education_system
+         "law_protected_speech",              # free_speech
+         "law_presidential_republic",         # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_peasant_proprietorship",        # land_reform: tribal land held in common
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_proportional_taxation",         # taxation
+         "law_free_trade",                    # trade_policy: the Southern African Customs Union
+         "law_slavery_banned",                # slavery
      ]},
     {"id": "SAF_UNION", "tag": "SAF", "category": "colonies", "name": "Union of South Africa", "subtitle": "British dominion, 1910",
      "description": "After the Boer War, Britain joined the Cape, Natal and the two conquered Boer republics into one self-governing dominion in 1910, ruled by a white electorate. It took German South West Africa in 1915 and governed it as a mandate.",

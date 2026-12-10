@@ -66,6 +66,11 @@ RULES = {
   "STATE_ADANA": lambda la, lo: lo < 36.9,
   "STATE_ALEPPO": lambda la, lo: la > 36.45 and lo < 36.5,   # Alexandretta and Baghras
  },
+ "TSW_BOTSWANA": {
+  # the Bechuanaland Protectorate's borders, kept in 1966: vanilla's Botswana state also holds the
+  # Caprivi Strip (Katima Mulilo), which was South West Africa's; Chobe and Kasane are Botswana's
+  "STATE_BOTSWANA": lambda la, lo: la < -18.0,
+ },
  "ARM_TIGRANES": {
   # Armenia Major without Colchis' Adjaran coast, Parskahayk west of Lake Urmia (Atropatene a
   # vassal), Artsakh and Utik south of the Kura (Caucasian Albania a vassal), Sophene, Arzanene

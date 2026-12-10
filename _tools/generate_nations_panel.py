@@ -228,7 +228,7 @@ for f in glob.glob(os.path.join(C, "cultures", "*.txt")):
             culture_religion[k] = rl.group(1)
 
 # ---------------------------------------------------------------- placed nations' setup
-COUNTRY_TYPE = {"recognised": "recognized", "unrecognised": "unrecognized"}
+COUNTRY_TYPE = {"recognised": "recognized", "unrecognised": "unrecognized", "decentralised": "decentralized"}
 # a subject's own country type must be one its subject type allows (vanilla's valid_subject_country_types):
 # colonies, dominions and chartered companies cannot be recognized, or the game drops the pact at once
 SUBJECT_COUNTRY_TYPE = {"colony": "colonial", "dominion": "colonial", "chartered_company": "company"}
@@ -376,6 +376,8 @@ def loc_text(key):
 # vanilla 1836 slavery law, else the law set's.
 SLAVERY_LAWS = set(l for l, g in law_group.items() if g == "lawgroup_slavery")
 vanilla_slavery = {}                              # tag -> its vanilla 1836 slavery law
+vanilla_laws = {}                                 # tag -> the laws its 1836 history activates itself
+vanilla_tier = {}                                 # tag -> its 1836 starting technology tier
 for f in glob.glob(os.path.join(H, "countries", "*.txt")):
     src = strip_comments(read(f))
     heads = list(re.finditer(r"\bc:(\w+)\s*\??=\s*\{", src))
@@ -384,13 +386,30 @@ for f in glob.glob(os.path.join(H, "countries", "*.txt")):
         sl = [l for l in re.findall(r"law_type:(\w+)", body) if l in SLAVERY_LAWS]
         if sl:
             vanilla_slavery[m.group(1)] = sl[0]
+        vanilla_laws[m.group(1)] = re.findall(r"activate_law\s*=\s*law_type:(\w+)", body)
+        tm = re.search(r"effect_starting_technology_tier_(\d)_tech", body)
+        if tm:
+            vanilla_tier[m.group(1)] = int(tm.group(1))
 for _t, _l in list(ALL_TAGS_REPUBLICS.items()) + list(SLAVERY_OVERRIDES.items()):
     assert _l in law_group, "nations.py: %s for %s is not a law" % (_l, _t)
+
+
+ISLAMIC = {r for r in ("sunni", "shiite", "ibadi")}      # vanilla's country_is_islamic
 
 
 def all_tags_setup(tag, kind):
     s = ALL_TAGS_LAWS[kind]
     laws = list(s["laws"])
+    if kind == "decentralised":
+        # as vanilla's 1836 start has it: its traditional laws, People of the Book for an Islamic one,
+        # then the tag's own laws in their law groups; its own technology tier
+        rel = defs[tag]["religion"] or culture_religion.get((defs[tag]["cultures"] or [None])[0])
+        if rel in ISLAMIC:
+            laws = ["law_people_of_the_book" if l == "law_state_religion" else l for l in laws]
+        for l in vanilla_laws.get(tag, []):
+            laws = [x for x in laws if law_group.get(x) != law_group.get(l)] + [l]
+        assert tag in vanilla_tier, "%s: decentralised, but vanilla gives it no starting tier" % tag
+        return dict(s, laws=laws, tech_tier=vanilla_tier[tag])
     if tag in ALL_TAGS_REPUBLICS:
         laws = [l for l in laws if l not in GOVERNANCE_LAWS] + [ALL_TAGS_REPUBLICS[tag]]
         # subjecthood needs a monarchy: an unrecognised republic gets the recognised set's law instead
@@ -504,8 +523,12 @@ for group, entries in (("potential", POTENTIAL_NATIONS), ("tag", ALL_TAGS)):
         assert re.match(r"^\w+$", vid) and vid not in panel_rows, "panel id %r is bad or used twice" % vid
         assert tag in defs, "%s: %s is not a vanilla tag" % (vid, tag)
         if is_tag and not kind:      # All Tags nations are what vanilla makes them (country_type)
-            kind = "recognised" if defs[tag]["type"] in ("recognized", "colonial") else "unrecognised"
-        assert kind in ("recognised", "unrecognised"), "%s: kind must be recognised or unrecognised" % vid
+            if defs[tag]["type"] == "decentralized":   # decentralised as in vanilla's 1836 start, if there
+                kind = "decentralised" if vanilla_owned.get(tag) else "unrecognised"
+            else:
+                kind = "recognised" if defs[tag]["type"] in ("recognized", "colonial") else "unrecognised"
+        assert kind in ("recognised", "unrecognised") or (is_tag and kind == "decentralised"), \
+            "%s: kind must be recognised or unrecognised" % vid
         assert v.get("subtitle") or is_tag, "%s: give a subtitle" % vid   # All Tags nations show their state
         tab = "all" if is_tag else "pn"
         setup = all_tags_setup(tag, kind) if is_tag else v
