@@ -408,8 +408,10 @@ def all_tags_setup(tag, kind):
             laws = ["law_people_of_the_book" if l == "law_state_religion" else l for l in laws]
         for l in vanilla_laws.get(tag, []):
             laws = [x for x in laws if law_group.get(x) != law_group.get(l)] + [l]
-        assert tag in vanilla_tier, "%s: decentralised, but vanilla gives it no starting tier" % tag
-        return dict(s, laws=laws, tech_tier=vanilla_tier[tag])
+        # its 1836 tier; a tag absent in 1836 (no history) takes a tag of its culture's, else tier 7
+        tier = vanilla_tier.get(tag) or next((vanilla_tier[t] for t in sorted(vanilla_tier)
+                                              if set(defs[t]["cultures"]) & set(defs[tag]["cultures"])), 7)
+        return dict(s, laws=laws, tech_tier=tier)
     if tag in ALL_TAGS_REPUBLICS:
         laws = [l for l in laws if l not in GOVERNANCE_LAWS] + [ALL_TAGS_REPUBLICS[tag]]
         # subjecthood needs a monarchy: an unrecognised republic gets the recognised set's law instead
@@ -523,8 +525,8 @@ for group, entries in (("potential", POTENTIAL_NATIONS), ("tag", ALL_TAGS)):
         assert re.match(r"^\w+$", vid) and vid not in panel_rows, "panel id %r is bad or used twice" % vid
         assert tag in defs, "%s: %s is not a vanilla tag" % (vid, tag)
         if is_tag and not kind:      # All Tags nations are what vanilla makes them (country_type)
-            if defs[tag]["type"] == "decentralized":   # decentralised as in vanilla's 1836 start, if there
-                kind = "decentralised" if vanilla_owned.get(tag) else "unrecognised"
+            if defs[tag]["type"] == "decentralized":   # decentralised, as vanilla defines it
+                kind = "decentralised"
             else:
                 kind = "recognised" if defs[tag]["type"] in ("recognized", "colonial") else "unrecognised"
         assert kind in ("recognised", "unrecognised") or (is_tag and kind == "decentralised"), \

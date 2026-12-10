@@ -473,8 +473,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   BIH opm            all  BIH  unrecognised kind    STATE_BIHAR              x21B060    1 states    1 provinces  314k  0 claims
   BIK                all  BIK  unrecognised kind    STATE_RAJPUTANA          x53A30A    1 states   13 provinces  957k  0 claims
   BIK opm            all  BIK  unrecognised kind    STATE_RAJPUTANA          x53A30A    1 states    1 provinces  74k  0 claims
-  BJA                all  BJA  unrecognised kind    STATE_DONGOLA            xB89427    2 states  167 provinces  756k  0 claims
-  BJA opm            all  BJA  unrecognised kind    STATE_DONGOLA            xB89427    1 states    1 provinces  3k  0 claims
+  BJA                all  BJA  decentralised kind    STATE_DONGOLA            xB89427    2 states  167 provinces  756k  0 claims
+  BJA opm            all  BJA  decentralised kind    STATE_DONGOLA            xB89427    1 states    1 provinces  3k  0 claims
   BKH                all  BKH  unrecognised kind    STATE_URALSK             x024FEF    1 states   30 provinces  41k  0 claims
   BKH opm            all  BKH  unrecognised kind    STATE_URALSK             x024FEF    1 states    1 provinces  1k  0 claims
   BKR                all  BKR  recognised   kind    STATE_UFA                xF413F5    1 states   52 provinces  513k  0 claims
@@ -533,12 +533,12 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   BRU opm            all  BRU  unrecognised kind    STATE_NORTH_BORNEO       x800170    1 states    1 provinces  7k  0 claims
   BRY                all  BRY  recognised   kind    STATE_BURYATIA           xF5017B    1 states  127 provinces  176k  0 claims
   BRY opm            all  BRY  recognised   kind    STATE_BURYATIA           xF5017B    1 states    1 provinces  1k  0 claims
-  BSS                all  BSS  unrecognised kind    STATE_LIBERIA            x0075FC    1 states   16 provinces  832k  0 claims
-  BSS opm            all  BSS  unrecognised kind    STATE_LIBERIA            x0075FC    1 states    1 provinces  52k  0 claims
+  BSS                all  BSS  decentralised kind    STATE_LIBERIA            x0075FC    1 states   16 provinces  832k  0 claims
+  BSS opm            all  BSS  decentralised kind    STATE_LIBERIA            x0075FC    1 states    1 provinces  52k  0 claims
   BST                all  BST  unrecognised kind    STATE_ZULULAND           xF06050    1 states    4 provinces  57k  0 claims
   BST opm            all  BST  unrecognised kind    STATE_ZULULAND           x3B4B19    1 states    1 provinces  14k  0 claims
-  BTG                all  BTG  unrecognised kind    STATE_LOURENCO_MARQUES   x040DB6    1 states   42 provinces  974k  0 claims
-  BTG opm            all  BTG  unrecognised kind    STATE_LOURENCO_MARQUES   x040DB6    1 states    1 provinces  23k  0 claims
+  BTG                all  BTG  decentralised kind    STATE_LOURENCO_MARQUES   x040DB6    1 states   42 provinces  974k  0 claims
+  BTG opm            all  BTG  decentralised kind    STATE_LOURENCO_MARQUES   x040DB6    1 states    1 provinces  23k  0 claims
   BTN                all  BTN  unrecognised kind    STATE_CELEBES            x63E362    1 states   34 provinces  559k  0 claims
   BTN opm            all  BTN  unrecognised kind    STATE_CELEBES            xF0B767    1 states    1 provinces  16k  0 claims
   BUG                all  BUG  unrecognised kind    STATE_UGANDA             xA9859E    1 states   15 provinces  549k  0 claims
@@ -567,8 +567,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   CAT opm            all  CAT  recognised   kind    STATE_CATALONIA          xE0C020    1 states    1 provinces  96k  0 claims
   CAY                all  CAY  decentralised kind    STATE_SENEGAL            xBCFFB5    1 states    2 provinces  49k  0 claims
   CAY opm            all  CAY  decentralised kind    STATE_SENEGAL            xBCFFB5    1 states    1 provinces  25k  0 claims
-  CCM                all  CCM  unrecognised kind    STATE_CHIHUAHUA          x2B7E93    3 states  124 provinces  299k  0 claims
-  CCM opm            all  CCM  unrecognised kind    STATE_CHIHUAHUA          x2B7E93    1 states    1 provinces  3k  0 claims
+  CCM                all  CCM  decentralised kind    STATE_CHIHUAHUA          x2B7E93    3 states  124 provinces  299k  0 claims
+  CCM opm            all  CCM  decentralised kind    STATE_CHIHUAHUA          x2B7E93    1 states    1 provinces  3k  0 claims
   CEY                all  CEY  unrecognised kind    STATE_CEYLON             x23CE5A    1 states   15 provinces  1.3M  0 claims
   CEY opm            all  CEY  unrecognised kind    STATE_CEYLON             x23CE5A    1 states    1 provinces  84k  0 claims
   CHC                all  CHC  unrecognised kind    STATE_NORTH_CAUCASUS     x9A6A44    1 states   18 provinces  329k  0 claims
@@ -585,8 +585,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   CHT opm            all  CHT  unrecognised kind    STATE_PASHTUNISTAN       xAFD189    1 states    1 provinces  98k  0 claims
   CHV                all  CHV  recognised   kind    STATE_CHUVASHIA          x83DB48    1 states   18 provinces  555k  0 claims
   CHV opm            all  CHV  recognised   kind    STATE_CHUVASHIA          x83DB48    1 states    1 provinces  31k  0 claims
-  CHW                all  CHW  unrecognised kind    STATE_KAZEMBE            x9898C5    4 states  311 provinces  2.3M  0 claims
-  CHW opm            all  CHW  unrecognised kind    STATE_KAZEMBE            x9898C5    1 states    1 provinces  7k  0 claims
+  CHW                all  CHW  decentralised kind    STATE_KAZEMBE            x9898C5    4 states  311 provinces  2.3M  0 claims
+  CHW opm            all  CHW  decentralised kind    STATE_KAZEMBE            x9898C5    1 states    1 provinces  7k  0 claims
   CIR                all  CIR  unrecognised kind    STATE_KUBAN              x80D080    1 states   30 provinces  946k  0 claims
   CIR opm            all  CIR  unrecognised kind    STATE_KUBAN              x9809B7    1 states    1 provinces  32k  0 claims
   CKC                all  CKC  recognised   kind    STATE_KAMCHATKA          x0084E2    1 states  474 provinces  12k  0 claims
@@ -623,10 +623,10 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   CRI opm            all  CRI  unrecognised kind    STATE_CRIMEA             x31E0E0    1 states    1 provinces  31k  0 claims
   CRO                all  CRO  recognised   kind    STATE_CROATIA            x71A041    3 states   18 provinces  1.6M  0 claims
   CRO opm            all  CRO  recognised   kind    STATE_CROATIA            x71A041    1 states    1 provinces  103k  0 claims
-  CSC                all  CSC  unrecognised kind    STATE_BRITISH_COLUMBIA   x2142B1    5 states 1711 provinces  259k  0 claims
-  CSC opm            all  CSC  unrecognised kind    STATE_BRITISH_COLUMBIA   x2142B1    1 states    1 provinces  0k  0 claims
-  CTF                all  CTF  unrecognised kind    STATE_MICHIGAN           x6486DD    4 states  539 provinces  685k  0 claims
-  CTF opm            all  CTF  unrecognised kind    STATE_MICHIGAN           x6486DD    1 states    1 provinces  3k  0 claims
+  CSC                all  CSC  decentralised kind    STATE_BRITISH_COLUMBIA   x2142B1    5 states 1711 provinces  259k  0 claims
+  CSC opm            all  CSC  decentralised kind    STATE_BRITISH_COLUMBIA   x2142B1    1 states    1 provinces  0k  0 claims
+  CTF                all  CTF  decentralised kind    STATE_MICHIGAN           x6486DD    4 states  539 provinces  685k  0 claims
+  CTF opm            all  CTF  decentralised kind    STATE_MICHIGAN           x6486DD    1 states    1 provinces  3k  0 claims
   CTR                all  CTR  recognised   kind    STATE_SANTA_CATARINA     x8A5C63    1 states   20 provinces  62k  0 claims
   CTR opm            all  CTR  recognised   kind    STATE_SANTA_CATARINA     x8A5C63    1 states    1 provinces  3k  0 claims
   CUB                all  CUB  recognised   kind    STATE_WESTERN_CUBA       xFCDEED    3 states   22 provinces  905k  0 claims
@@ -665,22 +665,22 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   DIO opm            all  DIO  decentralised kind    STATE_SIERRA_LEONE       x884E8D    1 states    1 provinces  13k  0 claims
   DIR                all  DIR  unrecognised kind    STATE_PASHTUNISTAN       x69B8C7    1 states    4 provinces  394k  0 claims
   DIR opm            all  DIR  unrecognised kind    STATE_PASHTUNISTAN       x69B8C7    1 states    1 provinces  98k  0 claims
-  DKT                all  DKT  unrecognised kind    STATE_MINNESOTA          x9A9297    7 states  481 provinces  280k  0 claims
-  DKT opm            all  DKT  unrecognised kind    STATE_MINNESOTA          x9A9297    1 states    1 provinces  1k  0 claims
+  DKT                all  DKT  decentralised kind    STATE_MINNESOTA          x9A9297    7 states  481 provinces  280k  0 claims
+  DKT opm            all  DKT  decentralised kind    STATE_MINNESOTA          x9A9297    1 states    1 provinces  1k  0 claims
   DLA                all  DLA  decentralised kind    STATE_SOUTH_CAMEROON     xC6087A    1 states    6 provinces  202k  0 claims
   DLA opm            all  DLA  decentralised kind    STATE_SOUTH_CAMEROON     xC6087A    1 states    1 provinces  34k  0 claims
   DLM                all  DLM  decentralised kind    STATE_WEST_SAHARA        xF23EA5    2 states   31 provinces  53k  0 claims
   DLM opm            all  DLM  decentralised kind    STATE_WEST_SAHARA        xF23EA5    1 states    1 provinces  1k  0 claims
-  DLY                all  DLY  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states  292 provinces  105k  0 claims
-  DLY opm            all  DLY  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
+  DLY                all  DLY  decentralised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states  292 provinces  105k  0 claims
+  DLY opm            all  DLY  decentralised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
   DNK                all  DNK  decentralised kind    STATE_EQUATORIA          x19094A    1 states   41 provinces  393k  0 claims
   DNK opm            all  DNK  decentralised kind    STATE_EQUATORIA          x19094A    1 states    1 provinces  10k  0 claims
   DOM                all  DOM  recognised   kind    STATE_SANTO_DOMINGO      x7252EC    1 states    8 provinces  132k  0 claims
   DOM opm            all  DOM  recognised   kind    STATE_SANTO_DOMINGO      x7252EC    1 states    1 provinces  16k  0 claims
   DON                all  DON  recognised   kind    STATE_ROSTOV             x25A8D9    3 states  108 provinces  1.9M  0 claims
   DON opm            all  DON  recognised   kind    STATE_ROSTOV             x25A8D9    1 states    1 provinces  12k  0 claims
-  DYB                all  DYB  unrecognised kind    STATE_QUEENSLAND         x692E65    1 states  367 provinces  97k  0 claims
-  DYB opm            all  DYB  unrecognised kind    STATE_QUEENSLAND         x692E65    1 states    1 provinces  0k  0 claims
+  DYB                all  DYB  decentralised kind    STATE_QUEENSLAND         x692E65    1 states  367 provinces  97k  0 claims
+  DYB opm            all  DYB  decentralised kind    STATE_QUEENSLAND         x692E65    1 states    1 provinces  0k  0 claims
   DZG                all  DZG  recognised   kind    STATE_WEST_PRUSSIA       x7CB839    1 states    2 provinces  177k  0 claims
   DZG opm            all  DZG  recognised   kind    STATE_WEST_PRUSSIA       x7CB839    1 states    1 provinces  89k  0 claims
   ECU                all  ECU  recognised   kind    STATE_ECUADOR            x92111D    2 states  122 provinces  1.0M  0 claims
@@ -695,8 +695,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   EOT opm            all  EOT  unrecognised kind    STATE_TRANSJORDAN        xC2B483    1 states    1 provinces  4k  0 claims
   EQT                all  EQT  recognised   kind    STATE_PERNAMBUCO         x0E7CA9    6 states  182 provinces  1.4M  0 claims
   EQT opm            all  EQT  recognised   kind    STATE_PERNAMBUCO         x0E7CA9    1 states    1 provinces  24k  0 claims
-  EQU                all  EQU  unrecognised kind    STATE_EQUATORIA          x19094A    2 states  138 provinces  1.4M  0 claims
-  EQU opm            all  EQU  unrecognised kind    STATE_EQUATORIA          x19094A    1 states    1 provinces  10k  0 claims
+  EQU                all  EQU  decentralised kind    STATE_EQUATORIA          x19094A    2 states  138 provinces  1.4M  0 claims
+  EQU opm            all  EQU  decentralised kind    STATE_EQUATORIA          x19094A    1 states    1 provinces  10k  0 claims
   EST                all  EST  recognised   kind    STATE_TALINN             xD737E2    2 states   22 provinces  624k  0 claims
   EST opm            all  EST  recognised   kind    STATE_TALINN             xD737E2    1 states    1 provinces  26k  0 claims
   EWE                all  EWE  decentralised kind    STATE_TOGO               xD4B5FF    1 states    4 provinces  263k  0 claims
@@ -727,8 +727,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   FZN opm            all  FZN  unrecognised kind    STATE_LIBYAN_DESERT      xCA4E6B    1 states    1 provinces  0k  0 claims
   GAL                all  GAL  recognised   kind    STATE_EAST_GALICIA       x11A021    2 states   30 provinces  4.7M  0 claims
   GAL opm            all  GAL  recognised   kind    STATE_EAST_GALICIA       x11A021    1 states    1 provinces  144k  0 claims
-  GAO                all  GAO  unrecognised kind    STATE_TIMBUKTU           x052B92    4 states  298 provinces  3.2M  0 claims
-  GAO opm            all  GAO  unrecognised kind    STATE_TIMBUKTU           x052B92    1 states    1 provinces  2k  0 claims
+  GAO                all  GAO  decentralised kind    STATE_TIMBUKTU           x052B92    4 states  298 provinces  3.2M  0 claims
+  GAO opm            all  GAO  decentralised kind    STATE_TIMBUKTU           x052B92    1 states    1 provinces  2k  0 claims
   GAR                all  GAR  unrecognised kind    STATE_AGRA               xE3A5A5    2 states    8 provinces  2.2M  0 claims
   GAR opm            all  GAR  unrecognised kind    STATE_AGRA               x03A411    1 states    1 provinces  571k  0 claims
   GGO                all  GGO  decentralised kind    STATE_LINDI              xB0BE5B    1 states   11 provinces  80k  0 claims
@@ -739,8 +739,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   GLD opm            all  GLD  unrecognised kind    STATE_SOMALILAND         x894078    1 states    1 provinces  7k  0 claims
   GLI                all  GLI  recognised   kind    STATE_GALICIA            xD0E040    1 states    8 provinces  1.5M  0 claims
   GLI opm            all  GLI  recognised   kind    STATE_GALICIA            xD0E040    1 states    1 provinces  186k  0 claims
-  GML                all  GML  unrecognised kind    STATE_NEW_SOUTH_WALES    xFDFB3F    7 states 1692 provinces  806k  0 claims
-  GML opm            all  GML  unrecognised kind    STATE_NEW_SOUTH_WALES    xFDFB3F    1 states    1 provinces  1k  0 claims
+  GML                all  GML  decentralised kind    STATE_NEW_SOUTH_WALES    xFDFB3F    7 states 1692 provinces  806k  0 claims
+  GML opm            all  GML  decentralised kind    STATE_NEW_SOUTH_WALES    xFDFB3F    1 states    1 provinces  1k  0 claims
   GNG                all  GNG  unrecognised kind    STATE_GUANGXI            x37E3AC    1 states   61 provinces  14.9M  0 claims
   GNG opm            all  GNG  unrecognised kind    STATE_GUANGXI            x37E3AC    1 states    1 provinces  245k  0 claims
   GNI                all  GNI  decentralised kind    STATE_ALTO_PARAGUAY      x8CCFFD    9 states  689 provinces  1.1M  0 claims
@@ -815,8 +815,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   HYD opm            all  HYD  unrecognised kind    STATE_HYDERABAD          x4FCA8A    1 states    1 provinces  190k  0 claims
   HZJ                all  HZJ  unrecognised kind    STATE_CENTRAL_HIGHLANDS  xAD7935    1 states   27 provinces  168k  0 claims
   HZJ opm            all  HZJ  unrecognised kind    STATE_CENTRAL_HIGHLANDS  xAD7935    1 states    1 provinces  6k  0 claims
-  IBL                all  IBL  unrecognised kind    STATE_NIGER_DELTA        x255D8A    1 states   16 provinces  2.3M  0 claims
-  IBL opm            all  IBL  unrecognised kind    STATE_NIGER_DELTA        x255D8A    1 states    1 provinces  147k  0 claims
+  IBL                all  IBL  decentralised kind    STATE_NIGER_DELTA        x255D8A    1 states   16 provinces  2.3M  0 claims
+  IBL opm            all  IBL  decentralised kind    STATE_NIGER_DELTA        x255D8A    1 states    1 provinces  147k  0 claims
   IBO                all  IBO  decentralised kind    STATE_NIGER_DELTA        x255D8A    1 states   16 provinces  2.3M  0 claims
   IBO opm            all  IBO  decentralised kind    STATE_NIGER_DELTA        x255D8A    1 states    1 provinces  147k  0 claims
   ICL                all  ICL  recognised   kind    STATE_ICELAND            xB5D7AC    1 states   70 provinces  64k  0 claims
@@ -867,8 +867,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   JOD opm            all  JOD  unrecognised kind    STATE_RAJPUTANA          xBD1F80    1 states    1 provinces  74k  0 claims
   JOH                all  JOH  unrecognised kind    STATE_MALAYA             x8E3305    1 states   23 provinces  1.2M  0 claims
   JOH opm            all  JOH  unrecognised kind    STATE_MALAYA             x76546D    1 states    1 provinces  53k  0 claims
-  JRR                all  JRR  unrecognised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states  549 provinces  118k  0 claims
-  JRR opm            all  JRR  unrecognised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states    1 provinces  0k  0 claims
+  JRR                all  JRR  decentralised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states  549 provinces  118k  0 claims
+  JRR opm            all  JRR  decentralised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states    1 provinces  0k  0 claims
   JUN                all  JUN  unrecognised kind    STATE_GUJARAT            x30D060    1 states    3 provinces  376k  0 claims
   JUN opm            all  JUN  unrecognised kind    STATE_GUJARAT            x075A8E    1 states    1 provinces  125k  0 claims
   KAB                all  KAB  unrecognised kind    STATE_KABUL              xEF9ECA    1 states   28 provinces  1.1M  0 claims
@@ -905,8 +905,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   KHR opm            all  KHR  unrecognised kind    STATE_BALUCHISTAN        xC070E0    1 states    1 provinces  16k  0 claims
   KKI                all  KKI  decentralised kind    STATE_ASSAM              x337820    3 states   14 provinces  674k  0 claims
   KKI opm            all  KKI  decentralised kind    STATE_ASSAM              x337820    1 states    1 provinces  56k  0 claims
-  KKT                all  KKT  unrecognised kind    STATE_QUEENSLAND         x692E65    1 states  367 provinces  97k  0 claims
-  KKT opm            all  KKT  unrecognised kind    STATE_QUEENSLAND         x692E65    1 states    1 provinces  0k  0 claims
+  KKT                all  KKT  decentralised kind    STATE_QUEENSLAND         x692E65    1 states  367 provinces  97k  0 claims
+  KKT opm            all  KKT  decentralised kind    STATE_QUEENSLAND         x692E65    1 states    1 provinces  0k  0 claims
   KKY                all  KKY  decentralised kind    STATE_KENYA              x28843B    1 states   66 provinces  574k  0 claims
   KKY opm            all  KKY  decentralised kind    STATE_KENYA              x28843B    1 states    1 provinces  9k  0 claims
   KLM                all  KLM  unrecognised kind    STATE_KALMYKIA           x1D7F6C    1 states   25 provinces  126k  0 claims
@@ -955,8 +955,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   KRU opm            all  KRU  decentralised kind    STATE_WINDWARD_COAST     x2040D0    1 states    1 provinces  14k  0 claims
   KSN                all  KSN  decentralised kind    STATE_EAST_ANGOLA        xB92820    1 states   30 provinces  120k  0 claims
   KSN opm            all  KSN  decentralised kind    STATE_EAST_ANGOLA        xB92820    1 states    1 provinces  4k  0 claims
-  KSS                all  KSS  unrecognised kind    STATE_GUINEA             x2000D0    3 states   86 provinces  2.0M  0 claims
-  KSS opm            all  KSS  unrecognised kind    STATE_GUINEA             x2000D0    1 states    1 provinces  18k  0 claims
+  KSS                all  KSS  decentralised kind    STATE_GUINEA             x2000D0    3 states   86 provinces  2.0M  0 claims
+  KSS opm            all  KSS  decentralised kind    STATE_GUINEA             x2000D0    1 states    1 provinces  18k  0 claims
   KTI                all  KTI  unrecognised kind    STATE_EAST_BORNEO        x4D4D9B    1 states   21 provinces  148k  0 claims
   KTI opm            all  KTI  unrecognised kind    STATE_EAST_BORNEO        x4D4D9B    1 states    1 provinces  7k  0 claims
   KTU                all  KTU  decentralised kind    STATE_WESTERN_AUSTRALIA  xCA0C39    1 states   32 provinces  7k  0 claims
@@ -1005,8 +1005,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   LIT opm            all  LIT  recognised   kind    STATE_LITHUANIA          xCD7291    1 states    1 provinces  26k  0 claims
   LKT                all  LKT  decentralised kind    STATE_SOUTH_DAKOTA       x176E1A    6 states  156 provinces  88k  0 claims
   LKT opm            all  LKT  decentralised kind    STATE_SOUTH_DAKOTA       x176E1A    1 states    1 provinces  1k  0 claims
-  LMW                all  LMW  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states   78 provinces  1.2M  0 claims
-  LMW opm            all  LMW  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
+  LMW                all  LMW  decentralised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states   78 provinces  1.2M  0 claims
+  LMW opm            all  LMW  decentralised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
   LND                all  LND  decentralised kind    STATE_EAST_ANGOLA        x7F002D    2 states   38 provinces  211k  0 claims
   LND opm            all  LND  decentralised kind    STATE_EAST_ANGOLA        x7F002D    1 states    1 provinces  4k  0 claims
   LNG                all  LNG  decentralised kind    STATE_CONGO              x406070    2 states   26 provinces  95k  0 claims
@@ -1051,12 +1051,12 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   MBS opm            all  MBS  unrecognised kind    STATE_KENYA              x22D39E    1 states    1 provinces  9k  0 claims
   MCH                all  MCH  unrecognised kind    STATE_SOUTHERN_MANCHURIA x09233D    5 states  706 provinces  14.2M  0 claims
   MCH opm            all  MCH  unrecognised kind    STATE_SOUTHERN_MANCHURIA x09233D    1 states    1 provinces  83k  0 claims
-  MCO                all  MCO  unrecognised kind    STATE_JALISCO            xE34EE3    3 states   70 provinces  2.4M  0 claims
-  MCO opm            all  MCO  unrecognised kind    STATE_JALISCO            xE34EE3    1 states    1 provinces  34k  0 claims
+  MCO                all  MCO  decentralised kind    STATE_JALISCO            xE34EE3    3 states   70 provinces  2.4M  0 claims
+  MCO opm            all  MCO  decentralised kind    STATE_JALISCO            xE34EE3    1 states    1 provinces  34k  0 claims
   MCR                all  MCR  decentralised kind    STATE_EAST_MICRONESIA    x808011    2 states   11 provinces  57k  0 claims
   MCR opm            all  MCR  decentralised kind    STATE_EAST_MICRONESIA    x808011    1 states    1 provinces  4k  0 claims
-  MDI                all  MDI  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states  292 provinces  105k  0 claims
-  MDI opm            all  MDI  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
+  MDI                all  MDI  decentralised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states  292 provinces  105k  0 claims
+  MDI opm            all  MDI  decentralised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
   MDK                all  MDK  decentralised kind    STATE_GUINEA             x380214    1 states   24 provinces  431k  0 claims
   MDK opm            all  MDK  decentralised kind    STATE_GUINEA             x380214    1 states    1 provinces  18k  0 claims
   MEC                all  MEC  recognised   kind    STATE_MECKLENBURG        xE080A0    1 states    7 provinces  579k  0 claims
@@ -1077,8 +1077,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   MJT opm            all  MJT  unrecognised kind    STATE_SOMALILAND         x326FD1    1 states    1 provinces  7k  0 claims
   MKT                all  MKT  unrecognised kind    STATE_NICARAGUA          xAD9EE8    1 states    4 provinces  61k  0 claims
   MKT opm            all  MKT  unrecognised kind    STATE_NICARAGUA          xAD9EE8    1 states    1 provinces  15k  0 claims
-  MKU                all  MKU  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    2 states  156 provinces  1.8M  0 claims
-  MKU opm            all  MKU  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
+  MKU                all  MKU  decentralised kind    STATE_MOCAMBIQUE         xA8A6DE    2 states  156 provinces  1.8M  0 claims
+  MKU opm            all  MKU  decentralised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
   MLD                all  MLD  unrecognised kind    STATE_CEYLON             x95AAA3    1 states    2 provinces  168k  0 claims
   MLD opm            all  MLD  unrecognised kind    STATE_CEYLON             x95AAA3    1 states    1 provinces  84k  0 claims
   MLT                all  MLT  recognised   kind    STATE_MALTA              x015121    1 states    2 provinces  120k  0 claims
@@ -1135,12 +1135,12 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   MTC opm            all  MTC  unrecognised kind    STATE_MANITOBA           xED0D09    1 states    1 provinces  0k  0 claims
   MTP                all  MTP  decentralised kind    STATE_ZAMBEZI            x2A4E0D    2 states   17 provinces  162k  0 claims
   MTP opm            all  MTP  decentralised kind    STATE_ZAMBEZI            x2A4E0D    1 states    1 provinces  5k  0 claims
-  MUI                all  MUI  unrecognised kind    STATE_CUNDINAMARCA       x6E10FF    1 states   17 provinces  528k  0 claims
-  MUI opm            all  MUI  unrecognised kind    STATE_CUNDINAMARCA       x6E10FF    1 states    1 provinces  31k  0 claims
+  MUI                all  MUI  decentralised kind    STATE_CUNDINAMARCA       x6E10FF    1 states   17 provinces  528k  0 claims
+  MUI opm            all  MUI  decentralised kind    STATE_CUNDINAMARCA       x6E10FF    1 states    1 provinces  31k  0 claims
   MYB                all  MYB  unrecognised kind    STATE_ORISSA             x22B96B    1 states    6 provinces  342k  0 claims
   MYB opm            all  MYB  unrecognised kind    STATE_ORISSA             x22B96B    1 states    1 provinces  57k  0 claims
-  MYI                all  MYI  unrecognised kind    STATE_QUEENSLAND         x692E65    1 states  367 provinces  97k  0 claims
-  MYI opm            all  MYI  unrecognised kind    STATE_QUEENSLAND         x692E65    1 states    1 provinces  0k  0 claims
+  MYI                all  MYI  decentralised kind    STATE_QUEENSLAND         x692E65    1 states  367 provinces  97k  0 claims
+  MYI opm            all  MYI  decentralised kind    STATE_QUEENSLAND         x692E65    1 states    1 provinces  0k  0 claims
   MYS                all  MYS  unrecognised kind    STATE_MYSORE             x102D8B    1 states   16 provinces  4.3M  0 claims
   MYS opm            all  MYS  unrecognised kind    STATE_MYSORE             x102D8B    1 states    1 provinces  271k  0 claims
   MZB                all  MZB  decentralised kind    STATE_SAHARA             x5BFB7A    1 states   52 provinces  18k  0 claims
@@ -1161,8 +1161,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   NAV opm            all  NAV  recognised   kind    STATE_BASQUE_COUNTRY     xABE0B3    1 states    1 provinces  105k  0 claims
   NAW                all  NAW  unrecognised kind    STATE_GUJARAT            x164DBB    1 states    6 provinces  752k  0 claims
   NAW opm            all  NAW  unrecognised kind    STATE_GUJARAT            x164DBB    1 states    1 provinces  125k  0 claims
-  NBA                all  NBA  unrecognised kind    STATE_EQUATORIA          x19094A    3 states  258 provinces  2.7M  0 claims
-  NBA opm            all  NBA  unrecognised kind    STATE_EQUATORIA          x19094A    1 states    1 provinces  10k  0 claims
+  NBA                all  NBA  decentralised kind    STATE_EQUATORIA          x19094A    3 states  258 provinces  2.7M  0 claims
+  NBA opm            all  NBA  decentralised kind    STATE_EQUATORIA          x19094A    1 states    1 provinces  10k  0 claims
   NBS                all  NBS  recognised   kind    STATE_NEW_BRUNSWICK      x484A09    1 states   22 provinces  177k  0 claims
   NBS opm            all  NBS  recognised   kind    STATE_NEW_BRUNSWICK      x484A09    1 states    1 provinces  8k  0 claims
   NCA                all  NCA  recognised   kind    STATE_NORTH_CAUCASUS     x9A6A44    1 states   18 provinces  329k  0 claims
@@ -1181,8 +1181,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   NGA opm            all  NGA  decentralised kind    STATE_ASSAM              x30B15A    1 states    1 provinces  56k  0 claims
   NGF                all  NGF  recognised   kind    STATE_BRANDENBURG        xF8D457   19 states  186 provinces  23.1M  0 claims
   NGF opm            all  NGF  recognised   kind    STATE_BRANDENBURG        xF8D457    1 states    1 provinces  102k  0 claims
-  NGU                all  NGU  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states  292 provinces  105k  0 claims
-  NGU opm            all  NGU  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
+  NGU                all  NGU  decentralised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states  292 provinces  105k  0 claims
+  NGU opm            all  NGU  decentralised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
   NIC                all  NIC  recognised   kind    STATE_NICARAGUA          x9070C0    1 states   23 provinces  350k  0 claims
   NIC opm            all  NIC  recognised   kind    STATE_NICARAGUA          x9070C0    1 states    1 provinces  15k  0 claims
   NNG                all  NNG  decentralised kind    STATE_WESTERN_AUSTRALIA  x74551C    1 states   66 provinces  14k  0 claims
@@ -1205,24 +1205,24 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   NUE opm            all  NUE  decentralised kind    STATE_EQUATORIA          x178C0B    1 states    1 provinces  10k  0 claims
   NVJ                all  NVJ  decentralised kind    STATE_ARIZONA            x894997    3 states   30 provinces  20k  0 claims
   NVJ opm            all  NVJ  decentralised kind    STATE_ARIZONA            x894997    1 states    1 provinces  1k  0 claims
-  NVL                all  NVL  unrecognised kind    STATE_ARIZONA            xD331E1    2 states  156 provinces  117k  0 claims
-  NVL opm            all  NVL  unrecognised kind    STATE_ARIZONA            xD331E1    1 states    1 provinces  1k  0 claims
+  NVL                all  NVL  decentralised kind    STATE_ARIZONA            xD331E1    2 states  156 provinces  117k  0 claims
+  NVL opm            all  NVL  decentralised kind    STATE_ARIZONA            xD331E1    1 states    1 provinces  1k  0 claims
   NVS                all  NVS  recognised   kind    STATE_NEW_BRUNSWICK      x6B5822    1 states   18 provinces  145k  0 claims
   NVS opm            all  NVS  recognised   kind    STATE_NEW_BRUNSWICK      x6B5822    1 states    1 provinces  8k  0 claims
-  NYL                all  NYL  unrecognised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states  549 provinces  118k  0 claims
-  NYL opm            all  NYL  unrecognised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states    1 provinces  0k  0 claims
+  NYL                all  NYL  decentralised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states  549 provinces  118k  0 claims
+  NYL opm            all  NYL  decentralised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states    1 provinces  0k  0 claims
   NYM                all  NYM  decentralised kind    STATE_TANGANYIKA         xD0FF5C    1 states   49 provinces  1.2M  0 claims
   NYM opm            all  NYM  decentralised kind    STATE_TANGANYIKA         x02207F    1 states    1 provinces  24k  0 claims
   NYP                all  NYP  decentralised kind    STATE_NORTHERN_TERRITORY x1A0031    2 states   66 provinces  20k  0 claims
   NYP opm            all  NYP  decentralised kind    STATE_NORTHERN_TERRITORY x044521    1 states    1 provinces  0k  0 claims
-  NYR                all  NYR  unrecognised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states  549 provinces  118k  0 claims
-  NYR opm            all  NYR  unrecognised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states    1 provinces  0k  0 claims
+  NYR                all  NYR  decentralised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states  549 provinces  118k  0 claims
+  NYR opm            all  NYR  decentralised kind    STATE_WESTERN_AUSTRALIA  x835810    1 states    1 provinces  0k  0 claims
   NZL                all  NZL  recognised   kind    STATE_NORTH_ISLAND       x1000F0    2 states   82 provinces  169k  0 claims
   NZL opm            all  NZL  recognised   kind    STATE_NORTH_ISLAND       x1000F0    1 states    1 provinces  3k  0 claims
   NZP                all  NZP  decentralised kind    STATE_IDAHO              x0682D7    1 states   30 provinces  26k  0 claims
   NZP opm            all  NZP  decentralised kind    STATE_IDAHO              x0062B6    1 states    1 provinces  1k  0 claims
-  OAX                all  OAX  unrecognised kind    STATE_OAXACA             x44D03C    1 states   20 provinces  480k  0 claims
-  OAX opm            all  OAX  unrecognised kind    STATE_OAXACA             x44D03C    1 states    1 provinces  24k  0 claims
+  OAX                all  OAX  decentralised kind    STATE_OAXACA             x44D03C    1 states   20 provinces  480k  0 claims
+  OAX opm            all  OAX  decentralised kind    STATE_OAXACA             x44D03C    1 states    1 provinces  24k  0 claims
   OCC                all  OCC  recognised   kind    STATE_LANGUEDOC          x1060C0    6 states   70 provinces  12.1M  0 claims
   OCC opm            all  OCC  recognised   kind    STATE_LANGUEDOC          x1060C0    1 states    1 provinces  183k  0 claims
   OGD                all  OGD  decentralised kind    STATE_OROMIA             x0BB3A0    1 states   35 provinces  681k  0 claims
@@ -1243,8 +1243,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   ORI opm            all  ORI  unrecognised kind    STATE_ORISSA             x597E99    1 states    1 provinces  57k  0 claims
   ORM                all  ORM  decentralised kind    STATE_KENYA              x89BA83    1 states    8 provinces  70k  0 claims
   ORM opm            all  ORM  decentralised kind    STATE_KENYA              x89BA83    1 states    1 provinces  9k  0 claims
-  ORN                all  ORN  unrecognised kind    STATE_MIRANDA            xB0F080    4 states  224 provinces  1.5M  0 claims
-  ORN opm            all  ORN  unrecognised kind    STATE_MIRANDA            xB0F080    1 states    1 provinces  7k  0 claims
+  ORN                all  ORN  decentralised kind    STATE_MIRANDA            xB0F080    4 states  224 provinces  1.5M  0 claims
+  ORN opm            all  ORN  decentralised kind    STATE_MIRANDA            xB0F080    1 states    1 provinces  7k  0 claims
   OUA                all  OUA  decentralised kind    STATE_INNER_MAURITANIA   x707040    2 states  203 provinces  342k  0 claims
   OUA opm            all  OUA  decentralised kind    STATE_INNER_MAURITANIA   x707040    1 states    1 provinces  0k  0 claims
   OVB                all  OVB  decentralised kind    STATE_HEREROLAND         x7AC3ED    2 states   41 provinces  164k  0 claims
@@ -1335,8 +1335,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   RYU opm            all  RYU  unrecognised kind    STATE_RYUKYU_ISLANDS     xF0F061    1 states    1 provinces  104k  0 claims
   SAF                all  SAF  recognised   kind    STATE_CAPE_COLONY        x826376    3 states  165 provinces  1.0M  0 claims
   SAF opm            all  SAF  recognised   kind    STATE_CAPE_COLONY        x826376    1 states    1 provinces  11k  0 claims
-  SAH                all  SAH  unrecognised kind    STATE_WEST_SAHARA        x5FCC52    1 states   54 provinces  60k  0 claims
-  SAH opm            all  SAH  unrecognised kind    STATE_WEST_SAHARA        x5FCC52    1 states    1 provinces  1k  0 claims
+  SAH                all  SAH  decentralised kind    STATE_WEST_SAHARA        x5FCC52    1 states   54 provinces  60k  0 claims
+  SAH opm            all  SAH  decentralised kind    STATE_WEST_SAHARA        x5FCC52    1 states    1 provinces  1k  0 claims
   SAK                all  SAK  unrecognised kind    STATE_NORTH_SUMATRA      x87F7B6    1 states   10 provinces  191k  0 claims
   SAK opm            all  SAK  unrecognised kind    STATE_NORTH_SUMATRA      x87F7B6    1 states    1 provinces  19k  0 claims
   SAN                all  SAN  decentralised kind    STATE_BOTSWANA           x4C8326    4 states  100 provinces  144k  0 claims
@@ -1427,8 +1427,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   SMI opm            all  SMI  unrecognised kind    STATE_NORTHERN_NORWAY    xD31959    1 states    1 provinces  3k  0 claims
   SML                all  SML  decentralised kind    STATE_FLORIDA            xF41CC0    1 states    5 provinces  13k  0 claims
   SML opm            all  SML  decentralised kind    STATE_FLORIDA            x3CDD1A    1 states    1 provinces  3k  0 claims
-  SNA                all  SNA  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    2 states  122 provinces  2.5M  0 claims
-  SNA opm            all  SNA  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
+  SNA                all  SNA  decentralised kind    STATE_MOCAMBIQUE         xA8A6DE    2 states  122 provinces  2.5M  0 claims
+  SNA opm            all  SNA  decentralised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
   SNG                all  SNG  decentralised kind    STATE_LINDI              x41E095    1 states   13 provinces  95k  0 claims
   SNG opm            all  SNG  decentralised kind    STATE_LINDI              x41E095    1 states    1 provinces  7k  0 claims
   SOK                all  SOK  unrecognised kind    STATE_HAUSALAND          xC76E76    5 states  159 provinces  5.1M  0 claims
@@ -1439,8 +1439,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   SPC opm            all  SPC  recognised   kind    STATE_BASQUE_COUNTRY     xABE0B3    1 states    1 provinces  105k  0 claims
   SPU                all  SPU  recognised   kind    STATE_ICA                x98E058    3 states   77 provinces  615k  0 claims
   SPU opm            all  SPU  recognised   kind    STATE_ICA                x98E058    1 states    1 provinces  7k  0 claims
-  SRA                all  SRA  unrecognised kind    STATE_UBANGI_SHARI       x964C06    2 states  194 provinces  710k  0 claims
-  SRA opm            all  SRA  unrecognised kind    STATE_UBANGI_SHARI       x964C06    1 states    1 provinces  3k  0 claims
+  SRA                all  SRA  decentralised kind    STATE_UBANGI_SHARI       x964C06    2 states  194 provinces  710k  0 claims
+  SRA opm            all  SRA  decentralised kind    STATE_UBANGI_SHARI       x964C06    1 states    1 provinces  3k  0 claims
   SRB                all  SRB  recognised   kind    STATE_SAXONY             x169073    1 states   11 provinces  2.3M  0 claims
   SRB opm            all  SRB  recognised   kind    STATE_SAXONY             x169073    1 states    1 provinces  210k  0 claims
   SRK                all  SRK  unrecognised kind    STATE_CENTRAL_JAVA       x143969    1 states    1 provinces  200k  0 claims
@@ -1491,10 +1491,10 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   TID opm            all  TID  unrecognised kind    STATE_MOLUCCAS           xB346EB    1 states    1 provinces  30k  0 claims
   TIP                all  TIP  decentralised kind    STATE_ASSAM              x9419F5    1 states    3 provinces  169k  0 claims
   TIP opm            all  TIP  decentralised kind    STATE_ASSAM              x408BEB    1 states    1 provinces  56k  0 claims
-  TIR                all  TIR  unrecognised kind    STATE_MAURITANIA         x2CBC0B    3 states  269 provinces  461k  0 claims
-  TIR opm            all  TIR  unrecognised kind    STATE_MAURITANIA         x2CBC0B    1 states    1 provinces  5k  0 claims
-  TIV                all  TIV  unrecognised kind    STATE_NIGERIA            xF8AD48    2 states   54 provinces  2.3M  0 claims
-  TIV opm            all  TIV  unrecognised kind    STATE_NIGERIA            xF8AD48    1 states    1 provinces  15k  0 claims
+  TIR                all  TIR  decentralised kind    STATE_MAURITANIA         x2CBC0B    3 states  269 provinces  461k  0 claims
+  TIR opm            all  TIR  decentralised kind    STATE_MAURITANIA         x2CBC0B    1 states    1 provinces  5k  0 claims
+  TIV                all  TIV  decentralised kind    STATE_NIGERIA            xF8AD48    2 states   54 provinces  2.3M  0 claims
+  TIV opm            all  TIV  decentralised kind    STATE_NIGERIA            xF8AD48    1 states    1 provinces  15k  0 claims
   TJI                all  TJI  recognised   kind    STATE_TAJIKISTAN         x6DA038    1 states   35 provinces  568k  0 claims
   TJI opm            all  TJI  recognised   kind    STATE_TAJIKISTAN         x6DA038    1 states    1 provinces  16k  0 claims
   TKE                all  TKE  decentralised kind    STATE_CONGO              xE383BC    1 states   10 provinces  22k  0 claims
@@ -1509,8 +1509,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   TNS opm            all  TNS  unrecognised kind    STATE_UPPER_YENISEYSK    x337D99    1 states    1 provinces  0k  0 claims
   TOB                all  TOB  unrecognised kind    STATE_NORTH_SUMATRA      xAE71B4    1 states   37 provinces  708k  0 claims
   TOB opm            all  TOB  unrecognised kind    STATE_NORTH_SUMATRA      xAE71B4    1 states    1 provinces  19k  0 claims
-  TPI                all  TPI  unrecognised kind    STATE_BAHIA              x4695F8    6 states  370 provinces  1.3M  0 claims
-  TPI opm            all  TPI  unrecognised kind    STATE_BAHIA              x4695F8    1 states    1 provinces  7k  0 claims
+  TPI                all  TPI  decentralised kind    STATE_BAHIA              x4695F8    6 states  370 provinces  1.3M  0 claims
+  TPI opm            all  TPI  decentralised kind    STATE_BAHIA              x4695F8    1 states    1 provinces  7k  0 claims
   TPS                all  TPS  decentralised kind    STATE_EQUATORIA          x3173A5    1 states   14 provinces  134k  0 claims
   TPS opm            all  TPS  decentralised kind    STATE_EQUATORIA          x01C6DC    1 states    1 provinces  10k  0 claims
   TRA                all  TRA  unrecognised kind    STATE_TRAVANCORE         xCCDC34    1 states    9 provinces  2.7M  0 claims
@@ -1551,8 +1551,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   UCA opm            all  UCA  recognised   kind    STATE_SAN_SALVADOR       xB0D0C7    1 states    1 provinces  107k  0 claims
   UDM                all  UDM  recognised   kind    STATE_VYATKA             x8BAC4A    1 states   68 provinces  1.5M  0 claims
   UDM opm            all  UDM  recognised   kind    STATE_VYATKA             x8BAC4A    1 states    1 provinces  22k  0 claims
-  ULR                all  ULR  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    7 states 1692 provinces  806k  0 claims
-  ULR opm            all  ULR  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
+  ULR                all  ULR  decentralised kind    STATE_NORTHERN_TERRITORY xE1EF33    7 states 1692 provinces  806k  0 claims
+  ULR opm            all  ULR  decentralised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
   ULS                all  ULS  recognised   kind    STATE_ULSTER             x688E79    1 states    8 provinces  2.4M  0 claims
   ULS opm            all  ULS  recognised   kind    STATE_ULSTER             x688E79    1 states    1 provinces  294k  0 claims
   ULT                all  ULT  decentralised kind    STATE_SAKHALIN           x7608FE    1 states    7 provinces  4k  0 claims
@@ -1569,8 +1569,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   UTE opm            all  UTE  decentralised kind    STATE_UTAH               xA7E6DC    1 states    1 provinces  0k  0 claims
   UTR                all  UTR  unrecognised kind    STATE_CONGO_ORIENTALE    x485FF5    1 states  131 provinces  1.6M  0 claims
   UTR opm            all  UTR  unrecognised kind    STATE_CONGO_ORIENTALE    x485FF5    1 states    1 provinces  12k  0 claims
-  UYA                all  UYA  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    2 states  156 provinces  1.8M  0 claims
-  UYA opm            all  UYA  unrecognised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
+  UYA                all  UYA  decentralised kind    STATE_MOCAMBIQUE         xA8A6DE    2 states  156 provinces  1.8M  0 claims
+  UYA opm            all  UYA  decentralised kind    STATE_MOCAMBIQUE         xA8A6DE    1 states    1 provinces  16k  0 claims
   UZB                all  UZB  recognised   kind    STATE_FERGANA            x3D854F    3 states  123 provinces  2.8M  0 claims
   UZB opm            all  UZB  recognised   kind    STATE_FERGANA            x3D854F    1 states    1 provinces  52k  0 claims
   UZH                all  UZH  unrecognised kind    STATE_SYRDARYA           x78E5EA    1 states   41 provinces  87k  0 claims
@@ -1615,8 +1615,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   WLS opm            all  WLS  recognised   kind    STATE_WALES              x2020C0    1 states    1 provinces  108k  0 claims
   WLT                all  WLT  unrecognised kind    STATE_AMHARA             xBFDFCF    1 states    2 provinces  70k  0 claims
   WLT opm            all  WLT  unrecognised kind    STATE_AMHARA             x345DC3    1 states    1 provinces  35k  0 claims
-  WRD                all  WRD  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states  292 provinces  105k  0 claims
-  WRD opm            all  WRD  unrecognised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
+  WRD                all  WRD  decentralised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states  292 provinces  105k  0 claims
+  WRD opm            all  WRD  decentralised kind    STATE_NORTHERN_TERRITORY xE1EF33    1 states    1 provinces  0k  0 claims
   WRR                all  WRR  decentralised kind    STATE_WESTERN_AUSTRALIA  x591A6B    2 states   53 provinces  12k  0 claims
   WRR opm            all  WRR  decentralised kind    STATE_WESTERN_AUSTRALIA  x11D6C6    1 states    1 provinces  0k  0 claims
   WSG                all  WSG  unrecognised kind    STATE_SOMALILAND         x7D4764    1 states   18 provinces  118k  0 claims
@@ -1627,8 +1627,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   WTU opm            all  WTU  unrecognised kind    STATE_KENYA              x5C1ADA    1 states    1 provinces  9k  0 claims
   WUR                all  WUR  recognised   kind    STATE_WURTTEMBERG        x118060    1 states    5 provinces  1.5M  0 claims
   WUR opm            all  WUR  recognised   kind    STATE_WURTTEMBERG        x118060    1 states    1 provinces  297k  0 claims
-  WYU                all  WYU  unrecognised kind    STATE_ANTIOQUIA          xD07040    2 states   80 provinces  969k  0 claims
-  WYU opm            all  WYU  unrecognised kind    STATE_ANTIOQUIA          xD07040    1 states    1 provinces  9k  0 claims
+  WYU                all  WYU  decentralised kind    STATE_ANTIOQUIA          xD07040    2 states   80 provinces  969k  0 claims
+  WYU opm            all  WYU  decentralised kind    STATE_ANTIOQUIA          xD07040    1 states    1 provinces  9k  0 claims
   XHO                all  XHO  decentralised kind    STATE_EASTERN_CAPE       xC84364    1 states   38 provinces  268k  0 claims
   XHO opm            all  XHO  decentralised kind    STATE_EASTERN_CAPE       x8B9EB1    1 states    1 provinces  7k  0 claims
   XIB                all  XIB  unrecognised kind    STATE_NINGXIA            x769B1C    1 states   54 provinces  8.8M  0 claims
@@ -1655,8 +1655,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   YUR opm            all  YUR  decentralised kind    STATE_SOUTH_AUSTRALIA    x90DF50    1 states    1 provinces  1k  0 claims
   YUZ                all  YUZ  unrecognised kind    STATE_FORMOSA            x6DAB21    1 states    7 provinces  2.9M  0 claims
   YUZ opm            all  YUZ  unrecognised kind    STATE_FORMOSA            x6DAB21    1 states    1 provinces  414k  0 claims
-  YYT                all  YYT  unrecognised kind    STATE_VICTORIA           x1BC4A6    1 states   62 provinces  99k  0 claims
-  YYT opm            all  YYT  unrecognised kind    STATE_VICTORIA           x1BC4A6    1 states    1 provinces  2k  0 claims
+  YYT                all  YYT  decentralised kind    STATE_VICTORIA           x1BC4A6    1 states   62 provinces  99k  0 claims
+  YYT opm            all  YYT  decentralised kind    STATE_VICTORIA           x1BC4A6    1 states    1 provinces  2k  0 claims
   ZAI                all  ZAI  unrecognised kind    STATE_YEMEN              x49FCAB    1 states   27 provinces  362k  0 claims
   ZAI opm            all  ZAI  unrecognised kind    STATE_YEMEN              x49FCAB    1 states    1 provinces  13k  0 claims
   ZAN                all  ZAN  unrecognised kind    STATE_ZANZIBAR           xE020B0    1 states   15 provinces  1.2M  0 claims
