@@ -259,8 +259,12 @@ ILLYRIAN_PROVINCES = [
 # generator (entry_category): a colony or chartered company is in Colonies, any other subject (an
 # "overlord") in Subjects, a nation whose subtitle's year is after 1836 in Post-1836, the rest in
 # Historical.
-CATEGORIES = [("colonies", "Colonies"), ("fantasy", "Fantasy"), ("historical", "Historical"),
-              ("post_1836", "Post-1836"), ("subjects", "Subjects")]
+CATEGORIES = [("ancient", "Ancient"), ("colonies", "Colonies"), ("early_modern", "Early Modern"),
+              ("fantasy", "Fantasy"), ("medieval", "Medieval"), ("post_1836", "Post-1836"),
+              ("subjects", "Subjects")]
+# The eras follow Paradox's games: Ancient is before Crusader Kings (its earliest start, 769, with
+# every DLC), Medieval before Europa Universalis IV (1444), Early Modern EU4's timeline to Victoria 3
+# (1836), Post-1836 after it.
 # The panel opened by the button under the Ledger lists these; clicking a row places it. Tabs:
 # Nations (POTENTIAL_NATIONS), Empires (nothing yet) and All Tags (ALL_TAGS).
 # One entry per variant, so a tag can be listed more than once (1836 Russia and the USSR). A row is
@@ -981,6 +985,32 @@ POTENTIAL_NATIONS = [
          "law_slavery_banned",                # slavery: banned in name by the Sand River Convention
          "law_per_capita_based_taxation",     # taxation
          "law_protectionism",                 # trade_policy: Kruger's concessions
+     ]},
+    {"id": "AFS_ORANGE", "tag": "AFS", "name": "Orange Free State", "subtitle": "Oranje-Vrijstaat, 1854",
+     "description": "Britain gave up the Orange River Sovereignty at the Bloemfontein Convention of 1854, and the Boers between the Orange and the Vaal became the Orange Free State, a model republic ruled from Bloemfontein by its Volksraad and presidents such as Johannes Brand. It bought the Griquas' Philippolis in 1861, won the Basotho's Conquered Territory in 1866, lost the diamond fields of Kimberley to Britain in 1871, and fell with the South African Republic in the Boer War.",
+     "flag": "AFS_orange",   # vanilla's name and flag for AFS with a southern African capital
+     "cultures": ["boer"], "religion": "protestant",
+     "kind": "recognised", "tech_tier": 3, "capital_state": "STATE_VRYSTAAT", "capital_province": "xF95B36",   # Bloemfontein
+     "territory": {"states": [
+         "STATE_VRYSTAAT"],
+                   "provinces": [   # the held parts of Northern Cape (_tools/borders/split.py)
+         "x0847D0", "x20F4FE", "x934389"]},   # split: _tools/borders/split.py
+     "laws": [
+         "law_national_militia",              # army_model: the burgher commandos
+         "law_elected_bureaucrats",           # bureaucracy: elected landdrosts and veldkornets
+         "law_state_religion",                # church_and_state: the Dutch Reformed Church
+         "law_racial_segregation",            # citizenship: only white burghers were citizens
+         "law_landed_voting",                 # distribution_of_power: the burghers' franchise
+         "law_presidential_republic",         # governance_principles
+         "law_agrarianism",                   # economic_system
+         "law_religious_schools",             # education_system
+         "law_protected_speech",              # free_speech: a free press, the "model republic"
+         "law_national_guard",                # internal_security
+         "law_homesteading",                  # land_reform: the trekkers' farms
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery: banned by the Bloemfontein Convention
+         "law_land_based_taxation",           # taxation
+         "law_free_trade",                    # trade_policy: the customs union with the Cape from 1889
      ]},
     {"id": "ORA_SOVEREIGNTY", "tag": "ORA", "name": "Orange River Sovereignty", "subtitle": "British rule beyond the Orange, 1848",
      "description": "Governor Harry Smith proclaimed British sovereignty over the land between the Orange and the Vaal in 1848 and beat the Boers at Boomplaats. Run by a British Resident at Bloemfontein, it was given up in 1854 to become the Orange Free State.",
@@ -2872,7 +2902,7 @@ POTENTIAL_NATIONS = [
          "law_protectionism",                 # trade_policy
      ]},
     # ---- unrecognised
-    {"id": "AZB_SHIRVAN", "tag": "AZB", "name": "Shirvan", "subtitle": "Realm of the Shirvanshahs",
+    {"id": "AZB_SHIRVAN", "tag": "AZB", "category": "medieval", "name": "Shirvan", "subtitle": "Realm of the Shirvanshahs",
      "flag": "AZB_shirvan",
      "description": "For a thousand years the Shirvanshahs ruled the land between the Kura and the Caucasus from Shamakhi and Baku, a crossroads of the silk and oil trades of the Caspian.",
      "kind": "unrecognised", "tech_tier": 4, "territory": {"states": ["STATE_AZERBAIJAN"]},

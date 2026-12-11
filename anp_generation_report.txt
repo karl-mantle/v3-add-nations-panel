@@ -1,6 +1,6 @@
 Add Nations Panel - generation report
 
-Placed from the panel: 117 potential nations, 734 All Tags nations
+Placed from the panel: 118 potential nations, 734 All Tags nations
 
 Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,
 states, provinces, ~pops, claims), each twice: on its whole land (a potential nation's territory,
@@ -53,6 +53,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   TRN_SUID_AFRIKA opm pn   TRN  recognised   tier 3  STATE_TRANSVAAL          x04FA29    1 states    1 provinces  13k  0 claims
   TRN_ZAR            pn   TRN  recognised   tier 3  STATE_TRANSVAAL          x04FA29    1 states   64 provinces  804k  0 claims
   TRN_ZAR opm        pn   TRN  recognised   tier 3  STATE_TRANSVAAL          x04FA29    1 states    1 provinces  13k  0 claims
+  AFS_ORANGE         pn   AFS  recognised   tier 3  STATE_VRYSTAAT           xF95B36    2 states   33 provinces  112k  0 claims
+  AFS_ORANGE opm     pn   AFS  recognised   tier 3  STATE_VRYSTAAT           xF95B36    1 states    1 provinces  3k  0 claims
   ORA_SOVEREIGNTY    pn   ORA  recognised   tier 3  STATE_VRYSTAAT           xF95B36    1 states   30 provinces  102k  0 claims
   ORA_SOVEREIGNTY opm pn   ORA  recognised   tier 3  STATE_VRYSTAAT           xF95B36    1 states    1 provinces  3k  0 claims
   ORG_COLUMBIA       pn   ORG  recognised   tier 2  STATE_OREGON             x87ED27    4 states  421 provinces  157k  0 claims

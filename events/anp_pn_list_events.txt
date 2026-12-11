@@ -30,6 +30,7 @@ anp_pn_list.1 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -195,6 +196,7 @@ anp_pn_list.1 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MTB_MTHWAKAZI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAF_NURISTAN }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AFS_ORANGE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ORA_SOVEREIGNTY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CHI_PRC }
@@ -273,6 +275,7 @@ anp_pn_list.2 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -411,6 +414,7 @@ anp_pn_list.2 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CHI_PRC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ORA_SOVEREIGNTY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AFS_ORANGE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAF_NURISTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MTB_MTHWAKAZI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
@@ -516,6 +520,7 @@ anp_pn_list.3 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -612,6 +617,7 @@ anp_pn_list.3 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_DURRANI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_PERISTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFS_CONGO }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AFS_ORANGE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AHU_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_BARBARY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_REGENCY }
@@ -759,6 +765,7 @@ anp_pn_list.4 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -967,12 +974,13 @@ anp_pn_list.4 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_REGENCY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AHU_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFS_CONGO }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AFS_ORANGE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_DURRANI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_PERISTAN }
 	}
 }
 
-# colonies, sorted by name, asc
+# ancient, sorted by name, asc
 anp_pn_list.5 = {
 	type = country_event
 	hidden = yes
@@ -1002,6 +1010,523 @@ anp_pn_list.5 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
+		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
+		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
+		set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
+		set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
+		set_global_variable = { name = anp_cd_NEJ_SAUDI value = cd:NEJ }
+		set_global_variable = { name = anp_cd_UNL_1815 value = cd:UNL }
+		set_global_variable = { name = anp_cd_UNL_BURGUNDY value = cd:UNL }
+		set_global_variable = { name = anp_cd_PAP_ROMAN_REPUBLIC value = cd:PAP }
+		set_global_variable = { name = anp_cd_SCH_1848 value = cd:SCH }
+		set_global_variable = { name = anp_cd_PRU_PROPER value = cd:PRU }
+		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
+		set_global_variable = { name = anp_cd_COM_COMANCHERIA value = cd:COM }
+		set_global_variable = { name = anp_cd_HRO_MAHARERO value = cd:HRO }
+		set_global_variable = { name = anp_cd_TSW_BOTSWANA value = cd:TSW }
+		set_global_variable = { name = anp_cd_RUS_USSR value = cd:RUS }
+		set_global_variable = { name = anp_cd_CHI_PRC value = cd:CHI }
+		set_global_variable = { name = anp_cd_KAZ_ALASH value = cd:KAZ }
+		set_global_variable = { name = anp_cd_POR_UK value = cd:POR }
+		set_global_variable = { name = anp_cd_FRA_BOURBON value = cd:FRA }
+		set_global_variable = { name = anp_cd_LOM_1815 value = cd:LOM }
+		set_global_variable = { name = anp_cd_POL_CONGRESS value = cd:POL }
+		set_global_variable = { name = anp_cd_FIN_GRAND_DUCHY value = cd:FIN }
+		set_global_variable = { name = anp_cd_TSW_BECHUANALAND value = cd:TSW }
+		set_global_variable = { name = anp_cd_FND_UNITED_PROVINCES value = cd:FND }
+		set_global_variable = { name = anp_cd_ALD_REGENCY value = cd:ALD }
+		set_global_variable = { name = anp_cd_BUL_1230 value = cd:BUL }
+		set_global_variable = { name = anp_cd_SRK_MATARAM value = cd:SRK }
+		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
+		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
+		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
+		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
+		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
+		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
+		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
+		set_global_variable = { name = anp_cd_SAV_LYON value = cd:SAV }
+		set_global_variable = { name = anp_cd_SAV_ROMANDY value = cd:SAV }
+		set_global_variable = { name = anp_cd_PNI_RIOGRANDENSE value = cd:PNI }
+		set_global_variable = { name = anp_cd_CTR_JULIANA value = cd:CTR }
+		set_global_variable = { name = anp_cd_ARG_RIVER_PLATE value = cd:ARG }
+		set_global_variable = { name = anp_cd_ECU_QUITO value = cd:ECU }
+		set_global_variable = { name = anp_cd_URU_CISPLATINA value = cd:URU }
+		set_global_variable = { name = anp_cd_URU_BANDA_ORIENTAL value = cd:URU }
+		set_global_variable = { name = anp_cd_BOL_CHARCAS value = cd:BOL }
+		set_global_variable = { name = anp_cd_PEU_VICEROYALTY value = cd:PEU }
+		set_global_variable = { name = anp_cd_BOL_UPPER_PERU value = cd:BOL }
+		set_global_variable = { name = anp_cd_VNZ_KLEIN_VENEDIG value = cd:VNZ }
+		set_global_variable = { name = anp_cd_ALK_ALYASKA value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_YANKEE value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_RAC value = cd:ALK }
+		set_global_variable = { name = anp_cd_CRO_SLAVONIA value = cd:CRO }
+		set_global_variable = { name = anp_cd_UBD_GOVERNORATES value = cd:UBD }
+		set_global_variable = { name = anp_cd_YUG_ILLYRIA value = cd:YUG }
+		set_global_variable = { name = anp_cd_AZB_SHIRVAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_MSH_ROZVI value = cd:MSH }
+		set_global_variable = { name = anp_cd_MSH_1836 value = cd:MSH }
+		set_global_variable = { name = anp_cd_TPG_1853 value = cd:TPG }
+		set_global_variable = { name = anp_cd_TRN_POTCHEFSTROOM value = cd:TRN }
+		set_global_variable = { name = anp_cd_ORA_WINBURG value = cd:ORA }
+		set_global_variable = { name = anp_cd_LAN_BONI value = cd:LAN }
+		set_global_variable = { name = anp_cd_PAN_SIKH value = cd:PAN }
+		set_global_variable = { name = anp_cd_SUD_MAHDIST value = cd:SUD }
+		set_global_variable = { name = anp_cd_SUD_FUNJ value = cd:SUD }
+		set_global_variable = { name = anp_cd_ZAI_QASIMID value = cd:ZAI }
+		set_global_variable = { name = anp_cd_CHC_IMAMATE value = cd:CHC }
+		set_global_variable = { name = anp_cd_ALD_BARBARY value = cd:ALD }
+		set_global_variable = { name = anp_cd_AFG_DURRANI value = cd:AFG }
+		set_global_variable = { name = anp_cd_AFG_PERISTAN value = cd:AFG }
+		set_global_variable = { name = anp_cd_KAF_NURISTAN value = cd:KAF }
+		set_global_variable = { name = anp_cd_KAS_JAMMU value = cd:KAS }
+		set_global_variable = { name = anp_cd_SHS_FEDERATED value = cd:SHS }
+		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
+		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
+		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_TIGRANES }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_565 }
+	}
+}
+
+# ancient, sorted by name, desc
+anp_pn_list.6 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		clear_global_variable_list = anp_pn_list
+		set_global_variable = { name = anp_cd_GER_RELEASE value = cd:GER }
+		set_global_variable = { name = anp_cd_WAL_1859 value = cd:WAL }
+		set_global_variable = { name = anp_cd_MOL_MOLDOVA value = cd:MOL }
+		set_global_variable = { name = anp_cd_ARM_CILICIA value = cd:ARM }
+		set_global_variable = { name = anp_cd_ARM_TIGRANES value = cd:ARM }
+		set_global_variable = { name = anp_cd_AZB_COMMUNE value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_CENTROCASPIAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_ADR value = cd:AZB }
+		set_global_variable = { name = anp_cd_FRA_EMPIRE value = cd:FRA }
+		set_global_variable = { name = anp_cd_RHN_1806 value = cd:RHN }
+		set_global_variable = { name = anp_cd_CAU_1918 value = cd:CAU }
+		set_global_variable = { name = anp_cd_AFS_CONGO value = cd:AFS }
+		set_global_variable = { name = anp_cd_BIC_RAJ value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_EIC value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_BENGAL value = cd:BIC }
+		set_global_variable = { name = anp_cd_BNT_VOIVODESHIP value = cd:BNT }
+		set_global_variable = { name = anp_cd_CAM_KHMER value = cd:CAM }
+		set_global_variable = { name = anp_cd_SIC_REPUBLIC value = cd:SIC }
+		set_global_variable = { name = anp_cd_SIC_TWO_SICILIES value = cd:SIC }
+		set_global_variable = { name = anp_cd_VEN_REPUBLIC value = cd:VEN }
+		set_global_variable = { name = anp_cd_HBC_COMPANY value = cd:HBC }
+		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
+		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
+		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
+		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
+		set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
+		set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
+		set_global_variable = { name = anp_cd_NEJ_SAUDI value = cd:NEJ }
+		set_global_variable = { name = anp_cd_UNL_1815 value = cd:UNL }
+		set_global_variable = { name = anp_cd_UNL_BURGUNDY value = cd:UNL }
+		set_global_variable = { name = anp_cd_PAP_ROMAN_REPUBLIC value = cd:PAP }
+		set_global_variable = { name = anp_cd_SCH_1848 value = cd:SCH }
+		set_global_variable = { name = anp_cd_PRU_PROPER value = cd:PRU }
+		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
+		set_global_variable = { name = anp_cd_COM_COMANCHERIA value = cd:COM }
+		set_global_variable = { name = anp_cd_HRO_MAHARERO value = cd:HRO }
+		set_global_variable = { name = anp_cd_TSW_BOTSWANA value = cd:TSW }
+		set_global_variable = { name = anp_cd_RUS_USSR value = cd:RUS }
+		set_global_variable = { name = anp_cd_CHI_PRC value = cd:CHI }
+		set_global_variable = { name = anp_cd_KAZ_ALASH value = cd:KAZ }
+		set_global_variable = { name = anp_cd_POR_UK value = cd:POR }
+		set_global_variable = { name = anp_cd_FRA_BOURBON value = cd:FRA }
+		set_global_variable = { name = anp_cd_LOM_1815 value = cd:LOM }
+		set_global_variable = { name = anp_cd_POL_CONGRESS value = cd:POL }
+		set_global_variable = { name = anp_cd_FIN_GRAND_DUCHY value = cd:FIN }
+		set_global_variable = { name = anp_cd_TSW_BECHUANALAND value = cd:TSW }
+		set_global_variable = { name = anp_cd_FND_UNITED_PROVINCES value = cd:FND }
+		set_global_variable = { name = anp_cd_ALD_REGENCY value = cd:ALD }
+		set_global_variable = { name = anp_cd_BUL_1230 value = cd:BUL }
+		set_global_variable = { name = anp_cd_SRK_MATARAM value = cd:SRK }
+		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
+		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
+		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
+		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
+		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
+		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
+		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
+		set_global_variable = { name = anp_cd_SAV_LYON value = cd:SAV }
+		set_global_variable = { name = anp_cd_SAV_ROMANDY value = cd:SAV }
+		set_global_variable = { name = anp_cd_PNI_RIOGRANDENSE value = cd:PNI }
+		set_global_variable = { name = anp_cd_CTR_JULIANA value = cd:CTR }
+		set_global_variable = { name = anp_cd_ARG_RIVER_PLATE value = cd:ARG }
+		set_global_variable = { name = anp_cd_ECU_QUITO value = cd:ECU }
+		set_global_variable = { name = anp_cd_URU_CISPLATINA value = cd:URU }
+		set_global_variable = { name = anp_cd_URU_BANDA_ORIENTAL value = cd:URU }
+		set_global_variable = { name = anp_cd_BOL_CHARCAS value = cd:BOL }
+		set_global_variable = { name = anp_cd_PEU_VICEROYALTY value = cd:PEU }
+		set_global_variable = { name = anp_cd_BOL_UPPER_PERU value = cd:BOL }
+		set_global_variable = { name = anp_cd_VNZ_KLEIN_VENEDIG value = cd:VNZ }
+		set_global_variable = { name = anp_cd_ALK_ALYASKA value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_YANKEE value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_RAC value = cd:ALK }
+		set_global_variable = { name = anp_cd_CRO_SLAVONIA value = cd:CRO }
+		set_global_variable = { name = anp_cd_UBD_GOVERNORATES value = cd:UBD }
+		set_global_variable = { name = anp_cd_YUG_ILLYRIA value = cd:YUG }
+		set_global_variable = { name = anp_cd_AZB_SHIRVAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_MSH_ROZVI value = cd:MSH }
+		set_global_variable = { name = anp_cd_MSH_1836 value = cd:MSH }
+		set_global_variable = { name = anp_cd_TPG_1853 value = cd:TPG }
+		set_global_variable = { name = anp_cd_TRN_POTCHEFSTROOM value = cd:TRN }
+		set_global_variable = { name = anp_cd_ORA_WINBURG value = cd:ORA }
+		set_global_variable = { name = anp_cd_LAN_BONI value = cd:LAN }
+		set_global_variable = { name = anp_cd_PAN_SIKH value = cd:PAN }
+		set_global_variable = { name = anp_cd_SUD_MAHDIST value = cd:SUD }
+		set_global_variable = { name = anp_cd_SUD_FUNJ value = cd:SUD }
+		set_global_variable = { name = anp_cd_ZAI_QASIMID value = cd:ZAI }
+		set_global_variable = { name = anp_cd_CHC_IMAMATE value = cd:CHC }
+		set_global_variable = { name = anp_cd_ALD_BARBARY value = cd:ALD }
+		set_global_variable = { name = anp_cd_AFG_DURRANI value = cd:AFG }
+		set_global_variable = { name = anp_cd_AFG_PERISTAN value = cd:AFG }
+		set_global_variable = { name = anp_cd_KAF_NURISTAN value = cd:KAF }
+		set_global_variable = { name = anp_cd_KAS_JAMMU value = cd:KAS }
+		set_global_variable = { name = anp_cd_SHS_FEDERATED value = cd:SHS }
+		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
+		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
+		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_565 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_TIGRANES }
+	}
+}
+
+# ancient, sorted by tag, asc
+anp_pn_list.7 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		clear_global_variable_list = anp_pn_list
+		set_global_variable = { name = anp_cd_GER_RELEASE value = cd:GER }
+		set_global_variable = { name = anp_cd_WAL_1859 value = cd:WAL }
+		set_global_variable = { name = anp_cd_MOL_MOLDOVA value = cd:MOL }
+		set_global_variable = { name = anp_cd_ARM_CILICIA value = cd:ARM }
+		set_global_variable = { name = anp_cd_ARM_TIGRANES value = cd:ARM }
+		set_global_variable = { name = anp_cd_AZB_COMMUNE value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_CENTROCASPIAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_ADR value = cd:AZB }
+		set_global_variable = { name = anp_cd_FRA_EMPIRE value = cd:FRA }
+		set_global_variable = { name = anp_cd_RHN_1806 value = cd:RHN }
+		set_global_variable = { name = anp_cd_CAU_1918 value = cd:CAU }
+		set_global_variable = { name = anp_cd_AFS_CONGO value = cd:AFS }
+		set_global_variable = { name = anp_cd_BIC_RAJ value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_EIC value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_BENGAL value = cd:BIC }
+		set_global_variable = { name = anp_cd_BNT_VOIVODESHIP value = cd:BNT }
+		set_global_variable = { name = anp_cd_CAM_KHMER value = cd:CAM }
+		set_global_variable = { name = anp_cd_SIC_REPUBLIC value = cd:SIC }
+		set_global_variable = { name = anp_cd_SIC_TWO_SICILIES value = cd:SIC }
+		set_global_variable = { name = anp_cd_VEN_REPUBLIC value = cd:VEN }
+		set_global_variable = { name = anp_cd_HBC_COMPANY value = cd:HBC }
+		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
+		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
+		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
+		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
+		set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
+		set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
+		set_global_variable = { name = anp_cd_NEJ_SAUDI value = cd:NEJ }
+		set_global_variable = { name = anp_cd_UNL_1815 value = cd:UNL }
+		set_global_variable = { name = anp_cd_UNL_BURGUNDY value = cd:UNL }
+		set_global_variable = { name = anp_cd_PAP_ROMAN_REPUBLIC value = cd:PAP }
+		set_global_variable = { name = anp_cd_SCH_1848 value = cd:SCH }
+		set_global_variable = { name = anp_cd_PRU_PROPER value = cd:PRU }
+		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
+		set_global_variable = { name = anp_cd_COM_COMANCHERIA value = cd:COM }
+		set_global_variable = { name = anp_cd_HRO_MAHARERO value = cd:HRO }
+		set_global_variable = { name = anp_cd_TSW_BOTSWANA value = cd:TSW }
+		set_global_variable = { name = anp_cd_RUS_USSR value = cd:RUS }
+		set_global_variable = { name = anp_cd_CHI_PRC value = cd:CHI }
+		set_global_variable = { name = anp_cd_KAZ_ALASH value = cd:KAZ }
+		set_global_variable = { name = anp_cd_POR_UK value = cd:POR }
+		set_global_variable = { name = anp_cd_FRA_BOURBON value = cd:FRA }
+		set_global_variable = { name = anp_cd_LOM_1815 value = cd:LOM }
+		set_global_variable = { name = anp_cd_POL_CONGRESS value = cd:POL }
+		set_global_variable = { name = anp_cd_FIN_GRAND_DUCHY value = cd:FIN }
+		set_global_variable = { name = anp_cd_TSW_BECHUANALAND value = cd:TSW }
+		set_global_variable = { name = anp_cd_FND_UNITED_PROVINCES value = cd:FND }
+		set_global_variable = { name = anp_cd_ALD_REGENCY value = cd:ALD }
+		set_global_variable = { name = anp_cd_BUL_1230 value = cd:BUL }
+		set_global_variable = { name = anp_cd_SRK_MATARAM value = cd:SRK }
+		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
+		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
+		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
+		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
+		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
+		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
+		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
+		set_global_variable = { name = anp_cd_SAV_LYON value = cd:SAV }
+		set_global_variable = { name = anp_cd_SAV_ROMANDY value = cd:SAV }
+		set_global_variable = { name = anp_cd_PNI_RIOGRANDENSE value = cd:PNI }
+		set_global_variable = { name = anp_cd_CTR_JULIANA value = cd:CTR }
+		set_global_variable = { name = anp_cd_ARG_RIVER_PLATE value = cd:ARG }
+		set_global_variable = { name = anp_cd_ECU_QUITO value = cd:ECU }
+		set_global_variable = { name = anp_cd_URU_CISPLATINA value = cd:URU }
+		set_global_variable = { name = anp_cd_URU_BANDA_ORIENTAL value = cd:URU }
+		set_global_variable = { name = anp_cd_BOL_CHARCAS value = cd:BOL }
+		set_global_variable = { name = anp_cd_PEU_VICEROYALTY value = cd:PEU }
+		set_global_variable = { name = anp_cd_BOL_UPPER_PERU value = cd:BOL }
+		set_global_variable = { name = anp_cd_VNZ_KLEIN_VENEDIG value = cd:VNZ }
+		set_global_variable = { name = anp_cd_ALK_ALYASKA value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_YANKEE value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_RAC value = cd:ALK }
+		set_global_variable = { name = anp_cd_CRO_SLAVONIA value = cd:CRO }
+		set_global_variable = { name = anp_cd_UBD_GOVERNORATES value = cd:UBD }
+		set_global_variable = { name = anp_cd_YUG_ILLYRIA value = cd:YUG }
+		set_global_variable = { name = anp_cd_AZB_SHIRVAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_MSH_ROZVI value = cd:MSH }
+		set_global_variable = { name = anp_cd_MSH_1836 value = cd:MSH }
+		set_global_variable = { name = anp_cd_TPG_1853 value = cd:TPG }
+		set_global_variable = { name = anp_cd_TRN_POTCHEFSTROOM value = cd:TRN }
+		set_global_variable = { name = anp_cd_ORA_WINBURG value = cd:ORA }
+		set_global_variable = { name = anp_cd_LAN_BONI value = cd:LAN }
+		set_global_variable = { name = anp_cd_PAN_SIKH value = cd:PAN }
+		set_global_variable = { name = anp_cd_SUD_MAHDIST value = cd:SUD }
+		set_global_variable = { name = anp_cd_SUD_FUNJ value = cd:SUD }
+		set_global_variable = { name = anp_cd_ZAI_QASIMID value = cd:ZAI }
+		set_global_variable = { name = anp_cd_CHC_IMAMATE value = cd:CHC }
+		set_global_variable = { name = anp_cd_ALD_BARBARY value = cd:ALD }
+		set_global_variable = { name = anp_cd_AFG_DURRANI value = cd:AFG }
+		set_global_variable = { name = anp_cd_AFG_PERISTAN value = cd:AFG }
+		set_global_variable = { name = anp_cd_KAF_NURISTAN value = cd:KAF }
+		set_global_variable = { name = anp_cd_KAS_JAMMU value = cd:KAS }
+		set_global_variable = { name = anp_cd_SHS_FEDERATED value = cd:SHS }
+		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
+		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
+		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_TIGRANES }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_565 }
+	}
+}
+
+# ancient, sorted by tag, desc
+anp_pn_list.8 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		clear_global_variable_list = anp_pn_list
+		set_global_variable = { name = anp_cd_GER_RELEASE value = cd:GER }
+		set_global_variable = { name = anp_cd_WAL_1859 value = cd:WAL }
+		set_global_variable = { name = anp_cd_MOL_MOLDOVA value = cd:MOL }
+		set_global_variable = { name = anp_cd_ARM_CILICIA value = cd:ARM }
+		set_global_variable = { name = anp_cd_ARM_TIGRANES value = cd:ARM }
+		set_global_variable = { name = anp_cd_AZB_COMMUNE value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_CENTROCASPIAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_ADR value = cd:AZB }
+		set_global_variable = { name = anp_cd_FRA_EMPIRE value = cd:FRA }
+		set_global_variable = { name = anp_cd_RHN_1806 value = cd:RHN }
+		set_global_variable = { name = anp_cd_CAU_1918 value = cd:CAU }
+		set_global_variable = { name = anp_cd_AFS_CONGO value = cd:AFS }
+		set_global_variable = { name = anp_cd_BIC_RAJ value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_EIC value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_BENGAL value = cd:BIC }
+		set_global_variable = { name = anp_cd_BNT_VOIVODESHIP value = cd:BNT }
+		set_global_variable = { name = anp_cd_CAM_KHMER value = cd:CAM }
+		set_global_variable = { name = anp_cd_SIC_REPUBLIC value = cd:SIC }
+		set_global_variable = { name = anp_cd_SIC_TWO_SICILIES value = cd:SIC }
+		set_global_variable = { name = anp_cd_VEN_REPUBLIC value = cd:VEN }
+		set_global_variable = { name = anp_cd_HBC_COMPANY value = cd:HBC }
+		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
+		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
+		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
+		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
+		set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
+		set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
+		set_global_variable = { name = anp_cd_NEJ_SAUDI value = cd:NEJ }
+		set_global_variable = { name = anp_cd_UNL_1815 value = cd:UNL }
+		set_global_variable = { name = anp_cd_UNL_BURGUNDY value = cd:UNL }
+		set_global_variable = { name = anp_cd_PAP_ROMAN_REPUBLIC value = cd:PAP }
+		set_global_variable = { name = anp_cd_SCH_1848 value = cd:SCH }
+		set_global_variable = { name = anp_cd_PRU_PROPER value = cd:PRU }
+		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
+		set_global_variable = { name = anp_cd_COM_COMANCHERIA value = cd:COM }
+		set_global_variable = { name = anp_cd_HRO_MAHARERO value = cd:HRO }
+		set_global_variable = { name = anp_cd_TSW_BOTSWANA value = cd:TSW }
+		set_global_variable = { name = anp_cd_RUS_USSR value = cd:RUS }
+		set_global_variable = { name = anp_cd_CHI_PRC value = cd:CHI }
+		set_global_variable = { name = anp_cd_KAZ_ALASH value = cd:KAZ }
+		set_global_variable = { name = anp_cd_POR_UK value = cd:POR }
+		set_global_variable = { name = anp_cd_FRA_BOURBON value = cd:FRA }
+		set_global_variable = { name = anp_cd_LOM_1815 value = cd:LOM }
+		set_global_variable = { name = anp_cd_POL_CONGRESS value = cd:POL }
+		set_global_variable = { name = anp_cd_FIN_GRAND_DUCHY value = cd:FIN }
+		set_global_variable = { name = anp_cd_TSW_BECHUANALAND value = cd:TSW }
+		set_global_variable = { name = anp_cd_FND_UNITED_PROVINCES value = cd:FND }
+		set_global_variable = { name = anp_cd_ALD_REGENCY value = cd:ALD }
+		set_global_variable = { name = anp_cd_BUL_1230 value = cd:BUL }
+		set_global_variable = { name = anp_cd_SRK_MATARAM value = cd:SRK }
+		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
+		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
+		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
+		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
+		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
+		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
+		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
+		set_global_variable = { name = anp_cd_SAV_LYON value = cd:SAV }
+		set_global_variable = { name = anp_cd_SAV_ROMANDY value = cd:SAV }
+		set_global_variable = { name = anp_cd_PNI_RIOGRANDENSE value = cd:PNI }
+		set_global_variable = { name = anp_cd_CTR_JULIANA value = cd:CTR }
+		set_global_variable = { name = anp_cd_ARG_RIVER_PLATE value = cd:ARG }
+		set_global_variable = { name = anp_cd_ECU_QUITO value = cd:ECU }
+		set_global_variable = { name = anp_cd_URU_CISPLATINA value = cd:URU }
+		set_global_variable = { name = anp_cd_URU_BANDA_ORIENTAL value = cd:URU }
+		set_global_variable = { name = anp_cd_BOL_CHARCAS value = cd:BOL }
+		set_global_variable = { name = anp_cd_PEU_VICEROYALTY value = cd:PEU }
+		set_global_variable = { name = anp_cd_BOL_UPPER_PERU value = cd:BOL }
+		set_global_variable = { name = anp_cd_VNZ_KLEIN_VENEDIG value = cd:VNZ }
+		set_global_variable = { name = anp_cd_ALK_ALYASKA value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_YANKEE value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_RAC value = cd:ALK }
+		set_global_variable = { name = anp_cd_CRO_SLAVONIA value = cd:CRO }
+		set_global_variable = { name = anp_cd_UBD_GOVERNORATES value = cd:UBD }
+		set_global_variable = { name = anp_cd_YUG_ILLYRIA value = cd:YUG }
+		set_global_variable = { name = anp_cd_AZB_SHIRVAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_MSH_ROZVI value = cd:MSH }
+		set_global_variable = { name = anp_cd_MSH_1836 value = cd:MSH }
+		set_global_variable = { name = anp_cd_TPG_1853 value = cd:TPG }
+		set_global_variable = { name = anp_cd_TRN_POTCHEFSTROOM value = cd:TRN }
+		set_global_variable = { name = anp_cd_ORA_WINBURG value = cd:ORA }
+		set_global_variable = { name = anp_cd_LAN_BONI value = cd:LAN }
+		set_global_variable = { name = anp_cd_PAN_SIKH value = cd:PAN }
+		set_global_variable = { name = anp_cd_SUD_MAHDIST value = cd:SUD }
+		set_global_variable = { name = anp_cd_SUD_FUNJ value = cd:SUD }
+		set_global_variable = { name = anp_cd_ZAI_QASIMID value = cd:ZAI }
+		set_global_variable = { name = anp_cd_CHC_IMAMATE value = cd:CHC }
+		set_global_variable = { name = anp_cd_ALD_BARBARY value = cd:ALD }
+		set_global_variable = { name = anp_cd_AFG_DURRANI value = cd:AFG }
+		set_global_variable = { name = anp_cd_AFG_PERISTAN value = cd:AFG }
+		set_global_variable = { name = anp_cd_KAF_NURISTAN value = cd:KAF }
+		set_global_variable = { name = anp_cd_KAS_JAMMU value = cd:KAS }
+		set_global_variable = { name = anp_cd_SHS_FEDERATED value = cd:SHS }
+		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
+		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
+		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_565 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_TIGRANES }
+	}
+}
+
+# colonies, sorted by name, asc
+anp_pn_list.9 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		clear_global_variable_list = anp_pn_list
+		set_global_variable = { name = anp_cd_GER_RELEASE value = cd:GER }
+		set_global_variable = { name = anp_cd_WAL_1859 value = cd:WAL }
+		set_global_variable = { name = anp_cd_MOL_MOLDOVA value = cd:MOL }
+		set_global_variable = { name = anp_cd_ARM_CILICIA value = cd:ARM }
+		set_global_variable = { name = anp_cd_ARM_TIGRANES value = cd:ARM }
+		set_global_variable = { name = anp_cd_AZB_COMMUNE value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_CENTROCASPIAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_ADR value = cd:AZB }
+		set_global_variable = { name = anp_cd_FRA_EMPIRE value = cd:FRA }
+		set_global_variable = { name = anp_cd_RHN_1806 value = cd:RHN }
+		set_global_variable = { name = anp_cd_CAU_1918 value = cd:CAU }
+		set_global_variable = { name = anp_cd_AFS_CONGO value = cd:AFS }
+		set_global_variable = { name = anp_cd_BIC_RAJ value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_EIC value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_BENGAL value = cd:BIC }
+		set_global_variable = { name = anp_cd_BNT_VOIVODESHIP value = cd:BNT }
+		set_global_variable = { name = anp_cd_CAM_KHMER value = cd:CAM }
+		set_global_variable = { name = anp_cd_SIC_REPUBLIC value = cd:SIC }
+		set_global_variable = { name = anp_cd_SIC_TWO_SICILIES value = cd:SIC }
+		set_global_variable = { name = anp_cd_VEN_REPUBLIC value = cd:VEN }
+		set_global_variable = { name = anp_cd_HBC_COMPANY value = cd:HBC }
+		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
+		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -1117,7 +1642,7 @@ anp_pn_list.5 = {
 }
 
 # colonies, sorted by name, desc
-anp_pn_list.6 = {
+anp_pn_list.10 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -1146,6 +1671,7 @@ anp_pn_list.6 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -1261,7 +1787,7 @@ anp_pn_list.6 = {
 }
 
 # colonies, sorted by tag, asc
-anp_pn_list.7 = {
+anp_pn_list.11 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -1290,6 +1816,7 @@ anp_pn_list.7 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -1405,7 +1932,7 @@ anp_pn_list.7 = {
 }
 
 # colonies, sorted by tag, desc
-anp_pn_list.8 = {
+anp_pn_list.12 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -1434,6 +1961,7 @@ anp_pn_list.8 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -1548,8 +2076,8 @@ anp_pn_list.8 = {
 	}
 }
 
-# fantasy, sorted by name, asc
-anp_pn_list.9 = {
+# early_modern, sorted by name, asc
+anp_pn_list.13 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -1578,6 +2106,587 @@ anp_pn_list.9 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
+		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
+		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
+		set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
+		set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
+		set_global_variable = { name = anp_cd_NEJ_SAUDI value = cd:NEJ }
+		set_global_variable = { name = anp_cd_UNL_1815 value = cd:UNL }
+		set_global_variable = { name = anp_cd_UNL_BURGUNDY value = cd:UNL }
+		set_global_variable = { name = anp_cd_PAP_ROMAN_REPUBLIC value = cd:PAP }
+		set_global_variable = { name = anp_cd_SCH_1848 value = cd:SCH }
+		set_global_variable = { name = anp_cd_PRU_PROPER value = cd:PRU }
+		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
+		set_global_variable = { name = anp_cd_COM_COMANCHERIA value = cd:COM }
+		set_global_variable = { name = anp_cd_HRO_MAHARERO value = cd:HRO }
+		set_global_variable = { name = anp_cd_TSW_BOTSWANA value = cd:TSW }
+		set_global_variable = { name = anp_cd_RUS_USSR value = cd:RUS }
+		set_global_variable = { name = anp_cd_CHI_PRC value = cd:CHI }
+		set_global_variable = { name = anp_cd_KAZ_ALASH value = cd:KAZ }
+		set_global_variable = { name = anp_cd_POR_UK value = cd:POR }
+		set_global_variable = { name = anp_cd_FRA_BOURBON value = cd:FRA }
+		set_global_variable = { name = anp_cd_LOM_1815 value = cd:LOM }
+		set_global_variable = { name = anp_cd_POL_CONGRESS value = cd:POL }
+		set_global_variable = { name = anp_cd_FIN_GRAND_DUCHY value = cd:FIN }
+		set_global_variable = { name = anp_cd_TSW_BECHUANALAND value = cd:TSW }
+		set_global_variable = { name = anp_cd_FND_UNITED_PROVINCES value = cd:FND }
+		set_global_variable = { name = anp_cd_ALD_REGENCY value = cd:ALD }
+		set_global_variable = { name = anp_cd_BUL_1230 value = cd:BUL }
+		set_global_variable = { name = anp_cd_SRK_MATARAM value = cd:SRK }
+		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
+		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
+		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
+		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
+		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
+		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
+		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
+		set_global_variable = { name = anp_cd_SAV_LYON value = cd:SAV }
+		set_global_variable = { name = anp_cd_SAV_ROMANDY value = cd:SAV }
+		set_global_variable = { name = anp_cd_PNI_RIOGRANDENSE value = cd:PNI }
+		set_global_variable = { name = anp_cd_CTR_JULIANA value = cd:CTR }
+		set_global_variable = { name = anp_cd_ARG_RIVER_PLATE value = cd:ARG }
+		set_global_variable = { name = anp_cd_ECU_QUITO value = cd:ECU }
+		set_global_variable = { name = anp_cd_URU_CISPLATINA value = cd:URU }
+		set_global_variable = { name = anp_cd_URU_BANDA_ORIENTAL value = cd:URU }
+		set_global_variable = { name = anp_cd_BOL_CHARCAS value = cd:BOL }
+		set_global_variable = { name = anp_cd_PEU_VICEROYALTY value = cd:PEU }
+		set_global_variable = { name = anp_cd_BOL_UPPER_PERU value = cd:BOL }
+		set_global_variable = { name = anp_cd_VNZ_KLEIN_VENEDIG value = cd:VNZ }
+		set_global_variable = { name = anp_cd_ALK_ALYASKA value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_YANKEE value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_RAC value = cd:ALK }
+		set_global_variable = { name = anp_cd_CRO_SLAVONIA value = cd:CRO }
+		set_global_variable = { name = anp_cd_UBD_GOVERNORATES value = cd:UBD }
+		set_global_variable = { name = anp_cd_YUG_ILLYRIA value = cd:YUG }
+		set_global_variable = { name = anp_cd_AZB_SHIRVAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_MSH_ROZVI value = cd:MSH }
+		set_global_variable = { name = anp_cd_MSH_1836 value = cd:MSH }
+		set_global_variable = { name = anp_cd_TPG_1853 value = cd:TPG }
+		set_global_variable = { name = anp_cd_TRN_POTCHEFSTROOM value = cd:TRN }
+		set_global_variable = { name = anp_cd_ORA_WINBURG value = cd:ORA }
+		set_global_variable = { name = anp_cd_LAN_BONI value = cd:LAN }
+		set_global_variable = { name = anp_cd_PAN_SIKH value = cd:PAN }
+		set_global_variable = { name = anp_cd_SUD_MAHDIST value = cd:SUD }
+		set_global_variable = { name = anp_cd_SUD_FUNJ value = cd:SUD }
+		set_global_variable = { name = anp_cd_ZAI_QASIMID value = cd:ZAI }
+		set_global_variable = { name = anp_cd_CHC_IMAMATE value = cd:CHC }
+		set_global_variable = { name = anp_cd_ALD_BARBARY value = cd:ALD }
+		set_global_variable = { name = anp_cd_AFG_DURRANI value = cd:AFG }
+		set_global_variable = { name = anp_cd_AFG_PERISTAN value = cd:AFG }
+		set_global_variable = { name = anp_cd_KAF_NURISTAN value = cd:KAF }
+		set_global_variable = { name = anp_cd_KAS_JAMMU value = cd:KAS }
+		set_global_variable = { name = anp_cd_SHS_FEDERATED value = cd:SHS }
+		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
+		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
+		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_DURRANI }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GEO_KARTLI }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_1836 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SRK_MATARAM }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAI_QASIMID }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_REGENCY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PNI_RIOGRANDENSE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_ROZVI }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POR_UK }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_1815 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:FND_UNITED_PROVINCES }
+	}
+}
+
+# early_modern, sorted by name, desc
+anp_pn_list.14 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		clear_global_variable_list = anp_pn_list
+		set_global_variable = { name = anp_cd_GER_RELEASE value = cd:GER }
+		set_global_variable = { name = anp_cd_WAL_1859 value = cd:WAL }
+		set_global_variable = { name = anp_cd_MOL_MOLDOVA value = cd:MOL }
+		set_global_variable = { name = anp_cd_ARM_CILICIA value = cd:ARM }
+		set_global_variable = { name = anp_cd_ARM_TIGRANES value = cd:ARM }
+		set_global_variable = { name = anp_cd_AZB_COMMUNE value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_CENTROCASPIAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_ADR value = cd:AZB }
+		set_global_variable = { name = anp_cd_FRA_EMPIRE value = cd:FRA }
+		set_global_variable = { name = anp_cd_RHN_1806 value = cd:RHN }
+		set_global_variable = { name = anp_cd_CAU_1918 value = cd:CAU }
+		set_global_variable = { name = anp_cd_AFS_CONGO value = cd:AFS }
+		set_global_variable = { name = anp_cd_BIC_RAJ value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_EIC value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_BENGAL value = cd:BIC }
+		set_global_variable = { name = anp_cd_BNT_VOIVODESHIP value = cd:BNT }
+		set_global_variable = { name = anp_cd_CAM_KHMER value = cd:CAM }
+		set_global_variable = { name = anp_cd_SIC_REPUBLIC value = cd:SIC }
+		set_global_variable = { name = anp_cd_SIC_TWO_SICILIES value = cd:SIC }
+		set_global_variable = { name = anp_cd_VEN_REPUBLIC value = cd:VEN }
+		set_global_variable = { name = anp_cd_HBC_COMPANY value = cd:HBC }
+		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
+		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
+		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
+		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
+		set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
+		set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
+		set_global_variable = { name = anp_cd_NEJ_SAUDI value = cd:NEJ }
+		set_global_variable = { name = anp_cd_UNL_1815 value = cd:UNL }
+		set_global_variable = { name = anp_cd_UNL_BURGUNDY value = cd:UNL }
+		set_global_variable = { name = anp_cd_PAP_ROMAN_REPUBLIC value = cd:PAP }
+		set_global_variable = { name = anp_cd_SCH_1848 value = cd:SCH }
+		set_global_variable = { name = anp_cd_PRU_PROPER value = cd:PRU }
+		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
+		set_global_variable = { name = anp_cd_COM_COMANCHERIA value = cd:COM }
+		set_global_variable = { name = anp_cd_HRO_MAHARERO value = cd:HRO }
+		set_global_variable = { name = anp_cd_TSW_BOTSWANA value = cd:TSW }
+		set_global_variable = { name = anp_cd_RUS_USSR value = cd:RUS }
+		set_global_variable = { name = anp_cd_CHI_PRC value = cd:CHI }
+		set_global_variable = { name = anp_cd_KAZ_ALASH value = cd:KAZ }
+		set_global_variable = { name = anp_cd_POR_UK value = cd:POR }
+		set_global_variable = { name = anp_cd_FRA_BOURBON value = cd:FRA }
+		set_global_variable = { name = anp_cd_LOM_1815 value = cd:LOM }
+		set_global_variable = { name = anp_cd_POL_CONGRESS value = cd:POL }
+		set_global_variable = { name = anp_cd_FIN_GRAND_DUCHY value = cd:FIN }
+		set_global_variable = { name = anp_cd_TSW_BECHUANALAND value = cd:TSW }
+		set_global_variable = { name = anp_cd_FND_UNITED_PROVINCES value = cd:FND }
+		set_global_variable = { name = anp_cd_ALD_REGENCY value = cd:ALD }
+		set_global_variable = { name = anp_cd_BUL_1230 value = cd:BUL }
+		set_global_variable = { name = anp_cd_SRK_MATARAM value = cd:SRK }
+		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
+		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
+		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
+		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
+		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
+		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
+		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
+		set_global_variable = { name = anp_cd_SAV_LYON value = cd:SAV }
+		set_global_variable = { name = anp_cd_SAV_ROMANDY value = cd:SAV }
+		set_global_variable = { name = anp_cd_PNI_RIOGRANDENSE value = cd:PNI }
+		set_global_variable = { name = anp_cd_CTR_JULIANA value = cd:CTR }
+		set_global_variable = { name = anp_cd_ARG_RIVER_PLATE value = cd:ARG }
+		set_global_variable = { name = anp_cd_ECU_QUITO value = cd:ECU }
+		set_global_variable = { name = anp_cd_URU_CISPLATINA value = cd:URU }
+		set_global_variable = { name = anp_cd_URU_BANDA_ORIENTAL value = cd:URU }
+		set_global_variable = { name = anp_cd_BOL_CHARCAS value = cd:BOL }
+		set_global_variable = { name = anp_cd_PEU_VICEROYALTY value = cd:PEU }
+		set_global_variable = { name = anp_cd_BOL_UPPER_PERU value = cd:BOL }
+		set_global_variable = { name = anp_cd_VNZ_KLEIN_VENEDIG value = cd:VNZ }
+		set_global_variable = { name = anp_cd_ALK_ALYASKA value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_YANKEE value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_RAC value = cd:ALK }
+		set_global_variable = { name = anp_cd_CRO_SLAVONIA value = cd:CRO }
+		set_global_variable = { name = anp_cd_UBD_GOVERNORATES value = cd:UBD }
+		set_global_variable = { name = anp_cd_YUG_ILLYRIA value = cd:YUG }
+		set_global_variable = { name = anp_cd_AZB_SHIRVAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_MSH_ROZVI value = cd:MSH }
+		set_global_variable = { name = anp_cd_MSH_1836 value = cd:MSH }
+		set_global_variable = { name = anp_cd_TPG_1853 value = cd:TPG }
+		set_global_variable = { name = anp_cd_TRN_POTCHEFSTROOM value = cd:TRN }
+		set_global_variable = { name = anp_cd_ORA_WINBURG value = cd:ORA }
+		set_global_variable = { name = anp_cd_LAN_BONI value = cd:LAN }
+		set_global_variable = { name = anp_cd_PAN_SIKH value = cd:PAN }
+		set_global_variable = { name = anp_cd_SUD_MAHDIST value = cd:SUD }
+		set_global_variable = { name = anp_cd_SUD_FUNJ value = cd:SUD }
+		set_global_variable = { name = anp_cd_ZAI_QASIMID value = cd:ZAI }
+		set_global_variable = { name = anp_cd_CHC_IMAMATE value = cd:CHC }
+		set_global_variable = { name = anp_cd_ALD_BARBARY value = cd:ALD }
+		set_global_variable = { name = anp_cd_AFG_DURRANI value = cd:AFG }
+		set_global_variable = { name = anp_cd_AFG_PERISTAN value = cd:AFG }
+		set_global_variable = { name = anp_cd_KAF_NURISTAN value = cd:KAF }
+		set_global_variable = { name = anp_cd_KAS_JAMMU value = cd:KAS }
+		set_global_variable = { name = anp_cd_SHS_FEDERATED value = cd:SHS }
+		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
+		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
+		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:FND_UNITED_PROVINCES }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_1815 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POR_UK }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_ROZVI }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PNI_RIOGRANDENSE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_REGENCY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAI_QASIMID }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SRK_MATARAM }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_1836 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GEO_KARTLI }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_DURRANI }
+	}
+}
+
+# early_modern, sorted by tag, asc
+anp_pn_list.15 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		clear_global_variable_list = anp_pn_list
+		set_global_variable = { name = anp_cd_GER_RELEASE value = cd:GER }
+		set_global_variable = { name = anp_cd_WAL_1859 value = cd:WAL }
+		set_global_variable = { name = anp_cd_MOL_MOLDOVA value = cd:MOL }
+		set_global_variable = { name = anp_cd_ARM_CILICIA value = cd:ARM }
+		set_global_variable = { name = anp_cd_ARM_TIGRANES value = cd:ARM }
+		set_global_variable = { name = anp_cd_AZB_COMMUNE value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_CENTROCASPIAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_ADR value = cd:AZB }
+		set_global_variable = { name = anp_cd_FRA_EMPIRE value = cd:FRA }
+		set_global_variable = { name = anp_cd_RHN_1806 value = cd:RHN }
+		set_global_variable = { name = anp_cd_CAU_1918 value = cd:CAU }
+		set_global_variable = { name = anp_cd_AFS_CONGO value = cd:AFS }
+		set_global_variable = { name = anp_cd_BIC_RAJ value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_EIC value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_BENGAL value = cd:BIC }
+		set_global_variable = { name = anp_cd_BNT_VOIVODESHIP value = cd:BNT }
+		set_global_variable = { name = anp_cd_CAM_KHMER value = cd:CAM }
+		set_global_variable = { name = anp_cd_SIC_REPUBLIC value = cd:SIC }
+		set_global_variable = { name = anp_cd_SIC_TWO_SICILIES value = cd:SIC }
+		set_global_variable = { name = anp_cd_VEN_REPUBLIC value = cd:VEN }
+		set_global_variable = { name = anp_cd_HBC_COMPANY value = cd:HBC }
+		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
+		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
+		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
+		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
+		set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
+		set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
+		set_global_variable = { name = anp_cd_NEJ_SAUDI value = cd:NEJ }
+		set_global_variable = { name = anp_cd_UNL_1815 value = cd:UNL }
+		set_global_variable = { name = anp_cd_UNL_BURGUNDY value = cd:UNL }
+		set_global_variable = { name = anp_cd_PAP_ROMAN_REPUBLIC value = cd:PAP }
+		set_global_variable = { name = anp_cd_SCH_1848 value = cd:SCH }
+		set_global_variable = { name = anp_cd_PRU_PROPER value = cd:PRU }
+		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
+		set_global_variable = { name = anp_cd_COM_COMANCHERIA value = cd:COM }
+		set_global_variable = { name = anp_cd_HRO_MAHARERO value = cd:HRO }
+		set_global_variable = { name = anp_cd_TSW_BOTSWANA value = cd:TSW }
+		set_global_variable = { name = anp_cd_RUS_USSR value = cd:RUS }
+		set_global_variable = { name = anp_cd_CHI_PRC value = cd:CHI }
+		set_global_variable = { name = anp_cd_KAZ_ALASH value = cd:KAZ }
+		set_global_variable = { name = anp_cd_POR_UK value = cd:POR }
+		set_global_variable = { name = anp_cd_FRA_BOURBON value = cd:FRA }
+		set_global_variable = { name = anp_cd_LOM_1815 value = cd:LOM }
+		set_global_variable = { name = anp_cd_POL_CONGRESS value = cd:POL }
+		set_global_variable = { name = anp_cd_FIN_GRAND_DUCHY value = cd:FIN }
+		set_global_variable = { name = anp_cd_TSW_BECHUANALAND value = cd:TSW }
+		set_global_variable = { name = anp_cd_FND_UNITED_PROVINCES value = cd:FND }
+		set_global_variable = { name = anp_cd_ALD_REGENCY value = cd:ALD }
+		set_global_variable = { name = anp_cd_BUL_1230 value = cd:BUL }
+		set_global_variable = { name = anp_cd_SRK_MATARAM value = cd:SRK }
+		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
+		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
+		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
+		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
+		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
+		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
+		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
+		set_global_variable = { name = anp_cd_SAV_LYON value = cd:SAV }
+		set_global_variable = { name = anp_cd_SAV_ROMANDY value = cd:SAV }
+		set_global_variable = { name = anp_cd_PNI_RIOGRANDENSE value = cd:PNI }
+		set_global_variable = { name = anp_cd_CTR_JULIANA value = cd:CTR }
+		set_global_variable = { name = anp_cd_ARG_RIVER_PLATE value = cd:ARG }
+		set_global_variable = { name = anp_cd_ECU_QUITO value = cd:ECU }
+		set_global_variable = { name = anp_cd_URU_CISPLATINA value = cd:URU }
+		set_global_variable = { name = anp_cd_URU_BANDA_ORIENTAL value = cd:URU }
+		set_global_variable = { name = anp_cd_BOL_CHARCAS value = cd:BOL }
+		set_global_variable = { name = anp_cd_PEU_VICEROYALTY value = cd:PEU }
+		set_global_variable = { name = anp_cd_BOL_UPPER_PERU value = cd:BOL }
+		set_global_variable = { name = anp_cd_VNZ_KLEIN_VENEDIG value = cd:VNZ }
+		set_global_variable = { name = anp_cd_ALK_ALYASKA value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_YANKEE value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_RAC value = cd:ALK }
+		set_global_variable = { name = anp_cd_CRO_SLAVONIA value = cd:CRO }
+		set_global_variable = { name = anp_cd_UBD_GOVERNORATES value = cd:UBD }
+		set_global_variable = { name = anp_cd_YUG_ILLYRIA value = cd:YUG }
+		set_global_variable = { name = anp_cd_AZB_SHIRVAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_MSH_ROZVI value = cd:MSH }
+		set_global_variable = { name = anp_cd_MSH_1836 value = cd:MSH }
+		set_global_variable = { name = anp_cd_TPG_1853 value = cd:TPG }
+		set_global_variable = { name = anp_cd_TRN_POTCHEFSTROOM value = cd:TRN }
+		set_global_variable = { name = anp_cd_ORA_WINBURG value = cd:ORA }
+		set_global_variable = { name = anp_cd_LAN_BONI value = cd:LAN }
+		set_global_variable = { name = anp_cd_PAN_SIKH value = cd:PAN }
+		set_global_variable = { name = anp_cd_SUD_MAHDIST value = cd:SUD }
+		set_global_variable = { name = anp_cd_SUD_FUNJ value = cd:SUD }
+		set_global_variable = { name = anp_cd_ZAI_QASIMID value = cd:ZAI }
+		set_global_variable = { name = anp_cd_CHC_IMAMATE value = cd:CHC }
+		set_global_variable = { name = anp_cd_ALD_BARBARY value = cd:ALD }
+		set_global_variable = { name = anp_cd_AFG_DURRANI value = cd:AFG }
+		set_global_variable = { name = anp_cd_AFG_PERISTAN value = cd:AFG }
+		set_global_variable = { name = anp_cd_KAF_NURISTAN value = cd:KAF }
+		set_global_variable = { name = anp_cd_KAS_JAMMU value = cd:KAS }
+		set_global_variable = { name = anp_cd_SHS_FEDERATED value = cd:SHS }
+		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
+		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
+		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_DURRANI }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_REGENCY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:FND_UNITED_PROVINCES }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GEO_KARTLI }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_1836 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_ROZVI }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PNI_RIOGRANDENSE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POR_UK }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SRK_MATARAM }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_1815 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAI_QASIMID }
+	}
+}
+
+# early_modern, sorted by tag, desc
+anp_pn_list.16 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		clear_global_variable_list = anp_pn_list
+		set_global_variable = { name = anp_cd_GER_RELEASE value = cd:GER }
+		set_global_variable = { name = anp_cd_WAL_1859 value = cd:WAL }
+		set_global_variable = { name = anp_cd_MOL_MOLDOVA value = cd:MOL }
+		set_global_variable = { name = anp_cd_ARM_CILICIA value = cd:ARM }
+		set_global_variable = { name = anp_cd_ARM_TIGRANES value = cd:ARM }
+		set_global_variable = { name = anp_cd_AZB_COMMUNE value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_CENTROCASPIAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_ADR value = cd:AZB }
+		set_global_variable = { name = anp_cd_FRA_EMPIRE value = cd:FRA }
+		set_global_variable = { name = anp_cd_RHN_1806 value = cd:RHN }
+		set_global_variable = { name = anp_cd_CAU_1918 value = cd:CAU }
+		set_global_variable = { name = anp_cd_AFS_CONGO value = cd:AFS }
+		set_global_variable = { name = anp_cd_BIC_RAJ value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_EIC value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_BENGAL value = cd:BIC }
+		set_global_variable = { name = anp_cd_BNT_VOIVODESHIP value = cd:BNT }
+		set_global_variable = { name = anp_cd_CAM_KHMER value = cd:CAM }
+		set_global_variable = { name = anp_cd_SIC_REPUBLIC value = cd:SIC }
+		set_global_variable = { name = anp_cd_SIC_TWO_SICILIES value = cd:SIC }
+		set_global_variable = { name = anp_cd_VEN_REPUBLIC value = cd:VEN }
+		set_global_variable = { name = anp_cd_HBC_COMPANY value = cd:HBC }
+		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
+		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
+		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
+		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
+		set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
+		set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
+		set_global_variable = { name = anp_cd_NEJ_SAUDI value = cd:NEJ }
+		set_global_variable = { name = anp_cd_UNL_1815 value = cd:UNL }
+		set_global_variable = { name = anp_cd_UNL_BURGUNDY value = cd:UNL }
+		set_global_variable = { name = anp_cd_PAP_ROMAN_REPUBLIC value = cd:PAP }
+		set_global_variable = { name = anp_cd_SCH_1848 value = cd:SCH }
+		set_global_variable = { name = anp_cd_PRU_PROPER value = cd:PRU }
+		set_global_variable = { name = anp_cd_BYZ_565 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_1180 value = cd:BYZ }
+		set_global_variable = { name = anp_cd_BYZ_HELLENES value = cd:BYZ }
+		set_global_variable = { name = anp_cd_ZAN_1856 value = cd:ZAN }
+		set_global_variable = { name = anp_cd_PRC_1871 value = cd:PRC }
+		set_global_variable = { name = anp_cd_MCH_CLIQUE value = cd:MCH }
+		set_global_variable = { name = anp_cd_ZHI_CLIQUE value = cd:ZHI }
+		set_global_variable = { name = anp_cd_AHU_CLIQUE value = cd:AHU }
+		set_global_variable = { name = anp_cd_SHN_CLIQUE value = cd:SHN }
+		set_global_variable = { name = anp_cd_SHA_CLIQUE value = cd:SHA }
+		set_global_variable = { name = anp_cd_GNG_CLIQUE value = cd:GNG }
+		set_global_variable = { name = anp_cd_YUE_CLIQUE value = cd:YUE }
+		set_global_variable = { name = anp_cd_YUN_CLIQUE value = cd:YUN }
+		set_global_variable = { name = anp_cd_GUI_CLIQUE value = cd:GUI }
+		set_global_variable = { name = anp_cd_SIH_CLIQUE value = cd:SIH }
+		set_global_variable = { name = anp_cd_HNA_CLIQUE value = cd:HNA }
+		set_global_variable = { name = anp_cd_XIN_CLIQUE value = cd:XIN }
+		set_global_variable = { name = anp_cd_COM_COMANCHERIA value = cd:COM }
+		set_global_variable = { name = anp_cd_HRO_MAHARERO value = cd:HRO }
+		set_global_variable = { name = anp_cd_TSW_BOTSWANA value = cd:TSW }
+		set_global_variable = { name = anp_cd_RUS_USSR value = cd:RUS }
+		set_global_variable = { name = anp_cd_CHI_PRC value = cd:CHI }
+		set_global_variable = { name = anp_cd_KAZ_ALASH value = cd:KAZ }
+		set_global_variable = { name = anp_cd_POR_UK value = cd:POR }
+		set_global_variable = { name = anp_cd_FRA_BOURBON value = cd:FRA }
+		set_global_variable = { name = anp_cd_LOM_1815 value = cd:LOM }
+		set_global_variable = { name = anp_cd_POL_CONGRESS value = cd:POL }
+		set_global_variable = { name = anp_cd_FIN_GRAND_DUCHY value = cd:FIN }
+		set_global_variable = { name = anp_cd_TSW_BECHUANALAND value = cd:TSW }
+		set_global_variable = { name = anp_cd_FND_UNITED_PROVINCES value = cd:FND }
+		set_global_variable = { name = anp_cd_ALD_REGENCY value = cd:ALD }
+		set_global_variable = { name = anp_cd_BUL_1230 value = cd:BUL }
+		set_global_variable = { name = anp_cd_SRK_MATARAM value = cd:SRK }
+		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
+		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
+		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
+		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
+		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
+		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
+		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
+		set_global_variable = { name = anp_cd_SAV_LYON value = cd:SAV }
+		set_global_variable = { name = anp_cd_SAV_ROMANDY value = cd:SAV }
+		set_global_variable = { name = anp_cd_PNI_RIOGRANDENSE value = cd:PNI }
+		set_global_variable = { name = anp_cd_CTR_JULIANA value = cd:CTR }
+		set_global_variable = { name = anp_cd_ARG_RIVER_PLATE value = cd:ARG }
+		set_global_variable = { name = anp_cd_ECU_QUITO value = cd:ECU }
+		set_global_variable = { name = anp_cd_URU_CISPLATINA value = cd:URU }
+		set_global_variable = { name = anp_cd_URU_BANDA_ORIENTAL value = cd:URU }
+		set_global_variable = { name = anp_cd_BOL_CHARCAS value = cd:BOL }
+		set_global_variable = { name = anp_cd_PEU_VICEROYALTY value = cd:PEU }
+		set_global_variable = { name = anp_cd_BOL_UPPER_PERU value = cd:BOL }
+		set_global_variable = { name = anp_cd_VNZ_KLEIN_VENEDIG value = cd:VNZ }
+		set_global_variable = { name = anp_cd_ALK_ALYASKA value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_YANKEE value = cd:ALK }
+		set_global_variable = { name = anp_cd_ALK_RAC value = cd:ALK }
+		set_global_variable = { name = anp_cd_CRO_SLAVONIA value = cd:CRO }
+		set_global_variable = { name = anp_cd_UBD_GOVERNORATES value = cd:UBD }
+		set_global_variable = { name = anp_cd_YUG_ILLYRIA value = cd:YUG }
+		set_global_variable = { name = anp_cd_AZB_SHIRVAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_MSH_ROZVI value = cd:MSH }
+		set_global_variable = { name = anp_cd_MSH_1836 value = cd:MSH }
+		set_global_variable = { name = anp_cd_TPG_1853 value = cd:TPG }
+		set_global_variable = { name = anp_cd_TRN_POTCHEFSTROOM value = cd:TRN }
+		set_global_variable = { name = anp_cd_ORA_WINBURG value = cd:ORA }
+		set_global_variable = { name = anp_cd_LAN_BONI value = cd:LAN }
+		set_global_variable = { name = anp_cd_PAN_SIKH value = cd:PAN }
+		set_global_variable = { name = anp_cd_SUD_MAHDIST value = cd:SUD }
+		set_global_variable = { name = anp_cd_SUD_FUNJ value = cd:SUD }
+		set_global_variable = { name = anp_cd_ZAI_QASIMID value = cd:ZAI }
+		set_global_variable = { name = anp_cd_CHC_IMAMATE value = cd:CHC }
+		set_global_variable = { name = anp_cd_ALD_BARBARY value = cd:ALD }
+		set_global_variable = { name = anp_cd_AFG_DURRANI value = cd:AFG }
+		set_global_variable = { name = anp_cd_AFG_PERISTAN value = cd:AFG }
+		set_global_variable = { name = anp_cd_KAF_NURISTAN value = cd:KAF }
+		set_global_variable = { name = anp_cd_KAS_JAMMU value = cd:KAS }
+		set_global_variable = { name = anp_cd_SHS_FEDERATED value = cd:SHS }
+		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
+		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
+		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAI_QASIMID }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_1815 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SRK_MATARAM }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POR_UK }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PNI_RIOGRANDENSE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_1836 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_ROZVI }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GEO_KARTLI }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:FND_UNITED_PROVINCES }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_REGENCY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_DURRANI }
+	}
+}
+
+# fantasy, sorted by name, asc
+anp_pn_list.17 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		clear_global_variable_list = anp_pn_list
+		set_global_variable = { name = anp_cd_GER_RELEASE value = cd:GER }
+		set_global_variable = { name = anp_cd_WAL_1859 value = cd:WAL }
+		set_global_variable = { name = anp_cd_MOL_MOLDOVA value = cd:MOL }
+		set_global_variable = { name = anp_cd_ARM_CILICIA value = cd:ARM }
+		set_global_variable = { name = anp_cd_ARM_TIGRANES value = cd:ARM }
+		set_global_variable = { name = anp_cd_AZB_COMMUNE value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_CENTROCASPIAN value = cd:AZB }
+		set_global_variable = { name = anp_cd_AZB_ADR value = cd:AZB }
+		set_global_variable = { name = anp_cd_FRA_EMPIRE value = cd:FRA }
+		set_global_variable = { name = anp_cd_RHN_1806 value = cd:RHN }
+		set_global_variable = { name = anp_cd_CAU_1918 value = cd:CAU }
+		set_global_variable = { name = anp_cd_AFS_CONGO value = cd:AFS }
+		set_global_variable = { name = anp_cd_BIC_RAJ value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_EIC value = cd:BIC }
+		set_global_variable = { name = anp_cd_BIC_BENGAL value = cd:BIC }
+		set_global_variable = { name = anp_cd_BNT_VOIVODESHIP value = cd:BNT }
+		set_global_variable = { name = anp_cd_CAM_KHMER value = cd:CAM }
+		set_global_variable = { name = anp_cd_SIC_REPUBLIC value = cd:SIC }
+		set_global_variable = { name = anp_cd_SIC_TWO_SICILIES value = cd:SIC }
+		set_global_variable = { name = anp_cd_VEN_REPUBLIC value = cd:VEN }
+		set_global_variable = { name = anp_cd_HBC_COMPANY value = cd:HBC }
+		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
+		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
+		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -1688,7 +2797,7 @@ anp_pn_list.9 = {
 }
 
 # fantasy, sorted by name, desc
-anp_pn_list.10 = {
+anp_pn_list.18 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -1717,6 +2826,7 @@ anp_pn_list.10 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -1827,7 +2937,7 @@ anp_pn_list.10 = {
 }
 
 # fantasy, sorted by tag, asc
-anp_pn_list.11 = {
+anp_pn_list.19 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -1856,6 +2966,7 @@ anp_pn_list.11 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -1966,7 +3077,7 @@ anp_pn_list.11 = {
 }
 
 # fantasy, sorted by tag, desc
-anp_pn_list.12 = {
+anp_pn_list.20 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -1995,6 +3106,7 @@ anp_pn_list.12 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -2104,8 +3216,8 @@ anp_pn_list.12 = {
 	}
 }
 
-# historical, sorted by name, asc
-anp_pn_list.13 = {
+# medieval, sorted by name, asc
+anp_pn_list.21 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -2134,6 +3246,7 @@ anp_pn_list.13 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -2228,38 +3341,18 @@ anp_pn_list.13 = {
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_CILICIA }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_TIGRANES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BUL_1230 }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_565 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_1180 }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_DURRANI }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCA_KALMAR }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:GEO_KARTLI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CAM_KHMER }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_MAJAPAHIT }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_1836 }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SRK_MATARAM }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAI_QASIMID }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_REGENCY }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:PNI_RIOGRANDENSE }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_ROZVI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_SHIRVAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_SRIVIJAYA }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:POR_UK }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_1815 }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:FND_UNITED_PROVINCES }
 	}
 }
 
-# historical, sorted by name, desc
-anp_pn_list.14 = {
+# medieval, sorted by name, desc
+anp_pn_list.22 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -2288,6 +3381,7 @@ anp_pn_list.14 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -2381,39 +3475,19 @@ anp_pn_list.14 = {
 		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:FND_UNITED_PROVINCES }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_1815 }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:POR_UK }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_SRIVIJAYA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_SHIRVAN }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_ROZVI }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:PNI_RIOGRANDENSE }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_REGENCY }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAI_QASIMID }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SRK_MATARAM }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_1836 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_MAJAPAHIT }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CAM_KHMER }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:GEO_KARTLI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCA_KALMAR }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_DURRANI }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_565 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_1180 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BUL_1230 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_CILICIA }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_TIGRANES }
 	}
 }
 
-# historical, sorted by tag, asc
-anp_pn_list.15 = {
+# medieval, sorted by tag, asc
+anp_pn_list.23 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -2442,6 +3516,7 @@ anp_pn_list.15 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -2535,39 +3610,19 @@ anp_pn_list.15 = {
 		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_DURRANI }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_REGENCY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_CILICIA }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_TIGRANES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_SHIRVAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BUL_1230 }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_565 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_1180 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CAM_KHMER }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:FND_UNITED_PROVINCES }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:GEO_KARTLI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_MAJAPAHIT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_SRIVIJAYA }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_1836 }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_ROZVI }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:PNI_RIOGRANDENSE }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:POR_UK }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCA_KALMAR }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SRK_MATARAM }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_1815 }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAI_QASIMID }
 	}
 }
 
-# historical, sorted by tag, desc
-anp_pn_list.16 = {
+# medieval, sorted by tag, desc
+anp_pn_list.24 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -2596,6 +3651,7 @@ anp_pn_list.16 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -2689,39 +3745,19 @@ anp_pn_list.16 = {
 		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAI_QASIMID }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_1815 }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SRK_MATARAM }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCA_KALMAR }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:POR_UK }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:PNI_RIOGRANDENSE }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_1836 }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_ROZVI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_MAJAPAHIT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:IDN_SRIVIJAYA }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:GEO_KARTLI }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:FND_UNITED_PROVINCES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CAM_KHMER }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_565 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BYZ_1180 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BUL_1230 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_SHIRVAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_CILICIA }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:ARM_TIGRANES }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:ALD_REGENCY }
-		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_DURRANI }
 	}
 }
 
 # post_1836, sorted by name, asc
-anp_pn_list.17 = {
+anp_pn_list.25 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -2750,6 +3786,7 @@ anp_pn_list.17 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -2864,6 +3901,7 @@ anp_pn_list.17 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MOL_MOLDOVA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MTB_MTHWAKAZI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAF_NURISTAN }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AFS_ORANGE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CHI_PRC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TRN_POTCHEFSTROOM }
@@ -2888,7 +3926,7 @@ anp_pn_list.17 = {
 }
 
 # post_1836, sorted by name, desc
-anp_pn_list.18 = {
+anp_pn_list.26 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -2917,6 +3955,7 @@ anp_pn_list.18 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -3030,6 +4069,7 @@ anp_pn_list.18 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TRN_POTCHEFSTROOM }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CHI_PRC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AFS_ORANGE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:KAF_NURISTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MTB_MTHWAKAZI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MOL_MOLDOVA }
@@ -3055,7 +4095,7 @@ anp_pn_list.18 = {
 }
 
 # post_1836, sorted by tag, asc
-anp_pn_list.19 = {
+anp_pn_list.27 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -3084,6 +4124,7 @@ anp_pn_list.19 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -3177,6 +4218,7 @@ anp_pn_list.19 = {
 		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AFS_ORANGE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AHU_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AUS_1934 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_ADR }
@@ -3222,7 +4264,7 @@ anp_pn_list.19 = {
 }
 
 # post_1836, sorted by tag, desc
-anp_pn_list.20 = {
+anp_pn_list.28 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -3251,6 +4293,7 @@ anp_pn_list.20 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -3385,11 +4428,12 @@ anp_pn_list.20 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AZB_COMMUNE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AUS_1934 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AHU_CLIQUE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:AFS_ORANGE }
 	}
 }
 
 # subjects, sorted by name, asc
-anp_pn_list.21 = {
+anp_pn_list.29 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -3418,6 +4462,7 @@ anp_pn_list.21 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -3532,7 +4577,7 @@ anp_pn_list.21 = {
 }
 
 # subjects, sorted by name, desc
-anp_pn_list.22 = {
+anp_pn_list.30 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -3561,6 +4606,7 @@ anp_pn_list.22 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -3675,7 +4721,7 @@ anp_pn_list.22 = {
 }
 
 # subjects, sorted by tag, asc
-anp_pn_list.23 = {
+anp_pn_list.31 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -3704,6 +4750,7 @@ anp_pn_list.23 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
@@ -3818,7 +4865,7 @@ anp_pn_list.23 = {
 }
 
 # subjects, sorted by tag, desc
-anp_pn_list.24 = {
+anp_pn_list.32 = {
 	type = country_event
 	hidden = yes
 	immediate = {
@@ -3847,6 +4894,7 @@ anp_pn_list.24 = {
 		set_global_variable = { name = anp_cd_SAF_CAPE value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_SUID_AFRIKA value = cd:TRN }
 		set_global_variable = { name = anp_cd_TRN_ZAR value = cd:TRN }
+		set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 		set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 		set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
 		set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }

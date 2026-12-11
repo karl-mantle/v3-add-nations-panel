@@ -101,6 +101,12 @@ RULES = {
   # the Sundanese highlands and Cirebon, not Banten or Batavia
   "STATE_WEST_JAVA": lambda la, lo: lo > 107.3,
  },
+ "AFS_ORANGE": {
+  # between the Orange and the Vaal, with the Conquered Territory (Vrystaat's Basotho provinces,
+  # 1866); from the Northern Cape only Boshof, Jacobsdal-Koffiefontein and Luckhoff, not Kimberley's
+  # Griqualand West (British from 1871) or anything north of the Vaal or south of the Orange
+  "STATE_NORTHERN_CAPE": lambda la, lo: -30.0 < la < -28.0 and lo > 24.6 and not (-28.95 < la < -28.4),
+ },
  "GEO_KARTLI": {
   # Kartli and Kakheti, east of the Likhi range; Imereti, Mingrelia, Guria and Abkhazia were apart
   "STATE_GREATER_CAUCASUS": lambda la, lo: lo > 43.6,

@@ -1164,16 +1164,27 @@ CAT_KEYS = [c for c, _ in CATEGORIES]
 
 def entry_category(v):
     """a potential nation's category: its "category", else a colony or chartered company is in
-    Colonies, any other subject in Subjects, a nation whose subtitle's (last) year is after 1836 in
-    Post-1836, and the rest in Historical"""
+    Colonies, any other subject in Subjects, and the rest by their subtitle's (last) year, by
+    Paradox's start dates: before 769 (Crusader Kings' earliest; "70 BC" counts as -70) Ancient,
+    before 1444 (Europa Universalis IV) Medieval, after 1836 (Victoria 3) Post-1836, else (or with
+    no year) Early Modern"""
     if "category" in v:
         return v["category"]
     if v.get("subject_type") in ("colony", "chartered_company"):
         return "colonies"
     if v.get("overlord"):
         return "subjects"
-    years = re.findall(r"\b(\d{3,4})\b", v.get("subtitle", ""))
-    return "post_1836" if years and int(years[-1]) > 1836 else "historical"
+    years = [-int(y) if bc else int(y)
+             for y, bc in re.findall(r"\b(\d{1,4})( BC)?\b", v.get("subtitle", ""))
+             if bc or len(y) >= 3]
+    if not years:
+        return "early_modern"
+    year = years[-1]
+    if year < 769:
+        return "ancient"
+    if year < 1444:
+        return "medieval"
+    return "post_1836" if year > 1836 else "early_modern"
 
 
 for _v in POTENTIAL_NATIONS:
