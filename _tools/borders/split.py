@@ -66,10 +66,44 @@ RULES = {
   "STATE_ADANA": lambda la, lo: lo < 36.9,
   "STATE_ALEPPO": lambda la, lo: la > 36.45 and lo < 36.5,   # Alexandretta and Baghras
  },
- "TSW_BOTSWANA": {
-  # the Bechuanaland Protectorate's borders, kept in 1966: vanilla's Botswana state also holds the
-  # Caprivi Strip (Katima Mulilo), which was South West Africa's; Chobe and Kasane are Botswana's
-  "STATE_BOTSWANA": lambda la, lo: la < -18.0,
+
+
+ "RUS_USSR": {
+  # the 1940 and 1944 borders with Finland: the Karelian Isthmus with Vyborg and Ladoga Karelia
+  # (Lappeenranta, Imatra and Parikkala stayed Finnish), and part of Salla; Petsamo is in Kola
+  "STATE_WEST_KARELIA": lambda la, lo: (lo > 28.2 and la < 61.0) or (la >= 61.0 and lo > 29.7),
+  "STATE_OULU": lambda la, lo: 66.3 < la < 67.3 and lo > 29.6,
+  # the Curzon line: Bialystok (in Mazovia) and Sokolka went to Poland, Grodno and Brest did not
+  "STATE_BREST": lambda la, lo: not (52.8 < la < 53.4 and lo < 23.9),
+  # Lithuania with the Suwalki Governorate's north (Marijampole); Suwalki, Sejny and Augustow to Poland
+  "STATE_LITHUANIA": lambda la, lo: la > 54.3,
+  # Konigsberg's north of East Prussia; Braniewo and Masuria to Poland
+  "STATE_EAST_PRUSSIA": lambda la, lo: la > 54.3,
+  # northern Bukovina with Hertsa; Suceava and Radauti stayed Romanian
+  "STATE_BUKOVINA": lambda la, lo: la > 47.85,
+  # Carpathian Ruthenia without Sighet, Romania's
+  "STATE_RUTHENIA": lambda la, lo: la > 48.15 or lo > 24.0,
+ },
+ "CHI_PRC": {
+  # without Macau and Hainan (taken in April 1950), nor Hong Kong
+  "STATE_GUANGDONG": lambda la, lo: la > 20.3 and not (la < 22.4 and lo > 113.4),
+  "STATE_SHAOZHOU": lambda la, lo: not (la < 22.6 and lo > 113.9),
+ },
+ "BUL_1230": {
+  # Adrianople and Didymoteicho, not Constantinople's hinterland
+  "STATE_EASTERN_THRACE": lambda la, lo: lo < 27.0,
+  # Macedonia without Thessalonica and Chalcidice, Manuel Komnenos's vassal state
+  "STATE_MACEDONIA": lambda la, lo: lo < 22.75,
+  # Albania to Durazzo; Scutari was Serbian Zeta's
+  "STATE_ALBANIA": lambda la, lo: la < 41.9,
+ },
+ "SRK_MATARAM": {
+  # the Sundanese highlands and Cirebon, not Banten or Batavia
+  "STATE_WEST_JAVA": lambda la, lo: lo > 107.3,
+ },
+ "GEO_KARTLI": {
+  # Kartli and Kakheti, east of the Likhi range; Imereti, Mingrelia, Guria and Abkhazia were apart
+  "STATE_GREATER_CAUCASUS": lambda la, lo: lo > 43.6,
  },
  "ARM_TIGRANES": {
   # Armenia Major without Colchis' Adjaran coast, Parskahayk west of Lake Urmia (Atropatene a

@@ -441,9 +441,10 @@ def opm_province(v):
 def territory(v):
     """The provinces a panel entry is given, in order."""
     spec, provs = v["territory"], []
-    if spec.get("vanilla_1836"):
-        assert spec["vanilla_1836"] in vanilla_owned, "%s: %s held no land in 1836" % (v["id"], spec["vanilla_1836"])
-        provs += vanilla_owned[spec["vanilla_1836"]]
+    v36 = spec.get("vanilla_1836")
+    for t in ([v36] if isinstance(v36, str) else v36 or []):     # a tag, or a list of them
+        assert t in vanilla_owned, "%s: %s held no land in 1836" % (v["id"], t)
+        provs += vanilla_owned[t]
     if spec.get("releasable"):
         r = spec["releasable"]
         cr, fm = creation.get(r), formation.get(r)
@@ -603,6 +604,8 @@ for vid, e in panel_rows.items():
     need = "\n\t\texists = c:%s" % ov if ov else ""
     if e["v"].get("overlord_subject_of"):
         need += "\n\t\tc:%s ?= { is_direct_subject_of = c:%s }" % (ov, e["v"]["overlord_subject_of"])
+    if e["v"].get("overlord_trigger"):   # what the overlord must be, e.g. Alash Autonomy needs a republican Russia
+        need += "\n\t\tc:%s ?= { %s }" % (ov, e["v"]["overlord_trigger"])
     if ov:
         on.append("c:%s = { create_diplomatic_pact = { country = scope:anp_spawned type = %s } }"
                   % (ov, e["v"].get("subject_type", "protectorate")))
@@ -1097,7 +1100,8 @@ for vid, e in panel_rows.items():
                concept("concept_province", "Provinces"), len(ld["provs"]),
                ("\\n\\n#r Needs $%s$ on the map%s#!, and becomes its %s." % (
                    e["v"]["overlord"],
-                   (" as $%s$'s subject" % e["v"]["overlord_subject_of"]) if e["v"].get("overlord_subject_of") else "",
+                   (" as $%s$'s subject" % e["v"]["overlord_subject_of"]) if e["v"].get("overlord_subject_of") else
+                   (" " + e["v"]["overlord_trigger_desc"]) if e["v"].get("overlord_trigger_desc") else "",
                    concept("concept_subject", e["v"].get("subject_type", "protectorate").replace("_", " "))))
                if e["v"].get("overlord") else ""),
         ]
