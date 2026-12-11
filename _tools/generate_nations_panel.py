@@ -607,7 +607,13 @@ for vid, e in panel_rows.items():
     if e["v"].get("overlord_trigger"):   # what the overlord must be, e.g. Alash Autonomy needs a republican Russia
         need += "\n\t\tc:%s ?= { %s }" % (ov, e["v"]["overlord_trigger"])
     if ov:
-        on.append("c:%s = { create_diplomatic_pact = { country = scope:anp_spawned type = %s } }"
+        # straight after its country type (a subject type allows only some types, so not before), and
+        # before its laws: the game picks a dynamic name again when the country type or laws change, not
+        # when it becomes a subject, so names needing the overlord (Bechuanaland's British ensign) must
+        # see the pact by then. Placed after the laws, an existing Tswana became Britain's protectorate
+        # yet stayed "Botswana".
+        at = next(i for i, l in enumerate(on) if l.startswith("set_country_type")) + 1
+        on.insert(at, "c:%s = { create_diplomatic_pact = { country = scope:anp_spawned type = %s } }"
                   % (ov, e["v"].get("subject_type", "protectorate")))
 
     def create(ld):
@@ -627,6 +633,10 @@ for vid, e in panel_rows.items():
         mode (on the tag itself) and, with form, by a "formed_from" entry whose source tag exists:
         that country changes into the entry's tag, as when vanilla forms a nation from it."""
         lines = [l for l in on if not l.startswith("change_tag")]
+        # it is this entry now: drop the variable of any other entry of its tag placed on it before, or
+        # both entries' flags ("flag_in_game", keyed to these variables) would match
+        lines += ["remove_variable = anp_nation_%s" % o["id"].lower() for o in POTENTIAL_NATIONS
+                  if o["tag"] == e["tag"] and o["id"] != vid]
         if e["v"].get("cultures") or src:    # guarded, as the existing country's cultures may differ
             lines = [l for l in lines if not l.startswith(("add_primary_culture", "remove_primary_culture"))]
             lines += ["if = { limit = { NOT = { country_has_primary_culture = cu:%s } } add_primary_culture = cu:%s }"
@@ -636,6 +646,8 @@ for vid, e in panel_rows.items():
         if ov:                               # not again if it is already that overlord's subject
             lines = [l if not l.startswith("c:%s = { create_diplomatic_pact" % ov) else
                      "if = { limit = { NOT = { is_subject_of = c:%s } } %s }" % (ov, l) for l in lines]
+        else:                                # an independent entry frees it from any overlord, first, so
+            lines.insert(0, "if = { limit = { is_subject = yes } make_independent = yes }")   # its name sees that
         lines += ["s:%s = { add_claim = scope:anp_spawned }" % s for s in ld["claims"]]
         lines += ["s:%s = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { %s } } }"
                   % (s, " ".join(ps)) for s, ps in ld["by_state"].items()]
