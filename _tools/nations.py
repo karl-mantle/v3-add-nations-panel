@@ -255,16 +255,15 @@ ILLYRIAN_PROVINCES = [
 
 # ---------------------------------------------------------------- the spawn panel
 # The Nations tab's categories (its dropdown shows All, then these, in this order: alphabetical):
-# key -> name shown. Each potential nation is in one: its "category", else worked out by the
-# generator (entry_category): a colony or chartered company is in Colonies, any other subject (an
-# "overlord") in Subjects, a nation whose subtitle's year is after 1836 in Post-1836, the rest in
-# Historical.
-CATEGORIES = [("ancient", "Ancient"), ("colonies", "Colonies"), ("early_modern", "Early Modern"),
-              ("fantasy", "Fantasy"), ("medieval", "Medieval"), ("post_1836", "Post-1836"),
-              ("subjects", "Subjects")]
-# The eras follow Paradox's games: Ancient is before Crusader Kings (its earliest start, 769, with
-# every DLC), Medieval before Europa Universalis IV (1444), Early Modern EU4's timeline to Victoria 3
-# (1836), Post-1836 after it.
+# key -> name shown, in the dropdown's order (after All; the user's order). Each potential nation is
+# in one: its "category", else worked out by the generator (entry_category): a colony or chartered
+# company is in Colonies, any other subject (an "overlord") in Subjects, the rest by their subtitle's
+# year. The eras follow Paradox's games: Ancient is before Crusader Kings (its earliest start, 769,
+# with every DLC), Medieval before Europa Universalis IV (1444), Early Modern EU4's timeline to
+# Victoria 3 (1836), Post-1836 after it.
+CATEGORIES = [("fantasy", "Fantasy"), ("post_1836", "Post-1836"), ("early_modern", "Early Modern"),
+              ("medieval", "Medieval"), ("ancient", "Ancient"), ("subjects", "Subjects"),
+              ("colonies", "Colonies")]
 # The panel opened by the button under the Ledger lists these; clicking a row places it. Tabs:
 # Nations (POTENTIAL_NATIONS), Empires (nothing yet) and All Tags (ALL_TAGS).
 # One entry per variant, so a tag can be listed more than once (1836 Russia and the USSR). A row is

@@ -1857,21 +1857,21 @@ bar = bar.replace(anchor_pos, anchor_pos + "\n@anp_spawn_panel_position = 620")
 # the gold ring behind our button: the buttons' rings are in the sidebar's background art, whose last
 # piece (sidebar_skin_bg_5, 128 high) ends with the Ledger's ring (its rows 64-104) and a short tail.
 # One more ring (sidebar_skin_bg_4 is exactly one, 40 high) goes 40 under the Ledger's, at
-# 171 + 50 + 50 + 230 + 40 + 104 = 645 in the background's stack, then bg_5's tail (its texture rows
-# 208-223: frame 14 of 16, 8 high each) under it
+# 171 + 50 + 50 + 230 + 40 + 104 = 645 in the background's stack, less 4 to centre it on the button (the
+# user's eye, in game), then bg_5's tail (its texture rows 208-223: frame 14 of 16, 8 high each) under it
 anchor_bg = ('\t\t\t\t\ttexture = "gfx/interface/main_hud/sidebar_skin_bg_5.dds"\n\t\t\t\t\tsize = { 50 128 }\n\n'
              '\t\t\t\t\tusing = hud_shiny_effect\n\t\t\t\t}\n\t\t\t}\n')
 assert bar.count(anchor_bg) == 1, "information_panel_bar.gui changed: update the spawn panel ring injection"
 bar = bar.replace(anchor_bg, anchor_bg + """
 			### ADD NATIONS PANEL: its button's ring, and the background's tail moved under it
 			icon = {
-				position = { 0 645 }
+				position = { 0 641 }
 				size = { 50 40 }
 				texture = "gfx/interface/main_hud/sidebar_skin_bg_4.dds"
 				using = hud_shiny_effect
 			}
 			icon = {
-				position = { 0 685 }
+				position = { 0 681 }
 				size = { 50 8 }
 				texture = "gfx/interface/main_hud/sidebar_skin_bg_5.dds"
 				framesize = { 100 16 }
