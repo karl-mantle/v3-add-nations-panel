@@ -280,6 +280,11 @@ CATEGORIES = [("ancient", "Ancient"), ("colonies", "Colonies"), ("early_modern",
 #                allow_overlord_canton = yes, and the flag is then its coa_with_overlord_canton
 #                (e.g. the British Raj: "flag": "BIC_subject", "flag_canton": "GBR")
 #   "flag_canton_scale": optional: the definition's overlord_canton_scale, default [0.5, 0.5]
+#   "flag_in_game": optional (POTENTIAL_NATIONS): for a tag vanilla gives no such flag, the generator
+#                writes a flag definition so the nation placed from this entry flies its "flag" in game
+#                too (with the overlord's canton if "flag_canton"), keyed to its anp_nation_<id> variable.
+#                Its "flag" may be one of the mod's own coats of arms, _tools/anp_coat_of_arms.txt (real
+#                flags only: an entry with no real flag keeps the one the game makes up for its tag)
 #   "name":      the name shown in the list
 #   "category":  (POTENTIAL_NATIONS) one of CATEGORIES, chosen in the Nations tab's dropdown;
 #                by default worked out from the entry (see CATEGORIES); "fantasy": a nation that
@@ -1501,7 +1506,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "ZHI_CLIQUE", "tag": "ZHI", "name": "Zhili Clique", "subtitle": "Warlord Era, 1916",
      "description": "Feng Guozhang's and Cao Kun's generals of the Beiyang Army held the capital province round Beijing and, between 1920 and 1924, the Beiyang government itself.",
-     "flag": "ZHI", "kind": "unrecognised", "tech_tier": 4,
+     "flag": "CHI_republic", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 4,   # the Beiyang Five-Coloured flag, flown by the northern cliques
      # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
      # republic, and china_shatters, which the clique names need
      "global_variables": ["china_shatters"],
@@ -1527,7 +1532,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "AHU_CLIQUE", "tag": "AHU", "name": "Anhui Clique", "subtitle": "Warlord Era, 1916",
      "description": "Duan Qirui's faction of the Beiyang Army ran the Beijing government with Japanese loans until the Zhili-Anhui War of 1920 broke it.",
-     "flag": "AHU", "kind": "unrecognised", "tech_tier": 4,
+     "flag": "CHI_republic", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 4,   # the Beiyang Five-Coloured flag, flown by the northern cliques
      # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
      # republic, and china_shatters, which the clique names need
      "global_variables": ["china_shatters"],
@@ -1553,7 +1558,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SHN_CLIQUE", "tag": "SHN", "name": "Shanxi Clique", "subtitle": "Warlord Era, 1916",
      "description": "Yan Xishan, the 'model governor', ruled mountainous Shanxi from 1911 to 1949, the longest of all the warlords, building railways and arsenals of his own.",
-     "flag": "SHN", "kind": "unrecognised", "tech_tier": 4,
+     "flag": "CHI_republic", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 4,   # the Beiyang Five-Coloured flag, flown by the northern cliques
      # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
      # republic, and china_shatters, which the clique names need
      "global_variables": ["china_shatters"],
@@ -1579,7 +1584,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SHA_CLIQUE", "tag": "SHA", "name": "Shandong Clique", "subtitle": "Warlord Era, 1916",
      "description": "Zhang Zongchang, the 'Dogmeat General', held Shandong for the Fengtian Clique in the mid-1920s, notorious even among warlords.",
-     "flag": "SHA", "kind": "unrecognised", "tech_tier": 4,
+     "flag": "CHI_republic", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 4,   # the Beiyang Five-Coloured flag, flown by the northern cliques
      # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
      # republic, and china_shatters, which the clique names need
      "global_variables": ["china_shatters"],
@@ -1605,7 +1610,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "GNG_CLIQUE", "tag": "GNG", "name": "Guangxi Clique", "subtitle": "Warlord Era, 1916",
      "description": "Lu Rongting's Old Guangxi Clique and then Li Zongren's and Bai Chongxi's New one made Guangxi the strongest army of the south.",
-     "flag": "GNG", "kind": "unrecognised", "tech_tier": 4,
+     "flag": "CHI_dictatorship", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 4,   # the Kuomintang's flag, of the New Guangxi Clique
      # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
      # republic, and china_shatters, which the clique names need
      "global_variables": ["china_shatters"],
@@ -1631,7 +1636,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "YUE_CLIQUE", "tag": "YUE", "name": "Guangdong Clique", "subtitle": "Warlord Era, 1916",
      "description": "Chen Jiongming's Guangdong army made Canton the base of Sun Yat-sen's southern governments, then turned on Sun in 1922.",
-     "flag": "YUE", "kind": "unrecognised", "tech_tier": 4,
+     "flag": "CHI_dictatorship", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 4,   # the Kuomintang's flag, of the Canton government
      # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
      # republic, and china_shatters, which the clique names need
      "global_variables": ["china_shatters"],
@@ -1657,7 +1662,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "YUN_CLIQUE", "tag": "YUN", "name": "Yunnan Clique", "subtitle": "Warlord Era, 1916",
      "description": "Cai E and Tang Jiyao's Yunnan army rose against Yuan Shikai's empire in 1915 and kept the southwest province its own.",
-     "flag": "YUN", "kind": "unrecognised", "tech_tier": 4,
+     "flag": "BEI_dictatorship", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 4,   # the 18-star Iron Blood flag of Yunnan's 1915-16 National Protection Army
      # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
      # republic, and china_shatters, which the clique names need
      "global_variables": ["china_shatters"],
@@ -1683,7 +1688,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "GUI_CLIQUE", "tag": "GUI", "name": "Guizhou Clique", "subtitle": "Warlord Era, 1916",
      "description": "Guizhou's poor highland generals, often clients of Yunnan, ruled the province through the opium trade.",
-     "flag": "GUI", "kind": "unrecognised", "tech_tier": 4,
+     "flag": "CHI_republic", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 4,   # the Beiyang Five-Coloured flag, flown by the northern cliques
      # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
      # republic, and china_shatters, which the clique names need
      "global_variables": ["china_shatters"],
@@ -1709,7 +1714,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SIH_CLIQUE", "tag": "SIH", "name": "Sichuan Clique", "subtitle": "Warlord Era, 1916",
      "description": "Liu Xiang, Liu Wenhui and a dozen rival generals divided rich Sichuan among themselves and fought over it for twenty years.",
-     "flag": "SIH", "kind": "unrecognised", "tech_tier": 4,
+     "flag": "CHI_republic", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 4,   # the Beiyang Five-Coloured flag, flown by the northern cliques
      # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
      # republic, and china_shatters, which the clique names need
      "global_variables": ["china_shatters"],
@@ -1735,7 +1740,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "HNA_CLIQUE", "tag": "HNA", "name": "Hunan Clique", "subtitle": "Warlord Era, 1916",
      "description": "Tan Yankai's and Zhao Hengti's Hunan, caught between north and south, declared its own provincial constitution in 1922.",
-     "flag": "HNA", "kind": "unrecognised", "tech_tier": 4,
+     "flag": "CHI_republic", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 4,   # the Beiyang Five-Coloured flag, flown by the northern cliques
      # as vanilla's warlord_china_events.100 makes it: its home state, a general's presidential
      # republic, and china_shatters, which the clique names need
      "global_variables": ["china_shatters"],
@@ -1830,7 +1835,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "TSW_BOTSWANA", "tag": "TSW", "name": "Botswana", "subtitle": "Republic of Botswana, 1966",
      "description": "The Bechuanaland Protectorate, which Khama III and the Tswana chiefs had asked Britain for in 1885 to keep out the Boers and Rhodes, became independent as the Republic of Botswana in 1966 under Seretse Khama, a multiracial democracy that found diamonds a year later.",
-     "flag": "TSW", "kind": "recognised", "tech_tier": 7,
+     "flag": "anp_TSW_botswana", "flag_in_game": True, "kind": "recognised", "tech_tier": 7,
      "capital_state": "STATE_BOTSWANA",
      "territory": {"states": ["STATE_BOTSWANA"],   # without the Caprivi Strip (Katima Mulilo), South West Africa's
                    "exclude_provinces": ["x3D4350", "x773A13", "x4401C5", "x6001D0", "xF92485", "x0DDFB8"]},
@@ -2085,7 +2090,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "FIN_GRAND_DUCHY", "tag": "FIN", "name": "Grand Duchy of Finland", "subtitle": "Russian grand duchy, 1809",
      "description": "Russia took Finland from Sweden in 1809, and at the Diet of Porvoo Alexander I promised to keep its laws, Lutheran church and Swedish-speaking institutions. As a grand duchy with the Tsar as grand duke, it kept its own senate, currency and later its own army until 1917.",
-     "flag": "FIN_subject_RUS", "kind": "recognised", "tech_tier": 2, "overlord": "RUS", "subject_type": "personal_union",
+     "flag": "FIN_subject_RUS", "flag_canton": "RUS", "kind": "recognised", "tech_tier": 2, "overlord": "RUS", "subject_type": "personal_union",
      "territory": {"vanilla_1836": "FIN"},   # vanilla's 1836 grand duchy, Old Finland included
      "laws": [
          "law_professional_army",
@@ -2108,7 +2113,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "TSW_BECHUANALAND", "tag": "TSW", "name": "Bechuanaland", "subtitle": "British protectorate, 1885",
      "description": "To keep out the Transvaal Boers and Rhodes's companies, Khama III of the Bangwato and the other Tswana chiefs asked for British protection, and Britain declared the Bechuanaland Protectorate in 1885. The chiefs kept their own rule under a light British hand until independence as Botswana in 1966.",
-     "flag": "TSW", "kind": "unrecognised", "tech_tier": 7, "overlord": "GBR", "subject_type": "protectorate",
+     "flag": "anp_TSW_bechuanaland", "flag_canton": "GBR", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 7, "overlord": "GBR", "subject_type": "protectorate",
      "capital_state": "STATE_BOTSWANA",
      "territory": {"states": ["STATE_BOTSWANA"],   # without the Caprivi Strip (Katima Mulilo), South West Africa's
                    "exclude_provinces": ["x3D4350", "x773A13", "x4401C5", "x6001D0", "xF92485", "x0DDFB8"]},

@@ -92,7 +92,9 @@ def get_all(items, key):
 # ---------------------------------------------------------------- vanilla data
 variables = {}
 coas = {}
-for f in sorted(glob.glob(os.path.join(C, "coat_of_arms", "coat_of_arms", "*.txt"))):
+# vanilla's, then the mod's own (_tools/anp_coat_of_arms.txt, for entries vanilla has no flag for)
+for f in sorted(glob.glob(os.path.join(C, "coat_of_arms", "coat_of_arms", "*.txt"))) + \
+        [os.path.join(MOD, "_tools", "anp_coat_of_arms.txt")]:
     text = open(f, encoding="utf-8-sig").read()
     # @variables, at the top of a file or inside a coat of arms (treated as global: names are unique)
     for name, val in re.findall(r"@(\w+)\s*=\s*(@\[[^\]]*\]|[^\s{}#]+)", re.sub(r"#[^\n]*", "", text)):

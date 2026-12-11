@@ -331,7 +331,7 @@ types anp_spawn_panel_types {
 			using = flag_overlay
 			icon = {
 				size = { 100% 100% }
-				visible = "[Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(EqualTo_string(Scope.GetFlagName, 'ZHI_CLIQUE'), EqualTo_string(Scope.GetFlagName, 'AHU_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'SHN_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'SHA_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'GNG_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'YUE_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'YUN_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'GUI_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'SIH_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'HNA_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'TSW_BOTSWANA')), EqualTo_string(Scope.GetFlagName, 'TSW_BECHUANALAND')), EqualTo_string(Scope.GetFlagName, 'MSH_ROZVI')), EqualTo_string(Scope.GetFlagName, 'MSH_1836')), EqualTo_string(Scope.GetFlagName, 'MTB_MTHWAKAZI')), EqualTo_string(Scope.GetFlagName, 'KLT_KALIMANTAN'))]"
+				visible = "[Or(Or(Or(EqualTo_string(Scope.GetFlagName, 'MSH_ROZVI'), EqualTo_string(Scope.GetFlagName, 'MSH_1836')), EqualTo_string(Scope.GetFlagName, 'MTB_MTHWAKAZI')), EqualTo_string(Scope.GetFlagName, 'KLT_KALIMANTAN'))]"
 				texture = "[GetGlobalVariable(Concatenate('anp_cd_', Scope.GetFlagName)).GetCountryDefinition.GetFlag('release').GetMediumFlagTexture]"
 				frame = "[GetGlobalVariable(Concatenate('anp_cd_', Scope.GetFlagName)).GetCountryDefinition.GetFlag('release').GetMediumFlagFrame]"
 				framesize = "[GetMediumFlagFrameSize]"
@@ -392,7 +392,7 @@ types anp_spawn_panel_types {
 			using = flag_overlay
 			icon = {
 				size = { 100% 100% }
-				visible = "[Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(Or(EqualTo_string(Scope.GetFlagName, 'ZHI_CLIQUE'), EqualTo_string(Scope.GetFlagName, 'AHU_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'SHN_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'SHA_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'GNG_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'YUE_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'YUN_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'GUI_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'SIH_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'HNA_CLIQUE')), EqualTo_string(Scope.GetFlagName, 'TSW_BOTSWANA')), EqualTo_string(Scope.GetFlagName, 'TSW_BECHUANALAND')), EqualTo_string(Scope.GetFlagName, 'MSH_ROZVI')), EqualTo_string(Scope.GetFlagName, 'MSH_1836')), EqualTo_string(Scope.GetFlagName, 'MTB_MTHWAKAZI')), EqualTo_string(Scope.GetFlagName, 'KLT_KALIMANTAN'))]"
+				visible = "[Or(Or(Or(EqualTo_string(Scope.GetFlagName, 'MSH_ROZVI'), EqualTo_string(Scope.GetFlagName, 'MSH_1836')), EqualTo_string(Scope.GetFlagName, 'MTB_MTHWAKAZI')), EqualTo_string(Scope.GetFlagName, 'KLT_KALIMANTAN'))]"
 				texture = "[GetGlobalVariable(Concatenate('anp_cd_', Scope.GetFlagName)).GetCountryDefinition.GetFlag('release').GetMediumFlagTexture]"
 				frame = "[GetGlobalVariable(Concatenate('anp_cd_', Scope.GetFlagName)).GetCountryDefinition.GetFlag('release').GetMediumFlagFrame]"
 				framesize = "[GetMediumFlagFrameSize]"
