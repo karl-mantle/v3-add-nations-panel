@@ -83,198 +83,870 @@ anp_pn_list_all_tag_desc = {
 	}
 }
 
-anp_pn_list_fantasy_name_asc = {
+anp_pn_list_region_arabia_name_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.5 }
 	}
 }
 
-anp_pn_list_fantasy_name_desc = {
+anp_pn_list_region_arabia_name_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.6 }
 	}
 }
 
-anp_pn_list_fantasy_tag_asc = {
+anp_pn_list_region_arabia_tag_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.7 }
 	}
 }
 
-anp_pn_list_fantasy_tag_desc = {
+anp_pn_list_region_arabia_tag_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.8 }
 	}
 }
 
-anp_pn_list_post_1836_name_asc = {
+anp_pn_list_region_balkans_name_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.9 }
 	}
 }
 
-anp_pn_list_post_1836_name_desc = {
+anp_pn_list_region_balkans_name_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.10 }
 	}
 }
 
-anp_pn_list_post_1836_tag_asc = {
+anp_pn_list_region_balkans_tag_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.11 }
 	}
 }
 
-anp_pn_list_post_1836_tag_desc = {
+anp_pn_list_region_balkans_tag_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.12 }
 	}
 }
 
-anp_pn_list_early_modern_name_asc = {
+anp_pn_list_region_brazil_name_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.13 }
 	}
 }
 
-anp_pn_list_early_modern_name_desc = {
+anp_pn_list_region_brazil_name_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.14 }
 	}
 }
 
-anp_pn_list_early_modern_tag_asc = {
+anp_pn_list_region_brazil_tag_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.15 }
 	}
 }
 
-anp_pn_list_early_modern_tag_desc = {
+anp_pn_list_region_brazil_tag_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.16 }
 	}
 }
 
-anp_pn_list_medieval_name_asc = {
+anp_pn_list_region_canada_name_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.17 }
 	}
 }
 
-anp_pn_list_medieval_name_desc = {
+anp_pn_list_region_canada_name_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.18 }
 	}
 }
 
-anp_pn_list_medieval_tag_asc = {
+anp_pn_list_region_canada_tag_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.19 }
 	}
 }
 
-anp_pn_list_medieval_tag_desc = {
+anp_pn_list_region_canada_tag_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.20 }
 	}
 }
 
-anp_pn_list_ancient_name_asc = {
+anp_pn_list_region_central_asia_name_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.21 }
 	}
 }
 
-anp_pn_list_ancient_name_desc = {
+anp_pn_list_region_central_asia_name_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.22 }
 	}
 }
 
-anp_pn_list_ancient_tag_asc = {
+anp_pn_list_region_central_asia_tag_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.23 }
 	}
 }
 
-anp_pn_list_ancient_tag_desc = {
+anp_pn_list_region_central_asia_tag_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.24 }
 	}
 }
 
-anp_pn_list_subjects_name_asc = {
+anp_pn_list_region_central_europe_name_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.25 }
 	}
 }
 
-anp_pn_list_subjects_name_desc = {
+anp_pn_list_region_central_europe_name_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.26 }
 	}
 }
 
-anp_pn_list_subjects_tag_asc = {
+anp_pn_list_region_central_europe_tag_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.27 }
 	}
 }
 
-anp_pn_list_subjects_tag_desc = {
+anp_pn_list_region_central_europe_tag_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.28 }
 	}
 }
 
-anp_pn_list_colonies_name_asc = {
+anp_pn_list_region_east_africa_name_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.29 }
 	}
 }
 
-anp_pn_list_colonies_name_desc = {
+anp_pn_list_region_east_africa_name_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.30 }
 	}
 }
 
-anp_pn_list_colonies_tag_asc = {
+anp_pn_list_region_east_africa_tag_asc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.31 }
 	}
 }
 
-anp_pn_list_colonies_tag_desc = {
+anp_pn_list_region_east_africa_tag_desc = {
 	scope = country
 	effect = {
 		trigger_event = { id = anp_pn_list.32 }
+	}
+}
+
+anp_pn_list_region_eastern_europe_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.33 }
+	}
+}
+
+anp_pn_list_region_eastern_europe_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.34 }
+	}
+}
+
+anp_pn_list_region_eastern_europe_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.35 }
+	}
+}
+
+anp_pn_list_region_eastern_europe_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.36 }
+	}
+}
+
+anp_pn_list_region_equatorial_africa_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.37 }
+	}
+}
+
+anp_pn_list_region_equatorial_africa_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.38 }
+	}
+}
+
+anp_pn_list_region_equatorial_africa_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.39 }
+	}
+}
+
+anp_pn_list_region_equatorial_africa_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.40 }
+	}
+}
+
+anp_pn_list_region_gran_colombia_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.41 }
+	}
+}
+
+anp_pn_list_region_gran_colombia_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.42 }
+	}
+}
+
+anp_pn_list_region_gran_colombia_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.43 }
+	}
+}
+
+anp_pn_list_region_gran_colombia_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.44 }
+	}
+}
+
+anp_pn_list_region_great_plains_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.45 }
+	}
+}
+
+anp_pn_list_region_great_plains_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.46 }
+	}
+}
+
+anp_pn_list_region_great_plains_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.47 }
+	}
+}
+
+anp_pn_list_region_great_plains_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.48 }
+	}
+}
+
+anp_pn_list_region_greater_persia_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.49 }
+	}
+}
+
+anp_pn_list_region_greater_persia_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.50 }
+	}
+}
+
+anp_pn_list_region_greater_persia_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.51 }
+	}
+}
+
+anp_pn_list_region_greater_persia_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.52 }
+	}
+}
+
+anp_pn_list_region_himalayas_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.53 }
+	}
+}
+
+anp_pn_list_region_himalayas_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.54 }
+	}
+}
+
+anp_pn_list_region_himalayas_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.55 }
+	}
+}
+
+anp_pn_list_region_himalayas_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.56 }
+	}
+}
+
+anp_pn_list_region_indochina_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.57 }
+	}
+}
+
+anp_pn_list_region_indochina_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.58 }
+	}
+}
+
+anp_pn_list_region_indochina_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.59 }
+	}
+}
+
+anp_pn_list_region_indochina_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.60 }
+	}
+}
+
+anp_pn_list_region_indonesia_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.61 }
+	}
+}
+
+anp_pn_list_region_indonesia_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.62 }
+	}
+}
+
+anp_pn_list_region_indonesia_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.63 }
+	}
+}
+
+anp_pn_list_region_indonesia_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.64 }
+	}
+}
+
+anp_pn_list_region_la_plata_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.65 }
+	}
+}
+
+anp_pn_list_region_la_plata_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.66 }
+	}
+}
+
+anp_pn_list_region_la_plata_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.67 }
+	}
+}
+
+anp_pn_list_region_la_plata_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.68 }
+	}
+}
+
+anp_pn_list_region_near_east_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.69 }
+	}
+}
+
+anp_pn_list_region_near_east_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.70 }
+	}
+}
+
+anp_pn_list_region_near_east_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.71 }
+	}
+}
+
+anp_pn_list_region_near_east_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.72 }
+	}
+}
+
+anp_pn_list_region_nile_basin_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.73 }
+	}
+}
+
+anp_pn_list_region_nile_basin_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.74 }
+	}
+}
+
+anp_pn_list_region_nile_basin_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.75 }
+	}
+}
+
+anp_pn_list_region_nile_basin_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.76 }
+	}
+}
+
+anp_pn_list_region_north_africa_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.77 }
+	}
+}
+
+anp_pn_list_region_north_africa_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.78 }
+	}
+}
+
+anp_pn_list_region_north_africa_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.79 }
+	}
+}
+
+anp_pn_list_region_north_africa_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.80 }
+	}
+}
+
+anp_pn_list_region_north_china_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.81 }
+	}
+}
+
+anp_pn_list_region_north_china_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.82 }
+	}
+}
+
+anp_pn_list_region_north_china_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.83 }
+	}
+}
+
+anp_pn_list_region_north_china_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.84 }
+	}
+}
+
+anp_pn_list_region_north_india_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.85 }
+	}
+}
+
+anp_pn_list_region_north_india_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.86 }
+	}
+}
+
+anp_pn_list_region_north_india_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.87 }
+	}
+}
+
+anp_pn_list_region_north_india_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.88 }
+	}
+}
+
+anp_pn_list_region_northeast_asia_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.89 }
+	}
+}
+
+anp_pn_list_region_northeast_asia_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.90 }
+	}
+}
+
+anp_pn_list_region_northeast_asia_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.91 }
+	}
+}
+
+anp_pn_list_region_northeast_asia_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.92 }
+	}
+}
+
+anp_pn_list_region_northern_europe_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.93 }
+	}
+}
+
+anp_pn_list_region_northern_europe_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.94 }
+	}
+}
+
+anp_pn_list_region_northern_europe_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.95 }
+	}
+}
+
+anp_pn_list_region_northern_europe_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.96 }
+	}
+}
+
+anp_pn_list_region_oceania_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.97 }
+	}
+}
+
+anp_pn_list_region_oceania_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.98 }
+	}
+}
+
+anp_pn_list_region_oceania_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.99 }
+	}
+}
+
+anp_pn_list_region_oceania_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.100 }
+	}
+}
+
+anp_pn_list_region_pacific_coast_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.101 }
+	}
+}
+
+anp_pn_list_region_pacific_coast_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.102 }
+	}
+}
+
+anp_pn_list_region_pacific_coast_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.103 }
+	}
+}
+
+anp_pn_list_region_pacific_coast_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.104 }
+	}
+}
+
+anp_pn_list_region_russia_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.105 }
+	}
+}
+
+anp_pn_list_region_russia_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.106 }
+	}
+}
+
+anp_pn_list_region_russia_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.107 }
+	}
+}
+
+anp_pn_list_region_russia_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.108 }
+	}
+}
+
+anp_pn_list_region_south_china_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.109 }
+	}
+}
+
+anp_pn_list_region_south_china_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.110 }
+	}
+}
+
+anp_pn_list_region_south_china_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.111 }
+	}
+}
+
+anp_pn_list_region_south_china_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.112 }
+	}
+}
+
+anp_pn_list_region_southern_africa_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.113 }
+	}
+}
+
+anp_pn_list_region_southern_africa_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.114 }
+	}
+}
+
+anp_pn_list_region_southern_africa_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.115 }
+	}
+}
+
+anp_pn_list_region_southern_africa_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.116 }
+	}
+}
+
+anp_pn_list_region_southern_europe_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.117 }
+	}
+}
+
+anp_pn_list_region_southern_europe_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.118 }
+	}
+}
+
+anp_pn_list_region_southern_europe_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.119 }
+	}
+}
+
+anp_pn_list_region_southern_europe_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.120 }
+	}
+}
+
+anp_pn_list_region_andes_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.121 }
+	}
+}
+
+anp_pn_list_region_andes_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.122 }
+	}
+}
+
+anp_pn_list_region_andes_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.123 }
+	}
+}
+
+anp_pn_list_region_andes_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.124 }
+	}
+}
+
+anp_pn_list_region_western_europe_name_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.125 }
+	}
+}
+
+anp_pn_list_region_western_europe_name_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.126 }
+	}
+}
+
+anp_pn_list_region_western_europe_tag_asc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.127 }
+	}
+}
+
+anp_pn_list_region_western_europe_tag_desc = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_pn_list.128 }
 	}
 }

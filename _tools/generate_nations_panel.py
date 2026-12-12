@@ -21,7 +21,7 @@ import os, re, sys, glob, colorsys, hashlib, collections, shutil, unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nations import (KINDS, ALL_TAGS_LAWS, ALL_TAGS_REPUBLICS, ALL_TAGS_SLAVERY_FROM_VANILLA,   # noqa: E402
-                     SLAVERY_OVERRIDES, POTENTIAL_NATIONS, ALL_TAGS, CATEGORIES)
+                     SLAVERY_OVERRIDES, POTENTIAL_NATIONS, ALL_TAGS, THEMES)
 
 # ----------------------------------------------------------------- settings
 # An observer's scripted GUI commands are ignored, so for observers a row runs its spawn event from
@@ -167,6 +167,34 @@ for f in glob.glob(os.path.join(GAME, "map_data", "state_regions", "*.txt")):
             hubs=[norm(st[h]) for h in ("city", "port", "farm", "mine", "wood") if h in st],
             impassable=[norm(p) for p in imp.group(1).split()] if imp else [],
         )
+
+strategic = {}       # state region -> its (land) strategic region, the Nations tab's categories
+for f in glob.glob(os.path.join(C, "strategic_regions", "*.txt")):
+    if os.path.basename(f).startswith("water"):
+        continue
+    for k, b in blocks(strip_comments(read(f))):
+        sm = re.search(r"\bstates\s*=\s*\{([^}]*)\}", b)
+        for s_ in (sm.group(1).split() if sm else []):
+            strategic[s_] = k
+
+THEME_KEYS = [k for k, _, _ in THEMES]
+
+
+def entry_theme(v):
+    """a potential nation's theme (THEMES): its "theme", else the first period ending after its
+    subtitle's (last) year ("70 BC" counts as -70)"""
+    if "theme" in v:
+        return v["theme"]
+    years = [-int(y) if bc else int(y)
+             for y, bc in re.findall(r"\b(\d{1,4})( BC)?\b", v.get("subtitle", ""))
+             if bc or len(y) >= 3]
+    assert years, "%s: its subtitle has no year, so it needs a \"theme\"" % v["id"]
+    return next(k for k, _, end in THEMES if end is not None and years[-1] < end)
+
+
+for _v in POTENTIAL_NATIONS:
+    assert entry_theme(_v) in THEME_KEYS, "%s: theme must be one of %s" % (_v["id"], THEME_KEYS)
+
 
 formation = {}       # tag -> dict(major, culture_states, states)
 for f in glob.glob(os.path.join(C, "country_formation", "*.txt")):
@@ -1080,6 +1108,14 @@ gui_types = ["""	# the shared row: flag (with vanilla's cloth overlay and dark r
 			align = left|nobaseline
 			block "anp_desc" {}
 		}
+		textbox = {		# last, its theme: small, italic and grey (vanilla's weak style)
+			autoresize = yes
+			margin_top = 6
+			align = left|nobaseline
+			using = fontsize_small
+			default_format = "#weak"
+			block "anp_theme" {}
+		}
 	}
 """ % dict(w=ROW_W, ov=OVERRIDE_ON, root=HAS_ROOT, full=LAND_SHOWN[""], opm=LAND_SHOWN["_opm"],
            spawn=ROW_BUTTONS % dict(p="", root=HAS_ROOT), override=ROW_BUTTONS % dict(p="o", root=HAS_ROOT),
@@ -1139,8 +1175,9 @@ for vid, e in panel_rows.items():
             for sfx in e["lands"]:
                 body.append('\t\t\tanp_tt_text%s = { text = "anp_pn_%s_tt%s" }' % (LAND_TYPE[sfx], vid, sfx))
             if e["group"] != "tag":
-                body.append('\t\t\tanp_tt_story = {\n\t\t\t\tblockoverride "anp_sub" { text = "anp_pn_%s_sub" }\n'
-                            '\t\t\t\tblockoverride "anp_desc" { text = "anp_pn_%s_desc" }\n\t\t\t}' % (vid, vid))
+                body.append('\t\t\tanp_tt_story = {\n\t\t\t\tblockoverride "anp_theme" { text = "anp_pn_%s_theme" }\n'
+                            '\t\t\t\tblockoverride "anp_sub" { text = "anp_pn_%s_sub" }\n'
+                            '\t\t\t\tblockoverride "anp_desc" { text = "anp_pn_%s_desc" }\n\t\t\t}' % (vid, vid, vid))
             tt_blocks = [("anp_name", 'text = "anp_pn_%s"' % vid), ("anp_tag", 'text = "anp_pn_%s_tag"' % vid),
                          ("anp_color", "color = { %.3f %.3f %.3f 1 }" % (r, g, b)), ("anp_flag", flag),
                          ("anp_body", "\n".join(body).strip())]
@@ -1155,6 +1192,8 @@ for vid, e in panel_rows.items():
         ' anp_pn_%s_tag: "#regular_size;bold;white %s#!"' % (vid, e["tag"]),    # bigger, bold and light
         ' anp_pn_%s_desc: "%s"' % (vid, e["v"].get("description", "").replace('"', "'")),
     ]
+    if e["group"] != "tag":      # its theme, last in its tooltip
+        panel_loc.append(' anp_pn_%s_theme: "%s"' % (vid, {k: t for k, t, _ in THEMES}[entry_theme(e["v"])]))
     for sfx, ld in e["lands"].items():
         panel_loc += [
             ' anp_pn_%s_sub%s: "%s"' % (vid, sfx, "$%s$" % ld["cap"] if e["group"] == "tag"   # All Tags nations: their state
@@ -1232,43 +1271,20 @@ if NATIONS_AS_LIST:
                        rows=[(vid, e) for vid, e in panel_rows.items() if e["tab"] == "pn"],
                        item=lambda vid, e: "flag:" + vid,
                        extra=lambda vid, e: "set_global_variable = { name = anp_cd_%s value = cd:%s }" % (vid, e["tag"]),
-                       # its dropdown: All, then each of CATEGORIES (entry_category)
-                       cats=["all"] + [c for c, _ in CATEGORIES],
+                       # its dropdown: All, then each of CATEGORIES (set below: strategic regions)
+                       cats=["all"],
                        sorts=["name", "tag"])      # the user dropped culture and religion here
-CAT_KEYS = [c for c, _ in CATEGORIES]
-
-
-def entry_category(v):
-    """a potential nation's category: its "category", else a colony or chartered company is in
-    Colonies, any other subject in Subjects, and the rest by their subtitle's (last) year, by
-    Paradox's start dates: before 769 (Crusader Kings' earliest; "70 BC" counts as -70) Ancient,
-    before 1444 (Europa Universalis IV) Medieval, after 1836 (Victoria 3) Post-1836, else (or with
-    no year) Early Modern"""
-    if "category" in v:
-        return v["category"]
-    if v.get("subject_type") in ("colony", "chartered_company"):
-        return "colonies"
-    if v.get("overlord"):
-        return "subjects"
-    years = [-int(y) if bc else int(y)
-             for y, bc in re.findall(r"\b(\d{1,4})( BC)?\b", v.get("subtitle", ""))
-             if bc or len(y) >= 3]
-    if not years:
-        return "early_modern"
-    year = years[-1]
-    if year < 769:
-        return "ancient"
-    if year < 1444:
-        return "medieval"
-    return "post_1836" if year > 1836 else "early_modern"
-
-
-for _v in POTENTIAL_NATIONS:
-    assert entry_category(_v) in CAT_KEYS, "%s: category must be one of %s" % (_v["id"], CAT_KEYS)
-
-
+# The Nations tab's categories: the strategic region of each potential nation's capital state, All
+# first, then the regions with a nation, A to Z by name
+for _e in panel_rows.values():
+    assert _e["tab"] != "pn" or _e["cap"] in strategic, "%s: capital state %s is in no strategic region" % (
+        _e["v"]["id"], _e["cap"])
+CATEGORIES = sorted(((r, loc_text(r)) for r in {strategic[e["cap"]] for e in panel_rows.values() if e["tab"] == "pn"}),
+                    key=lambda c: fold(c[1]))
+if NATIONS_AS_LIST:
+    LISTS["pn"]["cats"] = ["all"] + [c for c, _ in CATEGORIES]
 def in_cat(e, cat):
-    return cat == "all" or entry_category(e["v"]) == cat
+    return cat == "all" or strategic[e["cap"]] == cat
 
 
 def list_event(tab, cat, key, d):
@@ -1412,9 +1428,11 @@ if NATIONS_AS_LIST:
         '\t\t\tanp_row_count_opm = { text = "%s" }' % (id_loc(PN_ID, "_sub"), id_loc(PN_ID, "_states"),
                                                        id_loc(PN_ID, "_states_opm")),
         'anp_tt_text_full = { text = "%s" }\n\t\t\tanp_tt_text_opm = { text = "%s" }\n'
-        '\t\t\tanp_tt_story = {\n\t\t\t\tblockoverride "anp_sub" { text = "%s" }\n'
+        '\t\t\tanp_tt_story = {\n\t\t\t\tblockoverride "anp_theme" { text = "%s" }\n'
+        '\t\t\t\tblockoverride "anp_sub" { text = "%s" }\n'
         '\t\t\t\tblockoverride "anp_desc" { text = "%s" }\n\t\t\t}' % (id_loc(PN_ID, "_tt"), id_loc(PN_ID, "_tt_opm"),
-                                                                       id_loc(PN_ID, "_sub"), id_loc(PN_ID, "_desc"))))
+                                                                       id_loc(PN_ID, "_theme"), id_loc(PN_ID, "_sub"),
+                                                                       id_loc(PN_ID, "_desc"))))
 LIST_LOC = [' ANP_ALL_SHOW: "Load all tags"', ' ANP_PN_SHOW: "Load nations"',
             ' ANP_CAT_all: "All"', ' ANP_SHOWING_all: "Showing All"'] + \
     [' ANP_CAT_%s: "%s"' % c for c in CATEGORIES] + [' ANP_SHOWING_%s: "Showing %s"' % c for c in CATEGORIES]
