@@ -1,0 +1,13 @@
+{
+  "name": "Add Nations Panel",
+  "id": "",
+  "version": "1.0.0",
+  "supported_game_version": "1.15.*",
+  "short_description": "Adds a new sidebar panel to Victoria 3, under ledger. You can force release any tag in full or as a OPM, and spawn various historical/fantasy nations.",
+  "picture": "thumbnail.png",
+  "tags": [],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

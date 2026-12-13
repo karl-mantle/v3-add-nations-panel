@@ -1,9 +1,9 @@
 {
-  "name": "Add Nations Panel",
+  "name": "v3-add-nations-panel",
   "id": "",
   "version": "1.0.0",
   "supported_game_version": "1.15.*",
-  "short_description": "A Nations button under the Ledger opens a panel to place recognised and unrecognised nations, with their own historical borders or their releasable land (one province on Decentralised World). Meant for observers.",
+  "short_description": "Adds a new sidebar panel to Victoria 3, under ledger. You can force release any tag in full or as a OPM, and spawn various historical/fantasy nations.",
   "tags": [],
   "relationships": [],
   "game_custom_data": {
