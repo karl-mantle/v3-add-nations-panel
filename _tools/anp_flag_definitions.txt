@@ -1,0 +1,11 @@
+# The mod's own flag definitions, hand-edited in vanilla's format (common/flag_definitions), for its
+# own tags (NEW_TAGS in nations.py). The generator copies this file into common/flag_definitions/
+# and the flag renderer reads it. Their coats of arms go in anp_coat_of_arms.txt. E.g.:
+#
+# XAB = {
+# 	flag_definition = {
+# 		coa = XAB
+# 		subject_canton = XAB
+# 		priority = 1
+# 	}
+# }

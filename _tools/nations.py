@@ -8,7 +8,7 @@ Edit these lists, then rerun _tools/render_flags.py (if panel entries changed) a
 
 The panel, opened by the button under the Ledger, is meant for observers. It places the
 POTENTIAL_NATIONS (with their own borders) and the ALL_TAGS (on their releasable land from the
-v3-all-tags-releasable mod). With the panel's "Place as OPM" checkbox, any of them is placed on one
+v3-all-tags-releasable mod, copied to _tools/all_tags_releasable.txt). With the panel's "Place as OPM" checkbox, any of them is placed on one
 province instead.
 
 "technologies": every technology an All Tags nation of that kind gets when it is placed. Potential nations
@@ -257,6 +257,23 @@ ILLYRIAN_PROVINCES = [
 # The Nations tab's categories are vanilla's strategic regions (common/strategic_regions): each
 # potential nation is in the one holding its capital state, worked out by the generator; the
 # dropdown shows All, then each region that has a nation, A to Z.
+# The mod's own tags, ones vanilla does not define. The generator writes each one's country definition
+# (common/country_definitions/anp_countries.txt) and its names (localization/english/
+# anp_countries_l_english.yml), and checks the tag is unused in vanilla and its culture, religion,
+# capital, tier and country type exist. After that a new tag is used like a vanilla one: give it a
+# POTENTIAL_NATIONS entry to place it ("tag": its tag), its coat of arms in _tools/anp_coat_of_arms.txt
+# and its flag definitions in _tools/anp_flag_definitions.txt (both hand-edited in vanilla's format and
+# copied into the mod; without a flag definition the game makes one up). To make it releasable through
+# Diplomacy, v3-all-tags-releasable needs its own copy of the definition (the two mods stay independent).
+#   "tag": three capitals or digits, e.g. "XAB"     "name": its name, e.g. "Aberdeen"
+#   "adjective": e.g. "Aberdonian"                   "formal_name": optional, its _DEF name
+#   "color": (r, g, b), 0-255                        "country_type": recognized, unrecognized, decentralized,
+#   "tier": city_state, principality, grand_principality, kingdom, empire or hegemony   colonial or company
+#   "cultures": [...]                                "religion": optional (else its first culture's)
+#   "capital": a state region, e.g. "STATE_ABERDEENSHIRE"
+NEW_TAGS = [
+]
+
 # Each potential nation's tooltip also shows its theme, last: its "theme" (a key below), else the
 # first historical period whose end year is after its subtitle's (last) year ("70 BC" counts as
 # -70); an entry with no year must give its "theme". The periods take historians' usual names, the
