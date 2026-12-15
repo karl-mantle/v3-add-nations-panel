@@ -169,7 +169,7 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   TAS_VDL opm        pn   TAS  recognised   tier 2  STATE_TASMANIA           x4BBCDF    1 states    1 provinces  2k  0 claims
   SAR_SARDINIA       pn   SAR  recognised   tier 2  STATE_SARDINIA           xDC4AE3    1 states    8 provinces  524k  0 claims
   SAR_SARDINIA opm   pn   SAR  recognised   tier 2  STATE_SARDINIA           xDC4AE3    1 states    1 provinces  66k  0 claims
-  DAL_DALMATIA       pn   DAL  recognised   tier 2  STATE_DALMATIA           xF9421B    3 states    8 provinces  914k  0 claims
+  DAL_DALMATIA       pn   DAL  recognised   tier 2  STATE_DALMATIA           xF9421B    2 states    4 provinces  461k  0 claims
   DAL_DALMATIA opm   pn   DAL  recognised   tier 2  STATE_DALMATIA           xF9421B    1 states    1 provinces  133k  0 claims
   FEO_THEODORO       pn   FEO  recognised   tier 3  STATE_CRIMEA             xB0DFDF    1 states    7 provinces  217k  0 claims
   FEO_THEODORO opm   pn   FEO  recognised   tier 3  STATE_CRIMEA             xB0DFDF    1 states    1 provinces  31k  0 claims

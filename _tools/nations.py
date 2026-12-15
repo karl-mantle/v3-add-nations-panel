@@ -2827,10 +2827,10 @@ POTENTIAL_NATIONS = [
          "law_mercantilism",                  # trade_policy
      ]},
     {"id": "DAL_DALMATIA", "tag": "DAL", "theme": "fantasy", "name": "Dalmatia", "subtitle": "Italo-Dalmatian principality",
-     "description": "A principality of the Adriatic's Romance-speaking coast: the old Dalmatian cities of Zara, Spalato and Ragusa, Venetian Istria, the Kvarner islands and the Bocche di Cattaro, whose Latin townsmen and Croat hinterland never fell under one crown of their own.",
+     "description": "A principality of the Adriatic's Romance-speaking coast: the old Dalmatian cities of Zara, Spalato and Ragusa and the Bocche di Cattaro, whose Latin townsmen and Croat hinterland never fell under one crown of their own.",
      "kind": "recognised", "tech_tier": 2,   # Austria's, which holds Dalmatia in 1836
-     # Dalmatia with Ragusa; Istria without Trieste and Gorizia (Koper, Pazin, Pula, Cres and Losinj), and Kotor
-     "territory": {"states": ["STATE_DALMATIA"], "provinces": ["x3060BF", "xF0A040", "x36B2E3", "xB061C0", "x90A0E0"]},
+     # Dalmatia with Ragusa, and the Bocche di Cattaro (Kotor), Austria's one province in Montenegro's state in 1836
+     "territory": {"states": ["STATE_DALMATIA"], "provinces": ["x90A0E0"]},
      "laws": [
          "law_professional_army",             # army_model
          "law_hereditary_bureaucrats",        # bureaucracy

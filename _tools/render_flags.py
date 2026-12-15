@@ -290,21 +290,34 @@ def texture(folder, name):
 
 # ---------------------------------------------------------------- drawing
 def place(canvas, layer, instance, w, h):
-    """Composite an RGBA float layer onto canvas (h, w, 4) as an instance: scaled to scale * the
-    flag size, centred on position, mirrored by negative scales and rotated (degrees, clockwise)."""
+    """Composite an RGBA float layer onto canvas (h, w, 4) as an instance, as the game draws it: the
+    emblem is rotated (degrees, clockwise) first and then scaled to scale * the flag size along the
+    flag's own axes, centred on position, negative scales mirroring it. (The game rotates before it
+    scales: North Macedonia's sun, drawn from rotated triangles, came out wrong in game when this
+    scaled first; vanilla's Bukhara turns its shahada 90 degrees into the flag's two side columns.)"""
     pos = [number(x) for x in get(instance, "position", [0.5, 0.5])] if instance else [0.5, 0.5]
     scl = [number(x) for x in get(instance, "scale", [1, 1])] if instance else [1, 1]
     scl += [1] * (2 - len(scl))          # "scale = { -1 }" leaves the y scale at its default
     rot = number(get(instance, "rotation", 0)) if instance else 0
-    tw, th = max(1, round(abs(scl[0]) * w)), max(1, round(abs(scl[1]) * h))
-    im = Image.fromarray((np.clip(layer, 0, 1) * 255).astype(np.uint8), "RGBA").resize((tw, th), Image.LANCZOS)
-    if scl[0] < 0:
-        im = im.transpose(Image.FLIP_LEFT_RIGHT)
-    if scl[1] < 0:
-        im = im.transpose(Image.FLIP_TOP_BOTTOM)
-    if rot:
-        im = im.rotate(-rot, resample=Image.BICUBIC, expand=True)
-    x0, y0 = round(pos[0] * w - im.width / 2), round(pos[1] * h - im.height / 2)
+    dx, dy = scl[0] * w, scl[1] * h
+    if abs(dx) < 0.5 or abs(dy) < 0.5:
+        return
+    # sample the texture at about the size it is drawn, then map it through (flag axes) D * R
+    n = max(2, round(max(abs(dx), abs(dy))))
+    tex = Image.fromarray((np.clip(layer, 0, 1) * 255).astype(np.uint8), "RGBA").resize((n, n), Image.LANCZOS)
+    t = math.radians(rot)
+    M = np.array([[dx * math.cos(t), -dx * math.sin(t)], [dy * math.sin(t), dy * math.cos(t)]])
+    cx, cy = pos[0] * w, pos[1] * h
+    pts = [M @ np.array([ux, uy]) for ux in (-0.5, 0.5) for uy in (-0.5, 0.5)]
+    x0, x1 = math.floor(cx + min(q[0] for q in pts)), math.ceil(cx + max(q[0] for q in pts))
+    y0, y1 = math.floor(cy + min(q[1] for q in pts)), math.ceil(cy + max(q[1] for q in pts))
+    if x1 <= x0 or y1 <= y0:
+        return
+    A = np.linalg.inv(M) * n             # flag pixel offset -> texture pixel offset
+    ox, oy = x0 - cx, y0 - cy
+    data = (A[0, 0], A[0, 1], A[0, 0] * ox + A[0, 1] * oy + n / 2,
+            A[1, 0], A[1, 1], A[1, 0] * ox + A[1, 1] * oy + n / 2)
+    im = tex.transform((x1 - x0, y1 - y0), Image.AFFINE, data, resample=Image.BICUBIC)
     alpha_over(canvas, np.array(im, dtype=float) / 255.0, x0, y0)
 
 

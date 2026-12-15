@@ -7054,7 +7054,6 @@ anp_panel.83 = {
 					set_tax_level = medium
 					set_variable = anp_nation_dal_dalmatia
 					s:STATE_DALMATIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x11A0E0 xEFA0C0 } } }
-					s:STATE_ISTRIA = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x3060BF xF0A040 x36B2E3 xB061C0 } } }
 					s:STATE_MONTENEGRO = { set_owner_of_provinces = { country = scope:anp_spawned provinces = { x90A0E0 } } }
 				}
 			}
