@@ -78,10 +78,16 @@ anp_pn_list.1 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -168,6 +174,7 @@ anp_pn_list.1 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_REUNIFIED }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FIN_GRAND_DUCHY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:YUE_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GNG_CLIQUE }
@@ -202,6 +209,9 @@ anp_pn_list.1 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CHI_PRC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_PERISTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PEU_VICEROYALTY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_PRL }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_1922 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PLC_1619 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TRN_POTCHEFSTROOM }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAI_QASIMID }
@@ -213,6 +223,7 @@ anp_pn_list.1 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_ROZVI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALK_RAC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAR_SARDINIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:NEJ_SAUDI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SER_2003 }
@@ -237,6 +248,7 @@ anp_pn_list.1 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FND_UNITED_PROVINCES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BOL_UPPER_PERU }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TAS_VDL }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_WEST }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ORA_WINBURG }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:XIN_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:YUN_CLIQUE }
@@ -323,10 +335,16 @@ anp_pn_list.2 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -374,6 +392,7 @@ anp_pn_list.2 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:YUN_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:XIN_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ORA_WINBURG }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_WEST }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TAS_VDL }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:BOL_UPPER_PERU }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FND_UNITED_PROVINCES }
@@ -398,6 +417,7 @@ anp_pn_list.2 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SER_2003 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:NEJ_SAUDI }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAR_SARDINIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ALK_RAC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:MSH_ROZVI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
@@ -409,6 +429,9 @@ anp_pn_list.2 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAI_QASIMID }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:TRN_POTCHEFSTROOM }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PLC_1619 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_PRL }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_1922 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PEU_VICEROYALTY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AFG_PERISTAN }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:CHI_PRC }
@@ -443,6 +466,7 @@ anp_pn_list.2 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GNG_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:YUE_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FIN_GRAND_DUCHY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_REUNIFIED }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SUD_FUNJ }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
@@ -568,10 +592,16 @@ anp_pn_list.3 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -656,6 +686,8 @@ anp_pn_list.3 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GEO_KARTLI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_REUNIFIED }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_WEST }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GNG_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GUI_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:HBC_COMPANY }
@@ -683,8 +715,11 @@ anp_pn_list.3 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAN_SIKH }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAP_ROMAN_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PEU_VICEROYALTY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PLC_1619 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PNI_RIOGRANDENSE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_CONGRESS }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_PRL }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_1922 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:POR_UK }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
@@ -693,6 +728,7 @@ anp_pn_list.3 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_CAPE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_UNION }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAK_SUMATRA }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAR_SARDINIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_LYON }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCA_KALMAR }
@@ -813,10 +849,16 @@ anp_pn_list.4 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -898,6 +940,7 @@ anp_pn_list.4 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCA_KALMAR }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_LYON }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAR_SARDINIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAK_SUMATRA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_CAPE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_UNION }
@@ -907,7 +950,10 @@ anp_pn_list.4 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:POR_UK }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_CONGRESS }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_PRL }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_1922 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PNI_RIOGRANDENSE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PLC_1619 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PEU_VICEROYALTY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAP_ROMAN_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAN_SIKH }
@@ -936,6 +982,8 @@ anp_pn_list.4 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GUI_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GNG_CLIQUE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_REUNIFIED }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_WEST }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GEO_KARTLI }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
@@ -1058,10 +1106,16 @@ anp_pn_list.5 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -1187,10 +1241,16 @@ anp_pn_list.6 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -1316,10 +1376,16 @@ anp_pn_list.7 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -1445,10 +1511,16 @@ anp_pn_list.8 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -1574,10 +1646,16 @@ anp_pn_list.9 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -1711,10 +1789,16 @@ anp_pn_list.10 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -1848,10 +1932,16 @@ anp_pn_list.11 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -1985,10 +2075,16 @@ anp_pn_list.12 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -2122,10 +2218,16 @@ anp_pn_list.13 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -2254,10 +2356,16 @@ anp_pn_list.14 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -2386,10 +2494,16 @@ anp_pn_list.15 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -2518,10 +2632,16 @@ anp_pn_list.16 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -2650,10 +2770,16 @@ anp_pn_list.17 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -2778,10 +2904,16 @@ anp_pn_list.18 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -2906,10 +3038,16 @@ anp_pn_list.19 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -3034,10 +3172,16 @@ anp_pn_list.20 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -3162,10 +3306,16 @@ anp_pn_list.21 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -3291,10 +3441,16 @@ anp_pn_list.22 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -3420,10 +3576,16 @@ anp_pn_list.23 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -3549,10 +3711,16 @@ anp_pn_list.24 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -3678,10 +3846,16 @@ anp_pn_list.25 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -3727,6 +3901,7 @@ anp_pn_list.25 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:RHN_1806 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AUS_1934 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_REUNIFIED }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
 	}
@@ -3810,10 +3985,16 @@ anp_pn_list.26 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -3858,6 +4039,7 @@ anp_pn_list.26 = {
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_REUNIFIED }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AUS_1934 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:RHN_1806 }
@@ -3942,10 +4124,16 @@ anp_pn_list.27 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -3990,6 +4178,7 @@ anp_pn_list.27 = {
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AUS_1934 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_REUNIFIED }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:RHN_1806 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SCH_1848 }
@@ -4074,10 +4263,16 @@ anp_pn_list.28 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -4124,6 +4319,7 @@ anp_pn_list.28 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_ROMANDY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:RHN_1806 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_RELEASE }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_REUNIFIED }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:AUS_1934 }
 	}
 }
@@ -4206,10 +4402,16 @@ anp_pn_list.29 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -4337,10 +4539,16 @@ anp_pn_list.30 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -4468,10 +4676,16 @@ anp_pn_list.31 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -4599,10 +4813,16 @@ anp_pn_list.32 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -4730,10 +4950,16 @@ anp_pn_list.33 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -4780,6 +5006,9 @@ anp_pn_list.33 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_CONGRESS }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:LAT_COURLAND }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UKR_FREE_TERRITORY }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_PRL }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_1922 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PLC_1619 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
 	}
 }
@@ -4862,10 +5091,16 @@ anp_pn_list.34 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -4909,6 +5144,9 @@ anp_pn_list.34 = {
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PLC_1619 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_PRL }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_1922 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UKR_FREE_TERRITORY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:LAT_COURLAND }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_CONGRESS }
@@ -4994,10 +5232,16 @@ anp_pn_list.35 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -5041,7 +5285,10 @@ anp_pn_list.35 = {
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:LAT_COURLAND }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PLC_1619 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_CONGRESS }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_PRL }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_1922 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UBD_GOVERNORATES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UKR_FREE_TERRITORY }
@@ -5126,10 +5373,16 @@ anp_pn_list.36 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -5176,6 +5429,9 @@ anp_pn_list.36 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UBD_GOVERNORATES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRU_PROPER }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_CONGRESS }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_PRL }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:POL_1922 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:PLC_1619 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:LAT_COURLAND }
 	}
 }
@@ -5258,10 +5514,16 @@ anp_pn_list.37 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -5386,10 +5648,16 @@ anp_pn_list.38 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -5514,10 +5782,16 @@ anp_pn_list.39 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -5642,10 +5916,16 @@ anp_pn_list.40 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -5770,10 +6050,16 @@ anp_pn_list.41 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -5898,10 +6184,16 @@ anp_pn_list.42 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -6026,10 +6318,16 @@ anp_pn_list.43 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -6154,10 +6452,16 @@ anp_pn_list.44 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -6282,10 +6586,16 @@ anp_pn_list.45 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -6410,10 +6720,16 @@ anp_pn_list.46 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -6538,10 +6854,16 @@ anp_pn_list.47 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -6666,10 +6988,16 @@ anp_pn_list.48 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -6794,10 +7122,16 @@ anp_pn_list.49 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -6930,10 +7264,16 @@ anp_pn_list.50 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -7066,10 +7406,16 @@ anp_pn_list.51 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -7202,10 +7548,16 @@ anp_pn_list.52 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -7338,10 +7690,16 @@ anp_pn_list.53 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -7467,10 +7825,16 @@ anp_pn_list.54 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -7596,10 +7960,16 @@ anp_pn_list.55 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -7725,10 +8095,16 @@ anp_pn_list.56 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -7854,10 +8230,16 @@ anp_pn_list.57 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -7983,10 +8365,16 @@ anp_pn_list.58 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -8112,10 +8500,16 @@ anp_pn_list.59 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -8241,10 +8635,16 @@ anp_pn_list.60 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -8370,10 +8770,16 @@ anp_pn_list.61 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -8503,10 +8909,16 @@ anp_pn_list.62 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -8636,10 +9048,16 @@ anp_pn_list.63 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -8769,10 +9187,16 @@ anp_pn_list.64 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -8902,10 +9326,16 @@ anp_pn_list.65 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -9031,10 +9461,16 @@ anp_pn_list.66 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -9160,10 +9596,16 @@ anp_pn_list.67 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -9289,10 +9731,16 @@ anp_pn_list.68 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -9418,10 +9866,16 @@ anp_pn_list.69 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -9547,10 +10001,16 @@ anp_pn_list.70 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -9676,10 +10136,16 @@ anp_pn_list.71 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -9805,10 +10271,16 @@ anp_pn_list.72 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -9934,10 +10406,16 @@ anp_pn_list.73 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -10063,10 +10541,16 @@ anp_pn_list.74 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -10192,10 +10676,16 @@ anp_pn_list.75 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -10321,10 +10811,16 @@ anp_pn_list.76 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -10450,10 +10946,16 @@ anp_pn_list.77 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -10579,10 +11081,16 @@ anp_pn_list.78 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -10708,10 +11216,16 @@ anp_pn_list.79 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -10837,10 +11351,16 @@ anp_pn_list.80 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -10966,10 +11486,16 @@ anp_pn_list.81 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -11097,10 +11623,16 @@ anp_pn_list.82 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -11228,10 +11760,16 @@ anp_pn_list.83 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -11359,10 +11897,16 @@ anp_pn_list.84 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -11490,10 +12034,16 @@ anp_pn_list.85 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -11621,10 +12171,16 @@ anp_pn_list.86 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -11752,10 +12308,16 @@ anp_pn_list.87 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -11883,10 +12445,16 @@ anp_pn_list.88 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -12014,10 +12582,16 @@ anp_pn_list.89 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -12142,10 +12716,16 @@ anp_pn_list.90 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -12270,10 +12850,16 @@ anp_pn_list.91 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -12398,10 +12984,16 @@ anp_pn_list.92 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -12526,10 +13118,16 @@ anp_pn_list.93 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -12655,10 +13253,16 @@ anp_pn_list.94 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -12784,10 +13388,16 @@ anp_pn_list.95 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -12913,10 +13523,16 @@ anp_pn_list.96 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -13042,10 +13658,16 @@ anp_pn_list.97 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -13170,10 +13792,16 @@ anp_pn_list.98 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -13298,10 +13926,16 @@ anp_pn_list.99 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -13426,10 +14060,16 @@ anp_pn_list.100 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -13554,10 +14194,16 @@ anp_pn_list.101 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -13685,10 +14331,16 @@ anp_pn_list.102 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -13816,10 +14468,16 @@ anp_pn_list.103 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -13947,10 +14605,16 @@ anp_pn_list.104 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -14078,10 +14742,16 @@ anp_pn_list.105 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -14207,10 +14877,16 @@ anp_pn_list.106 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -14336,10 +15012,16 @@ anp_pn_list.107 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -14465,10 +15147,16 @@ anp_pn_list.108 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -14594,10 +15282,16 @@ anp_pn_list.109 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -14729,10 +15423,16 @@ anp_pn_list.110 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -14864,10 +15564,16 @@ anp_pn_list.111 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -14999,10 +15705,16 @@ anp_pn_list.112 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -15134,10 +15846,16 @@ anp_pn_list.113 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -15273,10 +15991,16 @@ anp_pn_list.114 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -15412,10 +16136,16 @@ anp_pn_list.115 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -15551,10 +16281,16 @@ anp_pn_list.116 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -15690,10 +16426,16 @@ anp_pn_list.117 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -15741,6 +16483,7 @@ anp_pn_list.117 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_LYON }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAP_ROMAN_REPUBLIC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAR_SARDINIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
 	}
@@ -15824,10 +16567,16 @@ anp_pn_list.118 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -15872,6 +16621,7 @@ anp_pn_list.118 = {
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_REPUBLIC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAR_SARDINIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAP_ROMAN_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:VEN_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_LYON }
@@ -15958,10 +16708,16 @@ anp_pn_list.119 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -16006,6 +16762,7 @@ anp_pn_list.119 = {
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:LOM_1815 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAP_ROMAN_REPUBLIC }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAR_SARDINIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_LYON }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
@@ -16092,10 +16849,16 @@ anp_pn_list.120 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -16143,6 +16906,7 @@ anp_pn_list.120 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SIC_TWO_SICILIES }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_LYON }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAR_SARDINIA }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PAP_ROMAN_REPUBLIC }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:LOM_1815 }
 	}
@@ -16226,10 +16990,16 @@ anp_pn_list.121 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -16357,10 +17127,16 @@ anp_pn_list.122 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -16488,10 +17264,16 @@ anp_pn_list.123 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -16619,10 +17401,16 @@ anp_pn_list.124 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -16750,10 +17538,16 @@ anp_pn_list.125 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -16801,6 +17595,7 @@ anp_pn_list.125 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_1815 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_WEST }
 	}
 }
 
@@ -16882,10 +17677,16 @@ anp_pn_list.126 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -16928,6 +17729,7 @@ anp_pn_list.126 = {
 		set_global_variable = { name = anp_cd_MTB_MTHWAKAZI value = cd:MTB }
 		set_global_variable = { name = anp_cd_SAK_SUMATRA value = cd:SAK }
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_WEST }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_1815 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
@@ -17014,10 +17816,16 @@ anp_pn_list.127 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -17062,6 +17870,7 @@ anp_pn_list.127 = {
 		set_global_variable = { name = anp_cd_KLT_KALIMANTAN value = cd:KLT }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_WEST }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_BURGUNDY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_1815 }
@@ -17146,10 +17955,16 @@ anp_pn_list.128 = {
 		set_global_variable = { name = anp_cd_GEO_KARTLI value = cd:GEO }
 		set_global_variable = { name = anp_cd_KAS_1822 value = cd:KAS }
 		set_global_variable = { name = anp_cd_AUS_1934 value = cd:AUS }
+		set_global_variable = { name = anp_cd_GER_WEST value = cd:GER }
+		set_global_variable = { name = anp_cd_GER_REUNIFIED value = cd:GER }
+		set_global_variable = { name = anp_cd_POL_PRL value = cd:POL }
+		set_global_variable = { name = anp_cd_POL_1922 value = cd:POL }
+		set_global_variable = { name = anp_cd_PLC_1619 value = cd:PLC }
 		set_global_variable = { name = anp_cd_SER_2003 value = cd:SER }
 		set_global_variable = { name = anp_cd_SAF_UNION value = cd:SAF }
 		set_global_variable = { name = anp_cd_TRN_COLONY value = cd:TRN }
 		set_global_variable = { name = anp_cd_TAS_VDL value = cd:TAS }
+		set_global_variable = { name = anp_cd_SAR_SARDINIA value = cd:SAR }
 		set_global_variable = { name = anp_cd_TUS_ETRURIA value = cd:TUS }
 		set_global_variable = { name = anp_cd_UKR_FREE_TERRITORY value = cd:UKR }
 		set_global_variable = { name = anp_cd_SCA_KALMAR value = cd:SCA }
@@ -17195,6 +18010,7 @@ anp_pn_list.128 = {
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_BURGUNDY }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:UNL_1815 }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:PRC_1871 }
+		add_to_global_variable_list = { name = anp_pn_list target = flag:GER_WEST }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_EMPIRE }
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FRA_BOURBON }
 	}

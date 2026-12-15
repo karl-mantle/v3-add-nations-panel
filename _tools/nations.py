@@ -257,6 +257,47 @@ ILLYRIAN_PROVINCES = [
 # The Nations tab's categories are vanilla's strategic regions (common/strategic_regions): each
 # potential nation is in the one holding its capital state, worked out by the generator; the
 # dropdown shows All, then each region that has a nation, A to Z.
+# The mod's own dynamic names (vanilla's common/dynamic_country_names), by tag. The generator writes them
+# with the tag's vanilla names (common/dynamic_country_names/zz_anp_dynamic_country_names.txt) and their
+# names and adjectives (localization/english/anp_dynamic_names_l_english.yml). "trigger" is vanilla
+# script, as in vanilla's file. An optional "flag" (a coat of arms) is flown whenever the trigger holds.
+DYNAMIC_NAMES = {
+    "GER": [
+        # the user's rule: a German republic holding none of the states that made up East Germany
+        {"key": "anp_dyn_c_west_germany", "name": "West Germany", "adjective": "West German", "priority": 10,
+         "trigger": """scope:actor ?= {
+	country_has_monarchy_law = no
+	NOT = {
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_SAXONY
+				state_region = s:STATE_ANHALT
+				state_region = s:STATE_MECKLENBURG
+				state_region = s:STATE_BRANDENBURG
+			}
+		}
+	}
+}"""},
+    ],
+    "SAR": [
+        # the user's rule, like vanilla's Sicily and Naples for the Two Sicilies: the island alone is
+        # Sardinia (with the island's modern flag), the mainland alone Piedmont
+        {"key": "anp_dyn_c_sardinia", "name": "Sardinia", "adjective": "Sardinian", "priority": 0,
+         "flag": "anp_SAR_sardinia",
+         "trigger": """exists = scope:actor
+scope:actor ?= {
+	owns_entire_state_region = STATE_SARDINIA
+	NOT = { owns_entire_state_region = STATE_PIEDMONT }
+}"""},
+        {"key": "anp_dyn_c_piedmont", "name": "Piedmont", "adjective": "Piedmontese", "priority": 0,
+         "trigger": """exists = scope:actor
+scope:actor ?= {
+	NOT = { owns_entire_state_region = STATE_SARDINIA }
+	owns_entire_state_region = STATE_PIEDMONT
+}"""},
+    ],
+}
+
 # The mod's own tags, ones vanilla does not define. The generator writes each one's country definition
 # (common/country_definitions/anp_countries.txt) and its names (localization/english/
 # anp_countries_l_english.yml), and checks the tag is unused in vanilla and its culture, religion,
@@ -2361,6 +2402,185 @@ POTENTIAL_NATIONS = [
          "law_slavery_banned",
          "law_public_health_insurance",
      ]},
+    {"id": "GER_WEST", "theme": "cold_war", "tag": "GER", "name": "West Germany", "subtitle": "Bonn Republic, 1957-1990",
+     "description": "The Federal Republic was founded in 1949 from the American, British and French zones, with its capital at Bonn. The Saar, a French protectorate, joined it in 1957. Its economic miracle made it Western Europe's largest economy, and it joined NATO and the European communities while the East stayed under Soviet rule.",
+     "flag": "GER_modern", "kind": "recognised", "tech_tier": 2,
+     "capital_state": "STATE_NORTH_RHINE", "capital_province": "x518021",   # Bonn
+     # the Federal Republic with the Saar (1957-1990): not West Berlin, an exclave under the Western
+     # Allies; North Schleswig was Denmark's and Eupen-Malmedy Belgium's from 1920
+     "territory": {"states": [
+         "STATE_RUHR", "STATE_RHINELAND", "STATE_WESTPHALIA", "STATE_HANNOVER", "STATE_ELBE",
+         "STATE_HESSE", "STATE_BADEN", "STATE_WURTTEMBERG", "STATE_FRANCONIA", "STATE_BAVARIA"],
+                   "provinces": [   # the held parts of Schleswig Holstein, Brunswick, North Rhine (_tools/borders/split.py)
+         "x00C060", "x60809F", "x64824C", "x804160", "xBFCC21", "xE000A0", "x2180E0", "xA001E0", "xA61E6E",
+         "x29CCD6", "x518021", "x8001E0", "x834B66", "x9F4072"]},
+     "laws": [
+         "law_mass_conscription",
+         "law_elected_bureaucrats",
+         "law_freedom_of_conscience",
+         "law_cultural_exclusion",
+         "law_universal_suffrage",
+         "law_parliamentary_republic",
+         "law_interventionism",
+         "law_public_schools",
+         "law_guaranteed_liberties",
+         "law_commercialized_agriculture",
+         "law_dedicated_police",
+         "law_graduated_taxation",
+         "law_free_trade",
+         "law_protected_speech",
+         "law_worker_protections",
+         "law_right_to_associate",
+         "law_compulsory_primary_school",
+         "law_migration_controls",
+         "law_womens_suffrage",
+         "law_slavery_banned",
+         "law_public_health_insurance",
+         "law_old_age_pension",
+     ]},
+    {"id": "GER_REUNIFIED", "theme": "cold_war", "tag": "GER", "name": "Germany", "subtitle": "Reunified Germany, 1990",
+     "description": "The Berlin Wall fell in November 1989, and on 3 October 1990 the five states of the East joined the Federal Republic. The Two Plus Four Treaty fixed its borders on the Oder and Neisse, and Berlin became its capital again.",
+     "flag": "GER_modern", "kind": "recognised", "tech_tier": 2,
+     # the Federal Republic and the former East: Germany within its 1990 borders, east to the Oder and Neisse
+     "territory": {"states": [
+         "STATE_RUHR", "STATE_RHINELAND", "STATE_WESTPHALIA", "STATE_HANNOVER", "STATE_ELBE",
+         "STATE_BRUNSWICK", "STATE_HESSE", "STATE_BADEN", "STATE_WURTTEMBERG", "STATE_FRANCONIA",
+         "STATE_BAVARIA", "STATE_SAXONY", "STATE_ANHALT", "STATE_MECKLENBURG"],
+                   "provinces": [   # the held parts of Schleswig Holstein, North Rhine, Brandenburg, Pomerania, Lower Silesia (_tools/borders/split.py)
+         "x00C060", "x60809F", "x64824C", "x804160", "xBFCC21", "xE000A0", "x29CCD6", "x518021", "x8001E0",
+         "x834B66", "x9F4072", "x069CFB", "x61C0A0", "x76EF4E", "x82F9A8", "x83B1A8", "x9B9076", "x9E7304",
+         "xA040A0", "xA65DA6", "xDF4020", "xF8D457", "x19AE19", "x567452", "xA04121", "xE1A03A", "x272E48",
+         "x614121"]},
+     "laws": [
+         "law_mass_conscription",
+         "law_elected_bureaucrats",
+         "law_freedom_of_conscience",
+         "law_cultural_exclusion",
+         "law_universal_suffrage",
+         "law_parliamentary_republic",
+         "law_interventionism",
+         "law_public_schools",
+         "law_guaranteed_liberties",
+         "law_commercialized_agriculture",
+         "law_dedicated_police",
+         "law_graduated_taxation",
+         "law_free_trade",
+         "law_protected_speech",
+         "law_worker_protections",
+         "law_right_to_associate",
+         "law_compulsory_primary_school",
+         "law_migration_controls",
+         "law_womens_suffrage",
+         "law_slavery_banned",
+         "law_public_health_insurance",
+         "law_old_age_pension",
+     ]},
+    {"id": "POL_PRL", "tag": "POL", "name": "Poland", "subtitle": "Polish People's Republic, 1952",
+     "description": "Poland was moved west at the end of the Second World War: the Soviet Union kept its eastern lands to the Curzon line, and Poland took Germany's lands east of the Oder and Neisse, Danzig and the south of East Prussia, expelling their Germans. Its Communist rulers named it the Polish People's Republic in 1952; it lasted until 1989.",
+     "flag": "POL_republic", "kind": "recognised", "tech_tier": 2,
+     # Poland's post-1945 borders: the Oder-Neisse line, with Stettin and Swinemunde west of the Oder,
+     # and the Curzon line in the east (Bialystok and Przemysl kept; Grodno, Brest and Lwow Soviet)
+     "territory": {"states": [
+         "STATE_GREATER_POLAND", "STATE_MAZOVIA", "STATE_LESSER_POLAND", "STATE_WEST_GALICIA",
+         "STATE_POSEN", "STATE_WEST_PRUSSIA", "STATE_UPPER_SILESIA"],
+                   "provinces": [   # the held parts of East Prussia, Pomerania, Brandenburg, Lower Silesia (_tools/borders/split.py)
+         "x47C900", "x5428E6", "x6E8875", "x7A6061", "x7D6DC3", "x9FD037", "xABC4AE", "xAEA6D6", "xBF9F20",
+         "xC04521", "xEEF586", "x0180A0", "x3C26DD", "x3E3572", "x6A53CF", "x8001A0", "x86E6F2", "x89A2A9",
+         "x8C6982", "x8D1E12", "xA0C020", "xA9BD82", "xCDEAE4", "xD4C37D", "xEF5730", "x28CEC2", "x514C51",
+         "x60BF20", "xB90BFF", "xF77289", "x1B72C9", "x6E617F", "x732DC0", "x94D624", "xC00121", "xC108EA",
+         "xCE74AB"]},
+     "laws": [
+         "law_mass_conscription",
+         "law_appointed_bureaucrats",
+         "law_total_separation",
+         "law_national_supremacy",
+         "law_single_party_state",
+         "law_council_republic",
+         "law_command_economy",
+         "law_public_schools",
+         "law_secret_police",
+         "law_peasant_proprietorship",
+         "law_militarized_police",
+         "law_graduated_taxation",
+         "law_protectionism",
+         "law_outlawed_dissent",
+         "law_corporatized_unions",
+         "law_closed_borders",
+         "law_women_in_the_workplace",
+         "law_slavery_banned",
+         "law_public_health_insurance",
+         "law_old_age_pension",
+     ]},
+    {"id": "POL_1922", "tag": "POL", "name": "Poland", "subtitle": "Second Polish Republic, 1922",
+     "description": "Reborn in 1918, Poland fought its way to its borders: Greater Poland rose against Germany, the Treaty of Riga split Belarus and Ukraine with the Soviets in 1921, Upper Silesia was divided after a plebiscite, and Wilno was annexed in 1922. Danzig was a free city outside it. It lasted until the German and Soviet invasions of 1939.",
+     "flag": "POL_republic", "kind": "recognised", "tech_tier": 2,
+     # Poland's 1922-1939 borders: the Posen and West Prussian lands (the Corridor, without Danzig and
+     # without the strips Germany kept), East Upper Silesia, Galicia, Volhynia, the Wilno lands and
+     # western Belarus to the Riga line
+     "territory": {"states": [
+         "STATE_GREATER_POLAND", "STATE_MAZOVIA", "STATE_LESSER_POLAND", "STATE_WEST_GALICIA",
+         "STATE_EAST_GALICIA", "STATE_VOLHYNIA", "STATE_VILNIUS", "STATE_BREST"],
+                   "provinces": [   # the held parts of Posen, West Prussia, Upper Silesia, Minsk, Vitebsk, Riga (_tools/borders/split.py)
+         "x1FA1E1", "x2141A0", "x2E6001", "x41E0A0", "x635336", "x999CEE", "xC02121", "xE513C0", "xF962B2",
+         "xFCC7B7", "x178C99", "x374AC3", "x41A021", "x55FD02", "x611F2F", "x945000", "xBAF66D", "x5E9091",
+         "x7B2F62", "x821F52", "x28C9D9", "x2FD0B1", "x416161", "x4B3105", "x80E0A0", "x6CEBE0", "x9126B4",
+         "xA42E0B", "xD4812D", "xBF2060"]},
+     "laws": [
+         "law_mass_conscription",
+         "law_appointed_bureaucrats",
+         "law_freedom_of_conscience",
+         "law_national_supremacy",
+         "law_universal_suffrage",
+         "law_parliamentary_republic",
+         "law_interventionism",
+         "law_public_schools",
+         "law_right_of_assembly",
+         "law_tenant_farmers",
+         "law_dedicated_police",
+         "law_graduated_taxation",
+         "law_protectionism",
+         "law_worker_protections",
+         "law_right_to_associate",
+         "law_compulsory_primary_school",
+         "law_migration_controls",
+         "law_womens_suffrage",
+         "law_slavery_banned",
+         "law_public_health_insurance",
+     ]},
+    {"id": "PLC_1619", "tag": "PLC", "name": "Poland-Lithuania", "subtitle": "Polish-Lithuanian Commonwealth, 1619",
+     "description": "The Commonwealth of the Two Nations joined the Kingdom of Poland and the Grand Duchy of Lithuania under one elected king and a Sejm of the nobility. After the Truce of Deulino in 1619 it reached its greatest extent, from the Baltic to the Dnieper's left bank and from Livonia to the Black Sea steppe.",
+     "kind": "recognised", "tech_tier": 2, "capital_state": "STATE_GREATER_POLAND",   # Warsaw, the royal seat from 1596
+     # the Crown and the Grand Duchy after the Truce of Deulino: Royal Prussia with Warmia and Elbing,
+     # Livonia with Riga and Dorpat (Pernau Swedish from 1617), Smolensk, Seversk and the left-bank
+     # Ukraine to Poltava; not the fiefs of Ducal Prussia and Courland
+     "territory": {"states": [
+         "STATE_GREATER_POLAND", "STATE_MAZOVIA", "STATE_LESSER_POLAND", "STATE_WEST_GALICIA",
+         "STATE_EAST_GALICIA", "STATE_VOLHYNIA", "STATE_POSEN", "STATE_WEST_PRUSSIA", "STATE_LITHUANIA",
+         "STATE_VILNIUS", "STATE_BREST", "STATE_MINSK", "STATE_MOGILEV", "STATE_VITEBSK",
+         "STATE_CHERNIHIV", "STATE_KIEV", "STATE_RIGA"],
+                   "provinces": [   # the held parts of East Prussia, Smolensk, Pskov, Oryol, Kharkov, Tartu (_tools/borders/split.py)
+         "x5428E6", "x6E8875", "x7A6061", "xEEF586", "x03673A", "x1A2893", "x219D59", "x25D843", "x534355",
+         "x6100EC", "x74F08E", "x93DF31", "x9BF7E1", "xACF404", "xC0A060", "xD8537A", "xECBC4D", "xFBBA8C",
+         "x4C8BB8", "x6D38D7", "x9ECE91", "xD1D45B", "x53EF9C", "x93157C", "xC0DF60", "xFEFF16", "x1458A6",
+         "x270CD8", "x2C6090", "x3ACCE8", "x7EAE07", "x817D22", "xBCC260", "xC482AD", "xCB4129", "xCD72A1",
+         "xDAAE11", "xE08061", "xE682D3", "xE6CADD", "x0121A0", "x01A021", "x297D54", "x6D20F8", "xB9FF4E",
+         "xBCF2BB", "xBF6060", "xD5B5D2"]},
+     "laws": [
+         "law_peasant_levies",
+         "law_hereditary_bureaucrats",
+         "law_freedom_of_conscience",
+         "law_national_supremacy",
+         "law_landed_voting",
+         "law_monarchy",
+         "law_traditionalism",
+         "law_religious_schools",
+         "law_serfdom",
+         "law_local_police",
+         "law_land_based_taxation",
+         "law_mercantilism",
+         "law_no_workers_rights",
+         "law_slavery_banned",
+     ]},
     {"id": "SER_2003", "tag": "SER", "name": "Serbia and Montenegro", "subtitle": "State Union, 2003",
      "description": "In 2003 the Federal Republic of Yugoslavia became the State Union of Serbia and Montenegro, a loose union of two republics with Kosovo under UN administration. Montenegro voted to leave in 2006, ending the last remnant of Yugoslavia.",
      "flag": "SER", "kind": "recognised", "tech_tier": 3, "variables": ["serbian_montenegro"],
@@ -2456,6 +2676,26 @@ POTENTIAL_NATIONS = [
          "law_tenant_farmers",                # land_reform
          "law_migration_controls",            # migration
          "law_dedicated_police",              # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "SAR_SARDINIA", "theme": "napoleonic", "tag": "SAR", "name": "Sardinia", "subtitle": "The court at Cagliari, 1799",
+     "description": "When France took Piedmont in 1798, King Charles Emmanuel IV fled to his island of Sardinia, the one part of his realm the French never reached. The House of Savoy ruled from Cagliari under British naval protection until Napoleon's fall restored it to Turin in 1814.",
+     "flag": "anp_SAR_sardinia", "kind": "recognised", "tech_tier": 2, "territory": {"states": ["STATE_SARDINIA"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_serfdom",                       # land_reform: Sardinia's feudal rights lasted to the 1830s
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
          "law_slavery_banned",                # slavery
          "law_land_based_taxation",           # taxation
          "law_mercantilism",                  # trade_policy

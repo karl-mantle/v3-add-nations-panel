@@ -29,3 +29,25 @@ anp_TSW_bechuanaland = {
 	pattern = "pattern_solid.tga"
 	color1 = "blue"
 }
+
+# Sardinia's modern flag (the Four Moors, official since 1999): white, St George's red cross, a Moor's
+# head with a white band on its forehead in each quarter, facing away from the hoist
+anp_SAR_sardinia = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	colored_emblem = {
+		texture = "ce_cross_england.dds"
+		color1 = "red"
+		color2 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_moors_head.dds"
+		color1 = "black_light"
+		color2 = "white"
+		color3 = "white"
+		instance = { scale = { -0.36 0.36 } position = { 0.22 0.23 } }
+		instance = { scale = { -0.36 0.36 } position = { 0.78 0.23 } }
+		instance = { scale = { -0.36 0.36 } position = { 0.22 0.77 } }
+		instance = { scale = { -0.36 0.36 } position = { 0.78 0.77 } }
+	}
+}

@@ -125,6 +125,60 @@ RULES = {
   "STATE_ADANA": lambda la, lo: lo > 34.4,
   "STATE_PALESTINE": lambda la, lo: la > 32.8,
  },
+ "GER_WEST": {
+  # North Schleswig voted for Denmark in 1920; Flensburg stayed German
+  "STATE_SCHLESWIG_HOLSTEIN": lambda la, lo: la < 54.9,
+  # Wernigerode, Blankenburg and Halberstadt were in the East
+  "STATE_BRUNSWICK": lambda la, lo: lo < 10.6,
+  # Eupen and Malmedy were Belgium's from 1920
+  "STATE_NORTH_RHINE": lambda la, lo: not (lo < 6.1 and la < 50.7),
+ },
+ "GER_REUNIFIED": {
+  "STATE_SCHLESWIG_HOLSTEIN": lambda la, lo: la < 54.9,
+  "STATE_NORTH_RHINE": lambda la, lo: not (lo < 6.1 and la < 50.7),
+  # the Oder-Neisse line: Neumark, Sternberg and east Lusatia went to Poland
+  "STATE_BRANDENBURG": lambda la, lo: lo < 14.7,
+  # Western Pomerania (Rugen, Stralsund, Anklam, Pasewalk, Schwedt); Stettin and Swinemunde Polish
+  "STATE_POMERANIA": lambda la, lo: lo < 14.4,
+  # Silesia west of the Neisse: Hoyerswerda and Gorlitz
+  "STATE_LOWER_SILESIA": lambda la, lo: lo < 15.1,
+ },
+ "POL_PRL": {
+  # the south of East Prussia (Warmia, Masuria, Elbing); the north with Konigsberg Soviet, Memel Lithuanian
+  "STATE_EAST_PRUSSIA": lambda la, lo: la < 54.3,
+  # east of the Oder and Neisse, with Stettin and Swinemunde
+  "STATE_POMERANIA": lambda la, lo: lo >= 14.4,
+  "STATE_BRANDENBURG": lambda la, lo: lo >= 14.7,
+  "STATE_LOWER_SILESIA": lambda la, lo: lo >= 15.1,
+ },
+ "POL_1922": {
+  # Germany kept the western strip (Deutsch Krone, Flatow, Schneidemuhl, Meseritz)
+  "STATE_POSEN": lambda la, lo: lo > 16.0 and not (la > 53.2 and lo < 17.2),
+  # the Corridor without the Free City of Danzig (Danzig, Zoppot, the Vistula delta)
+  "STATE_WEST_PRUSSIA": lambda la, lo: not (la > 54.25 and lo > 18.6),
+  # East Upper Silesia after the 1921 plebiscite: Katowice, Konigshutte, Pless, Rybnik
+  "STATE_UPPER_SILESIA": lambda la, lo: lo > 18.5,
+  # the Riga line west of Minsk: Nesvizh, Stolbtsy, Baranovichi's lands, Polesie to Davyd-Haradok
+  "STATE_MINSK": lambda la, lo: lo < 27.35 or (la < 51.8 and lo < 27.6),
+  # Dzisna, Hlybokaye, Dokshytsy, Vileyka
+  "STATE_VITEBSK": lambda la, lo: lo < 28.0 or (la > 55.5 and lo < 28.25),
+  # Braslaw
+  "STATE_RIGA": lambda la, lo: la < 56.0 and lo < 27.0,
+ },
+ "PLC_1619": {
+  # Warmia and Elbing (Royal Prussia); Ducal Prussia was a fief
+  "STATE_EAST_PRUSSIA": lambda la, lo: 53.7 < la < 54.25 and lo < 20.7,
+  # Deulino: Smolensk, Roslavl, Dorogobuzh; Vyazma Russian
+  "STATE_SMOLENSK": lambda la, lo: lo < 33.8,
+  # Deulino: Velizh's and Bely's lands; Velikiye Luki, Toropets and Pskov Russian
+  "STATE_PSKOV": lambda la, lo: la < 56.1,
+  # Deulino: Pochep and Trubchevsk; Bryansk Russian
+  "STATE_ORYOL": lambda la, lo: lo < 33.6 or (la < 52.7 and lo < 34.1),
+  # the Kiev voivodeship's left bank to Poltava and Lubny; Sumy and Kharkiv were Muscovy's
+  "STATE_KHARKOV": lambda la, lo: la < 50.85 and lo < 34.6,
+  # Dorpat and Fellin; Pernau was Swedish from 1617
+  "STATE_TARTU": lambda la, lo: lo > 25.0,
+ },
 }
 
 
