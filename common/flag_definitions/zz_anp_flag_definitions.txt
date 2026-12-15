@@ -22,6 +22,32 @@ AHU = {
 		}
 	}
 }
+FLK = { 
+	flag_definition = {
+		coa = FLK
+		subject_canton = FLK
+		allow_overlord_canton = yes
+		priority = 1
+	}
+	flag_definition = {  # Islas Malvinas
+		coa = ARG_republic
+		subject_canton = ARG_republic
+		priority = 100
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:ARG }
+		}
+	}
+	flag_definition = {  # Islas Malvinas
+		coa = SPA
+		subject_canton = SPA
+		priority = 100
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+		}
+	}
+}
 GNG = {
 	flag_definition = {  # Guangxi Clique
 		coa = CHI_dictatorship
@@ -39,6 +65,39 @@ GUI = {
 		trigger = {
 			exists = scope:actor
 			scope:actor ?= { has_variable = anp_nation_gui_clique }
+		}
+	}
+}
+GUY = { 
+	flag_definition = {
+		coa = GUY
+		subject_canton = GUY
+		priority = 1
+	}
+	flag_definition = {  
+		coa = GUY_british
+		allow_overlord_canton = yes
+		priority = 50
+		trigger = {
+			coa_def_british_ensign_trigger = yes
+		}
+	}
+	flag_definition = {  # Guayana Esequiba
+		coa = VNZ_republic
+		subject_canton = VNZ_republic
+		priority = 100
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:VNZ }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba
+		coa = SPA
+		subject_canton = SPA
+		priority = 100
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
 		}
 	}
 }

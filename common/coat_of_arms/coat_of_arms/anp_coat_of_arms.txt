@@ -2,7 +2,7 @@
 # entries vanilla has no flag for. Hand-edited: the generator copies this file into
 # common/coat_of_arms/coat_of_arms/anp_coat_of_arms.txt and _tools/render_flags.py draws from it as
 # from vanilla's. An entry uses one by its "flag"; with "flag_in_game" the placed nation flies it too.
-# Names start with anp_. Only real flags go here (the user's rule): an entry with no real flag keeps
+# Names start with anp_ (a NEW_TAGS tag's are named after it, as vanilla's). Only real flags go here (the user's rule): an entry with no real flag keeps
 # the one the game generates for its tag.
 
 # Botswana, 1966: light blue, with a black band edged in white (heights 9:1:4:1:9)
@@ -49,5 +49,367 @@ anp_SAR_sardinia = {
 		instance = { scale = { -0.36 0.36 } position = { 0.78 0.23 } }
 		instance = { scale = { -0.36 0.36 } position = { 0.22 0.77 } }
 		instance = { scale = { -0.36 0.36 } position = { 0.78 0.77 } }
+	}
+}
+
+# The mod's own tags (NEW_TAGS in nations.py), named after the tag as vanilla's are; their flag
+# definitions are in anp_flag_definitions.txt
+
+# Dalmatia (DAL), the user's design
+DAL = {
+	pattern = "pattern_horizontal_split_01.tga"
+	color2 = "blue"
+	color1 = "yellow_dark"
+}
+
+# Theodoro (FEO), the user's designs
+FEO = {
+	pattern = "pattern_vertical_split_01.tga"
+	color1 = "red"
+	color2 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_eagle_double_headed.dds"
+		color1 = "black"
+		color2 = "feldgrau"
+		instance = { scale = { 0.8 0.8 } }
+	}
+}
+FEO_communist = {
+	pattern = "pattern_horizontal_split_01.tga"
+	color1 = "white"
+	color2 = "black"
+
+	colored_emblem = {
+		texture = "ce_bicolor_left_third.dds"
+		color1 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_hammer_and_sickle.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.5 0.5 } position = { 0.17 0.5 } }
+	}
+}
+FEO_fascist = {
+	pattern = "pattern_horizontal_split_01.tga"
+	color1 = "black"
+	color2 = "green"
+
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "black"
+		instance = { scale = { 0.8 0.8 } }
+	}
+}
+FEO_republic = {
+	pattern = "pattern_horizontal_split_01.tga"
+	color2 = "black"
+	color1 = "white"
+}
+
+# Falkland Islands (FLK): a British blue ensign with the islands' badge on the fly (simplified: the
+# shield of waves with the ship Desire), the overlord's canton drawn by its flag definition
+FLK = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_shield_heater.dds"
+		color1 = "blue_light"
+		color2 = "white"
+		instance = { scale = { 0.46 0.46 } position = { 0.75 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_shield_wave_overlay.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.46 0.46 } position = { 0.75 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_ship_manchester.dds"
+		color1 = "brown"
+		color2 = "pearl"
+		color3 = "red"
+		instance = { scale = { 0.26 0.26 } position = { 0.75 0.43 } }
+	}
+}
+
+# Genoa (GEN), the user's designs
+GEN = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_cross_england.dds"
+		color1 = "red"
+	}
+}
+GEN_fascist = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_cross_england.dds"
+		color1 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_eagle_italy_fascist.dds"
+		color1 = "black"
+		color2 = "white"
+		instance = { scale = { 0.4 0.4 } position = { 0.2 0.2 } }
+	}
+	colored_emblem = {
+		texture = "ce_fasces_horizontal.dds"
+		color1 = "tan"
+		color2 = "pearl"
+		instance = { scale = { 0.4 0.4 } position = { 0.2 0.3 } }
+	}
+}
+
+# Guyana (GUY), the user's design
+GUY = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	colored_emblem = {
+		texture = "ce_tricolor_fimbriated_thin.dds"
+		color1 = "green"
+		color2 = "red_light"
+		color3 = "green"
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.35 0.35 } position = { 0.25 0.5 } }
+		instance = { scale = { 0.35 0.35 } position = { 0.5 0.5 } }
+		instance = { scale = { 0.35 0.35 } position = { 0.75 0.5 } }
+	}
+}
+
+# British Guiana (GUY under Britain): a British blue ensign with the colony's badge on the fly (simplified:
+# its three-masted ship on the sea, Damus Petimusque Vicissim), the canton drawn by its flag definition
+GUY_british = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		instance = { scale = { 0.42 0.42 } position = { 0.75 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_ship_manchester.dds"
+		color1 = "brown"
+		color2 = "pearl"
+		color3 = "red"
+		instance = { scale = { 0.3 0.3 } position = { 0.75 0.49 } }
+	}
+}
+
+# Herzegovina (HRZ), the user's designs: the red and yellow by default, the crescent as a monarchy
+# (the user swapped them, so the Ottoman eyalet flies the crescent)
+HRZ_monarchy = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_crescent_star_08.dds"
+		color1 = "white"
+		instance = { scale = { -1 1 } position = { 0.66 0.5 } }
+	}
+}
+HRZ_fascist = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_cross_couped.dds"
+		color1 = "white"
+		instance = { scale = { 0.5 0.5 } position = { 0.25 0.25 } }
+		instance = { scale = { 0.5 0.5 } position = { 0.25 0.75 } }
+	}
+}
+HRZ = {
+	pattern = "pattern_horizontal_split_01.tga"
+	color2 = "yellow"
+	color1 = "red_dark"
+}
+
+# Livonia (LIV), the user's designs
+LIV = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal_fifth.dds"
+		color1 = "white"
+		color2 = "blue"
+	}
+}
+LIV_communist = {
+	pattern = "pattern_border_triangles.dds"
+	color1 = "black"
+	color2 = "black"
+	color3 = "green"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "green"
+		instance = { scale = { 0.85 0.75 } }
+	}
+	colored_emblem = {
+		texture = "ce_hammer_and_sickle.dds"
+		color1 = "black"
+		instance = { scale = { 0.7 0.7 } }
+	}
+}
+LIV_fascist = {
+	pattern = "pattern_border_triangles.dds"
+	color1 = "black"
+	color2 = "black"
+	color3 = "green"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "green"
+		instance = { scale = { 0.85 0.75 } }
+	}
+	colored_emblem = {
+		texture = "ce_fasces_horizontal.dds"
+		color1 = "brown"
+		color2 = "feldgrau"
+	}
+}
+LIV_monarchy = {
+	pattern = "pattern_border_triangles.dds"
+	color1 = "black"
+	color2 = "black"
+	color3 = "green"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "green"
+		instance = { scale = { 0.85 0.75 } }
+	}
+	colored_emblem = {
+		texture = "ce_eagle_double_headed.dds"
+		color1 = "black"
+		instance = { scale = { 0.7 0.7 } }
+	}
+	colored_emblem = {
+		texture = "ce_eagle_doubleheaded_austria_claws.dds"
+		color1 = "yellow"
+		color2 = "pearl"
+		color3 = "red"
+		instance = { scale = { 0.7 0.7 } }
+	}
+}
+LIV_theocracy = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_cross_patty.dds"
+		color1 = "black"
+		instance = { scale = { 0.75 0.75 } }
+	}
+}
+LIV_subject_RUS = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal.dds"
+		color1 = "white"
+		color2 = "green_vibrant"
+	}
+}
+
+# Macedonia (MCD): the user had no flag, so Greek Macedonia's, the gold Vergina Sun (the Argead kings'
+# sixteen-rayed star) on blue
+MCD = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_star_16.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+
+# Moravia (MOV): the land's own flag, yellow over red (the user's had them the other way up); as a
+# monarchy the Moravian arms, a crowned red and white eagle on blue; the user's communist and fascist
+MOV = {
+	pattern = "pattern_horizontal_split_01.tga"
+	color1 = "yellow"
+	color2 = "red"
+}
+MOV_monarchy = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_eagle_crown.dds"
+		color1 = "red"
+		color2 = "white"
+		color3 = "yellow"
+		instance = { scale = { 0.8 0.8 } }
+	}
+}
+MOV_communist = {
+	pattern = "pattern_horizontal_split_01.tga"
+	color1 = "red"
+	color2 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_hammer_and_sickle.dds"
+		color1 = "blue"
+	}
+}
+MOV_fascist = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal.dds"
+		color1 = "red"
+		color2 = "blue"
+	}
+}
+
+# Northumbria (NOL), the user's designs
+NOL = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_stripes_08.dds"
+		color1 = "yellow"
+		instance = { scale = { 1 1.5 } rotation = 90 }
+	}
+}
+NOL_monarchy = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_rhombus.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.2 0.5 } position = { 0.1 0.5 } }
+		instance = { scale = { 0.2 0.5 } position = { 0.3 0.5 } }
+		instance = { scale = { 0.2 0.5 } position = { 0.5 0.5 } }
+		instance = { scale = { 0.2 0.5 } position = { 0.7 0.5 } }
+		instance = { scale = { 0.2 0.5 } position = { 0.9 0.5 } }
+	}
+}
+NOL_republic = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_stripes_08.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.33 1.5 } position = { 0.5 0.2 } rotation = 90 }
+		instance = { scale = { 0.33 1.5 } position = { 0.5 0.8 } rotation = -90 }
 	}
 }

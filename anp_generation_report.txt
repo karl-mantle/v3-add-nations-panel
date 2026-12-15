@@ -1,6 +1,6 @@
 Add Nations Panel - generation report
 
-Placed from the panel: 124 potential nations, 734 All Tags nations
+Placed from the panel: 137 potential nations, 734 All Tags nations
 
 Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,
 states, provinces, ~pops, claims), each twice: on its whole land (a potential nation's territory,
@@ -169,6 +169,32 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   TAS_VDL opm        pn   TAS  recognised   tier 2  STATE_TASMANIA           x4BBCDF    1 states    1 provinces  2k  0 claims
   SAR_SARDINIA       pn   SAR  recognised   tier 2  STATE_SARDINIA           xDC4AE3    1 states    8 provinces  524k  0 claims
   SAR_SARDINIA opm   pn   SAR  recognised   tier 2  STATE_SARDINIA           xDC4AE3    1 states    1 provinces  66k  0 claims
+  DAL_DALMATIA       pn   DAL  recognised   tier 2  STATE_DALMATIA           xF9421B    3 states    8 provinces  914k  0 claims
+  DAL_DALMATIA opm   pn   DAL  recognised   tier 2  STATE_DALMATIA           xF9421B    1 states    1 provinces  133k  0 claims
+  FEO_THEODORO       pn   FEO  recognised   tier 3  STATE_CRIMEA             xB0DFDF    1 states    7 provinces  217k  0 claims
+  FEO_THEODORO opm   pn   FEO  recognised   tier 3  STATE_CRIMEA             xB0DFDF    1 states    1 provinces  31k  0 claims
+  FLK_FALKLANDS      pn   FLK  recognised   tier 1  STATE_SOUTH_ATLANTIC_ISLANDS x3020D0    1 states    7 provinces  15k  0 claims
+  FLK_FALKLANDS opm  pn   FLK  recognised   tier 1  STATE_SOUTH_ATLANTIC_ISLANDS x3020D0    1 states    1 provinces  2k  0 claims
+  FLK_MALVINAS       pn   FLK  recognised   tier 3  STATE_SOUTH_ATLANTIC_ISLANDS x3020D0    1 states    7 provinces  15k  0 claims
+  FLK_MALVINAS opm   pn   FLK  recognised   tier 3  STATE_SOUTH_ATLANTIC_ISLANDS x3020D0    1 states    1 provinces  2k  0 claims
+  GEN_REPUBLIC       pn   GEN  recognised   tier 2  STATE_PIEDMONT           x904061    2 states    4 provinces  862k  0 claims
+  GEN_REPUBLIC opm   pn   GEN  recognised   tier 2  STATE_PIEDMONT           x904061    1 states    1 provinces  205k  0 claims
+  GUY_BRITISH        pn   GUY  recognised   tier 1  STATE_GUAYANA            x8E31E8    1 states   36 provinces  83k  0 claims
+  GUY_BRITISH opm    pn   GUY  recognised   tier 1  STATE_GUAYANA            x8E31E8    1 states    1 provinces  2k  0 claims
+  GUY_ESEQUIBA       pn   GUY  recognised   tier 3  STATE_GUAYANA            x6C6251    1 states   21 provinces  48k  0 claims
+  GUY_ESEQUIBA opm   pn   GUY  recognised   tier 3  STATE_GUAYANA            x6C6251    1 states    1 provinces  2k  0 claims
+  HRZ_EYALET         pn   HRZ  recognised   tier 4  STATE_BOSNIA             x5F13FD    2 states    5 provinces  266k  0 claims
+  HRZ_EYALET opm     pn   HRZ  recognised   tier 4  STATE_BOSNIA             x5F13FD    1 states    1 provinces  51k  0 claims
+  LIV_ORDER          pn   LIV  recognised   tier 3  STATE_RIGA               x00A0A0    4 states   53 provinces  1.8M  0 claims
+  LIV_ORDER opm      pn   LIV  recognised   tier 3  STATE_RIGA               x00A0A0    1 states    1 provinces  38k  0 claims
+  MCD_MACEDON        pn   MCD  recognised   tier 4  STATE_MACEDONIA          x506020    5 states   27 provinces  2.4M  0 claims
+  MCD_MACEDON opm    pn   MCD  recognised   tier 4  STATE_MACEDONIA          x506020    1 states    1 provinces  50k  0 claims
+  MOV_GREAT_MORAVIA  pn   MOV  recognised   tier 2  STATE_MORAVIA            xD9A784    2 states   20 provinces  3.2M  0 claims
+  MOV_GREAT_MORAVIA opm pn   MOV  recognised   tier 2  STATE_MORAVIA            xD9A784    1 states    1 provinces  210k  0 claims
+  NOL_NORTHUMBERLAND pn   NOL  recognised   tier 1  STATE_YORKSHIRE          xB5BF4E    1 states    9 provinces  2.1M  0 claims
+  NOL_NORTHUMBERLAND opm pn   NOL  recognised   tier 1  STATE_YORKSHIRE          xB5BF4E    1 states    1 provinces  232k  0 claims
+  NOL_REPUBLIC       pn   NOL  recognised   tier 1  STATE_YORKSHIRE          xB5BF4E    3 states   27 provinces  5.3M  0 claims
+  NOL_REPUBLIC opm   pn   NOL  recognised   tier 1  STATE_YORKSHIRE          xB5BF4E    1 states    1 provinces  232k  0 claims
   TUS_ETRURIA        pn   TUS  recognised   tier 3+1 STATE_TUSCANY            xFAFCD4    1 states    6 provinces  1.6M  0 claims
   TUS_ETRURIA opm    pn   TUS  recognised   tier 3+1 STATE_TUSCANY            xFAFCD4    1 states    1 provinces  272k  0 claims
   UKR_FREE_TERRITORY pn   UKR  recognised   tier 3  STATE_TAURIDA            xCFBD13    2 states   61 provinces  2.3M  0 claims

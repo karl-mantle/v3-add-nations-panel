@@ -1,0 +1,228 @@
+﻿# The mod's own flag definitions, hand-edited in vanilla's format (common/flag_definitions), for its
+# own tags (NEW_TAGS in nations.py). The generator copies this file into common/flag_definitions/
+# and the flag renderer reads it. Their coats of arms go in anp_coat_of_arms.txt. E.g.:
+#
+# XAB = {
+# 	flag_definition = {
+# 		coa = XAB
+# 		subject_canton = XAB
+# 		priority = 1
+# 	}
+# }
+
+DAL = { # Dalmatia
+	flag_definition = {
+		coa = DAL
+		subject_canton = DAL
+		priority = 1
+	}
+}
+
+FEO = { # Theodoro
+	flag_definition = {
+		coa = FEO
+		subject_canton = FEO
+		priority = 1
+	}
+	flag_definition = {
+		coa = FEO_republic
+		subject_canton = FEO_republic
+		priority = 10
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = FEO_fascist
+		subject_canton = FEO_fascist
+		priority = 1500
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = FEO_communist
+		subject_canton = FEO_communist
+		priority = 1500
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+}
+
+FLK = { # Falkland Islands: its overlord's canton on the blue ensign, as vanilla's British subjects
+	flag_definition = {
+		coa = FLK
+		subject_canton = FLK
+		allow_overlord_canton = yes
+		priority = 1
+	}
+}
+
+GEN = { # Genoa
+	flag_definition = {
+		coa = GEN
+		subject_canton = GEN
+		priority = 1
+	}
+	flag_definition = {
+		coa = GEN_fascist
+		subject_canton = GEN_fascist
+		priority = 1500
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+}
+
+GUY = { # Guyana
+	flag_definition = {
+		coa = GUY
+		subject_canton = GUY
+		priority = 1
+	}
+	flag_definition = {  # British Guiana, as vanilla's British subjects
+		coa = GUY_british
+		allow_overlord_canton = yes
+		priority = 50
+		trigger = {
+			coa_def_british_ensign_trigger = yes
+		}
+	}
+}
+
+HRZ = { # Herzegovina
+	flag_definition = {
+		coa = HRZ
+		subject_canton = HRZ
+		priority = 1
+	}
+	flag_definition = {
+		coa = HRZ_monarchy
+		subject_canton = HRZ_monarchy
+		priority = 20
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = HRZ_fascist
+		subject_canton = HRZ_fascist
+		priority = 1500
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+}
+
+LIV = { # Livonia
+	flag_definition = {
+		coa = LIV
+		subject_canton = LIV
+		priority = 1
+	}
+	flag_definition = {
+		coa = LIV_monarchy
+		subject_canton = LIV_monarchy
+		priority = 20
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = LIV_theocracy
+		subject_canton = LIV_theocracy
+		priority = 25
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = LIV_subject_RUS
+		subject_canton = LIV_subject_RUS
+		priority = 50
+		trigger = {
+			coa_def_russian_ensign_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = LIV_fascist
+		subject_canton = LIV_fascist
+		priority = 1500
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = LIV_communist
+		subject_canton = LIV_communist
+		priority = 1500
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+}
+
+MCD = { # Macedonia
+	flag_definition = {
+		coa = MCD
+		subject_canton = MCD
+		priority = 1
+	}
+}
+
+MOV = { # Moravia
+	flag_definition = {
+		coa = MOV
+		subject_canton = MOV
+		priority = 1
+	}
+	flag_definition = {
+		coa = MOV_monarchy
+		subject_canton = MOV_monarchy
+		priority = 20
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = MOV_fascist
+		subject_canton = MOV_fascist
+		priority = 1500
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = MOV_communist
+		subject_canton = MOV_communist
+		priority = 1500
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+}
+
+NOL = { # Northumbria
+	flag_definition = {
+		coa = NOL
+		subject_canton = NOL
+		priority = 1
+	}
+	flag_definition = {
+		coa = NOL_republic
+		subject_canton = NOL_republic
+		priority = 10
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = NOL_monarchy
+		subject_canton = NOL_monarchy
+		priority = 20
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+}

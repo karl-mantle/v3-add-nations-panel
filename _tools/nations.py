@@ -262,6 +262,36 @@ ILLYRIAN_PROVINCES = [
 # names and adjectives (localization/english/anp_dynamic_names_l_english.yml). "trigger" is vanilla
 # script, as in vanilla's file. An optional "flag" (a coat of arms) is flown whenever the trigger holds.
 DYNAMIC_NAMES = {
+    "LIV": [
+        # the user's rules: a theocratic Livonia is the Livonian Order, Germany's subject Livland, and
+        # Russia's subject the Governorate of Livonia (the Russian Empire's Livland governorate; the
+        # user had suggested Latgale, but that was Polish Livonia, in Vitebsk governorate under Russia)
+        {"key": "anp_dyn_c_livonian_order", "name": "Livonian Order", "adjective": "Livonian", "priority": 10,
+         "trigger": """exists = scope:actor
+scope:actor ?= { has_law_or_variant = law_type:law_theocracy }"""},
+        {"key": "anp_dyn_c_livland", "name": "Livland", "adjective": "Livlandish", "priority": 20,
+         "trigger": """exists = scope:actor
+scope:actor ?= { is_subject_of = c:GER }"""},
+        {"key": "anp_dyn_c_livonia_governorate", "name": "Governorate of Livonia", "adjective": "Livonian", "priority": 20,
+         "trigger": """exists = scope:actor
+scope:actor ?= { is_subject_of = c:RUS }"""},
+    ],
+    "MOV": [
+        # the user's rule: Moravia holding land beyond Moravia is Great Moravia
+        {"key": "anp_dyn_c_great_moravia", "name": "Great Moravia", "adjective": "Great Moravian", "priority": 10,
+         "trigger": """exists = scope:actor
+scope:actor ?= {
+	any_scope_state = {
+		NOT = { state_region = s:STATE_MORAVIA }
+	}
+}"""},
+    ],
+    "NOL": [
+        # the user's rule: Northumbria as Britain's subject is Northumberland
+        {"key": "anp_dyn_c_northumberland", "name": "Northumberland", "adjective": "Northumbrian", "priority": 10,
+         "trigger": """exists = scope:actor
+scope:actor ?= { is_subject_of = c:GBR }"""},
+    ],
     "GER": [
         # the user's rule: a German republic holding none of the states that made up East Germany
         {"key": "anp_dyn_c_west_germany", "name": "West Germany", "adjective": "West German", "priority": 10,
@@ -296,6 +326,28 @@ scope:actor ?= {
 	owns_entire_state_region = STATE_PIEDMONT
 }"""},
     ],
+    "FLK": [
+        # the user's rule: the Falklands as Argentina's or Spain's subject are the Islas Malvinas, flying
+        # their overlord's flag (Buenos Aires' Malvinas of 1829-33, Spain's Puerto Soledad of 1767-1811)
+        {"key": "anp_dyn_c_malvinas", "name": "Islas Malvinas", "adjective": "Malvinense", "priority": 10, "flag": "ARG_republic",
+         "trigger": """exists = scope:actor
+scope:actor ?= { is_subject_of = c:ARG }"""},
+        {"key": "anp_dyn_c_malvinas_spa", "name": "Islas Malvinas", "adjective": "Malvinense", "priority": 10, "flag": "SPA",
+         "trigger": """exists = scope:actor
+scope:actor ?= { is_subject_of = c:SPA }"""},
+    ],
+    "GUY": [
+        # the user's rule: British Guiana as Venezuela's or Spain's subject is Guayana Esequiba, flying its
+        # overlord's flag (as the Malvinas)
+        {"key": "anp_dyn_c_guayana_esequiba", "name": "Guayana Esequiba", "adjective": "Esequibano", "priority": 10,
+         "flag": "VNZ_republic",
+         "trigger": """exists = scope:actor
+scope:actor ?= { is_subject_of = c:VNZ }"""},
+        {"key": "anp_dyn_c_guayana_esequiba_spa", "name": "Guayana Esequiba", "adjective": "Esequibano", "priority": 10,
+         "flag": "SPA",
+         "trigger": """exists = scope:actor
+scope:actor ?= { is_subject_of = c:SPA }"""},
+    ],
 }
 
 # The mod's own tags, ones vanilla does not define. The generator writes each one's country definition
@@ -313,6 +365,37 @@ scope:actor ?= {
 #   "cultures": [...]                                "religion": optional (else its first culture's)
 #   "capital": a state region, e.g. "STATE_ABERDEENSHIRE"
 NEW_TAGS = [
+    # the user's: a fantasy Italo-Dalmatian principality
+    {"tag": "DAL", "name": "Dalmatia", "adjective": "Dalmatian", "color": (46, 128, 188), "country_type": "recognized",
+     "tier": "principality", "cultures": ["north_italian", "croat"], "capital": "STATE_DALMATIA"},
+    # the user's: a fantasy Gothic principality in the Crimea (the Crimean Goths were Orthodox)
+    {"tag": "FEO", "name": "Theodoro", "adjective": "Theodorite", "color": (61, 8, 81), "country_type": "recognized",
+     "tier": "principality", "cultures": ["east_german"], "religion": "orthodox", "capital": "STATE_CRIMEA"},
+    # the user's: the Falklands, a British colony (Islas Malvinas under Argentina or Spain, DYNAMIC_NAMES)
+    {"tag": "FLK", "name": "Falkland Islands", "adjective": "Falklands", "color": (50, 50, 200), "country_type": "colonial",
+     "tier": "city_state", "cultures": ["british"], "capital": "STATE_SOUTH_ATLANTIC_ISLANDS"},
+    # the user's: the Genoese trading republic
+    {"tag": "GEN", "name": "Genoa", "adjective": "Genoese", "color": (218, 215, 56), "country_type": "recognized",
+     "tier": "city_state", "cultures": ["north_italian"], "capital": "STATE_PIEDMONT"},
+    # the user's: British Guiana (Guayana Esequiba as Venezuela's or Spain's subject, DYNAMIC_NAMES)
+    {"tag": "GUY", "name": "Guyana", "adjective": "Guyanese", "color": (250, 120, 20), "country_type": "colonial",
+     "tier": "principality", "cultures": ["afro_caribbean", "afro_antillean"], "capital": "STATE_GUAYANA"},
+    # the user's: Herzegovina
+    {"tag": "HRZ", "name": "Herzegovina", "adjective": "Herzegovinian", "color": (72, 113, 160), "country_type": "recognized",
+     "tier": "principality", "cultures": ["bosniak"], "capital": "STATE_BOSNIA"},
+    # the user's: Livonia (the Livonian Order as a theocracy, Livland or the Governorate of Livonia as
+    # Germany's or Russia's subject, DYNAMIC_NAMES); vanilla has no STATE_LATVIA, so Riga's state
+    {"tag": "LIV", "name": "Livonia", "adjective": "Livonian", "color": (20, 14, 150), "country_type": "recognized",
+     "tier": "principality", "cultures": ["east_german", "latvian"], "capital": "STATE_RIGA"},
+    # the user's: Greek Macedonia
+    {"tag": "MCD", "name": "Macedonia", "adjective": "Macedonian", "color": (230, 0, 38), "country_type": "recognized",
+     "tier": "principality", "cultures": ["greek"], "capital": "STATE_MACEDONIA"},
+    # the user's: a Moravian principality
+    {"tag": "MOV", "name": "Moravia", "adjective": "Moravian", "color": (232, 149, 18), "country_type": "recognized",
+     "tier": "principality", "cultures": ["czech"], "capital": "STATE_MORAVIA"},
+    # the user's: a fantasy Northumbria (Northumberland as Britain's subject, DYNAMIC_NAMES)
+    {"tag": "NOL", "name": "Northumbria", "adjective": "Northumbrian", "color": (83, 149, 105), "country_type": "recognized",
+     "tier": "principality", "cultures": ["british", "scottish"], "capital": "STATE_YORKSHIRE"},
 ]
 
 # Each potential nation's tooltip also shows its theme, last: its "theme" (a key below), else the
@@ -2699,6 +2782,328 @@ POTENTIAL_NATIONS = [
          "law_slavery_banned",                # slavery
          "law_land_based_taxation",           # taxation
          "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "DAL_DALMATIA", "tag": "DAL", "theme": "fantasy", "name": "Dalmatia", "subtitle": "Italo-Dalmatian principality",
+     "description": "A principality of the Adriatic's Romance-speaking coast: the old Dalmatian cities of Zara, Spalato and Ragusa, Venetian Istria, the Kvarner islands and the Bocche di Cattaro, whose Latin townsmen and Croat hinterland never fell under one crown of their own.",
+     "kind": "recognised", "tech_tier": 2,   # Austria's, which holds Dalmatia in 1836
+     # Dalmatia with Ragusa; Istria without Trieste and Gorizia (Koper, Pazin, Pula, Cres and Losinj), and Kotor
+     "territory": {"states": ["STATE_DALMATIA"], "provinces": ["x3060BF", "xF0A040", "x36B2E3", "xB061C0", "x90A0E0"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_oligarchy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "FEO_THEODORO", "tag": "FEO", "theme": "fantasy", "name": "Theodoro", "subtitle": "Principality of the Crimean Goths",
+     "description": "The Gothic principality of Theodoro held Mangup and the Crimea's southern mountains until the Ottomans took it in 1475. Here it survived and spread over most of the peninsula, an Orthodox realm of the last Goths between the steppe and the sea.",
+     "kind": "recognised", "tech_tier": 3,   # Russia's, which holds the Crimea in 1836
+     "capital_province": "xB0DFDF",           # Sevastopol's, with Mangup
+     # the Crimea without its northern steppe (Perekop) and Kerch itself: the mountains, the south
+     # coast, Simferopol, Yevpatoriia and Feodosiia
+     "territory": {"provinces": ["x87516C", "x1C2E4D", "x9426E7", "x61F467", "xF56D13", "x31E0E0", "xB0DFDF"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_serfdom",                       # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "FLK_FALKLANDS", "theme": "british_empire", "tag": "FLK", "name": "Falkland Islands", "subtitle": "British crown colony, 1841",
+     "description": "Britain reasserted its claim to the islands in 1833, driving out the Argentine garrison, and made them a crown colony in 1841 with its capital at Stanley. Sheep farming by the Falkland Islands Company became their living.",
+     "flag": "FLK", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony",
+     "kind": "recognised", "tech_tier": 1,   # Britain's
+     "territory": {"states": ["STATE_SOUTH_ATLANTIC_ISLANDS"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_cultural_exclusion",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_laissez_faire",                 # economic_system
+         "law_religious_schools",             # education_system
+         "law_right_of_assembly",             # free_speech
+         "law_colonial_administration",       # governance_principles
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_free_trade",                    # trade_policy
+     ]},
+    {"id": "FLK_MALVINAS", "tag": "FLK", "name": "Islas Malvinas", "subtitle": "Vernet's settlement, 1829",
+     "description": "Buenos Aires named Luis Vernet the islands' Political and Military Commander in 1829, over his settlement at Puerto Soledad. His seizure of American sealers brought the USS Lexington down on it in 1831, and Britain took the islands in 1833.",
+     "flag": "ARG_republic", "overlord": "ARG", "subject_type": "colony",
+     "kind": "recognised", "tech_tier": 3,   # Argentina's
+     "territory": {"states": ["STATE_SOUTH_ATLANTIC_ISLANDS"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_cultural_exclusion",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_laissez_faire",                 # economic_system
+         "law_religious_schools",             # education_system
+         "law_right_of_assembly",             # free_speech
+         "law_colonial_administration",       # governance_principles
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_free_trade",                    # trade_policy
+     ]},
+    {"id": "GEN_REPUBLIC", "tag": "GEN", "name": "Genoa", "subtitle": "Most Serene Republic, 1768",
+     "description": "Ruled by its Doge and the great banking families, Genoa had been one of the great sea powers of the Middle Ages. By 1768, when it sold Corsica to France, it was left with Liguria, from Ventimiglia to Sarzana, until Napoleon made it the Ligurian Republic in 1797.",
+     "kind": "recognised", "tech_tier": 2,   # Sardinia's, which holds Liguria in 1836
+     "capital_province": "x904061",
+     # Liguria: Genoa, Savona and the Riviera di Ponente to Ventimiglia, the Riviera di Levante to Sarzana
+     "territory": {"provinces": ["x904061", "x5F6BAA", "x54728A", "xF08021"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_cultural_exclusion",            # citizenship
+         "law_oligarchy",                     # distribution_of_power
+         "law_interventionism",               # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_parliamentary_republic",        # governance_principles
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "GUY_BRITISH", "theme": "british_empire", "tag": "GUY", "name": "Guyana", "subtitle": "British Guiana, 1831",
+     "description": "Britain took Demerara, Essequibo and Berbice from the Dutch in the Napoleonic Wars and joined them as British Guiana in 1831, a sugar colony worked by slaves until 1834 and then by indentured labourers from India. Venezuela claimed everything west of the Essequibo.",
+     "flag": "GUY_british", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony",
+     "kind": "recognised", "tech_tier": 1,   # Britain's
+     # Britain's 1836 part of the Guianas
+     "territory": {"provinces": [
+         "x1F5190", "x218011", "x24A66B", "x350473", "x3A069F", "x41552E", "x4AE8F7", "x518580", "x63ABD4",
+         "x6816FF", "x6B802F", "x6C6251", "x719492", "x734F81", "x7B4B5E", "x805A8C", "x8E31E8", "x9A88B5",
+         "x9FEDF7", "xA00111", "xA22A4C", "xA350D5", "xA52CE3", "xAA1153", "xADE6C2", "xB1960A", "xB21306",
+         "xB3512B", "xBB88B5", "xC0C0D0", "xD0678B", "xD0BA2B", "xE600F3", "xE7864B", "xE85635", "xFAE8C5"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_cultural_exclusion",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_laissez_faire",                 # economic_system
+         "law_religious_schools",             # education_system
+         "law_right_of_assembly",             # free_speech
+         "law_colonial_administration",       # governance_principles
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_free_trade",                    # trade_policy
+     ]},
+    {"id": "GUY_ESEQUIBA", "tag": "GUY", "name": "Guayana Esequiba", "subtitle": "Venezuela's claim west of the Essequibo",
+     "description": "Venezuela has claimed everything west of the Essequibo river since the 1840s, as the old Spanish border. An arbitral award gave almost all of it to Britain in 1899, which Venezuela rejected in 1962; the Geneva Agreement of 1966 left the dispute open, and it remains so.",
+     "flag": "VNZ_republic", "overlord": "VNZ", "subject_type": "colony", "theme": "cold_war",
+     "kind": "recognised", "tech_tier": 3,   # Venezuela's
+     "capital_province": "x6C6251",          # the Essequibo coast (Anna Regina)
+     # Britain's 1836 Guiana west of the Essequibo river
+     "territory": {"states": [
+],
+                   "provinces": [   # the held parts of Guayana (_tools/borders/split.py)
+         "x24A66B", "x350473", "x41552E", "x4AE8F7", "x518580", "x6816FF", "x6C6251", "x805A8C", "x9A88B5",
+         "x9FEDF7", "xA350D5", "xAA1153", "xADE6C2", "xB21306", "xB3512B", "xC0C0D0", "xD0678B", "xD0BA2B",
+         "xE7864B", "xE85635", "xFAE8C5"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_cultural_exclusion",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_laissez_faire",                 # economic_system
+         "law_religious_schools",             # education_system
+         "law_right_of_assembly",             # free_speech
+         "law_colonial_administration",       # governance_principles
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_free_trade",                    # trade_policy
+     ]},
+    {"id": "HRZ_EYALET", "tag": "HRZ", "name": "Herzegovina", "subtitle": "Eyalet of Ali Pasha Rizvanbegovic, 1833",
+     "description": "Ali Pasha Rizvanbegovic, the Herzegovinian captain who stood by the Sultan against Husein Gradascevic's Bosnian uprising, was rewarded in 1833 with Herzegovina as an eyalet of its own, ruled from Mostar. He governed it almost as a hereditary prince until Omer Pasha's army deposed and killed him in 1851.",
+     "flag": "HRZ_monarchy", "overlord": "TUR", "subject_type": "vassal",
+     "kind": "recognised", "tech_tier": 4,   # the Ottomans'
+     "capital_province": "x5F13FD",          # Mostar
+     # the Herzegovina sanjak: Mostar, Stolac and Nevesinje, Trebinje and Gacko, Ljubuski, Kalinovik's
+     # uplands and Niksic; not the Bosnian Sanjak's Konjic and Foca or the Sandzak's Pljevlja
+     "territory": {"provinces": ["x5F13FD", "x9021E0", "xAC2DD3", "x1121E0", "xF5F6C2"]},
+     "laws": [
+         "law_peasant_levies",                # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_serfdom",                       # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "LIV_ORDER", "tag": "LIV", "name": "Livonian Order", "subtitle": "Terra Mariana, 1435",
+     "description": "The Livonian branch of the Teutonic Knights conquered the pagan Livs, Latvians and Estonians in the 13th century and ruled Old Livonia as Terra Mariana, the Virgin's land, beside the bishops of Riga, Dorpat and Osel-Wiek. In 1435 they joined in the Livonian Confederation, which lasted until the Livonian War broke it up in 1561.",
+     "flag": "LIV_theocracy", "kind": "recognised", "tech_tier": 3,   # Russia's, which holds Livonia in 1836
+     "religion": "catholic", "cultures": ["east_german", "latvian", "estonian"],
+     # Old Livonia: Courland and Semigallia, Livonia with Riga and Dunaburg, Dorpat and Estonia to Narva
+     "territory": {"states": ["STATE_COURLAND", "STATE_RIGA", "STATE_TARTU", "STATE_TALINN"]},
+     "laws": [
+         "law_peasant_levies",                # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_oligarchy",                     # distribution_of_power: the knights elect their Master
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_theocracy",                     # governance_principles
+         "law_serfdom",                       # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "MCD_MACEDON", "tag": "MCD", "name": "Macedonia", "subtitle": "Kingdom of Macedon, 336 BC",
+     "description": "Philip II made Macedon the master of Greece: he built the phalanx, took Amphipolis and the gold mines of Philippi, ruled Thessaly as its archon, conquered Thrace to the Haemus and crushed Athens and Thebes at Chaeronea in 338 BC. He was murdered at Aigai in 336, and his son Alexander set out for Persia two years later.",
+     "flag": "MCD", "kind": "recognised", "tech_tier": 4,   # the Ottomans', which hold Macedonia in 1836
+     # Lower and Upper Macedonia with Lynkestis (Bitola), Chalcidice, the Strymon and Philippi to the Nestos,
+     # Thessaly (not Epirus) and Thrace to the Haemus with Philippopolis; not Paeonia, a vassal, or
+     # the Greek cities of the Black Sea and Thasos
+     "territory": {"states": [
+         "STATE_MACEDONIA"],
+                   "provinces": [   # the held parts of Thessalia, Western Thrace, Northern Thrace, Skopia (_tools/borders/split.py)
+         "x80D060", "xACFFA7", "xE6E868", "x0261AB", "x6181D2", "xB2249C", "xBE51B7", "xEDECFB", "xF02020",
+         "x0DE556", "x15CDCD", "x6E7192", "x95BCE8", "x9D0D6C", "xC7D441", "xF021A0", "xF0A0E0", "xE0118B"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_tenant_farmers",                       # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "MOV_GREAT_MORAVIA", "tag": "MOV", "name": "Great Moravia", "subtitle": "Mojmir's principality, 833",
+     "description": "Mojmir I drove Pribina out of Nitra in 833 and joined his Moravians and the Nitra principality into Great Moravia, the first great Slav state. Cyril and Methodius brought it Slavonic letters in 863, and under Svatopluk it ruled from Bohemia to the Vistula before the Magyars destroyed it around 907.",
+     "flag": "MOV_monarchy", "kind": "recognised", "tech_tier": 2,   # Austria's, which holds Moravia in 1836
+     "cultures": ["czech", "slovak"],
+     # Moravia and the Nitra principality: western and central Slovakia to the Hron
+     "territory": {"states": [
+         "STATE_MORAVIA"],
+                   "provinces": [   # the held parts of Slovakia (_tools/borders/split.py)
+         "x082416", "x51306A", "x516161", "x695F42", "x853117", "x90E0E0", "xB386BA", "xCA932B", "xD06161",
+         "xFC6F14"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_serfdom",                       # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "NOL_NORTHUMBERLAND", "tag": "NOL", "theme": "fantasy", "name": "Northumberland", "subtitle": "Principality under the British crown",
+     "description": "A Northumbria restored as a principality of its own beneath the British crown: the old kingdom's lands from the Humber to the Tweed, Deira and Bernicia, York and Durham, its coal, wool and shipyards ruled by its own prince at York.",
+     "flag": "NOL_monarchy", "overlord": "GBR", "subject_type": "vassal",
+     "kind": "recognised", "tech_tier": 1,   # Britain's
+     "territory": {"states": ["STATE_YORKSHIRE"]},   # Yorkshire and the North East, from the Humber to the Tweed
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_elected_bureaucrats",           # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_cultural_exclusion",            # citizenship
+         "law_wealth_voting",                 # distribution_of_power
+         "law_laissez_faire",                 # economic_system
+         "law_religious_schools",             # education_system
+         "law_right_of_assembly",             # free_speech
+         "law_monarchy",                                # governance_principles
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_dedicated_police",              # policing
+         "law_slavery_banned",                # slavery
+         "law_proportional_taxation",         # taxation
+         "law_free_trade",                    # trade_policy
+     ]},
+    {"id": "NOL_REPUBLIC", "tag": "NOL", "theme": "fantasy", "name": "Northumbria", "subtitle": "Northumbrian Republic",
+     "description": "An independent Northumbria within the old kingdom's widest bounds, from the Humber and the Mersey to the Forth, as in the days of Edwin and Oswald: a republic of the industrial North, governed from York by the mill towns, coalfields and shipyards of Yorkshire, Lancashire, Tyneside, Lothian and the Clyde.",
+     "flag": "NOL_republic", "kind": "recognised", "tech_tier": 1,   # Britain's
+     # the Anglo-Saxon kingdom at its widest: Deira and Bernicia, Lancashire and Cumbria north of the
+     # Mersey, and southern Scotland to the Forth and Clyde (Lothian, the Borders, Galloway and
+     # Strathclyde); Alba's land north of them excluded
+     "territory": {"states": [
+         "STATE_YORKSHIRE", "STATE_LANCASHIRE"],
+                   "provinces": [   # the held parts of Lowlands (_tools/borders/split.py)
+         "x0B53FA", "x20E080", "x363883", "x676072", "x80F634", "xA06080", "xA0E080", "xB2A15E", "xD01BE2",
+         "xDCD566"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_elected_bureaucrats",           # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_cultural_exclusion",            # citizenship
+         "law_wealth_voting",                 # distribution_of_power
+         "law_laissez_faire",                 # economic_system
+         "law_religious_schools",             # education_system
+         "law_right_of_assembly",             # free_speech
+         "law_parliamentary_republic",                  # governance_principles
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_dedicated_police",              # policing
+         "law_slavery_banned",                # slavery
+         "law_proportional_taxation",         # taxation
+         "law_free_trade",                    # trade_policy
      ]},
     {"id": "TUS_ETRURIA", "theme": "napoleonic", "tag": "TUS", "name": "Etruria", "subtitle": "Napoleonic kingdom, 1801",
      "description": "Napoleon turned the Grand Duchy of Tuscany into the Kingdom of Etruria in 1801 and gave it to the Bourbon princes of Parma in exchange for Louisiana, a French client until he annexed it outright in 1807.",

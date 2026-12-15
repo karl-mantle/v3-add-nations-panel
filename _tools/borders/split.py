@@ -179,6 +179,29 @@ RULES = {
   # Dorpat and Fellin; Pernau was Swedish from 1617
   "STATE_TARTU": lambda la, lo: lo > 25.0,
  },
+ "GUY_ESEQUIBA": {
+  # west of the Essequibo, Venezuela's claim: the Essequibo coast, the Cuyuni and Mazaruni, Rupununi
+  "STATE_GUAYANA": lambda la, lo: lo < -58.5,
+ },
+ "MCD_MACEDON": {
+  # Thessaly without Epirus (Ioannina, Arta) and Acarnania
+  "STATE_THESSALIA": lambda la, lo: lo > 21.4,
+  # to the Nestos (the Strymon, Philippi), and Thrace east of it to the Hebrus; not Thasos
+  "STATE_WESTERN_THRACE": lambda la, lo: la > 40.8,
+  # Thrace south of the Haemus, Philippopolis; not the Black Sea coast (Apollonia)
+  "STATE_NORTHERN_THRACE": lambda la, lo: la < 42.7 and lo < 27.3,
+  # Lynkestis (Bitola), Upper Macedonian; Paeonia (Skopje) and Ohrid's Illyrians were outside
+  "STATE_SKOPIA": lambda la, lo: la < 41.2 and lo > 21.2,
+ },
+ "MOV_GREAT_MORAVIA": {
+  # the Nitra principality: western and central Slovakia; the east was beyond it
+  "STATE_SLOVAKIA": lambda la, lo: lo < 19.3,
+ },
+ "NOL_REPUBLIC": {
+  # south of the Forth and Clyde: Lothian with Edinburgh, the Borders, Strathclyde, Ayrshire and
+  # Galloway; Stirling, Fife and the north were Alba's
+  "STATE_LOWLANDS": lambda la, lo: la < 56.0,
+ },
 }
 
 
