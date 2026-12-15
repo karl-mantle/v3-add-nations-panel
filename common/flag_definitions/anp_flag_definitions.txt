@@ -226,3 +226,139 @@ NOL = { # Northumbria
 		}
 	}
 }
+
+PRO = { # Provence
+	flag_definition = {
+		coa = PRO
+		subject_canton = PRO
+		priority = 1
+	}
+	flag_definition = {
+		coa = PRO_monarchy
+		subject_canton = PRO_monarchy
+		priority = 20
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = PRO_fascist
+		subject_canton = PRO_fascist
+		priority = 1500
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = PRO_communist
+		subject_canton = PRO_communist
+		priority = 1500
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+}
+
+SAA = { # Saarland
+	flag_definition = {
+		coa = SAA
+		subject_canton = SAA
+		priority = 1
+	}
+}
+
+SLA = { # Silesia
+	flag_definition = {
+		coa = SLA
+		subject_canton = SLA
+		priority = 1
+	}
+	flag_definition = {
+		coa = SLA_republic
+		subject_canton = SLA_republic
+		priority = 10
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = SLA_monarchy
+		subject_canton = SLA_monarchy
+		priority = 20
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = SLA_fascist
+		subject_canton = SLA_fascist
+		priority = 1500
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = SLA_communist
+		subject_canton = SLA_communist
+		priority = 1500
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+}
+
+TBZ = { # Trebizond
+	flag_definition = {
+		coa = TBZ
+		subject_canton = TBZ
+		priority = 1
+	}
+	flag_definition = {
+		coa = TBZ_monarchy
+		subject_canton = TBZ_monarchy
+		priority = 20
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = TBZ_fascist
+		subject_canton = TBZ_fascist
+		priority = 1500
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = TBZ_communist
+		subject_canton = TBZ_communist
+		priority = 1500
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+		}
+	}
+}
+
+VRD = { # Vardaria
+	flag_definition = {
+		coa = VRD
+		subject_canton = VRD
+		priority = 1
+	}
+	flag_definition = {
+		coa = VRD_republic
+		subject_canton = VRD_republic
+		priority = 10
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+		}
+	}
+}
+
+VRM = { # Vermont
+	flag_definition = {
+		coa = VRM
+		subject_canton = VRM
+		priority = 1
+	}
+}

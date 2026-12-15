@@ -286,6 +286,30 @@ scope:actor ?= {
 	}
 }"""},
     ],
+    "VRD": [
+        # the user's rule: Vardaria is Macedonia unless Greek Macedonia (MCD) exists
+        {"key": "anp_dyn_c_vardar_macedonia", "name": "Macedonia", "adjective": "Macedonian", "priority": 10,
+         "trigger": """exists = scope:actor
+scope:actor ?= {
+	NOT = { exists = c:MCD }
+}"""},
+    ],
+    "GEN": [
+        # the user's: Genoa as France's subject republic is the Ligurian Republic (1797-1805)
+        {"key": "anp_dyn_c_ligurian_republic", "name": "Ligurian Republic", "adjective": "Ligurian", "priority": 10,
+         "flag": "GEN_ligurian",
+         "trigger": """exists = scope:actor
+scope:actor ?= {
+	is_subject_of = c:FRA
+	country_has_monarchy_law = no
+}"""},
+    ],
+    "SAA": [
+        # the user's: the Saar as France's subject is the Saar Protectorate (1947-1956)
+        {"key": "anp_dyn_c_saar_protectorate", "name": "Saar Protectorate", "adjective": "Saarlander", "priority": 10,
+         "trigger": """exists = scope:actor
+scope:actor ?= { is_subject_of = c:FRA }"""},
+    ],
     "NOL": [
         # the user's rule: Northumbria as Britain's subject is Northumberland
         {"key": "anp_dyn_c_northumberland", "name": "Northumberland", "adjective": "Northumbrian", "priority": 10,
@@ -396,6 +420,24 @@ NEW_TAGS = [
     # the user's: a fantasy Northumbria (Northumberland as Britain's subject, DYNAMIC_NAMES)
     {"tag": "NOL", "name": "Northumbria", "adjective": "Northumbrian", "color": (83, 149, 105), "country_type": "recognized",
      "tier": "principality", "cultures": ["british", "scottish"], "capital": "STATE_YORKSHIRE"},
+    # the user's: an independent Provence (vanilla's Franco-Provencal culture is francoprovencal)
+    {"tag": "PRO", "name": "Provence", "adjective": "Provencal", "color": (93, 160, 163), "country_type": "recognized",
+     "tier": "principality", "cultures": ["francoprovencal", "occitan"], "capital": "STATE_PROVENCE"},
+    # the user's: the Saar (vanilla has no plain german culture; the Saar's homeland culture is north_german)
+    {"tag": "SAA", "name": "Saarland", "adjective": "Saarlander", "color": (0, 0, 150), "country_type": "recognized",
+     "tier": "city_state", "cultures": ["french", "north_german"], "capital": "STATE_RHINELAND"},
+    # the user's: a Silesia (vanilla has no STATE_SILESIA, so Lower Silesia's, with Breslau)
+    {"tag": "SLA", "name": "Silesia", "adjective": "Silesian", "color": (84, 166, 93), "country_type": "recognized",
+     "tier": "principality", "cultures": ["polish", "north_german"], "capital": "STATE_LOWER_SILESIA"},
+    # the user's: Trebizond (Orthodox; not named from its capital, which would make it Trabzon)
+    {"tag": "TBZ", "name": "Trebizond", "adjective": "Trapezuntine", "color": (40, 164, 157), "country_type": "recognized",
+     "tier": "kingdom", "cultures": ["greek"], "religion": "orthodox", "capital": "STATE_TRABZON"},
+    # the user's: Vardaria, a Bulgarian principality on the Vardar
+    {"tag": "VRD", "name": "Vardaria", "adjective": "Vardarian", "color": (230, 191, 0), "country_type": "recognized",
+     "tier": "principality", "cultures": ["bulgarian"], "capital": "STATE_SKOPIA"},
+    # the user's: Vermont
+    {"tag": "VRM", "name": "Vermont", "adjective": "Vermonter", "color": (50, 120, 10), "country_type": "colonial",
+     "tier": "principality", "cultures": ["yankee"], "capital": "STATE_VERMONT"},
 ]
 
 # Each potential nation's tooltip also shows its theme, last: its "theme" (a key below), else the
@@ -563,6 +605,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "MOL_MOLDOVA", "theme": "cold_war", "tag": "MOL", "name": "Moldova", "subtitle": "Republic of Moldova, 1994",
      "description": "Bessarabia, the land between the Prut and the Dniester that Russia took from Moldavia in 1812, declared its independence from the Soviet Union in 1991 and adopted its constitution in 1994. It holds Bessarabia without the southern Budjak, Izmail, Bolhrad and Akkerman, which went to Ukraine.",
+     "flag": "anp_MOL_moldova", "flag_in_game": True,   # its 1990 flag, flown in game too
      "kind": "recognised", "tech_tier": 3, "capital_state": "STATE_BESSARABIA",
      "territory": {"states": ["STATE_BESSARABIA"],
                    # the Budjak, Ukraine's: Sarata and Artsyz, Akkerman, Kiliya and Tatarbunary, Izmail with Reni and
@@ -2896,6 +2939,28 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_mercantilism",                  # trade_policy
      ]},
+    {"id": "GEN_LIGURIAN", "theme": "napoleonic", "tag": "GEN", "name": "Ligurian Republic", "subtitle": "French sister republic, 1797",
+     "description": "Bonaparte's Italian campaign ended the old Republic of Genoa in 1797, and the Convention of Mombello remade it as the Ligurian Republic on the French model, a sister republic of France. Napoleon annexed it to the French Empire in 1805.",
+     "flag": "GEN_ligurian", "overlord": "FRA", "subject_type": "puppet", "kind": "recognised", "tech_tier": 2, "extra_technologies": ["napoleonic_warfare"],
+     "capital_province": "x904061",
+     "territory": {"provinces": ["x904061", "x5F6BAA", "x54728A", "xF08021"]},   # Liguria, as the old republic's
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_elected_bureaucrats",           # bureaucracy
+         "law_total_separation",              # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_census_voting",                 # distribution_of_power
+         "law_interventionism",               # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_parliamentary_republic",        # governance_principles
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
     {"id": "GUY_BRITISH", "theme": "british_empire", "tag": "GUY", "name": "Guyana", "subtitle": "British Guiana, 1831",
      "description": "Britain took Demerara, Essequibo and Berbice from the Dutch in the Napoleonic Wars and joined them as British Guiana in 1831, a sugar colony worked by slaves until 1834 and then by indentured labourers from India. Venezuela claimed everything west of the Essequibo.",
      "flag": "GUY_british", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony",
@@ -3103,6 +3168,171 @@ POTENTIAL_NATIONS = [
          "law_dedicated_police",              # policing
          "law_slavery_banned",                # slavery
          "law_proportional_taxation",         # taxation
+         "law_free_trade",                    # trade_policy
+     ]},
+    {"id": "PRO_COUNTY", "tag": "PRO", "name": "Provence", "subtitle": "County of Provence, 1480",
+     "description": "Under the Angevin counts Provence was a land of its own, ruled from Aix with Marseille as its port, until Good King Rene died in 1480. His nephew Charles of Maine left it to Louis XI the next year, and in 1486 it was joined to France.",
+     "flag": "PRO_monarchy", "kind": "recognised", "tech_tier": 1,   # France's, which holds Provence in 1836
+     # Provence west of the Var; Nice and Barcelonnette were Savoy's from 1388
+     "territory": {"states": [
+],
+                   "provinces": [   # the held parts of Provence (_tools/borders/split.py)
+         "x3040E0", "x31C0DF", "x6D5E3F", "xB040E0", "xB0C060", "xB0C0E0", "xC03918"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_serfdom",                      # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "SAA_PROTECTORATE", "tag": "SAA", "name": "Saar Protectorate", "subtitle": "French protectorate, 1947",
+     "description": "France detached the Saar from its zone of occupied Germany in 1947 as a protectorate in customs and currency union with France, under a French High Commissioner and its own government. In 1955 its voters rejected a European statute, and it joined West Germany in 1957.",
+     "flag": "SAA", "overlord": "FRA", "subject_type": "protectorate",
+     "kind": "recognised", "tech_tier": 2,   # Prussia's, which holds the Saar in 1836
+     "territory": {"provinces": ["x904020"]},   # Saarbrucken, Saarlouis and Neunkirchen
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_elected_bureaucrats",           # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_cultural_exclusion",            # citizenship
+         "law_universal_suffrage",            # distribution_of_power
+         "law_interventionism",               # economic_system
+         "law_public_schools",                # education_system
+         "law_right_of_assembly",             # free_speech
+         "law_parliamentary_republic",        # governance_principles
+         "law_commercialized_agriculture",    # land_reform
+         "law_migration_controls",            # migration
+         "law_dedicated_police",              # policing
+         "law_slavery_banned",                # slavery
+         "law_graduated_taxation",            # taxation
+         "law_protectionism",                 # trade_policy
+         "law_worker_protections",            # labor_rights
+         "law_womens_suffrage",               # rights_of_women
+         "law_public_health_insurance",       # health_system
+     ]},
+    {"id": "SLA_DUCHY", "tag": "SLA", "theme": "fantasy", "name": "Silesia", "subtitle": "Duchy of Silesia",
+     "description": "A Silesia that never passed to Bohemia, Austria or Prussia: the Piast duchies of the Oder united into one Polish-German duchy, from the Lusatian marches through Breslau and the Upper Silesian coalfield to Troppau and Teschen, ruled from Breslau.",
+     "flag": "SLA_monarchy", "kind": "recognised", "tech_tier": 2,   # Prussia's, which holds Silesia in 1836
+     # Lower and Upper Silesia, with Austrian Silesia (Troppau, Teschen)
+     "territory": {"states": ["STATE_LOWER_SILESIA", "STATE_UPPER_SILESIA"], "provinces": ["xF0E080", "x10DFDF"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_tenant_farmers",               # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "TBZ_EMPIRE", "tag": "TBZ", "name": "Trebizond", "subtitle": "Empire of the Grand Komnenoi, c. 1350",
+     "description": "Founded in 1204 by Alexios Komnenos as Constantinople fell to the Crusaders, the Empire of Trebizond held the Pontic coast for two and a half centuries, rich on the silk road through Tabriz. It was the last Byzantine state to fall, to Mehmed II in 1461.",
+     "flag": "TBZ_monarchy", "kind": "recognised", "tech_tier": 4,   # the Ottomans', which hold the Pontus in 1836
+     "capital_province": "x9655BD",          # Trabzon's
+     # the Pontic coast from Oinaion (Unye) to Lazia, with Chaldia; not Samsun and Sinope, lost in 1214,
+     # or the Turkmen-held inland (Sebinkarahisar, Bayburt)
+     "territory": {"provinces": ["x146DD9", "x9655BD", "xAE07E3", "xA88EEC", "x001080", "xB526B3"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_hereditary_bureaucrats",        # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_autocracy",                     # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_serfdom",                      # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "VRD_PRINCIPALITY", "tag": "VRD", "theme": "fantasy", "name": "Macedonia", "subtitle": "Bulgarian principality on the Vardar",
+     "description": "A Macedonia the Bulgarian Exarchate and the Internal Macedonian Revolutionary Organization might have won: the Vardar valley from Skopje to Bitola and Ohrid made a Bulgarian principality of its own, as the Treaty of San Stefano briefly promised in 1878.",
+     "kind": "recognised", "tech_tier": 4,   # the Ottomans', which hold the Vardar in 1836
+     "territory": {"states": ["STATE_SKOPIA"]},   # the Vardar valley: Skopje, Veles, Shtip, Bitola, Ohrid
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_state_religion",                # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_landed_voting",                 # distribution_of_power
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_monarchy",                      # governance_principles
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery
+         "law_land_based_taxation",           # taxation
+         "law_protectionism",                 # trade_policy
+     ]},
+    {"id": "VRD_REPUBLIC", "tag": "VRD", "name": "Macedonia", "subtitle": "Republic of Macedonia, 1995",
+     "description": "Vardar Macedonia left Yugoslavia peacefully in 1991. Greece objected to its name and its first flag, the Vergina Sun, so it joined the United Nations in 1993 as the Former Yugoslav Republic of Macedonia and in 1995 adopted a new flag, the eight-rayed sun. The Prespa Agreement of 2018 made it North Macedonia.",
+     "flag": "VRD_republic", "kind": "recognised", "tech_tier": 4,   # the Ottomans', which hold the Vardar in 1836
+     "territory": {"states": ["STATE_SKOPIA"]},
+     "laws": [
+         "law_professional_army",             # army_model
+         "law_elected_bureaucrats",           # bureaucracy
+         "law_total_separation",              # church_and_state
+         "law_multicultural",                 # citizenship
+         "law_universal_suffrage",            # distribution_of_power
+         "law_parliamentary_republic",        # governance_principles
+         "law_interventionism",               # economic_system
+         "law_public_schools",                # education_system
+         "law_guaranteed_liberties",          # internal_security
+         "law_protected_speech",              # free_speech
+         "law_commercialized_agriculture",    # land_reform
+         "law_dedicated_police",              # policing
+         "law_graduated_taxation",            # taxation
+         "law_protectionism",                 # trade_policy
+         "law_worker_protections",            # labor_rights
+         "law_compulsory_primary_school",     # children's rights
+         "law_migration_controls",            # migration
+         "law_womens_suffrage",               # rights_of_women
+         "law_slavery_banned",                # slavery
+         "law_public_health_insurance",       # health_system
+         "law_old_age_pension",               # welfare
+     ]},
+    {"id": "VRM_REPUBLIC", "tag": "VRM", "name": "Vermont", "subtitle": "Vermont Republic, 1777",
+     "description": "The settlers of the New Hampshire Grants, led by Ethan Allen's Green Mountain Boys, declared Vermont an independent republic in 1777, claimed by both New York and New Hampshire. Its constitution was the first to abolish adult slavery and to give the vote to men without property. It joined the Union as the fourteenth state in 1791.",
+     "flag": "VRM", "kind": "recognised", "tech_tier": 1,   # the United States', which hold Vermont in 1836
+     "territory": {"states": ["STATE_VERMONT"]},
+     "laws": [
+         "law_national_militia",              # army_model
+         "law_elected_bureaucrats",           # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_national_supremacy",            # citizenship
+         "law_universal_suffrage",            # distribution_of_power: every man, property or not
+         "law_laissez_faire",                 # economic_system
+         "law_religious_schools",             # education_system
+         "law_right_of_assembly",             # free_speech
+         "law_presidential_republic",         # governance_principles: an elected governor
+         "law_homesteading",                  # land_reform
+         "law_no_migration_controls",         # migration
+         "law_local_police",                  # policing
+         "law_slavery_banned",                # slavery: the 1777 constitution banned adult slavery
+         "law_land_based_taxation",           # taxation
          "law_free_trade",                    # trade_policy
      ]},
     {"id": "TUS_ETRURIA", "theme": "napoleonic", "tag": "TUS", "name": "Etruria", "subtitle": "Napoleonic kingdom, 1801",

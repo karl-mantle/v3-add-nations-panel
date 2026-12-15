@@ -48,6 +48,33 @@ FLK = {
 		}
 	}
 }
+GEN = { 
+	flag_definition = {
+		coa = GEN
+		subject_canton = GEN
+		priority = 1
+	}
+	flag_definition = {
+		coa = GEN_fascist
+		subject_canton = GEN_fascist
+		priority = 1500
+		trigger = {
+			coa_def_fascist_flag_trigger = yes
+		}
+	}
+	flag_definition = {  # Ligurian Republic
+		coa = GEN_ligurian
+		subject_canton = GEN_ligurian
+		priority = 100
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				is_subject_of = c:FRA
+				country_has_monarchy_law = no
+			}
+		}
+	}
+}
 GNG = {
 	flag_definition = {  # Guangxi Clique
 		coa = CHI_dictatorship
@@ -108,6 +135,56 @@ HNA = {
 		trigger = {
 			exists = scope:actor
 			scope:actor ?= { has_variable = anp_nation_hna_clique }
+		}
+	}
+}
+MOL = { 
+	flag_definition = {
+		coa = MOL
+		subject_canton = MOL
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = MOL_subject
+		priority = 1
+	}
+	flag_definition = {
+		
+		coa = MOL_subject_TUR
+		subject_canton = MOL
+		priority = 2
+		trigger = {
+			coa_def_turkish_ensign_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = ROM_united_principalities
+		priority = 100
+		trigger = {
+			scope:actor ?= {
+				has_variable = ROM_united_principality
+			}
+		}
+	}
+	flag_definition = {
+		coa = MOL_communist
+		priority = 1500
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+			coa_def_ssr_flag_trigger = no
+		}
+	}
+	flag_definition = {
+		coa = MOL_ssr
+		priority = 1505
+		trigger = {
+			coa_def_ssr_flag_trigger = yes
+		}
+	}
+	flag_definition = {  # Moldova
+		coa = anp_MOL_moldova
+		priority = 500
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { has_variable = anp_nation_mol_moldova }
 		}
 	}
 }

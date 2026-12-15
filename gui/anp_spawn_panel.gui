@@ -335,7 +335,7 @@ types anp_spawn_panel_types {
 		blockoverride "anp_flag" {
 			texture = "gfx/interface/anp_flags/anp_flags_atlas.dds"
 			framesize = { 144 96 }
-			frame = "[Select_int32(EqualTo_string(Scope.GetFlagName, 'GER_RELEASE'), '(int32)1', Select_int32(EqualTo_string(Scope.GetFlagName, 'WAL_1859'), '(int32)2', Select_int32(EqualTo_string(Scope.GetFlagName, 'MOL_MOLDOVA'), '(int32)3', Select_int32(EqualTo_string(Scope.GetFlagName, 'ARM_CILICIA'), '(int32)4', Select_int32(EqualTo_string(Scope.GetFlagName, 'ARM_TIGRANES'), '(int32)5', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_COMMUNE'), '(int32)6', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_CENTROCASPIAN'), '(int32)7', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_ADR'), '(int32)8', Select_int32(EqualTo_string(Scope.GetFlagName, 'FRA_EMPIRE'), '(int32)9', Select_int32(EqualTo_string(Scope.GetFlagName, 'RHN_1806'), '(int32)10', Select_int32(EqualTo_string(Scope.GetFlagName, 'CAU_1918'), '(int32)11', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFS_CONGO'), '(int32)12', Select_int32(EqualTo_string(Scope.GetFlagName, 'BIC_RAJ'), '(int32)13', Select_int32(EqualTo_string(Scope.GetFlagName, 'BIC_EIC'), '(int32)14', Select_int32(EqualTo_string(Scope.GetFlagName, 'BIC_BENGAL'), '(int32)15', Select_int32(EqualTo_string(Scope.GetFlagName, 'BNT_VOIVODESHIP'), '(int32)16', Select_int32(EqualTo_string(Scope.GetFlagName, 'CAM_KHMER'), '(int32)17', Select_int32(EqualTo_string(Scope.GetFlagName, 'SIC_REPUBLIC'), '(int32)18', Select_int32(EqualTo_string(Scope.GetFlagName, 'SIC_TWO_SICILIES'), '(int32)19', Select_int32(EqualTo_string(Scope.GetFlagName, 'VEN_REPUBLIC'), '(int32)20', Select_int32(EqualTo_string(Scope.GetFlagName, 'HBC_COMPANY'), '(int32)21', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAF_CAPE'), '(int32)22', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_SUID_AFRIKA'), '(int32)23', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_ZAR'), '(int32)24', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFS_ORANGE'), '(int32)25', Select_int32(EqualTo_string(Scope.GetFlagName, 'ORA_SOVEREIGNTY'), '(int32)26', Select_int32(EqualTo_string(Scope.GetFlagName, 'ORG_COLUMBIA'), '(int32)27', Select_int32(EqualTo_string(Scope.GetFlagName, 'IDN_MAJAPAHIT'), '(int32)28', Select_int32(EqualTo_string(Scope.GetFlagName, 'IDN_SRIVIJAYA'), '(int32)29', Select_int32(EqualTo_string(Scope.GetFlagName, 'LAT_COURLAND'), '(int32)30', Select_int32(EqualTo_string(Scope.GetFlagName, 'NEJ_SAUDI'), '(int32)31', Select_int32(EqualTo_string(Scope.GetFlagName, 'UNL_1815'), '(int32)32', Select_int32(EqualTo_string(Scope.GetFlagName, 'UNL_BURGUNDY'), '(int32)33', Select_int32(EqualTo_string(Scope.GetFlagName, 'PAP_ROMAN_REPUBLIC'), '(int32)34', Select_int32(EqualTo_string(Scope.GetFlagName, 'SCH_1848'), '(int32)35', Select_int32(EqualTo_string(Scope.GetFlagName, 'PRU_PROPER'), '(int32)36', Select_int32(EqualTo_string(Scope.GetFlagName, 'BYZ_565'), '(int32)37', Select_int32(EqualTo_string(Scope.GetFlagName, 'BYZ_1180'), '(int32)38', Select_int32(EqualTo_string(Scope.GetFlagName, 'BYZ_HELLENES'), '(int32)39', Select_int32(EqualTo_string(Scope.GetFlagName, 'ZAN_1856'), '(int32)40', Select_int32(EqualTo_string(Scope.GetFlagName, 'PRC_1871'), '(int32)41', Select_int32(EqualTo_string(Scope.GetFlagName, 'MCH_CLIQUE'), '(int32)42', Select_int32(EqualTo_string(Scope.GetFlagName, 'ZHI_CLIQUE'), '(int32)43', Select_int32(EqualTo_string(Scope.GetFlagName, 'AHU_CLIQUE'), '(int32)44', Select_int32(EqualTo_string(Scope.GetFlagName, 'SHN_CLIQUE'), '(int32)45', Select_int32(EqualTo_string(Scope.GetFlagName, 'SHA_CLIQUE'), '(int32)46', Select_int32(EqualTo_string(Scope.GetFlagName, 'GNG_CLIQUE'), '(int32)47', Select_int32(EqualTo_string(Scope.GetFlagName, 'YUE_CLIQUE'), '(int32)48', Select_int32(EqualTo_string(Scope.GetFlagName, 'YUN_CLIQUE'), '(int32)49', Select_int32(EqualTo_string(Scope.GetFlagName, 'GUI_CLIQUE'), '(int32)50', Select_int32(EqualTo_string(Scope.GetFlagName, 'SIH_CLIQUE'), '(int32)51', Select_int32(EqualTo_string(Scope.GetFlagName, 'HNA_CLIQUE'), '(int32)52', Select_int32(EqualTo_string(Scope.GetFlagName, 'XIN_CLIQUE'), '(int32)53', Select_int32(EqualTo_string(Scope.GetFlagName, 'COM_COMANCHERIA'), '(int32)54', Select_int32(EqualTo_string(Scope.GetFlagName, 'HRO_MAHARERO'), '(int32)55', Select_int32(EqualTo_string(Scope.GetFlagName, 'TSW_BOTSWANA'), '(int32)56', Select_int32(EqualTo_string(Scope.GetFlagName, 'RUS_USSR'), '(int32)57', Select_int32(EqualTo_string(Scope.GetFlagName, 'CHI_PRC'), '(int32)58', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAZ_ALASH'), '(int32)59', Select_int32(EqualTo_string(Scope.GetFlagName, 'POR_UK'), '(int32)60', Select_int32(EqualTo_string(Scope.GetFlagName, 'FRA_BOURBON'), '(int32)61', Select_int32(EqualTo_string(Scope.GetFlagName, 'LOM_1815'), '(int32)62', Select_int32(EqualTo_string(Scope.GetFlagName, 'POL_CONGRESS'), '(int32)63', Select_int32(EqualTo_string(Scope.GetFlagName, 'FIN_GRAND_DUCHY'), '(int32)64', Select_int32(EqualTo_string(Scope.GetFlagName, 'TSW_BECHUANALAND'), '(int32)65', Select_int32(EqualTo_string(Scope.GetFlagName, 'FND_UNITED_PROVINCES'), '(int32)66', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALD_REGENCY'), '(int32)67', Select_int32(EqualTo_string(Scope.GetFlagName, 'BUL_1230'), '(int32)68', Select_int32(EqualTo_string(Scope.GetFlagName, 'SRK_MATARAM'), '(int32)69', Select_int32(EqualTo_string(Scope.GetFlagName, 'GEO_KARTLI'), '(int32)70', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAS_1822'), '(int32)71', Select_int32(EqualTo_string(Scope.GetFlagName, 'AUS_1934'), '(int32)72', Select_int32(EqualTo_string(Scope.GetFlagName, 'GER_WEST'), '(int32)73', Select_int32(EqualTo_string(Scope.GetFlagName, 'GER_REUNIFIED'), '(int32)74', Select_int32(EqualTo_string(Scope.GetFlagName, 'POL_PRL'), '(int32)75', Select_int32(EqualTo_string(Scope.GetFlagName, 'POL_1922'), '(int32)76', Select_int32(EqualTo_string(Scope.GetFlagName, 'PLC_1619'), '(int32)77', Select_int32(EqualTo_string(Scope.GetFlagName, 'SER_2003'), '(int32)78', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAF_UNION'), '(int32)79', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_COLONY'), '(int32)80', Select_int32(EqualTo_string(Scope.GetFlagName, 'TAS_VDL'), '(int32)81', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAR_SARDINIA'), '(int32)82', Select_int32(EqualTo_string(Scope.GetFlagName, 'DAL_DALMATIA'), '(int32)83', Select_int32(EqualTo_string(Scope.GetFlagName, 'FEO_THEODORO'), '(int32)84', Select_int32(EqualTo_string(Scope.GetFlagName, 'FLK_FALKLANDS'), '(int32)85', Select_int32(EqualTo_string(Scope.GetFlagName, 'FLK_MALVINAS'), '(int32)86', Select_int32(EqualTo_string(Scope.GetFlagName, 'GEN_REPUBLIC'), '(int32)87', Select_int32(EqualTo_string(Scope.GetFlagName, 'GUY_BRITISH'), '(int32)88', Select_int32(EqualTo_string(Scope.GetFlagName, 'GUY_ESEQUIBA'), '(int32)89', Select_int32(EqualTo_string(Scope.GetFlagName, 'HRZ_EYALET'), '(int32)90', Select_int32(EqualTo_string(Scope.GetFlagName, 'LIV_ORDER'), '(int32)91', Select_int32(EqualTo_string(Scope.GetFlagName, 'MCD_MACEDON'), '(int32)92', Select_int32(EqualTo_string(Scope.GetFlagName, 'MOV_GREAT_MORAVIA'), '(int32)93', Select_int32(EqualTo_string(Scope.GetFlagName, 'NOL_NORTHUMBERLAND'), '(int32)94', Select_int32(EqualTo_string(Scope.GetFlagName, 'NOL_REPUBLIC'), '(int32)95', Select_int32(EqualTo_string(Scope.GetFlagName, 'TUS_ETRURIA'), '(int32)96', Select_int32(EqualTo_string(Scope.GetFlagName, 'UKR_FREE_TERRITORY'), '(int32)97', Select_int32(EqualTo_string(Scope.GetFlagName, 'SCA_KALMAR'), '(int32)98', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAV_LYON'), '(int32)99', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAV_ROMANDY'), '(int32)100', Select_int32(EqualTo_string(Scope.GetFlagName, 'PNI_RIOGRANDENSE'), '(int32)101', Select_int32(EqualTo_string(Scope.GetFlagName, 'CTR_JULIANA'), '(int32)102', Select_int32(EqualTo_string(Scope.GetFlagName, 'ARG_RIVER_PLATE'), '(int32)103', Select_int32(EqualTo_string(Scope.GetFlagName, 'ECU_QUITO'), '(int32)104', Select_int32(EqualTo_string(Scope.GetFlagName, 'URU_CISPLATINA'), '(int32)105', Select_int32(EqualTo_string(Scope.GetFlagName, 'URU_BANDA_ORIENTAL'), '(int32)106', Select_int32(EqualTo_string(Scope.GetFlagName, 'BOL_CHARCAS'), '(int32)107', Select_int32(EqualTo_string(Scope.GetFlagName, 'PEU_VICEROYALTY'), '(int32)108', Select_int32(EqualTo_string(Scope.GetFlagName, 'BOL_UPPER_PERU'), '(int32)109', Select_int32(EqualTo_string(Scope.GetFlagName, 'VNZ_KLEIN_VENEDIG'), '(int32)110', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALK_ALYASKA'), '(int32)111', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALK_YANKEE'), '(int32)112', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALK_RAC'), '(int32)113', Select_int32(EqualTo_string(Scope.GetFlagName, 'CRO_SLAVONIA'), '(int32)114', Select_int32(EqualTo_string(Scope.GetFlagName, 'UBD_GOVERNORATES'), '(int32)115', Select_int32(EqualTo_string(Scope.GetFlagName, 'YUG_ILLYRIA'), '(int32)116', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_SHIRVAN'), '(int32)117', Select_int32(EqualTo_string(Scope.GetFlagName, 'MSH_ROZVI'), '(int32)118', Select_int32(EqualTo_string(Scope.GetFlagName, 'MSH_1836'), '(int32)119', Select_int32(EqualTo_string(Scope.GetFlagName, 'TPG_1853'), '(int32)120', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_POTCHEFSTROOM'), '(int32)121', Select_int32(EqualTo_string(Scope.GetFlagName, 'ORA_WINBURG'), '(int32)122', Select_int32(EqualTo_string(Scope.GetFlagName, 'LAN_BONI'), '(int32)123', Select_int32(EqualTo_string(Scope.GetFlagName, 'PAN_SIKH'), '(int32)124', Select_int32(EqualTo_string(Scope.GetFlagName, 'SUD_MAHDIST'), '(int32)125', Select_int32(EqualTo_string(Scope.GetFlagName, 'SUD_FUNJ'), '(int32)126', Select_int32(EqualTo_string(Scope.GetFlagName, 'ZAI_QASIMID'), '(int32)127', Select_int32(EqualTo_string(Scope.GetFlagName, 'CHC_IMAMATE'), '(int32)128', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALD_BARBARY'), '(int32)129', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFG_DURRANI'), '(int32)130', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFG_PERISTAN'), '(int32)131', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAF_NURISTAN'), '(int32)132', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAS_JAMMU'), '(int32)133', Select_int32(EqualTo_string(Scope.GetFlagName, 'SHS_FEDERATED'), '(int32)134', Select_int32(EqualTo_string(Scope.GetFlagName, 'MTB_MTHWAKAZI'), '(int32)135', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAK_SUMATRA'), '(int32)136', Select_int32(EqualTo_string(Scope.GetFlagName, 'KLT_KALIMANTAN'), '(int32)137', '(int32)1')))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))]"
+			frame = "[Select_int32(EqualTo_string(Scope.GetFlagName, 'GER_RELEASE'), '(int32)1', Select_int32(EqualTo_string(Scope.GetFlagName, 'WAL_1859'), '(int32)2', Select_int32(EqualTo_string(Scope.GetFlagName, 'MOL_MOLDOVA'), '(int32)3', Select_int32(EqualTo_string(Scope.GetFlagName, 'ARM_CILICIA'), '(int32)4', Select_int32(EqualTo_string(Scope.GetFlagName, 'ARM_TIGRANES'), '(int32)5', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_COMMUNE'), '(int32)6', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_CENTROCASPIAN'), '(int32)7', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_ADR'), '(int32)8', Select_int32(EqualTo_string(Scope.GetFlagName, 'FRA_EMPIRE'), '(int32)9', Select_int32(EqualTo_string(Scope.GetFlagName, 'RHN_1806'), '(int32)10', Select_int32(EqualTo_string(Scope.GetFlagName, 'CAU_1918'), '(int32)11', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFS_CONGO'), '(int32)12', Select_int32(EqualTo_string(Scope.GetFlagName, 'BIC_RAJ'), '(int32)13', Select_int32(EqualTo_string(Scope.GetFlagName, 'BIC_EIC'), '(int32)14', Select_int32(EqualTo_string(Scope.GetFlagName, 'BIC_BENGAL'), '(int32)15', Select_int32(EqualTo_string(Scope.GetFlagName, 'BNT_VOIVODESHIP'), '(int32)16', Select_int32(EqualTo_string(Scope.GetFlagName, 'CAM_KHMER'), '(int32)17', Select_int32(EqualTo_string(Scope.GetFlagName, 'SIC_REPUBLIC'), '(int32)18', Select_int32(EqualTo_string(Scope.GetFlagName, 'SIC_TWO_SICILIES'), '(int32)19', Select_int32(EqualTo_string(Scope.GetFlagName, 'VEN_REPUBLIC'), '(int32)20', Select_int32(EqualTo_string(Scope.GetFlagName, 'HBC_COMPANY'), '(int32)21', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAF_CAPE'), '(int32)22', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_SUID_AFRIKA'), '(int32)23', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_ZAR'), '(int32)24', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFS_ORANGE'), '(int32)25', Select_int32(EqualTo_string(Scope.GetFlagName, 'ORA_SOVEREIGNTY'), '(int32)26', Select_int32(EqualTo_string(Scope.GetFlagName, 'ORG_COLUMBIA'), '(int32)27', Select_int32(EqualTo_string(Scope.GetFlagName, 'IDN_MAJAPAHIT'), '(int32)28', Select_int32(EqualTo_string(Scope.GetFlagName, 'IDN_SRIVIJAYA'), '(int32)29', Select_int32(EqualTo_string(Scope.GetFlagName, 'LAT_COURLAND'), '(int32)30', Select_int32(EqualTo_string(Scope.GetFlagName, 'NEJ_SAUDI'), '(int32)31', Select_int32(EqualTo_string(Scope.GetFlagName, 'UNL_1815'), '(int32)32', Select_int32(EqualTo_string(Scope.GetFlagName, 'UNL_BURGUNDY'), '(int32)33', Select_int32(EqualTo_string(Scope.GetFlagName, 'PAP_ROMAN_REPUBLIC'), '(int32)34', Select_int32(EqualTo_string(Scope.GetFlagName, 'SCH_1848'), '(int32)35', Select_int32(EqualTo_string(Scope.GetFlagName, 'PRU_PROPER'), '(int32)36', Select_int32(EqualTo_string(Scope.GetFlagName, 'BYZ_565'), '(int32)37', Select_int32(EqualTo_string(Scope.GetFlagName, 'BYZ_1180'), '(int32)38', Select_int32(EqualTo_string(Scope.GetFlagName, 'BYZ_HELLENES'), '(int32)39', Select_int32(EqualTo_string(Scope.GetFlagName, 'ZAN_1856'), '(int32)40', Select_int32(EqualTo_string(Scope.GetFlagName, 'PRC_1871'), '(int32)41', Select_int32(EqualTo_string(Scope.GetFlagName, 'MCH_CLIQUE'), '(int32)42', Select_int32(EqualTo_string(Scope.GetFlagName, 'ZHI_CLIQUE'), '(int32)43', Select_int32(EqualTo_string(Scope.GetFlagName, 'AHU_CLIQUE'), '(int32)44', Select_int32(EqualTo_string(Scope.GetFlagName, 'SHN_CLIQUE'), '(int32)45', Select_int32(EqualTo_string(Scope.GetFlagName, 'SHA_CLIQUE'), '(int32)46', Select_int32(EqualTo_string(Scope.GetFlagName, 'GNG_CLIQUE'), '(int32)47', Select_int32(EqualTo_string(Scope.GetFlagName, 'YUE_CLIQUE'), '(int32)48', Select_int32(EqualTo_string(Scope.GetFlagName, 'YUN_CLIQUE'), '(int32)49', Select_int32(EqualTo_string(Scope.GetFlagName, 'GUI_CLIQUE'), '(int32)50', Select_int32(EqualTo_string(Scope.GetFlagName, 'SIH_CLIQUE'), '(int32)51', Select_int32(EqualTo_string(Scope.GetFlagName, 'HNA_CLIQUE'), '(int32)52', Select_int32(EqualTo_string(Scope.GetFlagName, 'XIN_CLIQUE'), '(int32)53', Select_int32(EqualTo_string(Scope.GetFlagName, 'COM_COMANCHERIA'), '(int32)54', Select_int32(EqualTo_string(Scope.GetFlagName, 'HRO_MAHARERO'), '(int32)55', Select_int32(EqualTo_string(Scope.GetFlagName, 'TSW_BOTSWANA'), '(int32)56', Select_int32(EqualTo_string(Scope.GetFlagName, 'RUS_USSR'), '(int32)57', Select_int32(EqualTo_string(Scope.GetFlagName, 'CHI_PRC'), '(int32)58', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAZ_ALASH'), '(int32)59', Select_int32(EqualTo_string(Scope.GetFlagName, 'POR_UK'), '(int32)60', Select_int32(EqualTo_string(Scope.GetFlagName, 'FRA_BOURBON'), '(int32)61', Select_int32(EqualTo_string(Scope.GetFlagName, 'LOM_1815'), '(int32)62', Select_int32(EqualTo_string(Scope.GetFlagName, 'POL_CONGRESS'), '(int32)63', Select_int32(EqualTo_string(Scope.GetFlagName, 'FIN_GRAND_DUCHY'), '(int32)64', Select_int32(EqualTo_string(Scope.GetFlagName, 'TSW_BECHUANALAND'), '(int32)65', Select_int32(EqualTo_string(Scope.GetFlagName, 'FND_UNITED_PROVINCES'), '(int32)66', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALD_REGENCY'), '(int32)67', Select_int32(EqualTo_string(Scope.GetFlagName, 'BUL_1230'), '(int32)68', Select_int32(EqualTo_string(Scope.GetFlagName, 'SRK_MATARAM'), '(int32)69', Select_int32(EqualTo_string(Scope.GetFlagName, 'GEO_KARTLI'), '(int32)70', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAS_1822'), '(int32)71', Select_int32(EqualTo_string(Scope.GetFlagName, 'AUS_1934'), '(int32)72', Select_int32(EqualTo_string(Scope.GetFlagName, 'GER_WEST'), '(int32)73', Select_int32(EqualTo_string(Scope.GetFlagName, 'GER_REUNIFIED'), '(int32)74', Select_int32(EqualTo_string(Scope.GetFlagName, 'POL_PRL'), '(int32)75', Select_int32(EqualTo_string(Scope.GetFlagName, 'POL_1922'), '(int32)76', Select_int32(EqualTo_string(Scope.GetFlagName, 'PLC_1619'), '(int32)77', Select_int32(EqualTo_string(Scope.GetFlagName, 'SER_2003'), '(int32)78', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAF_UNION'), '(int32)79', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_COLONY'), '(int32)80', Select_int32(EqualTo_string(Scope.GetFlagName, 'TAS_VDL'), '(int32)81', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAR_SARDINIA'), '(int32)82', Select_int32(EqualTo_string(Scope.GetFlagName, 'DAL_DALMATIA'), '(int32)83', Select_int32(EqualTo_string(Scope.GetFlagName, 'FEO_THEODORO'), '(int32)84', Select_int32(EqualTo_string(Scope.GetFlagName, 'FLK_FALKLANDS'), '(int32)85', Select_int32(EqualTo_string(Scope.GetFlagName, 'FLK_MALVINAS'), '(int32)86', Select_int32(EqualTo_string(Scope.GetFlagName, 'GEN_REPUBLIC'), '(int32)87', Select_int32(EqualTo_string(Scope.GetFlagName, 'GEN_LIGURIAN'), '(int32)88', Select_int32(EqualTo_string(Scope.GetFlagName, 'GUY_BRITISH'), '(int32)89', Select_int32(EqualTo_string(Scope.GetFlagName, 'GUY_ESEQUIBA'), '(int32)90', Select_int32(EqualTo_string(Scope.GetFlagName, 'HRZ_EYALET'), '(int32)91', Select_int32(EqualTo_string(Scope.GetFlagName, 'LIV_ORDER'), '(int32)92', Select_int32(EqualTo_string(Scope.GetFlagName, 'MCD_MACEDON'), '(int32)93', Select_int32(EqualTo_string(Scope.GetFlagName, 'MOV_GREAT_MORAVIA'), '(int32)94', Select_int32(EqualTo_string(Scope.GetFlagName, 'NOL_NORTHUMBERLAND'), '(int32)95', Select_int32(EqualTo_string(Scope.GetFlagName, 'NOL_REPUBLIC'), '(int32)96', Select_int32(EqualTo_string(Scope.GetFlagName, 'PRO_COUNTY'), '(int32)97', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAA_PROTECTORATE'), '(int32)98', Select_int32(EqualTo_string(Scope.GetFlagName, 'SLA_DUCHY'), '(int32)99', Select_int32(EqualTo_string(Scope.GetFlagName, 'TBZ_EMPIRE'), '(int32)100', Select_int32(EqualTo_string(Scope.GetFlagName, 'VRD_PRINCIPALITY'), '(int32)101', Select_int32(EqualTo_string(Scope.GetFlagName, 'VRD_REPUBLIC'), '(int32)102', Select_int32(EqualTo_string(Scope.GetFlagName, 'VRM_REPUBLIC'), '(int32)103', Select_int32(EqualTo_string(Scope.GetFlagName, 'TUS_ETRURIA'), '(int32)104', Select_int32(EqualTo_string(Scope.GetFlagName, 'UKR_FREE_TERRITORY'), '(int32)105', Select_int32(EqualTo_string(Scope.GetFlagName, 'SCA_KALMAR'), '(int32)106', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAV_LYON'), '(int32)107', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAV_ROMANDY'), '(int32)108', Select_int32(EqualTo_string(Scope.GetFlagName, 'PNI_RIOGRANDENSE'), '(int32)109', Select_int32(EqualTo_string(Scope.GetFlagName, 'CTR_JULIANA'), '(int32)110', Select_int32(EqualTo_string(Scope.GetFlagName, 'ARG_RIVER_PLATE'), '(int32)111', Select_int32(EqualTo_string(Scope.GetFlagName, 'ECU_QUITO'), '(int32)112', Select_int32(EqualTo_string(Scope.GetFlagName, 'URU_CISPLATINA'), '(int32)113', Select_int32(EqualTo_string(Scope.GetFlagName, 'URU_BANDA_ORIENTAL'), '(int32)114', Select_int32(EqualTo_string(Scope.GetFlagName, 'BOL_CHARCAS'), '(int32)115', Select_int32(EqualTo_string(Scope.GetFlagName, 'PEU_VICEROYALTY'), '(int32)116', Select_int32(EqualTo_string(Scope.GetFlagName, 'BOL_UPPER_PERU'), '(int32)117', Select_int32(EqualTo_string(Scope.GetFlagName, 'VNZ_KLEIN_VENEDIG'), '(int32)118', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALK_ALYASKA'), '(int32)119', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALK_YANKEE'), '(int32)120', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALK_RAC'), '(int32)121', Select_int32(EqualTo_string(Scope.GetFlagName, 'CRO_SLAVONIA'), '(int32)122', Select_int32(EqualTo_string(Scope.GetFlagName, 'UBD_GOVERNORATES'), '(int32)123', Select_int32(EqualTo_string(Scope.GetFlagName, 'YUG_ILLYRIA'), '(int32)124', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_SHIRVAN'), '(int32)125', Select_int32(EqualTo_string(Scope.GetFlagName, 'MSH_ROZVI'), '(int32)126', Select_int32(EqualTo_string(Scope.GetFlagName, 'MSH_1836'), '(int32)127', Select_int32(EqualTo_string(Scope.GetFlagName, 'TPG_1853'), '(int32)128', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_POTCHEFSTROOM'), '(int32)129', Select_int32(EqualTo_string(Scope.GetFlagName, 'ORA_WINBURG'), '(int32)130', Select_int32(EqualTo_string(Scope.GetFlagName, 'LAN_BONI'), '(int32)131', Select_int32(EqualTo_string(Scope.GetFlagName, 'PAN_SIKH'), '(int32)132', Select_int32(EqualTo_string(Scope.GetFlagName, 'SUD_MAHDIST'), '(int32)133', Select_int32(EqualTo_string(Scope.GetFlagName, 'SUD_FUNJ'), '(int32)134', Select_int32(EqualTo_string(Scope.GetFlagName, 'ZAI_QASIMID'), '(int32)135', Select_int32(EqualTo_string(Scope.GetFlagName, 'CHC_IMAMATE'), '(int32)136', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALD_BARBARY'), '(int32)137', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFG_DURRANI'), '(int32)138', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFG_PERISTAN'), '(int32)139', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAF_NURISTAN'), '(int32)140', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAS_JAMMU'), '(int32)141', Select_int32(EqualTo_string(Scope.GetFlagName, 'SHS_FEDERATED'), '(int32)142', Select_int32(EqualTo_string(Scope.GetFlagName, 'MTB_MTHWAKAZI'), '(int32)143', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAK_SUMATRA'), '(int32)144', Select_int32(EqualTo_string(Scope.GetFlagName, 'KLT_KALIMANTAN'), '(int32)145', '(int32)1')))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))]"
 			using = flag_overlay
 			icon = {
 				size = { 100% 100% }
@@ -396,7 +396,7 @@ types anp_spawn_panel_types {
 		blockoverride "anp_flag" {
 			texture = "gfx/interface/anp_flags/anp_flags_atlas.dds"
 			framesize = { 144 96 }
-			frame = "[Select_int32(EqualTo_string(Scope.GetFlagName, 'GER_RELEASE'), '(int32)1', Select_int32(EqualTo_string(Scope.GetFlagName, 'WAL_1859'), '(int32)2', Select_int32(EqualTo_string(Scope.GetFlagName, 'MOL_MOLDOVA'), '(int32)3', Select_int32(EqualTo_string(Scope.GetFlagName, 'ARM_CILICIA'), '(int32)4', Select_int32(EqualTo_string(Scope.GetFlagName, 'ARM_TIGRANES'), '(int32)5', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_COMMUNE'), '(int32)6', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_CENTROCASPIAN'), '(int32)7', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_ADR'), '(int32)8', Select_int32(EqualTo_string(Scope.GetFlagName, 'FRA_EMPIRE'), '(int32)9', Select_int32(EqualTo_string(Scope.GetFlagName, 'RHN_1806'), '(int32)10', Select_int32(EqualTo_string(Scope.GetFlagName, 'CAU_1918'), '(int32)11', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFS_CONGO'), '(int32)12', Select_int32(EqualTo_string(Scope.GetFlagName, 'BIC_RAJ'), '(int32)13', Select_int32(EqualTo_string(Scope.GetFlagName, 'BIC_EIC'), '(int32)14', Select_int32(EqualTo_string(Scope.GetFlagName, 'BIC_BENGAL'), '(int32)15', Select_int32(EqualTo_string(Scope.GetFlagName, 'BNT_VOIVODESHIP'), '(int32)16', Select_int32(EqualTo_string(Scope.GetFlagName, 'CAM_KHMER'), '(int32)17', Select_int32(EqualTo_string(Scope.GetFlagName, 'SIC_REPUBLIC'), '(int32)18', Select_int32(EqualTo_string(Scope.GetFlagName, 'SIC_TWO_SICILIES'), '(int32)19', Select_int32(EqualTo_string(Scope.GetFlagName, 'VEN_REPUBLIC'), '(int32)20', Select_int32(EqualTo_string(Scope.GetFlagName, 'HBC_COMPANY'), '(int32)21', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAF_CAPE'), '(int32)22', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_SUID_AFRIKA'), '(int32)23', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_ZAR'), '(int32)24', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFS_ORANGE'), '(int32)25', Select_int32(EqualTo_string(Scope.GetFlagName, 'ORA_SOVEREIGNTY'), '(int32)26', Select_int32(EqualTo_string(Scope.GetFlagName, 'ORG_COLUMBIA'), '(int32)27', Select_int32(EqualTo_string(Scope.GetFlagName, 'IDN_MAJAPAHIT'), '(int32)28', Select_int32(EqualTo_string(Scope.GetFlagName, 'IDN_SRIVIJAYA'), '(int32)29', Select_int32(EqualTo_string(Scope.GetFlagName, 'LAT_COURLAND'), '(int32)30', Select_int32(EqualTo_string(Scope.GetFlagName, 'NEJ_SAUDI'), '(int32)31', Select_int32(EqualTo_string(Scope.GetFlagName, 'UNL_1815'), '(int32)32', Select_int32(EqualTo_string(Scope.GetFlagName, 'UNL_BURGUNDY'), '(int32)33', Select_int32(EqualTo_string(Scope.GetFlagName, 'PAP_ROMAN_REPUBLIC'), '(int32)34', Select_int32(EqualTo_string(Scope.GetFlagName, 'SCH_1848'), '(int32)35', Select_int32(EqualTo_string(Scope.GetFlagName, 'PRU_PROPER'), '(int32)36', Select_int32(EqualTo_string(Scope.GetFlagName, 'BYZ_565'), '(int32)37', Select_int32(EqualTo_string(Scope.GetFlagName, 'BYZ_1180'), '(int32)38', Select_int32(EqualTo_string(Scope.GetFlagName, 'BYZ_HELLENES'), '(int32)39', Select_int32(EqualTo_string(Scope.GetFlagName, 'ZAN_1856'), '(int32)40', Select_int32(EqualTo_string(Scope.GetFlagName, 'PRC_1871'), '(int32)41', Select_int32(EqualTo_string(Scope.GetFlagName, 'MCH_CLIQUE'), '(int32)42', Select_int32(EqualTo_string(Scope.GetFlagName, 'ZHI_CLIQUE'), '(int32)43', Select_int32(EqualTo_string(Scope.GetFlagName, 'AHU_CLIQUE'), '(int32)44', Select_int32(EqualTo_string(Scope.GetFlagName, 'SHN_CLIQUE'), '(int32)45', Select_int32(EqualTo_string(Scope.GetFlagName, 'SHA_CLIQUE'), '(int32)46', Select_int32(EqualTo_string(Scope.GetFlagName, 'GNG_CLIQUE'), '(int32)47', Select_int32(EqualTo_string(Scope.GetFlagName, 'YUE_CLIQUE'), '(int32)48', Select_int32(EqualTo_string(Scope.GetFlagName, 'YUN_CLIQUE'), '(int32)49', Select_int32(EqualTo_string(Scope.GetFlagName, 'GUI_CLIQUE'), '(int32)50', Select_int32(EqualTo_string(Scope.GetFlagName, 'SIH_CLIQUE'), '(int32)51', Select_int32(EqualTo_string(Scope.GetFlagName, 'HNA_CLIQUE'), '(int32)52', Select_int32(EqualTo_string(Scope.GetFlagName, 'XIN_CLIQUE'), '(int32)53', Select_int32(EqualTo_string(Scope.GetFlagName, 'COM_COMANCHERIA'), '(int32)54', Select_int32(EqualTo_string(Scope.GetFlagName, 'HRO_MAHARERO'), '(int32)55', Select_int32(EqualTo_string(Scope.GetFlagName, 'TSW_BOTSWANA'), '(int32)56', Select_int32(EqualTo_string(Scope.GetFlagName, 'RUS_USSR'), '(int32)57', Select_int32(EqualTo_string(Scope.GetFlagName, 'CHI_PRC'), '(int32)58', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAZ_ALASH'), '(int32)59', Select_int32(EqualTo_string(Scope.GetFlagName, 'POR_UK'), '(int32)60', Select_int32(EqualTo_string(Scope.GetFlagName, 'FRA_BOURBON'), '(int32)61', Select_int32(EqualTo_string(Scope.GetFlagName, 'LOM_1815'), '(int32)62', Select_int32(EqualTo_string(Scope.GetFlagName, 'POL_CONGRESS'), '(int32)63', Select_int32(EqualTo_string(Scope.GetFlagName, 'FIN_GRAND_DUCHY'), '(int32)64', Select_int32(EqualTo_string(Scope.GetFlagName, 'TSW_BECHUANALAND'), '(int32)65', Select_int32(EqualTo_string(Scope.GetFlagName, 'FND_UNITED_PROVINCES'), '(int32)66', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALD_REGENCY'), '(int32)67', Select_int32(EqualTo_string(Scope.GetFlagName, 'BUL_1230'), '(int32)68', Select_int32(EqualTo_string(Scope.GetFlagName, 'SRK_MATARAM'), '(int32)69', Select_int32(EqualTo_string(Scope.GetFlagName, 'GEO_KARTLI'), '(int32)70', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAS_1822'), '(int32)71', Select_int32(EqualTo_string(Scope.GetFlagName, 'AUS_1934'), '(int32)72', Select_int32(EqualTo_string(Scope.GetFlagName, 'GER_WEST'), '(int32)73', Select_int32(EqualTo_string(Scope.GetFlagName, 'GER_REUNIFIED'), '(int32)74', Select_int32(EqualTo_string(Scope.GetFlagName, 'POL_PRL'), '(int32)75', Select_int32(EqualTo_string(Scope.GetFlagName, 'POL_1922'), '(int32)76', Select_int32(EqualTo_string(Scope.GetFlagName, 'PLC_1619'), '(int32)77', Select_int32(EqualTo_string(Scope.GetFlagName, 'SER_2003'), '(int32)78', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAF_UNION'), '(int32)79', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_COLONY'), '(int32)80', Select_int32(EqualTo_string(Scope.GetFlagName, 'TAS_VDL'), '(int32)81', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAR_SARDINIA'), '(int32)82', Select_int32(EqualTo_string(Scope.GetFlagName, 'DAL_DALMATIA'), '(int32)83', Select_int32(EqualTo_string(Scope.GetFlagName, 'FEO_THEODORO'), '(int32)84', Select_int32(EqualTo_string(Scope.GetFlagName, 'FLK_FALKLANDS'), '(int32)85', Select_int32(EqualTo_string(Scope.GetFlagName, 'FLK_MALVINAS'), '(int32)86', Select_int32(EqualTo_string(Scope.GetFlagName, 'GEN_REPUBLIC'), '(int32)87', Select_int32(EqualTo_string(Scope.GetFlagName, 'GUY_BRITISH'), '(int32)88', Select_int32(EqualTo_string(Scope.GetFlagName, 'GUY_ESEQUIBA'), '(int32)89', Select_int32(EqualTo_string(Scope.GetFlagName, 'HRZ_EYALET'), '(int32)90', Select_int32(EqualTo_string(Scope.GetFlagName, 'LIV_ORDER'), '(int32)91', Select_int32(EqualTo_string(Scope.GetFlagName, 'MCD_MACEDON'), '(int32)92', Select_int32(EqualTo_string(Scope.GetFlagName, 'MOV_GREAT_MORAVIA'), '(int32)93', Select_int32(EqualTo_string(Scope.GetFlagName, 'NOL_NORTHUMBERLAND'), '(int32)94', Select_int32(EqualTo_string(Scope.GetFlagName, 'NOL_REPUBLIC'), '(int32)95', Select_int32(EqualTo_string(Scope.GetFlagName, 'TUS_ETRURIA'), '(int32)96', Select_int32(EqualTo_string(Scope.GetFlagName, 'UKR_FREE_TERRITORY'), '(int32)97', Select_int32(EqualTo_string(Scope.GetFlagName, 'SCA_KALMAR'), '(int32)98', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAV_LYON'), '(int32)99', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAV_ROMANDY'), '(int32)100', Select_int32(EqualTo_string(Scope.GetFlagName, 'PNI_RIOGRANDENSE'), '(int32)101', Select_int32(EqualTo_string(Scope.GetFlagName, 'CTR_JULIANA'), '(int32)102', Select_int32(EqualTo_string(Scope.GetFlagName, 'ARG_RIVER_PLATE'), '(int32)103', Select_int32(EqualTo_string(Scope.GetFlagName, 'ECU_QUITO'), '(int32)104', Select_int32(EqualTo_string(Scope.GetFlagName, 'URU_CISPLATINA'), '(int32)105', Select_int32(EqualTo_string(Scope.GetFlagName, 'URU_BANDA_ORIENTAL'), '(int32)106', Select_int32(EqualTo_string(Scope.GetFlagName, 'BOL_CHARCAS'), '(int32)107', Select_int32(EqualTo_string(Scope.GetFlagName, 'PEU_VICEROYALTY'), '(int32)108', Select_int32(EqualTo_string(Scope.GetFlagName, 'BOL_UPPER_PERU'), '(int32)109', Select_int32(EqualTo_string(Scope.GetFlagName, 'VNZ_KLEIN_VENEDIG'), '(int32)110', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALK_ALYASKA'), '(int32)111', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALK_YANKEE'), '(int32)112', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALK_RAC'), '(int32)113', Select_int32(EqualTo_string(Scope.GetFlagName, 'CRO_SLAVONIA'), '(int32)114', Select_int32(EqualTo_string(Scope.GetFlagName, 'UBD_GOVERNORATES'), '(int32)115', Select_int32(EqualTo_string(Scope.GetFlagName, 'YUG_ILLYRIA'), '(int32)116', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_SHIRVAN'), '(int32)117', Select_int32(EqualTo_string(Scope.GetFlagName, 'MSH_ROZVI'), '(int32)118', Select_int32(EqualTo_string(Scope.GetFlagName, 'MSH_1836'), '(int32)119', Select_int32(EqualTo_string(Scope.GetFlagName, 'TPG_1853'), '(int32)120', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_POTCHEFSTROOM'), '(int32)121', Select_int32(EqualTo_string(Scope.GetFlagName, 'ORA_WINBURG'), '(int32)122', Select_int32(EqualTo_string(Scope.GetFlagName, 'LAN_BONI'), '(int32)123', Select_int32(EqualTo_string(Scope.GetFlagName, 'PAN_SIKH'), '(int32)124', Select_int32(EqualTo_string(Scope.GetFlagName, 'SUD_MAHDIST'), '(int32)125', Select_int32(EqualTo_string(Scope.GetFlagName, 'SUD_FUNJ'), '(int32)126', Select_int32(EqualTo_string(Scope.GetFlagName, 'ZAI_QASIMID'), '(int32)127', Select_int32(EqualTo_string(Scope.GetFlagName, 'CHC_IMAMATE'), '(int32)128', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALD_BARBARY'), '(int32)129', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFG_DURRANI'), '(int32)130', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFG_PERISTAN'), '(int32)131', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAF_NURISTAN'), '(int32)132', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAS_JAMMU'), '(int32)133', Select_int32(EqualTo_string(Scope.GetFlagName, 'SHS_FEDERATED'), '(int32)134', Select_int32(EqualTo_string(Scope.GetFlagName, 'MTB_MTHWAKAZI'), '(int32)135', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAK_SUMATRA'), '(int32)136', Select_int32(EqualTo_string(Scope.GetFlagName, 'KLT_KALIMANTAN'), '(int32)137', '(int32)1')))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))]"
+			frame = "[Select_int32(EqualTo_string(Scope.GetFlagName, 'GER_RELEASE'), '(int32)1', Select_int32(EqualTo_string(Scope.GetFlagName, 'WAL_1859'), '(int32)2', Select_int32(EqualTo_string(Scope.GetFlagName, 'MOL_MOLDOVA'), '(int32)3', Select_int32(EqualTo_string(Scope.GetFlagName, 'ARM_CILICIA'), '(int32)4', Select_int32(EqualTo_string(Scope.GetFlagName, 'ARM_TIGRANES'), '(int32)5', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_COMMUNE'), '(int32)6', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_CENTROCASPIAN'), '(int32)7', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_ADR'), '(int32)8', Select_int32(EqualTo_string(Scope.GetFlagName, 'FRA_EMPIRE'), '(int32)9', Select_int32(EqualTo_string(Scope.GetFlagName, 'RHN_1806'), '(int32)10', Select_int32(EqualTo_string(Scope.GetFlagName, 'CAU_1918'), '(int32)11', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFS_CONGO'), '(int32)12', Select_int32(EqualTo_string(Scope.GetFlagName, 'BIC_RAJ'), '(int32)13', Select_int32(EqualTo_string(Scope.GetFlagName, 'BIC_EIC'), '(int32)14', Select_int32(EqualTo_string(Scope.GetFlagName, 'BIC_BENGAL'), '(int32)15', Select_int32(EqualTo_string(Scope.GetFlagName, 'BNT_VOIVODESHIP'), '(int32)16', Select_int32(EqualTo_string(Scope.GetFlagName, 'CAM_KHMER'), '(int32)17', Select_int32(EqualTo_string(Scope.GetFlagName, 'SIC_REPUBLIC'), '(int32)18', Select_int32(EqualTo_string(Scope.GetFlagName, 'SIC_TWO_SICILIES'), '(int32)19', Select_int32(EqualTo_string(Scope.GetFlagName, 'VEN_REPUBLIC'), '(int32)20', Select_int32(EqualTo_string(Scope.GetFlagName, 'HBC_COMPANY'), '(int32)21', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAF_CAPE'), '(int32)22', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_SUID_AFRIKA'), '(int32)23', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_ZAR'), '(int32)24', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFS_ORANGE'), '(int32)25', Select_int32(EqualTo_string(Scope.GetFlagName, 'ORA_SOVEREIGNTY'), '(int32)26', Select_int32(EqualTo_string(Scope.GetFlagName, 'ORG_COLUMBIA'), '(int32)27', Select_int32(EqualTo_string(Scope.GetFlagName, 'IDN_MAJAPAHIT'), '(int32)28', Select_int32(EqualTo_string(Scope.GetFlagName, 'IDN_SRIVIJAYA'), '(int32)29', Select_int32(EqualTo_string(Scope.GetFlagName, 'LAT_COURLAND'), '(int32)30', Select_int32(EqualTo_string(Scope.GetFlagName, 'NEJ_SAUDI'), '(int32)31', Select_int32(EqualTo_string(Scope.GetFlagName, 'UNL_1815'), '(int32)32', Select_int32(EqualTo_string(Scope.GetFlagName, 'UNL_BURGUNDY'), '(int32)33', Select_int32(EqualTo_string(Scope.GetFlagName, 'PAP_ROMAN_REPUBLIC'), '(int32)34', Select_int32(EqualTo_string(Scope.GetFlagName, 'SCH_1848'), '(int32)35', Select_int32(EqualTo_string(Scope.GetFlagName, 'PRU_PROPER'), '(int32)36', Select_int32(EqualTo_string(Scope.GetFlagName, 'BYZ_565'), '(int32)37', Select_int32(EqualTo_string(Scope.GetFlagName, 'BYZ_1180'), '(int32)38', Select_int32(EqualTo_string(Scope.GetFlagName, 'BYZ_HELLENES'), '(int32)39', Select_int32(EqualTo_string(Scope.GetFlagName, 'ZAN_1856'), '(int32)40', Select_int32(EqualTo_string(Scope.GetFlagName, 'PRC_1871'), '(int32)41', Select_int32(EqualTo_string(Scope.GetFlagName, 'MCH_CLIQUE'), '(int32)42', Select_int32(EqualTo_string(Scope.GetFlagName, 'ZHI_CLIQUE'), '(int32)43', Select_int32(EqualTo_string(Scope.GetFlagName, 'AHU_CLIQUE'), '(int32)44', Select_int32(EqualTo_string(Scope.GetFlagName, 'SHN_CLIQUE'), '(int32)45', Select_int32(EqualTo_string(Scope.GetFlagName, 'SHA_CLIQUE'), '(int32)46', Select_int32(EqualTo_string(Scope.GetFlagName, 'GNG_CLIQUE'), '(int32)47', Select_int32(EqualTo_string(Scope.GetFlagName, 'YUE_CLIQUE'), '(int32)48', Select_int32(EqualTo_string(Scope.GetFlagName, 'YUN_CLIQUE'), '(int32)49', Select_int32(EqualTo_string(Scope.GetFlagName, 'GUI_CLIQUE'), '(int32)50', Select_int32(EqualTo_string(Scope.GetFlagName, 'SIH_CLIQUE'), '(int32)51', Select_int32(EqualTo_string(Scope.GetFlagName, 'HNA_CLIQUE'), '(int32)52', Select_int32(EqualTo_string(Scope.GetFlagName, 'XIN_CLIQUE'), '(int32)53', Select_int32(EqualTo_string(Scope.GetFlagName, 'COM_COMANCHERIA'), '(int32)54', Select_int32(EqualTo_string(Scope.GetFlagName, 'HRO_MAHARERO'), '(int32)55', Select_int32(EqualTo_string(Scope.GetFlagName, 'TSW_BOTSWANA'), '(int32)56', Select_int32(EqualTo_string(Scope.GetFlagName, 'RUS_USSR'), '(int32)57', Select_int32(EqualTo_string(Scope.GetFlagName, 'CHI_PRC'), '(int32)58', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAZ_ALASH'), '(int32)59', Select_int32(EqualTo_string(Scope.GetFlagName, 'POR_UK'), '(int32)60', Select_int32(EqualTo_string(Scope.GetFlagName, 'FRA_BOURBON'), '(int32)61', Select_int32(EqualTo_string(Scope.GetFlagName, 'LOM_1815'), '(int32)62', Select_int32(EqualTo_string(Scope.GetFlagName, 'POL_CONGRESS'), '(int32)63', Select_int32(EqualTo_string(Scope.GetFlagName, 'FIN_GRAND_DUCHY'), '(int32)64', Select_int32(EqualTo_string(Scope.GetFlagName, 'TSW_BECHUANALAND'), '(int32)65', Select_int32(EqualTo_string(Scope.GetFlagName, 'FND_UNITED_PROVINCES'), '(int32)66', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALD_REGENCY'), '(int32)67', Select_int32(EqualTo_string(Scope.GetFlagName, 'BUL_1230'), '(int32)68', Select_int32(EqualTo_string(Scope.GetFlagName, 'SRK_MATARAM'), '(int32)69', Select_int32(EqualTo_string(Scope.GetFlagName, 'GEO_KARTLI'), '(int32)70', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAS_1822'), '(int32)71', Select_int32(EqualTo_string(Scope.GetFlagName, 'AUS_1934'), '(int32)72', Select_int32(EqualTo_string(Scope.GetFlagName, 'GER_WEST'), '(int32)73', Select_int32(EqualTo_string(Scope.GetFlagName, 'GER_REUNIFIED'), '(int32)74', Select_int32(EqualTo_string(Scope.GetFlagName, 'POL_PRL'), '(int32)75', Select_int32(EqualTo_string(Scope.GetFlagName, 'POL_1922'), '(int32)76', Select_int32(EqualTo_string(Scope.GetFlagName, 'PLC_1619'), '(int32)77', Select_int32(EqualTo_string(Scope.GetFlagName, 'SER_2003'), '(int32)78', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAF_UNION'), '(int32)79', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_COLONY'), '(int32)80', Select_int32(EqualTo_string(Scope.GetFlagName, 'TAS_VDL'), '(int32)81', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAR_SARDINIA'), '(int32)82', Select_int32(EqualTo_string(Scope.GetFlagName, 'DAL_DALMATIA'), '(int32)83', Select_int32(EqualTo_string(Scope.GetFlagName, 'FEO_THEODORO'), '(int32)84', Select_int32(EqualTo_string(Scope.GetFlagName, 'FLK_FALKLANDS'), '(int32)85', Select_int32(EqualTo_string(Scope.GetFlagName, 'FLK_MALVINAS'), '(int32)86', Select_int32(EqualTo_string(Scope.GetFlagName, 'GEN_REPUBLIC'), '(int32)87', Select_int32(EqualTo_string(Scope.GetFlagName, 'GEN_LIGURIAN'), '(int32)88', Select_int32(EqualTo_string(Scope.GetFlagName, 'GUY_BRITISH'), '(int32)89', Select_int32(EqualTo_string(Scope.GetFlagName, 'GUY_ESEQUIBA'), '(int32)90', Select_int32(EqualTo_string(Scope.GetFlagName, 'HRZ_EYALET'), '(int32)91', Select_int32(EqualTo_string(Scope.GetFlagName, 'LIV_ORDER'), '(int32)92', Select_int32(EqualTo_string(Scope.GetFlagName, 'MCD_MACEDON'), '(int32)93', Select_int32(EqualTo_string(Scope.GetFlagName, 'MOV_GREAT_MORAVIA'), '(int32)94', Select_int32(EqualTo_string(Scope.GetFlagName, 'NOL_NORTHUMBERLAND'), '(int32)95', Select_int32(EqualTo_string(Scope.GetFlagName, 'NOL_REPUBLIC'), '(int32)96', Select_int32(EqualTo_string(Scope.GetFlagName, 'PRO_COUNTY'), '(int32)97', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAA_PROTECTORATE'), '(int32)98', Select_int32(EqualTo_string(Scope.GetFlagName, 'SLA_DUCHY'), '(int32)99', Select_int32(EqualTo_string(Scope.GetFlagName, 'TBZ_EMPIRE'), '(int32)100', Select_int32(EqualTo_string(Scope.GetFlagName, 'VRD_PRINCIPALITY'), '(int32)101', Select_int32(EqualTo_string(Scope.GetFlagName, 'VRD_REPUBLIC'), '(int32)102', Select_int32(EqualTo_string(Scope.GetFlagName, 'VRM_REPUBLIC'), '(int32)103', Select_int32(EqualTo_string(Scope.GetFlagName, 'TUS_ETRURIA'), '(int32)104', Select_int32(EqualTo_string(Scope.GetFlagName, 'UKR_FREE_TERRITORY'), '(int32)105', Select_int32(EqualTo_string(Scope.GetFlagName, 'SCA_KALMAR'), '(int32)106', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAV_LYON'), '(int32)107', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAV_ROMANDY'), '(int32)108', Select_int32(EqualTo_string(Scope.GetFlagName, 'PNI_RIOGRANDENSE'), '(int32)109', Select_int32(EqualTo_string(Scope.GetFlagName, 'CTR_JULIANA'), '(int32)110', Select_int32(EqualTo_string(Scope.GetFlagName, 'ARG_RIVER_PLATE'), '(int32)111', Select_int32(EqualTo_string(Scope.GetFlagName, 'ECU_QUITO'), '(int32)112', Select_int32(EqualTo_string(Scope.GetFlagName, 'URU_CISPLATINA'), '(int32)113', Select_int32(EqualTo_string(Scope.GetFlagName, 'URU_BANDA_ORIENTAL'), '(int32)114', Select_int32(EqualTo_string(Scope.GetFlagName, 'BOL_CHARCAS'), '(int32)115', Select_int32(EqualTo_string(Scope.GetFlagName, 'PEU_VICEROYALTY'), '(int32)116', Select_int32(EqualTo_string(Scope.GetFlagName, 'BOL_UPPER_PERU'), '(int32)117', Select_int32(EqualTo_string(Scope.GetFlagName, 'VNZ_KLEIN_VENEDIG'), '(int32)118', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALK_ALYASKA'), '(int32)119', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALK_YANKEE'), '(int32)120', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALK_RAC'), '(int32)121', Select_int32(EqualTo_string(Scope.GetFlagName, 'CRO_SLAVONIA'), '(int32)122', Select_int32(EqualTo_string(Scope.GetFlagName, 'UBD_GOVERNORATES'), '(int32)123', Select_int32(EqualTo_string(Scope.GetFlagName, 'YUG_ILLYRIA'), '(int32)124', Select_int32(EqualTo_string(Scope.GetFlagName, 'AZB_SHIRVAN'), '(int32)125', Select_int32(EqualTo_string(Scope.GetFlagName, 'MSH_ROZVI'), '(int32)126', Select_int32(EqualTo_string(Scope.GetFlagName, 'MSH_1836'), '(int32)127', Select_int32(EqualTo_string(Scope.GetFlagName, 'TPG_1853'), '(int32)128', Select_int32(EqualTo_string(Scope.GetFlagName, 'TRN_POTCHEFSTROOM'), '(int32)129', Select_int32(EqualTo_string(Scope.GetFlagName, 'ORA_WINBURG'), '(int32)130', Select_int32(EqualTo_string(Scope.GetFlagName, 'LAN_BONI'), '(int32)131', Select_int32(EqualTo_string(Scope.GetFlagName, 'PAN_SIKH'), '(int32)132', Select_int32(EqualTo_string(Scope.GetFlagName, 'SUD_MAHDIST'), '(int32)133', Select_int32(EqualTo_string(Scope.GetFlagName, 'SUD_FUNJ'), '(int32)134', Select_int32(EqualTo_string(Scope.GetFlagName, 'ZAI_QASIMID'), '(int32)135', Select_int32(EqualTo_string(Scope.GetFlagName, 'CHC_IMAMATE'), '(int32)136', Select_int32(EqualTo_string(Scope.GetFlagName, 'ALD_BARBARY'), '(int32)137', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFG_DURRANI'), '(int32)138', Select_int32(EqualTo_string(Scope.GetFlagName, 'AFG_PERISTAN'), '(int32)139', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAF_NURISTAN'), '(int32)140', Select_int32(EqualTo_string(Scope.GetFlagName, 'KAS_JAMMU'), '(int32)141', Select_int32(EqualTo_string(Scope.GetFlagName, 'SHS_FEDERATED'), '(int32)142', Select_int32(EqualTo_string(Scope.GetFlagName, 'MTB_MTHWAKAZI'), '(int32)143', Select_int32(EqualTo_string(Scope.GetFlagName, 'SAK_SUMATRA'), '(int32)144', Select_int32(EqualTo_string(Scope.GetFlagName, 'KLT_KALIMANTAN'), '(int32)145', '(int32)1')))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))]"
 			using = flag_overlay
 			icon = {
 				size = { 100% 100% }
@@ -555,6 +555,15 @@ types anp_spawn_panel_types {
 							alwaystransparent = yes
 							visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'region_arabia')]"
 							text = "ANP_SHOWING_region_arabia"
+						}
+						textbox = {
+							size = { 100% 100% }
+							margin_left = 35
+							margin_right = 10
+							align = vcenter|nobaseline
+							alwaystransparent = yes
+							visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'region_atlantic_coast')]"
+							text = "ANP_SHOWING_region_atlantic_coast"
 						}
 						textbox = {
 							size = { 100% 100% }
@@ -920,6 +929,46 @@ types anp_spawn_panel_types {
 						sort_button = {
 							size = { 100% 100% }
 							text = "ANP_COL_NAME"
+							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'region_atlantic_coast')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_region_atlantic_coast_name_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'region_atlantic_coast')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_region_atlantic_coast_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_atlantic_coast')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.10')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
+							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_atlantic_coast')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.9')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'region_balkans')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
 							onclick = "[GetScriptedGui('anp_pn_list_region_balkans_name_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
@@ -942,7 +991,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_balkans')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.10')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.14')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -952,7 +1001,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_balkans')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.9')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.13')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -982,7 +1031,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_brazil')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.14')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.18')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -992,7 +1041,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_brazil')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.13')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.17')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1022,7 +1071,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_canada')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.18')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.22')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1032,7 +1081,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_canada')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.17')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.21')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1062,7 +1111,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_central_asia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.22')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.26')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1072,7 +1121,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_central_asia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.21')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.25')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1102,7 +1151,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_central_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.26')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.30')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1112,7 +1161,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_central_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.25')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.29')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1142,7 +1191,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_east_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.30')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.34')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1152,7 +1201,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_east_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.29')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.33')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1182,7 +1231,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_eastern_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.34')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.38')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1192,7 +1241,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_eastern_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.33')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.37')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1222,7 +1271,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_equatorial_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.38')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.42')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1232,7 +1281,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_equatorial_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.37')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.41')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1262,7 +1311,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_gran_colombia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.42')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.46')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1272,7 +1321,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_gran_colombia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.41')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.45')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1302,7 +1351,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_great_plains')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.46')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.50')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1312,7 +1361,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_great_plains')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.45')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.49')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1342,7 +1391,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_greater_persia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.50')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.54')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1352,7 +1401,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_greater_persia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.49')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.53')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1382,7 +1431,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_himalayas')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.54')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.58')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1392,7 +1441,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_himalayas')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.53')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.57')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1422,7 +1471,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_indochina')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.58')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.62')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1432,7 +1481,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_indochina')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.57')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.61')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1462,7 +1511,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_indonesia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.62')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.66')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1472,7 +1521,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_indonesia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.61')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.65')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1502,7 +1551,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_la_plata')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.66')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.70')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1512,7 +1561,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_la_plata')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.65')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.69')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1542,7 +1591,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_near_east')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.70')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.74')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1552,7 +1601,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_near_east')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.69')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.73')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1582,7 +1631,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_nile_basin')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.74')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.78')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1592,7 +1641,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_nile_basin')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.73')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.77')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1622,7 +1671,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_north_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.78')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.82')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1632,7 +1681,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_north_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.77')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.81')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1662,7 +1711,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_north_china')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.82')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.86')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1672,7 +1721,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_north_china')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.81')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.85')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1702,7 +1751,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_north_india')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.86')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.90')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1712,7 +1761,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_north_india')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.85')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.89')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1742,7 +1791,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_northeast_asia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.90')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.94')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1752,7 +1801,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_northeast_asia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.89')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.93')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1782,7 +1831,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_northern_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.94')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.98')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1792,7 +1841,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_northern_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.93')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.97')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1822,7 +1871,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_oceania')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.98')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.102')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1832,7 +1881,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_oceania')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.97')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.101')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1862,7 +1911,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_pacific_coast')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.102')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.106')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1872,7 +1921,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_pacific_coast')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.101')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.105')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1902,7 +1951,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_russia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.106')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.110')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1912,7 +1961,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_russia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.105')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.109')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1942,7 +1991,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_south_china')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.110')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.114')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1952,7 +2001,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_south_china')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.109')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.113')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1982,7 +2031,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_southern_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.114')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.118')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -1992,7 +2041,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_southern_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.113')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.117')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -2022,7 +2071,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_southern_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.118')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.122')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -2032,7 +2081,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_southern_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.117')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.121')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -2062,7 +2111,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_andes')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.122')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.126')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -2072,7 +2121,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_andes')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.121')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.125')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -2102,7 +2151,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_western_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.126')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.130')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -2112,7 +2161,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_NAME"
 							visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_western_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.125')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.129')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
 							}
@@ -2203,6 +2252,46 @@ types anp_spawn_panel_types {
 						sort_button = {
 							size = { 100% 100% }
 							text = "ANP_COL_TAG"
+							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'region_atlantic_coast')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_region_atlantic_coast_tag_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'region_atlantic_coast')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_region_atlantic_coast_tag_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_atlantic_coast')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.12')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
+							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_atlantic_coast')))]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.11')]"
+							blockoverride "selected_visibility" {
+								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
+							}
+						}
+						sort_button = {
+							size = { 100% 100% }
+							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(Not(GetMetaPlayer.IsObserver), GetVariableSystem.HasValue('anp_pn_cat', 'region_balkans')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
 							onclick = "[GetScriptedGui('anp_pn_list_region_balkans_tag_desc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
@@ -2225,7 +2314,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_balkans')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.12')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.16')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2235,7 +2324,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_balkans')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.11')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.15')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2265,7 +2354,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_brazil')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.16')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.20')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2275,7 +2364,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_brazil')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.15')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.19')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2305,7 +2394,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_canada')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.20')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.24')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2315,7 +2404,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_canada')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.19')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.23')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2345,7 +2434,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_central_asia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.24')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.28')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2355,7 +2444,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_central_asia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.23')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.27')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2385,7 +2474,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_central_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.28')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.32')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2395,7 +2484,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_central_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.27')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.31')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2425,7 +2514,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_east_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.32')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.36')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2435,7 +2524,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_east_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.31')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.35')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2465,7 +2554,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_eastern_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.36')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.40')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2475,7 +2564,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_eastern_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.35')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.39')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2505,7 +2594,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_equatorial_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.40')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.44')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2515,7 +2604,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_equatorial_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.39')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.43')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2545,7 +2634,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_gran_colombia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.44')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.48')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2555,7 +2644,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_gran_colombia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.43')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.47')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2585,7 +2674,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_great_plains')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.48')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.52')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2595,7 +2684,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_great_plains')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.47')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.51')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2625,7 +2714,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_greater_persia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.52')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.56')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2635,7 +2724,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_greater_persia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.51')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.55')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2665,7 +2754,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_himalayas')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.56')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.60')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2675,7 +2764,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_himalayas')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.55')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.59')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2705,7 +2794,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_indochina')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.60')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.64')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2715,7 +2804,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_indochina')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.59')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.63')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2745,7 +2834,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_indonesia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.64')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.68')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2755,7 +2844,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_indonesia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.63')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.67')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2785,7 +2874,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_la_plata')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.68')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.72')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2795,7 +2884,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_la_plata')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.67')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.71')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2825,7 +2914,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_near_east')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.72')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.76')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2835,7 +2924,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_near_east')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.71')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.75')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2865,7 +2954,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_nile_basin')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.76')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.80')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2875,7 +2964,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_nile_basin')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.75')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.79')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2905,7 +2994,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_north_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.80')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.84')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2915,7 +3004,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_north_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.79')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.83')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2945,7 +3034,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_north_china')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.84')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.88')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2955,7 +3044,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_north_china')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.83')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.87')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2985,7 +3074,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_north_india')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.88')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.92')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -2995,7 +3084,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_north_india')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.87')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.91')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3025,7 +3114,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_northeast_asia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.92')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.96')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3035,7 +3124,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_northeast_asia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.91')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.95')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3065,7 +3154,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_northern_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.96')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.100')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3075,7 +3164,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_northern_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.95')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.99')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3105,7 +3194,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_oceania')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.100')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.104')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3115,7 +3204,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_oceania')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.99')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.103')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3145,7 +3234,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_pacific_coast')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.104')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.108')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3155,7 +3244,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_pacific_coast')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.103')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.107')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3185,7 +3274,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_russia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.108')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.112')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3195,7 +3284,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_russia')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.107')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.111')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3225,7 +3314,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_south_china')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.112')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.116')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3235,7 +3324,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_south_china')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.111')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.115')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3265,7 +3354,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_southern_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.116')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.120')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3275,7 +3364,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_southern_africa')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.115')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.119')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3305,7 +3394,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_southern_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.120')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.124')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3315,7 +3404,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_southern_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.119')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.123')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3345,7 +3434,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_andes')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.124')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.128')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3355,7 +3444,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_andes')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.123')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.127')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3385,7 +3474,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_western_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.128')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.132')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3395,7 +3484,7 @@ types anp_spawn_panel_types {
 							text = "ANP_COL_TAG"
 							visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), And(GetMetaPlayer.IsObserver, GetVariableSystem.HasValue('anp_pn_cat', 'region_western_europe')))]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.127')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.131')]"
 							blockoverride "selected_visibility" {
 								visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
 							}
@@ -3718,6 +3807,48 @@ types anp_spawn_panel_types {
 							}
 						}
 						button = {
+							size = { 150 30 }
+							using = clean_button
+							visible = "[Not(GetMetaPlayer.IsObserver)]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_atlantic_coast' )]"
+							onclick = "[GetScriptedGui('anp_pn_list_region_atlantic_coast_name_asc').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_region_atlantic_coast"
+							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'region_atlantic_coast')]"
+								alwaystransparent = yes
+							}
+						}
+						button = {
+							size = { 150 30 }
+							using = clean_button
+							visible = "[GetMetaPlayer.IsObserver]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_atlantic_coast' )]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.9')]"
+							textbox = {
+								size = { 100% 100% }
+								margin_left = 10
+								margin_right = 10
+								align = center|nobaseline
+								alwaystransparent = yes
+								text = "ANP_CAT_region_atlantic_coast"
+							}
+							icon = {   # vanilla's selection ring (the budget panel's), round the category shown
+								using = highlighted_selected_square_selection
+								visible = "[GetVariableSystem.HasValue('anp_pn_cat', 'region_atlantic_coast')]"
+								alwaystransparent = yes
+							}
+						}
+						button = {
 							size = { 87 30 }
 							using = clean_button
 							visible = "[Not(GetMetaPlayer.IsObserver)]"
@@ -3744,7 +3875,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_balkans' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.9')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.13')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -3786,7 +3917,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_brazil' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.13')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.17')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -3801,6 +3932,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
 						button = {
 							size = { 78 30 }
 							using = clean_button
@@ -3828,7 +3964,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_canada' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.17')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.21')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -3870,7 +4006,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_central_asia' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.21')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.25')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -3885,11 +4021,6 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
-					}
-					flowcontainer = {
-						direction = horizontal
-						spacing = 4
-						ignoreinvisible = yes
 						button = {
 							size = { 150 30 }
 							using = clean_button
@@ -3917,7 +4048,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_central_europe' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.25')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.29')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -3959,7 +4090,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_east_africa' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.29')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.33')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -3974,6 +4105,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
 						button = {
 							size = { 150 30 }
 							using = clean_button
@@ -4001,7 +4137,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_eastern_europe' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.33')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.37')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4016,11 +4152,6 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
-					}
-					flowcontainer = {
-						direction = horizontal
-						spacing = 4
-						ignoreinvisible = yes
 						button = {
 							size = { 177 30 }
 							using = clean_button
@@ -4048,7 +4179,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_equatorial_africa' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.37')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.41')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4090,7 +4221,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_gran_colombia' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.41')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.45')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4105,6 +4236,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
 						button = {
 							size = { 132 30 }
 							using = clean_button
@@ -4132,7 +4268,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_great_plains' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.45')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.49')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4147,11 +4283,6 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
-					}
-					flowcontainer = {
-						direction = horizontal
-						spacing = 4
-						ignoreinvisible = yes
 						button = {
 							size = { 150 30 }
 							using = clean_button
@@ -4179,7 +4310,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_greater_persia' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.49')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.53')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4221,7 +4352,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_himalayas' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.53')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.57')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4263,7 +4394,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_indochina' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.57')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.61')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4278,6 +4409,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
 						button = {
 							size = { 105 30 }
 							using = clean_button
@@ -4305,7 +4441,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_indonesia' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.61')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.65')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4320,11 +4456,6 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
-					}
-					flowcontainer = {
-						direction = horizontal
-						spacing = 4
-						ignoreinvisible = yes
 						button = {
 							size = { 96 30 }
 							using = clean_button
@@ -4352,7 +4483,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_la_plata' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.65')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.69')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4394,7 +4525,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_near_east' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.69')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.73')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4436,7 +4567,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_nile_basin' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.73')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.77')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4451,6 +4582,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
 						button = {
 							size = { 132 30 }
 							using = clean_button
@@ -4478,7 +4614,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_north_africa' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.77')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.81')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4493,11 +4629,6 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
-					}
-					flowcontainer = {
-						direction = horizontal
-						spacing = 4
-						ignoreinvisible = yes
 						button = {
 							size = { 123 30 }
 							using = clean_button
@@ -4525,7 +4656,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_north_china' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.81')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.85')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4567,7 +4698,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_north_india' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.85')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.89')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4582,6 +4713,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
 						button = {
 							size = { 150 30 }
 							using = clean_button
@@ -4609,7 +4745,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_northeast_asia' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.89')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.93')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4624,11 +4760,6 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
-					}
-					flowcontainer = {
-						direction = horizontal
-						spacing = 4
-						ignoreinvisible = yes
 						button = {
 							size = { 159 30 }
 							using = clean_button
@@ -4656,7 +4787,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_northern_europe' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.93')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.97')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4698,7 +4829,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_oceania' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.97')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.101')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4713,6 +4844,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
 						button = {
 							size = { 141 30 }
 							using = clean_button
@@ -4740,7 +4876,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_pacific_coast' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.101')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.105')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4782,7 +4918,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_russia' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.105')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.109')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4797,11 +4933,6 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
-					}
-					flowcontainer = {
-						direction = horizontal
-						spacing = 4
-						ignoreinvisible = yes
 						button = {
 							size = { 123 30 }
 							using = clean_button
@@ -4829,7 +4960,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_south_china' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.109')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.113')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4871,7 +5002,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_southern_africa' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.113')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.117')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4886,6 +5017,11 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
 						button = {
 							size = { 159 30 }
 							using = clean_button
@@ -4913,7 +5049,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_southern_europe' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.117')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.121')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -4928,11 +5064,6 @@ types anp_spawn_panel_types {
 								alwaystransparent = yes
 							}
 						}
-					}
-					flowcontainer = {
-						direction = horizontal
-						spacing = 4
-						ignoreinvisible = yes
 						button = {
 							size = { 105 30 }
 							using = clean_button
@@ -4960,7 +5091,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_andes' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.121')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.125')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10
@@ -5002,7 +5133,7 @@ types anp_spawn_panel_types {
 							visible = "[GetMetaPlayer.IsObserver]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[GetVariableSystem.Set( 'anp_pn_cat', 'region_western_europe' )]"
-							onclick = "[ExecuteConsoleCommands('event anp_pn_list.125')]"
+							onclick = "[ExecuteConsoleCommands('event anp_pn_list.129')]"
 							textbox = {
 								size = { 100% 100% }
 								margin_left = 10

@@ -1,6 +1,6 @@
 Add Nations Panel - generation report
 
-Placed from the panel: 137 potential nations, 734 All Tags nations
+Placed from the panel: 145 potential nations, 734 All Tags nations
 
 Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,
 states, provinces, ~pops, claims), each twice: on its whole land (a potential nation's territory,
@@ -179,6 +179,8 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   FLK_MALVINAS opm   pn   FLK  recognised   tier 3  STATE_SOUTH_ATLANTIC_ISLANDS x3020D0    1 states    1 provinces  2k  0 claims
   GEN_REPUBLIC       pn   GEN  recognised   tier 2  STATE_PIEDMONT           x904061    2 states    4 provinces  862k  0 claims
   GEN_REPUBLIC opm   pn   GEN  recognised   tier 2  STATE_PIEDMONT           x904061    1 states    1 provinces  205k  0 claims
+  GEN_LIGURIAN       pn   GEN  recognised   tier 2+1 STATE_PIEDMONT           x904061    2 states    4 provinces  862k  0 claims
+  GEN_LIGURIAN opm   pn   GEN  recognised   tier 2+1 STATE_PIEDMONT           x904061    1 states    1 provinces  205k  0 claims
   GUY_BRITISH        pn   GUY  recognised   tier 1  STATE_GUAYANA            x8E31E8    1 states   36 provinces  83k  0 claims
   GUY_BRITISH opm    pn   GUY  recognised   tier 1  STATE_GUAYANA            x8E31E8    1 states    1 provinces  2k  0 claims
   GUY_ESEQUIBA       pn   GUY  recognised   tier 3  STATE_GUAYANA            x6C6251    1 states   21 provinces  48k  0 claims
@@ -195,6 +197,20 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   NOL_NORTHUMBERLAND opm pn   NOL  recognised   tier 1  STATE_YORKSHIRE          xB5BF4E    1 states    1 provinces  232k  0 claims
   NOL_REPUBLIC       pn   NOL  recognised   tier 1  STATE_YORKSHIRE          xB5BF4E    3 states   27 provinces  5.3M  0 claims
   NOL_REPUBLIC opm   pn   NOL  recognised   tier 1  STATE_YORKSHIRE          xB5BF4E    1 states    1 provinces  232k  0 claims
+  PRO_COUNTY         pn   PRO  recognised   tier 1  STATE_PROVENCE           x31C0DF    1 states    7 provinces  982k  0 claims
+  PRO_COUNTY opm     pn   PRO  recognised   tier 1  STATE_PROVENCE           x31C0DF    1 states    1 provinces  140k  0 claims
+  SAA_PROTECTORATE   pn   SAA  recognised   tier 2  STATE_RHINELAND          x904020    1 states    1 provinces  219k  0 claims
+  SAA_PROTECTORATE opm pn   SAA  recognised   tier 2  STATE_RHINELAND          x904020    1 states    1 provinces  219k  0 claims
+  SLA_DUCHY          pn   SLA  recognised   tier 2  STATE_LOWER_SILESIA      x6E617F    3 states   17 provinces  3.1M  0 claims
+  SLA_DUCHY opm      pn   SLA  recognised   tier 2  STATE_LOWER_SILESIA      x6E617F    1 states    1 provinces  213k  0 claims
+  TBZ_EMPIRE         pn   TBZ  recognised   tier 4  STATE_TRABZON            x9655BD    1 states    6 provinces  548k  0 claims
+  TBZ_EMPIRE opm     pn   TBZ  recognised   tier 4  STATE_TRABZON            x9655BD    1 states    1 provinces  91k  0 claims
+  VRD_PRINCIPALITY   pn   VRD  recognised   tier 4  STATE_SKOPIA             x7CF777    1 states    7 provinces  737k  0 claims
+  VRD_PRINCIPALITY opm pn   VRD  recognised   tier 4  STATE_SKOPIA             x7CF777    1 states    1 provinces  105k  0 claims
+  VRD_REPUBLIC       pn   VRD  recognised   tier 4  STATE_SKOPIA             x7CF777    1 states    7 provinces  737k  0 claims
+  VRD_REPUBLIC opm   pn   VRD  recognised   tier 4  STATE_SKOPIA             x7CF777    1 states    1 provinces  105k  0 claims
+  VRM_REPUBLIC       pn   VRM  recognised   tier 1  STATE_VERMONT            x34FFC4    1 states    6 provinces  283k  0 claims
+  VRM_REPUBLIC opm   pn   VRM  recognised   tier 1  STATE_VERMONT            x34FFC4    1 states    1 provinces  47k  0 claims
   TUS_ETRURIA        pn   TUS  recognised   tier 3+1 STATE_TUSCANY            xFAFCD4    1 states    6 provinces  1.6M  0 claims
   TUS_ETRURIA opm    pn   TUS  recognised   tier 3+1 STATE_TUSCANY            xFAFCD4    1 states    1 provinces  272k  0 claims
   UKR_FREE_TERRITORY pn   UKR  recognised   tier 3  STATE_TAURIDA            xCFBD13    2 states   61 provinces  2.3M  0 claims

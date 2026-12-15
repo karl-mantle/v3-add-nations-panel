@@ -202,6 +202,10 @@ RULES = {
   # Galloway; Stirling, Fife and the north were Alba's
   "STATE_LOWLANDS": lambda la, lo: la < 56.0,
  },
+ "PRO_COUNTY": {
+  # west of the Var; Nice (and Barcelonnette, in the hills) went to Savoy in 1388
+  "STATE_PROVENCE": lambda la, lo: lo < 7.2 and not (la > 44.1 and lo > 6.5),
+ },
 }
 
 

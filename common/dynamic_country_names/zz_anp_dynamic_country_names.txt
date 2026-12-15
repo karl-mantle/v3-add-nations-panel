@@ -23,6 +23,21 @@ FLK = {
 		}
 	}
 }
+GEN = {
+	dynamic_country_name = {  # Ligurian Republic
+		name = anp_dyn_c_ligurian_republic
+		adjective = anp_dyn_c_ligurian_republic_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				is_subject_of = c:FRA
+				country_has_monarchy_law = no
+			}
+		}
+	}
+}
 GER = { 
 	dynamic_country_name = {
 		name = dyn_c_german_empire
@@ -154,6 +169,18 @@ NOL = {
 		}
 	}
 }
+SAA = {
+	dynamic_country_name = {  # Saar Protectorate
+		name = anp_dyn_c_saar_protectorate
+		adjective = anp_dyn_c_saar_protectorate_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:FRA }
+		}
+	}
+}
 SAR = {
 	dynamic_country_name = {  # Sardinia
 		name = anp_dyn_c_sardinia
@@ -178,6 +205,20 @@ SAR = {
 			scope:actor ?= {
 				NOT = { owns_entire_state_region = STATE_SARDINIA }
 				owns_entire_state_region = STATE_PIEDMONT
+			}
+		}
+	}
+}
+VRD = {
+	dynamic_country_name = {  # Macedonia
+		name = anp_dyn_c_vardar_macedonia
+		adjective = anp_dyn_c_vardar_macedonia_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				NOT = { exists = c:MCD }
 			}
 		}
 	}

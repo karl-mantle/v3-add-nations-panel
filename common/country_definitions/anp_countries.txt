@@ -80,3 +80,52 @@ NOL = {  # Northumbria
 	cultures = { british scottish }
 	capital = STATE_YORKSHIRE
 }
+
+PRO = {  # Provence
+	color = { 93 160 163 }
+	country_type = recognized
+	tier = principality
+	cultures = { francoprovencal occitan }
+	capital = STATE_PROVENCE
+}
+
+SAA = {  # Saarland
+	color = { 0 0 150 }
+	country_type = recognized
+	tier = city_state
+	cultures = { french north_german }
+	capital = STATE_RHINELAND
+}
+
+SLA = {  # Silesia
+	color = { 84 166 93 }
+	country_type = recognized
+	tier = principality
+	cultures = { polish north_german }
+	capital = STATE_LOWER_SILESIA
+}
+
+TBZ = {  # Trebizond
+	color = { 40 164 157 }
+	country_type = recognized
+	tier = kingdom
+	cultures = { greek }
+	religion = orthodox
+	capital = STATE_TRABZON
+}
+
+VRD = {  # Vardaria
+	color = { 230 191 0 }
+	country_type = recognized
+	tier = principality
+	cultures = { bulgarian }
+	capital = STATE_SKOPIA
+}
+
+VRM = {  # Vermont
+	color = { 50 120 10 }
+	country_type = colonial
+	tier = principality
+	cultures = { yankee }
+	capital = STATE_VERMONT
+}

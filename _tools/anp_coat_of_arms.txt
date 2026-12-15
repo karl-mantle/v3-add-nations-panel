@@ -413,3 +413,402 @@ NOL_republic = {
 		instance = { scale = { 0.33 1.5 } position = { 0.5 0.8 } rotation = -90 }
 	}
 }
+
+# Provence (PRO), the user's designs
+PRO = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_tricolor_vertical.dds"
+		color1 = "blue_light"
+		color2 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_shield_heater_border.dds"
+		color1 = "blue"
+		color2 = "red"
+		instance = { scale = { 0.6 0.55 } position = { 0.5 0.52 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_e.dds"
+		color1 = "red"
+		instance = { scale = { 0.1 0.33 } rotation = 90 position = { 0.5 0.4 } }
+	}
+	colored_emblem = {
+		texture = "ce_fleur_de_lis.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.3 0.3 } position = { 0.5 0.57 } }
+	}
+}
+PRO_communist = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_tricolor_vertical.dds"
+		color1 = "blue"
+		color2 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.4 0.4 } position = { 0.17 0.33 } }
+		instance = { scale = { 0.4 0.4 } position = { 0.17 0.67 } }
+	}
+}
+PRO_fascist = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_cross_sweden.dds"
+		color1 = "blue"
+	}
+	colored_emblem = {
+		texture = "ce_shield_heater_border.dds"
+		color1 = "blue"
+		color2 = "red"
+		instance = { scale = { 0.6 0.55 } position = { 0.4 0.52 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_e.dds"
+		color1 = "red"
+		instance = { scale = { 0.1 0.33 } rotation = 90 position = { 0.4 0.4 } }
+	}
+	colored_emblem = {
+		texture = "ce_fleur_de_lis.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.3 0.3 } position = { 0.4 0.57 } }
+	}
+}
+PRO_monarchy = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+
+	colored_emblem = { # semy-de-lys
+		texture = "ce_fleur_de_lis.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.2 0.2 } position = { 0.05 0.05 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.20 0.05 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.35 0.05 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.50 0.05 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.65 0.05 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.80 0.05 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.95 0.05 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.13 0.20 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.28 0.20 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.43 0.20 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.58 0.20 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.73 0.20 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.88 0.20 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.05 0.35 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.20 0.35 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.35 0.35 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.50 0.35 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.65 0.35 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.80 0.35 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.95 0.35 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.13 0.50 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.28 0.50 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.43 0.50 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.58 0.50 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.73 0.50 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.88 0.50 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.05 0.65 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.20 0.65 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.35 0.65 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.50 0.65 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.65 0.65 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.80 0.65 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.95 0.65 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.13 0.80 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.28 0.80 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.43 0.80 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.58 0.80 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.73 0.80 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.88 0.80 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.05 0.95 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.20 0.95 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.35 0.95 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.50 0.95 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.65 0.95 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.80 0.95 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.95 0.95 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		instance = { scale = { 0.7 0.1 } position = { 0.5 0.22 } }
+		instance = { scale = { 0.04 0.13 } position = { 0.2 0.32 } }
+		instance = { scale = { 0.04 0.13 } position = { 0.8 0.32 } }
+		instance = { scale = { 0.05 0.09 } position = { 0.5 0.3 } }
+		instance = { scale = { 0.2 1 } position = { 0 0.5 } }
+		instance = { scale = { 0.2 1 } position = { 1 0.5 } }
+	}
+}
+
+# Saarland (SAA): the user's was a placeholder, so the Saar Protectorate's real flag (1948-1956), a
+# white Scandinavian cross with blue above and red below
+SAA = {
+	pattern = "pattern_horizontal_split_01.tga"
+	color1 = "blue"
+	color2 = "red"
+	colored_emblem = {
+		texture = "ce_cross_sweden.dds"
+		color1 = "white"
+		color2 = "white"
+	}
+}
+
+# Silesia (SLA), the user's designs, but by default Prussian Silesia's white over yellow (the user's choice)
+SLA = {
+	pattern = "pattern_horizontal_split_01.tga"
+	color1 = "white"
+	color2 = "yellow"
+}
+SLA_communist = {
+	pattern = "pattern_solid.tga"
+	color1 = "yellow_dark"
+	colored_emblem = {
+		texture = "ce_hammer_and_sickle.dds"
+		color1 = "black"
+		color2 = "black"
+	}
+}
+SLA_fascist = {
+	pattern = "pattern_horizontal_split_01.tga"
+	color1 = "red"
+	color2 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_cross_patty.dds"
+		color1 = "black"
+		instance = { scale = { 0.5 0.5 } position = { 0.5 0.75 } }
+	}
+	colored_emblem = {
+		texture = "ce_eagle.dds"
+		color1 = "black"
+		color2 = "orange"
+		instance = { scale = { 0.7 0.5 } position = { 0.5 0.25 } }
+	}
+	colored_emblem = {
+		texture = "ce_crescent_pale.dds"
+		color1 = "white"
+		instance = { scale = { 0.2 0.1 } position = { 0.5 0.22 } }
+	}
+}
+SLA_monarchy = {
+	pattern = "pattern_solid.tga"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_eagle_crown.dds"
+		color1 = "black"
+		color2 = "orange"
+	}
+	colored_emblem = {
+		texture = "ce_crescent_pale.dds"
+		color1 = "white"
+		instance = { scale = { 0.25 0.15 } position = { 0.5 0.42 } }
+	}
+}
+SLA_republic = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_per_cross.dds"
+		color1 = "yellow"
+	}
+	colored_emblem = {
+		texture = "ce_eagle_crown.dds"
+		color1 = "black"
+		color2 = "orange"
+		instance = { scale = { 0.5 0.5 } position = { 0.25 0.75 } }
+		instance = { scale = { 0.5 0.5 } position = { 0.75 0.25 } }
+	}
+	colored_emblem = {
+		texture = "ce_crescent_pale.dds"
+		color1 = "white"
+		instance = { scale = { 0.12 0.08 } position = { 0.25 0.71 } }
+		instance = { scale = { 0.12 0.08 } position = { 0.75 0.21 } }
+	}
+}
+
+# Trebizond (TBZ), the user's designs: by default Rietstap's "argent, three bars sable", the arms 19th-century
+# armorials gave the Komnenoi (no contemporary source has them, but nothing else does either); as a
+# monarchy the Komnenian eagle banner, a gold eagle on red
+TBZ_monarchy = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	colored_emblem = {
+		texture = "ce_eagle.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.75 0.75 } }
+	}
+}
+TBZ = {
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+
+	colored_emblem = {
+		texture = "ce_stripes_07.dds"
+		color1 = "white"
+	}
+}
+TBZ_communist = {
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+
+	colored_emblem = {
+		texture = "ce_stripes_07.dds"
+		color1 = "white"
+	}
+	colored_emblem = {
+		texture = "ce_star_05_hollow.dds"
+		color1 = "yellow"
+		color2 = "red"
+		instance = { scale = { 0.5 0.5 } }
+	}
+}
+TBZ_fascist = {
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+
+	colored_emblem = {
+		texture = "ce_stripes_07.dds"
+		color1 = "white"
+	}
+	colored_emblem = {
+		texture = "ce_shield_iberian_cross_thin.dds"
+		color1 = "red"
+		color2 = "yellow"
+		instance = { scale = { 0.8 0.8 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_beta.dds"
+		color1 = "yellow"
+		instance = { scale = { -0.28 0.28 } position = { 0.40 0.33 } }
+		instance = { scale = { 0.28 0.28 } position = { 0.60 0.33 } }
+		instance = { scale = { -0.25 0.25 } position = { 0.40 0.64 } }
+		instance = { scale = { 0.25 0.25 } position = { 0.60 0.64 } }
+	}
+}
+
+# Moldova, 1990 (the Republic of Moldova's flag in 1994): blue, yellow and red with the arms on the
+# yellow, a golden-brown eagle holding a cross over a red and blue shield with the aurochs head
+anp_MOL_moldova = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_tricolor_vertical.dds"
+		color1 = "yellow"
+		color2 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_eagle_wallachia.dds"
+		color1 = "brown_light"
+		color2 = "yellow_dark"
+		color3 = "red"
+		instance = { scale = { 0.62 0.62 } position = { 0.5 0.46 } }
+	}
+	colored_emblem = {
+		texture = "ce_shield_heater_fess.dds"
+		color1 = "red"
+		color2 = "blue"
+		instance = { scale = { 0.24 0.28 } position = { 0.5 0.58 } }
+	}
+	colored_emblem = {
+		texture = "ce_aurochs_head.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "yellow"
+		instance = { scale = { 0.15 0.15 } position = { 0.5 0.565 } }
+	}
+}
+
+# Vardaria (VRD): the user had no flag, so the Macedonian lion, a gold lion rampant on red (the arms of
+# Macedonia in the old armorials, carried by the Macedonian Bulgarian movements)
+VRD = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	colored_emblem = {
+		texture = "ce_lion_rampant_crowned.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.7 0.7 } }
+	}
+}
+
+# Vermont (VRM), the user's design: the Green Mountain Boys' flag
+VRM = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue_light"
+		instance = { scale = { 0.78 1 } position = { 0 0 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "white"
+		instance = { scale = { 0.1 0.1 } position = { 0.06 0.08 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.20 0.05 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.34 0.08 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.19 0.13 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.11 0.17 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.29 0.18 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.19 0.22 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.07 0.28 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.06 0.41 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.15 0.34 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.26 0.32 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.21 0.41 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.32 0.39 } }
+	}
+}
+
+# Vardaria as a republic: North Macedonia's flag of 1995, the yellow sun on red with eight rays
+# widening to the edges and corners (vanilla's triangle, its apex at the centre)
+VRD_republic = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	colored_emblem = {
+		texture = "ce_triangle.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.16 0.6 } position = { 0.5 0.8 } }
+		instance = { scale = { 0.16 0.6 } position = { 0.5 0.2 } rotation = 180 }
+		instance = { scale = { 0.26 0.88 } position = { 0.2 0.5 } rotation = 90 }
+		instance = { scale = { 0.26 0.88 } position = { 0.8 0.5 } rotation = -90 }
+		instance = { scale = { 0.22 1.08 } position = { 0.2 0.2 } rotation = 124 }
+		instance = { scale = { 0.22 1.08 } position = { 0.8 0.2 } rotation = -124 }
+		instance = { scale = { 0.22 1.08 } position = { 0.2 0.8 } rotation = 56 }
+		instance = { scale = { 0.22 1.08 } position = { 0.8 0.8 } rotation = -56 }
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "red"
+		instance = { scale = { 0.25 0.375 } }
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.2 0.3 } }
+	}
+}
+
+# The Ligurian Republic (GEN as France's subject republic), the user's flag: green with a red triangle at the hoist
+GEN_ligurian = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 20 150 0 }
+	colored_emblem = {
+		texture = "ce_triangle.dds"
+		color1 = rgb { 230 0 35 }
+		color2 = rgb { 230 0 35 }
+		instance = { scale = { 0.73 0.82 } position = { 0.17 0.5 } rotation = 90 }
+	}
+}
