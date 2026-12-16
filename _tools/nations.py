@@ -98,6 +98,7 @@ ALL_TAGS_REPUBLICS = {
     "FRM": "law_presidential_republic",
     "FSA": "law_presidential_republic",
     "GCO": "law_presidential_republic",
+    "GEN": "law_parliamentary_republic",
     "HAI": "law_presidential_republic",
     "HAM": "law_presidential_republic",
     "IDN": "law_presidential_republic",
@@ -119,6 +120,7 @@ ALL_TAGS_REPUBLICS = {
     "PNI": "law_presidential_republic",
     "PRA": "law_presidential_republic",
     "PRG": "law_presidential_republic",
+    "SAA": "law_parliamentary_republic",
     "SEQ": "law_presidential_republic",
     "SPU": "law_presidential_republic",
     "SWI": "law_parliamentary_republic",
@@ -128,6 +130,7 @@ ALL_TAGS_REPUBLICS = {
     "URU": "law_presidential_republic",
     "USA": "law_presidential_republic",
     "VNZ": "law_presidential_republic",
+    "VRM": "law_presidential_republic",
 }
 
 # All Tags nations' slavery law: their tag's vanilla 1836 slavery law when vanilla sets one (about 250 tags,
@@ -5102,4 +5105,21 @@ ALL_TAGS = [
     {"id": "ZND", "tag": "ZND", "name": "Azande"},
     {"id": "ZUL", "tag": "ZUL", "name": "Zulu"},
     {"id": "ZWY", "tag": "ZWY", "name": "Zuwayya"},
+    # the mod's own tags (NEW_TAGS), on their land in _tools/anp_releasable.txt
+    {"id": "DAL", "tag": "DAL", "name": "Dalmatia"},
+    {"id": "FEO", "tag": "FEO", "name": "Theodoro"},
+    {"id": "FLK", "tag": "FLK", "name": "Falkland Islands"},
+    {"id": "GEN", "tag": "GEN", "name": "Genoa"},
+    {"id": "GUY", "tag": "GUY", "name": "Guyana"},
+    {"id": "HRZ", "tag": "HRZ", "name": "Herzegovina"},
+    {"id": "LIV", "tag": "LIV", "name": "Livonia"},
+    {"id": "MCD", "tag": "MCD", "name": "Macedonia"},
+    {"id": "MOV", "tag": "MOV", "name": "Moravia"},
+    {"id": "NOL", "tag": "NOL", "name": "Northumbria"},
+    {"id": "PRO", "tag": "PRO", "name": "Provence"},
+    {"id": "SAA", "tag": "SAA", "name": "Saarland"},
+    {"id": "SLA", "tag": "SLA", "name": "Silesia"},
+    {"id": "TBZ", "tag": "TBZ", "name": "Trebizond"},
+    {"id": "VRD", "tag": "VRD", "name": "Macedonia"},   # its dynamic name while no MCD exists
+    {"id": "VRM", "tag": "VRM", "name": "Vermont"},
 ]

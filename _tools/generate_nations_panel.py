@@ -522,6 +522,8 @@ def opm_province(v):
     assert s in regions, "%s: capital state %s does not exist" % (v["id"], s)
     mine = vanilla_owned.get(v["tag"], [])
     cands = list(dict.fromkeys(regions[s]["hubs"] + regions[s]["provinces"]))
+    if v["tag"] in NEW_TAG_SET:     # the mod's own tags hold nothing in 1836: in their releasable land (Genoa, not Turin)
+        mine = all_tags_land.get(v["tag"], [])
     return [next((p for p in cands if p in mine), cands[0])]
 
 
@@ -564,12 +566,14 @@ all_tags_land = {}       # tag -> provinces
 anp_releasable = read(os.path.join(MOD, ANP_RELEASABLE_FILE))
 _atr_tags = set(k for k, _ in blocks(strip_comments(read(all_tags_path))))
 _anp_tags = [k for k, _ in blocks(strip_comments(anp_releasable))]
-_new = set(t["tag"] for t in NEW_TAGS)
+NEW_TAG_SET = set(t["tag"] for t in NEW_TAGS)
 assert not _atr_tags & set(_anp_tags), "in both releasable lists: %s" % sorted(_atr_tags & set(_anp_tags))
-assert set(_anp_tags) <= _new, "%s: only the mod's own tags (NEW_TAGS) go in %s" % (
-    sorted(set(_anp_tags) - _new), ANP_RELEASABLE_FILE)
-assert _new <= set(_anp_tags), "%s: give the mod's own tags releasable land in %s" % (
-    sorted(_new - set(_anp_tags)), ANP_RELEASABLE_FILE)
+assert set(_anp_tags) <= NEW_TAG_SET, "%s: only the mod's own tags (NEW_TAGS) go in %s" % (
+    sorted(set(_anp_tags) - NEW_TAG_SET), ANP_RELEASABLE_FILE)
+assert NEW_TAG_SET <= set(_anp_tags), "%s: give the mod's own tags releasable land in %s" % (
+    sorted(NEW_TAG_SET - set(_anp_tags)), ANP_RELEASABLE_FILE)
+assert NEW_TAG_SET <= set(v["tag"] for v in ALL_TAGS), "%s: add the mod's own tags to ALL_TAGS" % (
+    sorted(NEW_TAG_SET - set(v["tag"] for v in ALL_TAGS)))
 write("common/country_creation/anp_releasable_countries.txt", anp_releasable)
 for k, b in blocks(strip_comments(read(all_tags_path))) + blocks(strip_comments(anp_releasable)):
     pv = re.search(r"\bprovinces\s*=\s*\{([^}]*)\}", b)

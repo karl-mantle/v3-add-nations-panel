@@ -2938,4 +2938,68 @@ anp_id = {
 		trigger = { this = cd:ZWY }
 		localization_key = anp_id_ZWY
 	}
+	text = {
+		trigger = { this = cd:DAL }
+		localization_key = anp_id_DAL
+	}
+	text = {
+		trigger = { this = cd:FEO }
+		localization_key = anp_id_FEO
+	}
+	text = {
+		trigger = { this = cd:FLK }
+		localization_key = anp_id_FLK
+	}
+	text = {
+		trigger = { this = cd:GEN }
+		localization_key = anp_id_GEN
+	}
+	text = {
+		trigger = { this = cd:GUY }
+		localization_key = anp_id_GUY
+	}
+	text = {
+		trigger = { this = cd:HRZ }
+		localization_key = anp_id_HRZ
+	}
+	text = {
+		trigger = { this = cd:LIV }
+		localization_key = anp_id_LIV
+	}
+	text = {
+		trigger = { this = cd:MCD }
+		localization_key = anp_id_MCD
+	}
+	text = {
+		trigger = { this = cd:MOV }
+		localization_key = anp_id_MOV
+	}
+	text = {
+		trigger = { this = cd:NOL }
+		localization_key = anp_id_NOL
+	}
+	text = {
+		trigger = { this = cd:PRO }
+		localization_key = anp_id_PRO
+	}
+	text = {
+		trigger = { this = cd:SAA }
+		localization_key = anp_id_SAA
+	}
+	text = {
+		trigger = { this = cd:SLA }
+		localization_key = anp_id_SLA
+	}
+	text = {
+		trigger = { this = cd:TBZ }
+		localization_key = anp_id_TBZ
+	}
+	text = {
+		trigger = { this = cd:VRD }
+		localization_key = anp_id_VRD
+	}
+	text = {
+		trigger = { this = cd:VRM }
+		localization_key = anp_id_VRM
+	}
 }

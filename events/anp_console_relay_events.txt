@@ -6155,6 +6155,118 @@ anp_panel_relay.879 = {
 		trigger_event = { id = anp_panel.879 days = 1 }
 	}
 }
+anp_panel_relay.880 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.880 days = 1 }
+	}
+}
+anp_panel_relay.881 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.881 days = 1 }
+	}
+}
+anp_panel_relay.882 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.882 days = 1 }
+	}
+}
+anp_panel_relay.883 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.883 days = 1 }
+	}
+}
+anp_panel_relay.884 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.884 days = 1 }
+	}
+}
+anp_panel_relay.885 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.885 days = 1 }
+	}
+}
+anp_panel_relay.886 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.886 days = 1 }
+	}
+}
+anp_panel_relay.887 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.887 days = 1 }
+	}
+}
+anp_panel_relay.888 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.888 days = 1 }
+	}
+}
+anp_panel_relay.889 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.889 days = 1 }
+	}
+}
+anp_panel_relay.890 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.890 days = 1 }
+	}
+}
+anp_panel_relay.891 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.891 days = 1 }
+	}
+}
+anp_panel_relay.892 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.892 days = 1 }
+	}
+}
+anp_panel_relay.893 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.893 days = 1 }
+	}
+}
+anp_panel_relay.894 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.894 days = 1 }
+	}
+}
+anp_panel_relay.895 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_panel.895 days = 1 }
+	}
+}
 
 namespace = anp_override_relay
 anp_override_relay.1 = {
@@ -12308,6 +12420,118 @@ anp_override_relay.879 = {
 	hidden = yes
 	immediate = {
 		trigger_event = { id = anp_override.879 days = 1 }
+	}
+}
+anp_override_relay.880 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.880 days = 1 }
+	}
+}
+anp_override_relay.881 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.881 days = 1 }
+	}
+}
+anp_override_relay.882 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.882 days = 1 }
+	}
+}
+anp_override_relay.883 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.883 days = 1 }
+	}
+}
+anp_override_relay.884 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.884 days = 1 }
+	}
+}
+anp_override_relay.885 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.885 days = 1 }
+	}
+}
+anp_override_relay.886 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.886 days = 1 }
+	}
+}
+anp_override_relay.887 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.887 days = 1 }
+	}
+}
+anp_override_relay.888 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.888 days = 1 }
+	}
+}
+anp_override_relay.889 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.889 days = 1 }
+	}
+}
+anp_override_relay.890 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.890 days = 1 }
+	}
+}
+anp_override_relay.891 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.891 days = 1 }
+	}
+}
+anp_override_relay.892 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.892 days = 1 }
+	}
+}
+anp_override_relay.893 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.893 days = 1 }
+	}
+}
+anp_override_relay.894 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.894 days = 1 }
+	}
+}
+anp_override_relay.895 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_override.895 days = 1 }
 	}
 }
 
@@ -18465,6 +18689,118 @@ anp_opm_relay.879 = {
 		trigger_event = { id = anp_opm.879 days = 1 }
 	}
 }
+anp_opm_relay.880 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.880 days = 1 }
+	}
+}
+anp_opm_relay.881 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.881 days = 1 }
+	}
+}
+anp_opm_relay.882 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.882 days = 1 }
+	}
+}
+anp_opm_relay.883 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.883 days = 1 }
+	}
+}
+anp_opm_relay.884 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.884 days = 1 }
+	}
+}
+anp_opm_relay.885 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.885 days = 1 }
+	}
+}
+anp_opm_relay.886 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.886 days = 1 }
+	}
+}
+anp_opm_relay.887 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.887 days = 1 }
+	}
+}
+anp_opm_relay.888 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.888 days = 1 }
+	}
+}
+anp_opm_relay.889 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.889 days = 1 }
+	}
+}
+anp_opm_relay.890 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.890 days = 1 }
+	}
+}
+anp_opm_relay.891 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.891 days = 1 }
+	}
+}
+anp_opm_relay.892 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.892 days = 1 }
+	}
+}
+anp_opm_relay.893 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.893 days = 1 }
+	}
+}
+anp_opm_relay.894 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.894 days = 1 }
+	}
+}
+anp_opm_relay.895 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm.895 days = 1 }
+	}
+}
 
 namespace = anp_opm_override_relay
 anp_opm_override_relay.1 = {
@@ -24618,5 +24954,117 @@ anp_opm_override_relay.879 = {
 	hidden = yes
 	immediate = {
 		trigger_event = { id = anp_opm_override.879 days = 1 }
+	}
+}
+anp_opm_override_relay.880 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.880 days = 1 }
+	}
+}
+anp_opm_override_relay.881 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.881 days = 1 }
+	}
+}
+anp_opm_override_relay.882 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.882 days = 1 }
+	}
+}
+anp_opm_override_relay.883 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.883 days = 1 }
+	}
+}
+anp_opm_override_relay.884 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.884 days = 1 }
+	}
+}
+anp_opm_override_relay.885 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.885 days = 1 }
+	}
+}
+anp_opm_override_relay.886 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.886 days = 1 }
+	}
+}
+anp_opm_override_relay.887 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.887 days = 1 }
+	}
+}
+anp_opm_override_relay.888 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.888 days = 1 }
+	}
+}
+anp_opm_override_relay.889 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.889 days = 1 }
+	}
+}
+anp_opm_override_relay.890 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.890 days = 1 }
+	}
+}
+anp_opm_override_relay.891 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.891 days = 1 }
+	}
+}
+anp_opm_override_relay.892 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.892 days = 1 }
+	}
+}
+anp_opm_override_relay.893 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.893 days = 1 }
+	}
+}
+anp_opm_override_relay.894 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.894 days = 1 }
+	}
+}
+anp_opm_override_relay.895 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		trigger_event = { id = anp_opm_override.895 days = 1 }
 	}
 }

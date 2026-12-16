@@ -168,6 +168,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DKT }
+		add_to_global_variable_list = { name = anp_all_list target = cd:DAL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DLY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:KUK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DZG }
@@ -203,6 +204,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:SKH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:EWE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:EZO }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FLK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FNG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FER }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FND }
@@ -227,6 +229,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:GAR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GZA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GLD }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GEN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GEO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GRG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GER }
@@ -247,6 +250,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUJ }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GUY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GWA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HDY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HAI }
@@ -264,6 +268,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:HMB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HER }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HRO }
+		add_to_global_variable_list = { name = anp_all_list target = cd:HRZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HES }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HEK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MUG }
@@ -380,6 +385,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIP }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIT }
+		add_to_global_variable_list = { name = anp_all_list target = cd:LIV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LNG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LOM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LMW }
@@ -391,6 +397,8 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:LND }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LUO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LUX }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MCD }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MGB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MGD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MHR }
@@ -441,6 +449,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MBS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MON }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MOV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NCA }
@@ -485,6 +494,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:NCR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NGF }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NPU }
+		add_to_global_variable_list = { name = anp_all_list target = cd:NOL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NOR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NVS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NBA }
@@ -542,6 +552,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:POM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PON }
 		add_to_global_variable_list = { name = anp_all_list target = cd:POR }
+		add_to_global_variable_list = { name = anp_all_list target = cd:PRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PUD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PUE }
@@ -565,6 +576,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:RSR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:RWD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:RYU }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SAA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SKY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SMB }
@@ -607,6 +619,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:SDM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SIL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SIK }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SLA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SIN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:STG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SCT }
@@ -643,6 +656,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:TEK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TMN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TEX }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FEO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TIB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TID }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TGR }
@@ -658,6 +672,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:TRS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TRZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TRA }
+		add_to_global_variable_list = { name = anp_all_list target = cd:TBZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TRE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TRI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ABU }
@@ -699,6 +714,7 @@ anp_all_list.1 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:VND }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VNZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VEN }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VIE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WAD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WKB }
@@ -790,6 +806,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:WKB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WAD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VIE }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VEN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VNZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VND }
@@ -831,6 +848,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:ABU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TRI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TRE }
+		add_to_global_variable_list = { name = anp_all_list target = cd:TBZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TRA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TRZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TRS }
@@ -846,6 +864,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:TGR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TID }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TIB }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FEO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TEX }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TMN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TEK }
@@ -882,6 +901,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:SCT }
 		add_to_global_variable_list = { name = anp_all_list target = cd:STG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SIN }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SLA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SIK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SIL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SDM }
@@ -924,6 +944,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:SMB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SKY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAH }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SAA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:RYU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:RWD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:RSR }
@@ -947,6 +968,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:PUE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PUD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRU }
+		add_to_global_variable_list = { name = anp_all_list target = cd:PRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:POR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PON }
 		add_to_global_variable_list = { name = anp_all_list target = cd:POM }
@@ -1004,6 +1026,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:NBA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NVS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NOR }
+		add_to_global_variable_list = { name = anp_all_list target = cd:NOL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NPU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NGF }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NCR }
@@ -1048,6 +1071,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:NCA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOR }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MOV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MON }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MBS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOL }
@@ -1098,6 +1122,8 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:MHR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MGD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MGB }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MCD }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LUX }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LUO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LND }
@@ -1109,6 +1135,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:LMW }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LOM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LNG }
+		add_to_global_variable_list = { name = anp_all_list target = cd:LIV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIT }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIP }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIM }
@@ -1225,6 +1252,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:MUG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HEK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HES }
+		add_to_global_variable_list = { name = anp_all_list target = cd:HRZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HER }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HMB }
@@ -1242,6 +1270,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:HAI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HDY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GWA }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GUY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUJ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUA }
@@ -1262,6 +1291,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:GER }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GEO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GRG }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GEN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GLD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GZA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GAR }
@@ -1286,6 +1316,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:FND }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FER }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FNG }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FLK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:EZO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:EWE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SKH }
@@ -1321,6 +1352,7 @@ anp_all_list.2 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:DZG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:KUK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DLY }
+		add_to_global_variable_list = { name = anp_all_list target = cd:DAL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DKT }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAH }
@@ -1665,6 +1697,7 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAK }
+		add_to_global_variable_list = { name = anp_all_list target = cd:DAL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DEI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DEN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DES }
@@ -1696,10 +1729,12 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:ETH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:EWE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:EZO }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FEO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FER }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FIN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FJI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FLA }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FLK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FLR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FND }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FNG }
@@ -1715,6 +1750,7 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:GAR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GBR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GCO }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GEN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GEO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GER }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GGO }
@@ -1732,6 +1768,7 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUJ }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GUY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GWA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GZA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HAI }
@@ -1757,6 +1794,7 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:HON }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HRE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HRO }
+		add_to_global_variable_list = { name = anp_all_list target = cd:HRZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HTH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HUN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HYD }
@@ -1863,6 +1901,7 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIP }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIT }
+		add_to_global_variable_list = { name = anp_all_list target = cd:LIV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LKT }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LMW }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LND }
@@ -1886,6 +1925,7 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:MAY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MAZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MBS }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MCD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MCH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MCO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MCR }
@@ -1917,6 +1957,7 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:MON }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOS }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MOV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MPH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MRA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MRD }
@@ -1961,6 +2002,7 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:NIC }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NNG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NNV }
+		add_to_global_variable_list = { name = anp_all_list target = cd:NOL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NOR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NPU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NRU }
@@ -2027,6 +2069,7 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRM }
+		add_to_global_variable_list = { name = anp_all_list target = cd:PRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PTA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PTN }
@@ -2047,6 +2090,7 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:RUS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:RWD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:RYU }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SAA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAF }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAK }
@@ -2088,6 +2132,7 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:SKH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SKM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SKY }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SLA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SLK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SLO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SLS }
@@ -2120,6 +2165,7 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:TAR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TAS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TBI }
+		add_to_global_variable_list = { name = anp_all_list target = cd:TBZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TEK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TEX }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TGI }
@@ -2182,6 +2228,8 @@ anp_all_list.3 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:VND }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VNT }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VNZ }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRD }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WAD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WAL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WAS }
@@ -2279,6 +2327,8 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:WAS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WAL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WAD }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRM }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VNZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VNT }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VND }
@@ -2341,6 +2391,7 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:TGI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TEX }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TEK }
+		add_to_global_variable_list = { name = anp_all_list target = cd:TBZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TBI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TAS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TAR }
@@ -2373,6 +2424,7 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:SLS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SLO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SLK }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SLA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SKY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SKM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SKH }
@@ -2414,6 +2466,7 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAF }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SAA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:RYU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:RWD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:RUS }
@@ -2434,6 +2487,7 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:PTN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PTA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRU }
+		add_to_global_variable_list = { name = anp_all_list target = cd:PRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRG }
@@ -2500,6 +2554,7 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:NRU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NPU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NOR }
+		add_to_global_variable_list = { name = anp_all_list target = cd:NOL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NNV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NNG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NIC }
@@ -2544,6 +2599,7 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:MRD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MRA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MPH }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MOV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MON }
@@ -2575,6 +2631,7 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:MCR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MCO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MCH }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MCD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MBS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MAZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MAY }
@@ -2598,6 +2655,7 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:LND }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LMW }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LKT }
+		add_to_global_variable_list = { name = anp_all_list target = cd:LIV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIT }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIP }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIM }
@@ -2704,6 +2762,7 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:HYD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HUN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HTH }
+		add_to_global_variable_list = { name = anp_all_list target = cd:HRZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HRE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HON }
@@ -2729,6 +2788,7 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:HAI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GZA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GWA }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GUY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUJ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUA }
@@ -2746,6 +2806,7 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:GGO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GER }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GEO }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GEN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GCO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GBR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GAR }
@@ -2761,10 +2822,12 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:FNG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FND }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FLR }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FLK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FLA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FJI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FIN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FER }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FEO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:EZO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:EWE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ETH }
@@ -2796,6 +2859,7 @@ anp_all_list.4 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:DES }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DEN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DEI }
+		add_to_global_variable_list = { name = anp_all_list target = cd:DAL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAH }
@@ -3022,6 +3086,7 @@ anp_all_list.5 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:BAH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:JAM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WIN }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GUY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:AYM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:AIN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:EZO }
@@ -3129,10 +3194,12 @@ anp_all_list.5 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:STG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:KLT }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BOS }
+		add_to_global_variable_list = { name = anp_all_list target = cd:HRZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BRZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MNG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BRI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BUL }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:JHN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BUN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ARK }
@@ -3176,6 +3243,7 @@ anp_all_list.5 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:CRI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:CRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BOH }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MOV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:CZH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DKT }
@@ -3196,6 +3264,8 @@ anp_all_list.5 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:NET }
 		add_to_global_variable_list = { name = anp_all_list target = cd:UNL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:KNG }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FEO }
+		add_to_global_variable_list = { name = anp_all_list target = cd:LIV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BEN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAF }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BCE }
@@ -3203,8 +3273,10 @@ anp_all_list.5 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:CNW }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BIC }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ENG }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FLK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SIL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GBR }
+		add_to_global_variable_list = { name = anp_all_list target = cd:NOL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BMM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DLA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DFT }
@@ -3226,8 +3298,10 @@ anp_all_list.5 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:QUE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAV }
+		add_to_global_variable_list = { name = anp_all_list target = cd:PRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FRA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRC }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SAA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DIO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FTJ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MSN }
@@ -3248,6 +3322,8 @@ anp_all_list.5 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:CYP }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GRE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ION }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MCD }
+		add_to_global_variable_list = { name = anp_all_list target = cd:TBZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WBL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PHL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WYU }
@@ -3483,6 +3559,7 @@ anp_all_list.5 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:RHN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GER }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HRE }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GEN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LOM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LUC }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOD }
@@ -3492,6 +3569,7 @@ anp_all_list.5 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:TRE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TUS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:VEN }
+		add_to_global_variable_list = { name = anp_all_list target = cd:DAL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ITA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:JAN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NOR }
@@ -3535,6 +3613,7 @@ anp_all_list.5 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:KRA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:POL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PLC }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SLA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GAL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PLY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TNG }
@@ -3699,6 +3778,7 @@ anp_all_list.5 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:FSA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:UOM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NEN }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ORG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DES }
 		add_to_global_variable_list = { name = anp_all_list target = cd:USA }
@@ -3737,6 +3817,7 @@ anp_all_list.6 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:FSA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:UOM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NEN }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SIB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:YAK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:XHO }
@@ -3898,6 +3979,7 @@ anp_all_list.6 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:PLY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:TNG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GAL }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SLA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PLC }
 		add_to_global_variable_list = { name = anp_all_list target = cd:KRA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:POL }
@@ -3941,6 +4023,8 @@ anp_all_list.6 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:JAN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NOR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ITA }
+		add_to_global_variable_list = { name = anp_all_list target = cd:DAL }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GEN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LOM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LUC }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOD }
@@ -4190,6 +4274,8 @@ anp_all_list.6 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:CYP }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GRE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ION }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MCD }
+		add_to_global_variable_list = { name = anp_all_list target = cd:TBZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BAS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GEO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MNL }
@@ -4205,8 +4291,10 @@ anp_all_list.6 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:FTJ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MSN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SRR }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SAA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FRA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRC }
+		add_to_global_variable_list = { name = anp_all_list target = cd:PRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:QUE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAH }
@@ -4229,14 +4317,18 @@ anp_all_list.6 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:BMM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DLA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GBR }
+		add_to_global_variable_list = { name = anp_all_list target = cd:NOL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAF }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BCE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:COL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:CNW }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BIC }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ENG }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FLK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SIL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BEN }
+		add_to_global_variable_list = { name = anp_all_list target = cd:LIV }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FEO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:KNG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:UNL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DEI }
@@ -4258,6 +4350,7 @@ anp_all_list.6 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:DAG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:CZH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BOH }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MOV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:CRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:CRI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:IRC }
@@ -4301,10 +4394,12 @@ anp_all_list.6 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:JHN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BUN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BUL }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BRI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BRZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MNG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BOS }
+		add_to_global_variable_list = { name = anp_all_list target = cd:HRZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:KLT }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BNJ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BRU }
@@ -4411,6 +4506,7 @@ anp_all_list.6 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:EZO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:AIN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:AYM }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GUY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:BAH }
 		add_to_global_variable_list = { name = anp_all_list target = cd:JAM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WIN }
@@ -4691,6 +4787,7 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:CRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:CUB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:CZH }
+		add_to_global_variable_list = { name = anp_all_list target = cd:DAL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:KUK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ECU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ELS }
@@ -4699,6 +4796,7 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:FRA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GLI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GAL }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GEN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GCO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUA }
@@ -4725,6 +4823,7 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:MCO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MNG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOD }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MOV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NAV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LOU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NIC }
@@ -4745,6 +4844,7 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:POL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PLC }
 		add_to_global_variable_list = { name = anp_all_list target = cd:POR }
+		add_to_global_variable_list = { name = anp_all_list target = cd:PRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PCO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:QUE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PLT }
@@ -4752,11 +4852,13 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:RIO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PNI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PAP }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SAA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:RSM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:CTR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DOM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAV }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SLA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SLV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SLO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SRB }
@@ -4882,6 +4984,8 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:GRE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ION }
 		add_to_global_variable_list = { name = anp_all_list target = cd:KRL }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MCD }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MRI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MNL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOL }
@@ -4893,6 +4997,8 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:SER }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SIB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SVN }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FEO }
+		add_to_global_variable_list = { name = anp_all_list target = cd:TBZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:UDM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:UKR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:URL }
@@ -4922,6 +5028,7 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:DEI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ENG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:EST }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FLK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FIN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FLR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FRM }
@@ -4931,6 +5038,7 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:GBR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GRN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WBL }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GUY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HAM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HAN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HAW }
@@ -4946,6 +5054,7 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIP }
+		add_to_global_variable_list = { name = anp_all_list target = cd:LIV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LUB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MEC }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MST }
@@ -4963,6 +5072,7 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:NEW }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NCR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NGF }
+		add_to_global_variable_list = { name = anp_all_list target = cd:NOL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NOR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NVS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:OLD }
@@ -5001,6 +5111,7 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:UNL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:USA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:UNT }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WLD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WLS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WIN }
@@ -5082,6 +5193,7 @@ anp_all_list.7 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:HAR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HDJ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HER }
+		add_to_global_variable_list = { name = anp_all_list target = cd:HRZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MUG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HOB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HYD }
@@ -5278,6 +5390,7 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:HAR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HDJ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HER }
+		add_to_global_variable_list = { name = anp_all_list target = cd:HRZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MUG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HOB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HYD }
@@ -5419,6 +5532,7 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:DEI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ENG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:EST }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FLK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FIN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FLR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:FRM }
@@ -5428,6 +5542,7 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:GBR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GRN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WBL }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GUY }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HAM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HAN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:HAW }
@@ -5443,6 +5558,7 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LIP }
+		add_to_global_variable_list = { name = anp_all_list target = cd:LIV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LUB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MEC }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MST }
@@ -5460,6 +5576,7 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:NEW }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NCR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NGF }
+		add_to_global_variable_list = { name = anp_all_list target = cd:NOL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NOR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NVS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:OLD }
@@ -5498,6 +5615,7 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:UNL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:USA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:UNT }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WLD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WLS }
 		add_to_global_variable_list = { name = anp_all_list target = cd:WIN }
@@ -5520,6 +5638,8 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:GRE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ION }
 		add_to_global_variable_list = { name = anp_all_list target = cd:KRL }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MCD }
+		add_to_global_variable_list = { name = anp_all_list target = cd:VRD }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MRI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MNL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOL }
@@ -5531,6 +5651,8 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:SER }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SIB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SVN }
+		add_to_global_variable_list = { name = anp_all_list target = cd:FEO }
+		add_to_global_variable_list = { name = anp_all_list target = cd:TBZ }
 		add_to_global_variable_list = { name = anp_all_list target = cd:UDM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:UKR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:URL }
@@ -5661,6 +5783,7 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:CRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:CUB }
 		add_to_global_variable_list = { name = anp_all_list target = cd:CZH }
+		add_to_global_variable_list = { name = anp_all_list target = cd:DAL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:KUK }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ECU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:ELS }
@@ -5669,6 +5792,7 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:FRA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GLI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GAL }
+		add_to_global_variable_list = { name = anp_all_list target = cd:GEN }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GCO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PRA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:GUA }
@@ -5695,6 +5819,7 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:MCO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MNG }
 		add_to_global_variable_list = { name = anp_all_list target = cd:MOD }
+		add_to_global_variable_list = { name = anp_all_list target = cd:MOV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NAV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:LOU }
 		add_to_global_variable_list = { name = anp_all_list target = cd:NIC }
@@ -5715,6 +5840,7 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:POL }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PLC }
 		add_to_global_variable_list = { name = anp_all_list target = cd:POR }
+		add_to_global_variable_list = { name = anp_all_list target = cd:PRO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PCO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:QUE }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PLT }
@@ -5722,11 +5848,13 @@ anp_all_list.8 = {
 		add_to_global_variable_list = { name = anp_all_list target = cd:RIO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PNI }
 		add_to_global_variable_list = { name = anp_all_list target = cd:PAP }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SAA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:RSM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:CTR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:DOM }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAR }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SAV }
+		add_to_global_variable_list = { name = anp_all_list target = cd:SLA }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SLV }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SLO }
 		add_to_global_variable_list = { name = anp_all_list target = cd:SRB }

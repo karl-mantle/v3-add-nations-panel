@@ -22944,6 +22944,422 @@ anp_spawn_opm_ZWY = {
 	}
 }
 
+anp_spawn_DAL = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:DAL }
+	}
+	is_valid = {
+		NOT = { exists = c:DAL }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.880 }
+	}
+}
+
+anp_spawn_opm_DAL = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:DAL }
+	}
+	is_valid = {
+		NOT = { exists = c:DAL }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.880 }
+	}
+}
+
+anp_spawn_FEO = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:FEO }
+	}
+	is_valid = {
+		NOT = { exists = c:FEO }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.881 }
+	}
+}
+
+anp_spawn_opm_FEO = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:FEO }
+	}
+	is_valid = {
+		NOT = { exists = c:FEO }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.881 }
+	}
+}
+
+anp_spawn_FLK = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:FLK }
+	}
+	is_valid = {
+		NOT = { exists = c:FLK }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.882 }
+	}
+}
+
+anp_spawn_opm_FLK = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:FLK }
+	}
+	is_valid = {
+		NOT = { exists = c:FLK }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.882 }
+	}
+}
+
+anp_spawn_GEN = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:GEN }
+	}
+	is_valid = {
+		NOT = { exists = c:GEN }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.883 }
+	}
+}
+
+anp_spawn_opm_GEN = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:GEN }
+	}
+	is_valid = {
+		NOT = { exists = c:GEN }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.883 }
+	}
+}
+
+anp_spawn_GUY = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:GUY }
+	}
+	is_valid = {
+		NOT = { exists = c:GUY }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.884 }
+	}
+}
+
+anp_spawn_opm_GUY = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:GUY }
+	}
+	is_valid = {
+		NOT = { exists = c:GUY }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.884 }
+	}
+}
+
+anp_spawn_HRZ = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:HRZ }
+	}
+	is_valid = {
+		NOT = { exists = c:HRZ }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.885 }
+	}
+}
+
+anp_spawn_opm_HRZ = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:HRZ }
+	}
+	is_valid = {
+		NOT = { exists = c:HRZ }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.885 }
+	}
+}
+
+anp_spawn_LIV = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:LIV }
+	}
+	is_valid = {
+		NOT = { exists = c:LIV }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.886 }
+	}
+}
+
+anp_spawn_opm_LIV = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:LIV }
+	}
+	is_valid = {
+		NOT = { exists = c:LIV }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.886 }
+	}
+}
+
+anp_spawn_MCD = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:MCD }
+	}
+	is_valid = {
+		NOT = { exists = c:MCD }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.887 }
+	}
+}
+
+anp_spawn_opm_MCD = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:MCD }
+	}
+	is_valid = {
+		NOT = { exists = c:MCD }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.887 }
+	}
+}
+
+anp_spawn_MOV = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:MOV }
+	}
+	is_valid = {
+		NOT = { exists = c:MOV }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.888 }
+	}
+}
+
+anp_spawn_opm_MOV = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:MOV }
+	}
+	is_valid = {
+		NOT = { exists = c:MOV }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.888 }
+	}
+}
+
+anp_spawn_NOL = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:NOL }
+	}
+	is_valid = {
+		NOT = { exists = c:NOL }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.889 }
+	}
+}
+
+anp_spawn_opm_NOL = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:NOL }
+	}
+	is_valid = {
+		NOT = { exists = c:NOL }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.889 }
+	}
+}
+
+anp_spawn_PRO = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PRO }
+	}
+	is_valid = {
+		NOT = { exists = c:PRO }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.890 }
+	}
+}
+
+anp_spawn_opm_PRO = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:PRO }
+	}
+	is_valid = {
+		NOT = { exists = c:PRO }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.890 }
+	}
+}
+
+anp_spawn_SAA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SAA }
+	}
+	is_valid = {
+		NOT = { exists = c:SAA }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.891 }
+	}
+}
+
+anp_spawn_opm_SAA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SAA }
+	}
+	is_valid = {
+		NOT = { exists = c:SAA }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.891 }
+	}
+}
+
+anp_spawn_SLA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SLA }
+	}
+	is_valid = {
+		NOT = { exists = c:SLA }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.892 }
+	}
+}
+
+anp_spawn_opm_SLA = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:SLA }
+	}
+	is_valid = {
+		NOT = { exists = c:SLA }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.892 }
+	}
+}
+
+anp_spawn_TBZ = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:TBZ }
+	}
+	is_valid = {
+		NOT = { exists = c:TBZ }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.893 }
+	}
+}
+
+anp_spawn_opm_TBZ = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:TBZ }
+	}
+	is_valid = {
+		NOT = { exists = c:TBZ }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.893 }
+	}
+}
+
+anp_spawn_VRD = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:VRD }
+	}
+	is_valid = {
+		NOT = { exists = c:VRD }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.894 }
+	}
+}
+
+anp_spawn_opm_VRD = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:VRD }
+	}
+	is_valid = {
+		NOT = { exists = c:VRD }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.894 }
+	}
+}
+
+anp_spawn_VRM = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:VRM }
+	}
+	is_valid = {
+		NOT = { exists = c:VRM }
+	}
+	effect = {
+		trigger_event = { id = anp_panel.895 }
+	}
+}
+
+anp_spawn_opm_VRM = {
+	scope = country
+	is_shown = {
+		NOT = { exists = c:VRM }
+	}
+	is_valid = {
+		NOT = { exists = c:VRM }
+	}
+	effect = {
+		trigger_event = { id = anp_opm.895 }
+	}
+}
+
 anp_override_GER_RELEASE = {
 	scope = country
 	is_valid = {
@@ -40613,5 +41029,325 @@ anp_override_opm_ZWY = {
 	}
 	effect = {
 		trigger_event = { id = anp_opm_override.879 }
+	}
+}
+
+anp_override_DAL = {
+	scope = country
+	is_valid = {
+		exists = c:DAL
+	}
+	effect = {
+		trigger_event = { id = anp_override.880 }
+	}
+}
+
+anp_override_opm_DAL = {
+	scope = country
+	is_valid = {
+		exists = c:DAL
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.880 }
+	}
+}
+
+anp_override_FEO = {
+	scope = country
+	is_valid = {
+		exists = c:FEO
+	}
+	effect = {
+		trigger_event = { id = anp_override.881 }
+	}
+}
+
+anp_override_opm_FEO = {
+	scope = country
+	is_valid = {
+		exists = c:FEO
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.881 }
+	}
+}
+
+anp_override_FLK = {
+	scope = country
+	is_valid = {
+		exists = c:FLK
+	}
+	effect = {
+		trigger_event = { id = anp_override.882 }
+	}
+}
+
+anp_override_opm_FLK = {
+	scope = country
+	is_valid = {
+		exists = c:FLK
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.882 }
+	}
+}
+
+anp_override_GEN = {
+	scope = country
+	is_valid = {
+		exists = c:GEN
+	}
+	effect = {
+		trigger_event = { id = anp_override.883 }
+	}
+}
+
+anp_override_opm_GEN = {
+	scope = country
+	is_valid = {
+		exists = c:GEN
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.883 }
+	}
+}
+
+anp_override_GUY = {
+	scope = country
+	is_valid = {
+		exists = c:GUY
+	}
+	effect = {
+		trigger_event = { id = anp_override.884 }
+	}
+}
+
+anp_override_opm_GUY = {
+	scope = country
+	is_valid = {
+		exists = c:GUY
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.884 }
+	}
+}
+
+anp_override_HRZ = {
+	scope = country
+	is_valid = {
+		exists = c:HRZ
+	}
+	effect = {
+		trigger_event = { id = anp_override.885 }
+	}
+}
+
+anp_override_opm_HRZ = {
+	scope = country
+	is_valid = {
+		exists = c:HRZ
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.885 }
+	}
+}
+
+anp_override_LIV = {
+	scope = country
+	is_valid = {
+		exists = c:LIV
+	}
+	effect = {
+		trigger_event = { id = anp_override.886 }
+	}
+}
+
+anp_override_opm_LIV = {
+	scope = country
+	is_valid = {
+		exists = c:LIV
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.886 }
+	}
+}
+
+anp_override_MCD = {
+	scope = country
+	is_valid = {
+		exists = c:MCD
+	}
+	effect = {
+		trigger_event = { id = anp_override.887 }
+	}
+}
+
+anp_override_opm_MCD = {
+	scope = country
+	is_valid = {
+		exists = c:MCD
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.887 }
+	}
+}
+
+anp_override_MOV = {
+	scope = country
+	is_valid = {
+		exists = c:MOV
+	}
+	effect = {
+		trigger_event = { id = anp_override.888 }
+	}
+}
+
+anp_override_opm_MOV = {
+	scope = country
+	is_valid = {
+		exists = c:MOV
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.888 }
+	}
+}
+
+anp_override_NOL = {
+	scope = country
+	is_valid = {
+		exists = c:NOL
+	}
+	effect = {
+		trigger_event = { id = anp_override.889 }
+	}
+}
+
+anp_override_opm_NOL = {
+	scope = country
+	is_valid = {
+		exists = c:NOL
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.889 }
+	}
+}
+
+anp_override_PRO = {
+	scope = country
+	is_valid = {
+		exists = c:PRO
+	}
+	effect = {
+		trigger_event = { id = anp_override.890 }
+	}
+}
+
+anp_override_opm_PRO = {
+	scope = country
+	is_valid = {
+		exists = c:PRO
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.890 }
+	}
+}
+
+anp_override_SAA = {
+	scope = country
+	is_valid = {
+		exists = c:SAA
+	}
+	effect = {
+		trigger_event = { id = anp_override.891 }
+	}
+}
+
+anp_override_opm_SAA = {
+	scope = country
+	is_valid = {
+		exists = c:SAA
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.891 }
+	}
+}
+
+anp_override_SLA = {
+	scope = country
+	is_valid = {
+		exists = c:SLA
+	}
+	effect = {
+		trigger_event = { id = anp_override.892 }
+	}
+}
+
+anp_override_opm_SLA = {
+	scope = country
+	is_valid = {
+		exists = c:SLA
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.892 }
+	}
+}
+
+anp_override_TBZ = {
+	scope = country
+	is_valid = {
+		exists = c:TBZ
+	}
+	effect = {
+		trigger_event = { id = anp_override.893 }
+	}
+}
+
+anp_override_opm_TBZ = {
+	scope = country
+	is_valid = {
+		exists = c:TBZ
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.893 }
+	}
+}
+
+anp_override_VRD = {
+	scope = country
+	is_valid = {
+		exists = c:VRD
+	}
+	effect = {
+		trigger_event = { id = anp_override.894 }
+	}
+}
+
+anp_override_opm_VRD = {
+	scope = country
+	is_valid = {
+		exists = c:VRD
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.894 }
+	}
+}
+
+anp_override_VRM = {
+	scope = country
+	is_valid = {
+		exists = c:VRM
+	}
+	effect = {
+		trigger_event = { id = anp_override.895 }
+	}
+}
+
+anp_override_opm_VRM = {
+	scope = country
+	is_valid = {
+		exists = c:VRM
+	}
+	effect = {
+		trigger_event = { id = anp_opm_override.895 }
 	}
 }

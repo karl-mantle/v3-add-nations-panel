@@ -1,6 +1,6 @@
 Add Nations Panel - generation report
 
-Placed from the panel: 145 potential nations, 734 All Tags nations
+Placed from the panel: 145 potential nations, 750 All Tags nations
 
 Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,
 states, provinces, ~pops, claims), each twice: on its whole land (a potential nation's territory,
@@ -1763,3 +1763,35 @@ an All Tags nation's releasable land), then on one province, with Place as OPM (
   ZUL opm            all  ZUL  unrecognised kind    STATE_ZULULAND           x41C070    1 states    1 provinces  14k  0 claims
   ZWY                all  ZWY  decentralised kind    STATE_LIBYA              xC6DA6A    3 states  102 provinces  241k  0 claims
   ZWY opm            all  ZWY  decentralised kind    STATE_LIBYA              xC6DA6A    1 states    1 provinces  3k  0 claims
+  DAL                all  DAL  recognised   kind    STATE_DALMATIA           xF9421B    2 states    4 provinces  461k  0 claims
+  DAL opm            all  DAL  recognised   kind    STATE_DALMATIA           xF9421B    1 states    1 provinces  133k  0 claims
+  FEO                all  FEO  recognised   kind    STATE_CRIMEA             x31E0E0    1 states    7 provinces  217k  0 claims
+  FEO opm            all  FEO  recognised   kind    STATE_CRIMEA             x31E0E0    1 states    1 provinces  31k  0 claims
+  FLK                all  FLK  recognised   kind    STATE_SOUTH_ATLANTIC_ISLANDS x3020D0    1 states    7 provinces  15k  0 claims
+  FLK opm            all  FLK  recognised   kind    STATE_SOUTH_ATLANTIC_ISLANDS x3020D0    1 states    1 provinces  2k  0 claims
+  GEN                all  GEN  recognised   kind    STATE_PIEDMONT           x904061    2 states    4 provinces  862k  0 claims
+  GEN opm            all  GEN  recognised   kind    STATE_PIEDMONT           x904061    1 states    1 provinces  205k  0 claims
+  GUY                all  GUY  recognised   kind    STATE_GUAYANA            x8E31E8    1 states   36 provinces  83k  0 claims
+  GUY opm            all  GUY  recognised   kind    STATE_GUAYANA            x8E31E8    1 states    1 provinces  2k  0 claims
+  HRZ                all  HRZ  recognised   kind    STATE_BOSNIA             x5F13FD    2 states    5 provinces  266k  0 claims
+  HRZ opm            all  HRZ  recognised   kind    STATE_BOSNIA             x5F13FD    1 states    1 provinces  51k  0 claims
+  LIV                all  LIV  recognised   kind    STATE_RIGA               x00A0A0    4 states   53 provinces  1.8M  0 claims
+  LIV opm            all  LIV  recognised   kind    STATE_RIGA               x00A0A0    1 states    1 provinces  38k  0 claims
+  MCD                all  MCD  recognised   kind    STATE_MACEDONIA          x506020    1 states    9 provinces  446k  0 claims
+  MCD opm            all  MCD  recognised   kind    STATE_MACEDONIA          x506020    1 states    1 provinces  50k  0 claims
+  MOV                all  MOV  recognised   kind    STATE_MORAVIA            xD9A784    1 states   10 provinces  2.1M  0 claims
+  MOV opm            all  MOV  recognised   kind    STATE_MORAVIA            xD9A784    1 states    1 provinces  210k  0 claims
+  NOL                all  NOL  recognised   kind    STATE_YORKSHIRE          xB5BF4E    1 states    9 provinces  2.1M  0 claims
+  NOL opm            all  NOL  recognised   kind    STATE_YORKSHIRE          xB5BF4E    1 states    1 provinces  232k  0 claims
+  PRO                all  PRO  recognised   kind    STATE_PROVENCE           x31C0DF    1 states    7 provinces  982k  0 claims
+  PRO opm            all  PRO  recognised   kind    STATE_PROVENCE           x31C0DF    1 states    1 provinces  140k  0 claims
+  SAA                all  SAA  recognised   kind    STATE_RHINELAND          x904020    1 states    1 provinces  219k  0 claims
+  SAA opm            all  SAA  recognised   kind    STATE_RHINELAND          x904020    1 states    1 provinces  219k  0 claims
+  SLA                all  SLA  recognised   kind    STATE_LOWER_SILESIA      x6E617F    3 states   17 provinces  3.1M  0 claims
+  SLA opm            all  SLA  recognised   kind    STATE_LOWER_SILESIA      x6E617F    1 states    1 provinces  213k  0 claims
+  TBZ                all  TBZ  recognised   kind    STATE_TRABZON            x146DD9    1 states    6 provinces  548k  0 claims
+  TBZ opm            all  TBZ  recognised   kind    STATE_TRABZON            x146DD9    1 states    1 provinces  91k  0 claims
+  VRD                all  VRD  recognised   kind    STATE_SKOPIA             x7CF777    1 states    7 provinces  737k  0 claims
+  VRD opm            all  VRD  recognised   kind    STATE_SKOPIA             x7CF777    1 states    1 provinces  105k  0 claims
+  VRM                all  VRM  recognised   kind    STATE_VERMONT            x34FFC4    1 states    6 provinces  283k  0 claims
+  VRM opm            all  VRM  recognised   kind    STATE_VERMONT            x34FFC4    1 states    1 provinces  47k  0 claims
