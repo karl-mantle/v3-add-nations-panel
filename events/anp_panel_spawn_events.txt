@@ -7639,7 +7639,7 @@ anp_panel.91 = {
 				on_created = {
 					save_scope_as = anp_spawned
 					set_country_type = recognized
-					c:TUR = { create_diplomatic_pact = { country = scope:anp_spawned type = vassal } }
+					c:TUR = { create_diplomatic_pact = { country = scope:anp_spawned type = puppet } }
 					add_technology_researched = enclosure
 					add_technology_researched = manufacturies
 					add_technology_researched = steelworking
@@ -7924,7 +7924,7 @@ anp_panel.95 = {
 				on_created = {
 					save_scope_as = anp_spawned
 					set_country_type = recognized
-					c:GBR = { create_diplomatic_pact = { country = scope:anp_spawned type = vassal } }
+					c:GBR = { create_diplomatic_pact = { country = scope:anp_spawned type = protectorate } }
 					add_technology_researched = academia
 					add_technology_researched = admiralty
 					add_technology_researched = army_reserves

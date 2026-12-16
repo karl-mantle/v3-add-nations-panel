@@ -260,7 +260,9 @@ ILLYRIAN_PROVINCES = [
 # The mod's own dynamic names (vanilla's common/dynamic_country_names), by tag. The generator writes them
 # with the tag's vanilla names (common/dynamic_country_names/zz_anp_dynamic_country_names.txt) and their
 # names and adjectives (localization/english/anp_dynamic_names_l_english.yml). "trigger" is vanilla
-# script, as in vanilla's file. An optional "flag" (a coat of arms) is flown whenever the trigger holds.
+# script, as in vanilla's file. An optional "flag" (a coat of arms) is flown whenever the trigger holds;
+# or "flag_of" (a tag) flies that country's own flag, as its laws give it (the generator copies its vanilla
+# flag definitions with their triggers tested on it: the Malvinas and Guayana Esequiba fly their overlord's).
 DYNAMIC_NAMES = {
     "LIV": [
         # the user's rules: a theocratic Livonia is the Livonian Order, Germany's subject Livland, and
@@ -353,22 +355,22 @@ scope:actor ?= {
     "FLK": [
         # the user's rule: the Falklands as Argentina's or Spain's subject are the Islas Malvinas, flying
         # their overlord's flag (Buenos Aires' Malvinas of 1829-33, Spain's Puerto Soledad of 1767-1811)
-        {"key": "anp_dyn_c_malvinas", "name": "Islas Malvinas", "adjective": "Malvinense", "priority": 10, "flag": "ARG_republic",
+        {"key": "anp_dyn_c_malvinas", "name": "Islas Malvinas", "adjective": "Malvinense", "priority": 10, "flag_of": "ARG",
          "trigger": """exists = scope:actor
 scope:actor ?= { is_subject_of = c:ARG }"""},
-        {"key": "anp_dyn_c_malvinas_spa", "name": "Islas Malvinas", "adjective": "Malvinense", "priority": 10, "flag": "SPA",
+        {"key": "anp_dyn_c_malvinas_spa", "name": "Islas Malvinas", "adjective": "Malvinense", "priority": 10, "flag_of": "SPA",
          "trigger": """exists = scope:actor
 scope:actor ?= { is_subject_of = c:SPA }"""},
     ],
     "GUY": [
         # the user's rule: British Guiana as Venezuela's or Spain's subject is Guayana Esequiba, flying its
-        # overlord's flag (as the Malvinas)
+        # overlord's own flag, whichever its laws give it (as the Malvinas)
         {"key": "anp_dyn_c_guayana_esequiba", "name": "Guayana Esequiba", "adjective": "Esequibano", "priority": 10,
-         "flag": "VNZ_republic",
+         "flag_of": "VNZ",
          "trigger": """exists = scope:actor
 scope:actor ?= { is_subject_of = c:VNZ }"""},
         {"key": "anp_dyn_c_guayana_esequiba_spa", "name": "Guayana Esequiba", "adjective": "Esequibano", "priority": 10,
-         "flag": "SPA",
+         "flag_of": "SPA",
          "trigger": """exists = scope:actor
 scope:actor ?= { is_subject_of = c:SPA }"""},
     ],
@@ -485,6 +487,8 @@ THEMES = [("fantasy", "Fantasy nation", None),
 #   "flag":      optional: the vanilla coat of arms drawn as its flag (common/coat_of_arms, e.g.
 #                "GER_monarchy"); by default the tag's untriggered flag_definitions entry. Flags are
 #                drawn by _tools/render_flags.py: rerun it, then the generator, after changing these.
+#   "flag_of":   optional, instead of "flag": a tag whose flag at the 1836 start is drawn (for an entry
+#                whose dynamic name flies its overlord's flag, "flag_of" in DYNAMIC_NAMES)
 #   "flag_canton": optional: the overlord's tag, when the game draws its canton (its flag's
 #                subject_canton) in the top-left corner: only when the subject's flag definition has
 #                allow_overlord_canton = yes, and the flag is then its coa_with_overlord_canton
@@ -2896,7 +2900,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "FLK_MALVINAS", "tag": "FLK", "name": "Islas Malvinas", "subtitle": "Vernet's settlement, 1829",
      "description": "Buenos Aires named Luis Vernet the islands' Political and Military Commander in 1829, over his settlement at Puerto Soledad. His seizure of American sealers brought the USS Lexington down on it in 1831, and Britain took the islands in 1833.",
-     "flag": "ARG_republic", "overlord": "ARG", "subject_type": "colony",
+     "flag_of": "ARG", "overlord": "ARG", "subject_type": "colony",
      "kind": "recognised", "tech_tier": 3,   # Argentina's
      "territory": {"states": ["STATE_SOUTH_ATLANTIC_ISLANDS"]},
      "laws": [
@@ -2990,7 +2994,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "GUY_ESEQUIBA", "tag": "GUY", "name": "Guayana Esequiba", "subtitle": "Venezuela's claim west of the Essequibo",
      "description": "Venezuela has claimed everything west of the Essequibo river since the 1840s, as the old Spanish border. An arbitral award gave almost all of it to Britain in 1899, which Venezuela rejected in 1962; the Geneva Agreement of 1966 left the dispute open, and it remains so.",
-     "flag": "VNZ_republic", "overlord": "VNZ", "subject_type": "colony", "theme": "cold_war",
+     "flag_of": "VNZ", "overlord": "VNZ", "subject_type": "colony", "theme": "cold_war",
      "kind": "recognised", "tech_tier": 3,   # Venezuela's
      "capital_province": "x6C6251",          # the Essequibo coast (Anna Regina)
      # Britain's 1836 Guiana west of the Essequibo river
@@ -3019,7 +3023,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "HRZ_EYALET", "tag": "HRZ", "name": "Herzegovina", "subtitle": "Eyalet of Ali Pasha Rizvanbegovic, 1833",
      "description": "Ali Pasha Rizvanbegovic, the Herzegovinian captain who stood by the Sultan against Husein Gradascevic's Bosnian uprising, was rewarded in 1833 with Herzegovina as an eyalet of its own, ruled from Mostar. He governed it almost as a hereditary prince until Omer Pasha's army deposed and killed him in 1851.",
-     "flag": "HRZ_monarchy", "overlord": "TUR", "subject_type": "vassal",
+     "flag": "HRZ_monarchy", "overlord": "TUR", "subject_type": "puppet",   # a vassal needs an unrecognized overlord
      "kind": "recognised", "tech_tier": 4,   # the Ottomans'
      "capital_province": "x5F13FD",          # Mostar
      # the Herzegovina sanjak: Mostar, Stolac and Nevesinje, Trebinje and Gacko, Ljubuski, Kalinovik's
@@ -3122,7 +3126,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "NOL_NORTHUMBERLAND", "tag": "NOL", "theme": "fantasy", "name": "Northumberland", "subtitle": "Principality under the British crown",
      "description": "A Northumbria restored as a principality of its own beneath the British crown: the old kingdom's lands from the Humber to the Tweed, Deira and Bernicia, York and Durham, its coal, wool and shipyards ruled by its own prince at York.",
-     "flag": "NOL_monarchy", "overlord": "GBR", "subject_type": "vassal",
+     "flag": "NOL_monarchy", "overlord": "GBR", "subject_type": "protectorate",   # a vassal needs an unrecognized overlord
      "kind": "recognised", "tech_tier": 1,   # Britain's
      "territory": {"states": ["STATE_YORKSHIRE"]},   # Yorkshire and the North East, from the Humber to the Tweed
      "laws": [

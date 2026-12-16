@@ -422,6 +422,8 @@ def overlord_canton(tag):
 def flag_key(v):
     if v.get("flag"):
         return v["flag"]
+    if v.get("flag_of"):         # another country's flag (the Malvinas fly Argentina's): its 1836 one
+        return flag_1836(v["flag_of"]) or flag_key({"tag": v["flag_of"]})
     tag = v["tag"]
     d = country_def.get(tag, [])
     if v in ALL_TAGS:            # the flag its laws give it: the highest-priority definition whose trigger holds

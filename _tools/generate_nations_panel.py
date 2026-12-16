@@ -38,6 +38,10 @@ RELAY_DAYS = 1
 # this repo; refresh the copy when that mod changes. With the panel's "Place as OPM" checkbox, any
 # nation is placed on one province instead (opm_province).
 ALL_TAGS_RELEASABLE_FILE = "_tools/all_tags_releasable.txt"
+# The mod's own tags (NEW_TAGS) as releasable countries, hand-edited in vanilla's format: copied to
+# common/country_creation/anp_releasable_countries.txt, so they can be released through Diplomacy, and
+# combined with the file above for the All Tags list.
+ANP_RELEASABLE_FILE = "_tools/anp_releasable.txt"
 # The Nations tab is drawn like All Tags, from a list script fills (each item a flag naming the entry,
 # flag:AZB_commune). False writes its rows out instead (one copy per sort order), the old way, in
 # case the list fails in game.
@@ -306,11 +310,16 @@ COUNTRY_TYPE = {"recognised": "recognized", "unrecognised": "unrecognized", "dec
 # colonies, dominions and chartered companies cannot be recognized, or the game drops the pact at once
 SUBJECT_COUNTRY_TYPE = {"colony": "colonial", "dominion": "colonial", "chartered_company": "company"}
 SUBJECT_TYPES = {}   # subject type -> the country types its subject may have
+OVERLORD_TYPES = {}  # subject type -> the country types its overlord may have: a vassal or tributary needs an
+                     # unrecognized overlord, so Britain's vassal Northumberland was freed at once (found in game)
 for f in glob.glob(os.path.join(C, "subject_types", "*.txt")):
     for k, b in blocks(strip_comments(read(f))):
         v = dict(blocks(b)).get("valid_subject_country_types")
         if v is not None:
             SUBJECT_TYPES[k] = v.split()
+        v = dict(blocks(b)).get("valid_overlord_country_types")
+        if v is not None:
+            OVERLORD_TYPES[k] = v.split()
 
 # technologies and laws: what each law needs, so placed nations always get the technology their laws
 # require (and every prerequisite of it)
@@ -389,6 +398,10 @@ def kind_lines(kind, setup):
     if setup.get("subject_type"):
         ok = SUBJECT_TYPES["subject_type_" + setup["subject_type"]]
         assert ctype in ok, "%s: a %s must be %s, not %s" % (setup.get("id"), setup["subject_type"], "/".join(ok), ctype)
+        ok = OVERLORD_TYPES.get("subject_type_" + setup["subject_type"])
+        otype = defs.get(setup.get("overlord"), {}).get("type")
+        assert not ok or not otype or otype in ok, "%s: a %s's overlord must be %s, and %s is %s" % (
+            setup.get("id"), setup["subject_type"], "/".join(ok), setup.get("overlord"), otype)
     lines = ["set_country_type = %s" % ctype] + ["add_technology_researched = %s" % x for x in techs]
     lines += ["activate_law = law_type:%s" % l for l in laws]
     lines += ["%s = yes" % e for e in c["effects"]]
@@ -548,7 +561,17 @@ def territory(v):
 all_tags_path = os.path.normpath(os.path.join(MOD, ALL_TAGS_RELEASABLE_FILE))
 assert os.path.exists(all_tags_path), "the copy of v3-all-tags-releasable's file is missing: %s (ALL_TAGS_RELEASABLE_FILE)" % all_tags_path
 all_tags_land = {}       # tag -> provinces
-for k, b in blocks(strip_comments(read(all_tags_path))):
+anp_releasable = read(os.path.join(MOD, ANP_RELEASABLE_FILE))
+_atr_tags = set(k for k, _ in blocks(strip_comments(read(all_tags_path))))
+_anp_tags = [k for k, _ in blocks(strip_comments(anp_releasable))]
+_new = set(t["tag"] for t in NEW_TAGS)
+assert not _atr_tags & set(_anp_tags), "in both releasable lists: %s" % sorted(_atr_tags & set(_anp_tags))
+assert set(_anp_tags) <= _new, "%s: only the mod's own tags (NEW_TAGS) go in %s" % (
+    sorted(set(_anp_tags) - _new), ANP_RELEASABLE_FILE)
+assert _new <= set(_anp_tags), "%s: give the mod's own tags releasable land in %s" % (
+    sorted(_new - set(_anp_tags)), ANP_RELEASABLE_FILE)
+write("common/country_creation/anp_releasable_countries.txt", anp_releasable)
+for k, b in blocks(strip_comments(read(all_tags_path))) + blocks(strip_comments(anp_releasable)):
     pv = re.search(r"\bprovinces\s*=\s*\{([^}]*)\}", b)
     sl = re.search(r"\bstates\s*=\s*\{([^}]*)\}", b)
     if pv:
@@ -849,6 +872,77 @@ for _tag, _names in DYNAMIC_NAMES.items():
                 "\tflag_definition = {  # %s\n\t\tcoa = %s\n\t\tsubject_canton = %s\n\t\tpriority = 100\n"
                 "\t\ttrigger = {\n%s\n\t\t}\n\t}" % (_n["name"], _n["flag"], _n["flag"],
                 "\n".join("\t\t\t" + l for l in _n["trigger"].splitlines())))
+# a dynamic name's "flag_of" (a tag): that country's own flag, as its laws give it. Its vanilla flag
+# definitions are copied with the name's trigger, priority 100 + theirs (so their order holds and they win
+# over the tag's own), and their triggers tested on that country: vanilla's coa_def_*_flag_trigger that
+# only test scope:actor are written out for it, and a definition with any other (the ensigns, which test
+# its own overlord) or another scope is left out.
+_coa_trig_text = strip_comments(read(os.path.join(C, "scripted_triggers", "00_coa_triggers.txt")))
+_coa_simple = {}
+for _m in re.finditer(r"^(coa_def_\w+)\s*=\s*\{", _coa_trig_text, re.M):
+    _j, _d = _m.end(), 1
+    while _d:
+        _d += {"{": 1, "}": -1}.get(_coa_trig_text[_j], 0)
+        _j += 1
+    _mm = re.fullmatch(r"\s*exists\s*=\s*scope:actor\s+scope:actor\s*\?=\s*\{(.*)\}\s*",
+                       _coa_trig_text[_m.end():_j - 1], re.S)
+    if _mm and "scope:" not in _mm.group(1):
+        _coa_simple[_m.group(1)] = " ".join(_mm.group(1).split())
+
+
+def _sub_blocks(text, key):
+    """The bodies of each `key = { ... }` directly in text."""
+    out, i = [], 0
+    while True:
+        m = re.compile(r"\b%s\s*=\s*\{" % key).search(text, i)
+        if not m:
+            return out
+        j, d = m.end(), 1
+        while d:
+            d += {"{": 1, "}": -1}.get(text[j], 0)
+            j += 1
+        out.append(text[m.end():j - 1])
+        i = j
+
+
+def _mirror_flags(of, label, trigger):
+    assert of in _fd_blocks, "flag_of: %s has no flag definitions" % of
+    out = []
+    for fd in _sub_blocks(_fd_blocks[of], "flag_definition"):
+        coa = re.search(r"\bcoa\s*=\s*(\w+)", fd)
+        if not coa or coa.group(1) == "list":
+            continue
+        sc = re.search(r"\bsubject_canton\s*=\s*(\w+)", fd)
+        pr = re.search(r"\bpriority\s*=\s*(\d+)", fd)
+        trig = _sub_blocks(fd, "trigger")
+        trig = trig[0] if trig else ""
+        bad = []
+
+        def _inline(m):
+            if m.group(1) not in _coa_simple:
+                bad.append(m.group(1))
+                return m.group(0)
+            x = "c:%s ?= { %s }" % (of, _coa_simple[m.group(1)])
+            return x if m.group(2) == "yes" else "NOT = { %s }" % x
+        trig = re.sub(r"\b(coa_def_\w+)\s*=\s*(yes|no)\b", _inline, trig)
+        if bad or re.search(r"scope:(?!actor\b)", trig):
+            continue
+        trig = " ".join(trig.replace("scope:actor", "c:" + of).split())
+        out.append("\tflag_definition = {  # %s, %s's %s\n\t\tcoa = %s\n\t\tsubject_canton = %s\n"
+                   "\t\tpriority = %d\n\t\ttrigger = {\n%s%s\n\t\t}\n\t}"
+                   % (label, of, coa.group(1), coa.group(1), sc.group(1) if sc else coa.group(1),
+                      100 + int(pr.group(1) if pr else 1),
+                      "\n".join("\t\t\t" + l for l in trigger.splitlines()),
+                      ("\n\t\t\t" + trig) if trig else ""))
+    assert out, "flag_of: no flag definition of %s could be copied" % of
+    return out
+
+
+for _tag, _names in DYNAMIC_NAMES.items():
+    for _n in _names:
+        if _n.get("flag_of"):
+            assert not _n.get("flag"), "DYNAMIC_NAMES %s: flag or flag_of, not both" % _tag
+            _game_flags.setdefault(_tag, []).extend(_mirror_flags(_n["flag_of"], _n["name"], _n["trigger"]))
 if _game_flags:
     _out = ["# Generated by _tools/generate_nations_panel.py: flags vanilla does not give (entries with",
             "# \"flag_in_game\", and DYNAMIC_NAMES with a \"flag\"), with each tag's vanilla definitions",
@@ -856,39 +950,57 @@ if _game_flags:
     for _tag in sorted(_game_flags):
         _out.append("%s = {%s\n%s\n}" % (_tag, _fd_blocks.get(_tag, "").rstrip(), "\n".join(_game_flags[_tag])))
     write("common/flag_definitions/zz_anp_flag_definitions.txt", "\n".join(_out) + "\n")
-# The mod's own dynamic names (DYNAMIC_NAMES in nations.py), written with each tag's vanilla names, as
-# for the flag definitions above (whether the game merges a tag's names across files or takes the last
-# file's), and their names' localisation
-_dn_text = strip_comments(read(os.path.join(C, "dynamic_country_names", "00_dynamic_country_names.txt")))
-_dn_blocks = {}
-_i = 0
-while True:
-    _m = re.compile(r"^(\w+)\s*=\s*\{", re.M).search(_dn_text, _i)
-    if not _m:
-        break
-    _j, _d = _m.end(), 1
-    while _d:
-        _d += {"{": 1, "}": -1}.get(_dn_text[_j], 0)
-        _j += 1
-    _dn_blocks[_m.group(1)] = _dn_text[_m.end():_j - 1]
-    _i = _j
+# The mod's own dynamic names (DYNAMIC_NAMES in nations.py) go into a copy of vanilla's own file, under
+# its name, so it replaces vanilla's: added to a separate file, GER's West Germany never showed in game
+# (the game kept vanilla's GER block and ignored ours). Each name is put at the end of its tag's vanilla
+# block, or in a new block; rebuilt from vanilla every run, so it follows patches.
+_dn_file = os.path.join(C, "dynamic_country_names", "00_dynamic_country_names.txt")
+_dn_raw = read(_dn_file)
+
+
+def _block_end(text, start):
+    """the index of the closing brace of the block opening at text[start] ('{'), skipping comments"""
+    d, k = 0, start
+    while k < len(text):
+        ch = text[k]
+        if ch == "#":
+            k = text.find("\n", k)
+            if k < 0:
+                break
+            continue
+        if ch == "{":
+            d += 1
+        elif ch == "}":
+            d -= 1
+            if d == 0:
+                return k
+        k += 1
+    raise AssertionError("unclosed block in %s" % _dn_file)
+
+
 if DYNAMIC_NAMES:
-    _out = ["# Generated by _tools/generate_nations_panel.py: the mod's own dynamic names (DYNAMIC_NAMES in",
-            "# _tools/nations.py), with each tag's vanilla names", ""]
     _dn_loc = ["l_english:"]
+    _dn_out = _dn_raw
     for _tag in sorted(DYNAMIC_NAMES):
         assert _tag in defs, "DYNAMIC_NAMES: unknown tag %s" % _tag
         _names = []
         for _n in DYNAMIC_NAMES[_tag]:
             assert _n["key"].startswith("anp_"), "DYNAMIC_NAMES %s: keys start with anp_" % _tag
-            _names.append("\tdynamic_country_name = {  # %s\n\t\tname = %s\n\t\tadjective = %s_adj\n"
+            _names.append("\tdynamic_country_name = {  # %s (Add Nations Panel)\n\t\tname = %s\n\t\tadjective = %s_adj\n"
                           "\t\tis_main_tag_only = yes\n\t\tpriority = %d\n\t\ttrigger = {\n%s\n\t\t}\n\t}"
                           % (_n["name"], _n["key"], _n["key"], _n["priority"],
                              "\n".join("\t\t\t" + l for l in _n["trigger"].splitlines())))
             _dn_loc += [' %s: "%s"' % (_n["key"], _n["name"]), ' %s_adj: "%s"' % (_n["key"], _n["adjective"])]
             vanilla_loc[_n["key"]] = _n["name"]
-        _out.append("%s = {%s\n%s\n}" % (_tag, _dn_blocks.get(_tag, "").rstrip(), "\n".join(_names)))
-    write("common/dynamic_country_names/zz_anp_dynamic_country_names.txt", "\n".join(_out) + "\n")
+        _m = re.search(r"^%s\s*=\s*\{" % _tag, _dn_out, re.M)
+        if _m:
+            _e = _block_end(_dn_out, _m.end() - 1)
+            _dn_out = _dn_out[:_e] + "\n".join(_names) + "\n" + _dn_out[_e:]
+        else:
+            _dn_out = _dn_out.rstrip("\n") + "\n\n%s = {  # Add Nations Panel\n%s\n}\n" % (_tag, "\n".join(_names))
+    write("common/dynamic_country_names/00_dynamic_country_names.txt",
+          "# Vanilla's file with Add Nations Panel's dynamic names added (DYNAMIC_NAMES in _tools/nations.py),\n"
+          "# generated by _tools/generate_nations_panel.py from the game's own copy\n" + _dn_out)
     write("localization/english/anp_dynamic_names_l_english.yml", "\n".join(_dn_loc) + "\n")
 for ns, fname in (("anp_panel", "anp_panel_spawn_events"), ("anp_override", "anp_override_events"),
                   ("anp_opm", "anp_opm_spawn_events"), ("anp_opm_override", "anp_opm_override_events")):

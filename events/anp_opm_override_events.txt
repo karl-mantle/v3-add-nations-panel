@@ -6745,7 +6745,7 @@ anp_opm_override.91 = {
 			c:HRZ = {
 				save_scope_as = anp_spawned
 				set_country_type = recognized
-				if = { limit = { NOT = { is_subject_of = c:TUR } } c:TUR = { create_diplomatic_pact = { country = scope:anp_spawned type = vassal } } }
+				if = { limit = { NOT = { is_subject_of = c:TUR } } c:TUR = { create_diplomatic_pact = { country = scope:anp_spawned type = puppet } } }
 				add_technology_researched = enclosure
 				add_technology_researched = manufacturies
 				add_technology_researched = steelworking
@@ -7015,7 +7015,7 @@ anp_opm_override.95 = {
 			c:NOL = {
 				save_scope_as = anp_spawned
 				set_country_type = recognized
-				if = { limit = { NOT = { is_subject_of = c:GBR } } c:GBR = { create_diplomatic_pact = { country = scope:anp_spawned type = vassal } } }
+				if = { limit = { NOT = { is_subject_of = c:GBR } } c:GBR = { create_diplomatic_pact = { country = scope:anp_spawned type = protectorate } } }
 				add_technology_researched = academia
 				add_technology_researched = admiralty
 				add_technology_researched = army_reserves

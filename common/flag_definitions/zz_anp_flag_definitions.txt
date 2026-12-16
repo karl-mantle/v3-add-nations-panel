@@ -29,22 +29,162 @@ FLK = {
 		allow_overlord_canton = yes
 		priority = 1
 	}
-	flag_definition = {  # Islas Malvinas
-		coa = ARG_republic
-		subject_canton = ARG_republic
-		priority = 100
+	flag_definition = {  # Islas Malvinas, ARG's ARG
+		coa = ARG
+		subject_canton = ARG
+		priority = 101
 		trigger = {
 			exists = scope:actor
 			scope:actor ?= { is_subject_of = c:ARG }
 		}
 	}
-	flag_definition = {  # Islas Malvinas
+	flag_definition = {  # Islas Malvinas, ARG's ARG_republic
+		coa = ARG_republic
+		subject_canton = ARG_republic
+		priority = 110
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:ARG }
+			c:ARG ?= { coa_republic_trigger = yes }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, ARG's ARG_dictatorship
+		coa = ARG_dictatorship
+		subject_canton = ARG_dictatorship
+		priority = 120
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:ARG }
+			c:ARG ?= { coa_dictatorship_trigger = yes }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, ARG's ARG_absolute_monarchy
+		coa = ARG_absolute_monarchy
+		subject_canton = ARG_absolute_monarchy
+		priority = 120
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:ARG }
+			c:ARG ?= { coa_absolute_monarchy_trigger = yes }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, ARG's ARG_communist
+		coa = ARG_communist
+		subject_canton = ARG_communist
+		priority = 1600
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:ARG }
+			c:ARG ?= { coa_communist_trigger = yes }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, ARG's ARG_fascist
+		coa = ARG_fascist
+		subject_canton = ARG_fascist
+		priority = 1600
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:ARG }
+			c:ARG ?= { coa_fascist_trigger = yes }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, SPA's SPA
 		coa = SPA
 		subject_canton = SPA
-		priority = 100
+		priority = 101
 		trigger = {
 			exists = scope:actor
 			scope:actor ?= { is_subject_of = c:SPA }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, SPA's SPA_republic
+		coa = SPA_republic
+		subject_canton = SPA_republic
+		priority = 110
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { coa_republic_trigger = yes }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, SPA's SPA_republic_2
+		coa = SPA_republic_2
+		subject_canton = SPA_republic
+		priority = 111
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { has_variable = spain_republic_2 } c:SPA ?= { coa_republic_trigger = yes }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, SPA's SPA_republic_3
+		coa = SPA_republic_3
+		subject_canton = SPA_republic
+		priority = 112
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { has_variable = spain_republic_3 } c:SPA ?= { coa_republic_trigger = yes }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, SPA's SPA_absolute_monarchy
+		coa = SPA_absolute_monarchy
+		subject_canton = SPA_absolute_monarchy
+		priority = 110
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { coa_absolute_monarchy_trigger = yes }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, SPA's SPA_dictatorship
+		coa = SPA_dictatorship
+		subject_canton = SPA_dictatorship
+		priority = 120
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { coa_dictatorship_trigger = yes }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, SPA's SPA_communist
+		coa = SPA_communist
+		subject_canton = SPA_communist
+		priority = 1600
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { coa_communist_trigger = yes }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, SPA's SPA_theocracy
+		coa = SPA_theocracy
+		subject_canton = SPA_theocracy
+		priority = 120
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { coa_theocracy_trigger = yes }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, SPA's SPA_falangist
+		coa = SPA_falangist
+		subject_canton = SPA_falangist
+		priority = 850
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			OR = { c:SPA ?= { coa_fascist_trigger = yes } c:SPA ?= { coa_corporate_state_trigger = yes } }
+		}
+	}
+	flag_definition = {  # Islas Malvinas, SPA's SPA_anarchist
+		coa = SPA_anarchist
+		subject_canton = SPA_anarchist
+		priority = 5100
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { coa_anarchy_trigger = yes }
 		}
 	}
 }
@@ -109,22 +249,162 @@ GUY = {
 			coa_def_british_ensign_trigger = yes
 		}
 	}
-	flag_definition = {  # Guayana Esequiba
-		coa = VNZ_republic
-		subject_canton = VNZ_republic
-		priority = 100
+	flag_definition = {  # Guayana Esequiba, VNZ's VNZ_monarchy
+		coa = VNZ_monarchy
+		subject_canton = VNZ_monarchy
+		priority = 101
 		trigger = {
 			exists = scope:actor
 			scope:actor ?= { is_subject_of = c:VNZ }
 		}
 	}
-	flag_definition = {  # Guayana Esequiba
+	flag_definition = {  # Guayana Esequiba, VNZ's VNZ_absolute_monarchy
+		coa = VNZ_absolute_monarchy
+		subject_canton = VNZ_absolute_monarchy
+		priority = 120
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:VNZ }
+			c:VNZ ?= { coa_absolute_monarchy_trigger = yes }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, VNZ's VNZ_republic
+		coa = VNZ_republic
+		subject_canton = VNZ_republic
+		priority = 110
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:VNZ }
+			c:VNZ ?= { coa_republic_trigger = yes }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, VNZ's VNZ_dictatorship
+		coa = VNZ_dictatorship
+		subject_canton = VNZ_dictatorship
+		priority = 120
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:VNZ }
+			c:VNZ ?= { coa_dictatorship_trigger = yes }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, VNZ's VNZ_oligarchy
+		coa = VNZ_oligarchy
+		subject_canton = VNZ_oligarchy
+		priority = 120
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:VNZ }
+			c:VNZ ?= { coa_oligarchy_trigger = yes }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, VNZ's VNZ_communist
+		coa = VNZ_communist
+		subject_canton = VNZ_communist
+		priority = 1600
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:VNZ }
+			c:VNZ ?= { coa_communist_trigger = yes }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, SPA's SPA
 		coa = SPA
 		subject_canton = SPA
-		priority = 100
+		priority = 101
 		trigger = {
 			exists = scope:actor
 			scope:actor ?= { is_subject_of = c:SPA }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, SPA's SPA_republic
+		coa = SPA_republic
+		subject_canton = SPA_republic
+		priority = 110
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { coa_republic_trigger = yes }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, SPA's SPA_republic_2
+		coa = SPA_republic_2
+		subject_canton = SPA_republic
+		priority = 111
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { has_variable = spain_republic_2 } c:SPA ?= { coa_republic_trigger = yes }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, SPA's SPA_republic_3
+		coa = SPA_republic_3
+		subject_canton = SPA_republic
+		priority = 112
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { has_variable = spain_republic_3 } c:SPA ?= { coa_republic_trigger = yes }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, SPA's SPA_absolute_monarchy
+		coa = SPA_absolute_monarchy
+		subject_canton = SPA_absolute_monarchy
+		priority = 110
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { coa_absolute_monarchy_trigger = yes }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, SPA's SPA_dictatorship
+		coa = SPA_dictatorship
+		subject_canton = SPA_dictatorship
+		priority = 120
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { coa_dictatorship_trigger = yes }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, SPA's SPA_communist
+		coa = SPA_communist
+		subject_canton = SPA_communist
+		priority = 1600
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { coa_communist_trigger = yes }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, SPA's SPA_theocracy
+		coa = SPA_theocracy
+		subject_canton = SPA_theocracy
+		priority = 120
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { coa_theocracy_trigger = yes }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, SPA's SPA_falangist
+		coa = SPA_falangist
+		subject_canton = SPA_falangist
+		priority = 850
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			OR = { c:SPA ?= { coa_fascist_trigger = yes } c:SPA ?= { coa_corporate_state_trigger = yes } }
+		}
+	}
+	flag_definition = {  # Guayana Esequiba, SPA's SPA_anarchist
+		coa = SPA_anarchist
+		subject_canton = SPA_anarchist
+		priority = 5100
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:SPA }
+			c:SPA ?= { coa_anarchy_trigger = yes }
 		}
 	}
 }
