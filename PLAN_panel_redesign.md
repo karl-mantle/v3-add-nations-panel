@@ -1,7 +1,7 @@
 # Plan: Buildings-style Nations panel
 
-Status: plan only, nothing built yet. Start once the other chat's work on the new nations is committed, as every phase
-changes `_tools/generate_nations_panel.py`. This file is a `.md`, so `deploy.ps1` leaves it out of the release.
+Status: phase 1 (layout) built, not yet tested in game. Phases 2-5 to do. This file is a `.md`, so `deploy.ps1`
+leaves it out of the release.
 
 ## Goal
 
@@ -136,7 +136,10 @@ Search only filters what's on screen (GUI side), so it is per player.
 
 Each phase ends with a regenerate, a diff and report check, and an in-game test by you.
 
-### Phase 1: Layout
+### Phase 1: Layout (done)
+
+- The section's checkboxes are in place: Overwrite tag on both pages, and Place as single province on All Tags until
+  phase 3 replaces it. Nations rows no longer have a single-province land.
 
 - Remove the tab bar (`TABS`, `tab_visible`) and the Empires tab (`empty_tab`).
 - Header like the Buildings panel: title, back arrow on the All Tags page.
@@ -146,6 +149,11 @@ Each phase ends with a regenerate, a diff and report check, and an in-game test 
 - The search bar and the Filters/Options section are drawn but empty, so the layout can be checked in game.
 - Reuse vanilla's `building_browser_filter_line` and `_button` types if they can be used from our GUI file; else copy
   them under `anp_` names. The generator asserts they still exist after a patch.
+
+### Added after phase 1 (done)
+
+- Both pages' row tooltips show the capital's strategic region under the capital, the one the Region sort uses
+  (the user's request).
 
 ### Phase 2: Nations filters
 

@@ -11,19 +11,6 @@
 	}
 }
 
-anp_spawn_opm_GER_RELEASE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:GER }
-	}
-	is_valid = {
-		NOT = { exists = c:GER }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.1 }
-	}
-}
-
 anp_spawn_WAL_1859 = {
 	scope = country
 	is_shown = {
@@ -34,19 +21,6 @@ anp_spawn_WAL_1859 = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.2 }
-	}
-}
-
-anp_spawn_opm_WAL_1859 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:WAL }
-	}
-	is_valid = {
-		NOT = { exists = c:WAL }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.2 }
 	}
 }
 
@@ -63,19 +37,6 @@ anp_spawn_MOL_MOLDOVA = {
 	}
 }
 
-anp_spawn_opm_MOL_MOLDOVA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:MOL }
-	}
-	is_valid = {
-		NOT = { exists = c:MOL }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.3 }
-	}
-}
-
 anp_spawn_ARM_CILICIA = {
 	scope = country
 	is_shown = {
@@ -86,19 +47,6 @@ anp_spawn_ARM_CILICIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.4 }
-	}
-}
-
-anp_spawn_opm_ARM_CILICIA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ARM }
-	}
-	is_valid = {
-		NOT = { exists = c:ARM }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.4 }
 	}
 }
 
@@ -115,19 +63,6 @@ anp_spawn_ARM_TIGRANES = {
 	}
 }
 
-anp_spawn_opm_ARM_TIGRANES = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ARM }
-	}
-	is_valid = {
-		NOT = { exists = c:ARM }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.5 }
-	}
-}
-
 anp_spawn_AZB_COMMUNE = {
 	scope = country
 	is_shown = {
@@ -138,19 +73,6 @@ anp_spawn_AZB_COMMUNE = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.6 }
-	}
-}
-
-anp_spawn_opm_AZB_COMMUNE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:AZB }
-	}
-	is_valid = {
-		NOT = { exists = c:AZB }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.6 }
 	}
 }
 
@@ -168,20 +90,6 @@ anp_spawn_AZB_CENTROCASPIAN = {
 	}
 }
 
-anp_spawn_opm_AZB_CENTROCASPIAN = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:AZB }
-	}
-	is_valid = {
-		NOT = { exists = c:AZB }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.7 }
-	}
-}
-
 anp_spawn_AZB_ADR = {
 	scope = country
 	is_shown = {
@@ -195,19 +103,6 @@ anp_spawn_AZB_ADR = {
 	}
 }
 
-anp_spawn_opm_AZB_ADR = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:AZB }
-	}
-	is_valid = {
-		NOT = { exists = c:AZB }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.8 }
-	}
-}
-
 anp_spawn_FRA_EMPIRE = {
 	scope = country
 	is_shown = {
@@ -218,19 +113,6 @@ anp_spawn_FRA_EMPIRE = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.9 }
-	}
-}
-
-anp_spawn_opm_FRA_EMPIRE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:FRA }
-	}
-	is_valid = {
-		NOT = { exists = c:FRA }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.9 }
 	}
 }
 
@@ -248,20 +130,6 @@ anp_spawn_RHN_1806 = {
 	}
 }
 
-anp_spawn_opm_RHN_1806 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:RHN }
-	}
-	is_valid = {
-		NOT = { exists = c:RHN }
-		exists = c:FRA
-	}
-	effect = {
-		trigger_event = { id = anp_opm.10 }
-	}
-}
-
 anp_spawn_CAU_1918 = {
 	scope = country
 	is_shown = {
@@ -272,19 +140,6 @@ anp_spawn_CAU_1918 = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.11 }
-	}
-}
-
-anp_spawn_opm_CAU_1918 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:CAU }
-	}
-	is_valid = {
-		NOT = { exists = c:CAU }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.11 }
 	}
 }
 
@@ -302,20 +157,6 @@ anp_spawn_AFS_CONGO = {
 	}
 }
 
-anp_spawn_opm_AFS_CONGO = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:AFS }
-	}
-	is_valid = {
-		NOT = { exists = c:AFS }
-		exists = c:BEL
-	}
-	effect = {
-		trigger_event = { id = anp_opm.12 }
-	}
-}
-
 anp_spawn_BIC_RAJ = {
 	scope = country
 	is_shown = {
@@ -327,20 +168,6 @@ anp_spawn_BIC_RAJ = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.13 }
-	}
-}
-
-anp_spawn_opm_BIC_RAJ = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:BIC }
-	}
-	is_valid = {
-		NOT = { exists = c:BIC }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.13 }
 	}
 }
 
@@ -358,20 +185,6 @@ anp_spawn_BIC_EIC = {
 	}
 }
 
-anp_spawn_opm_BIC_EIC = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:BIC }
-	}
-	is_valid = {
-		NOT = { exists = c:BIC }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.14 }
-	}
-}
-
 anp_spawn_BIC_BENGAL = {
 	scope = country
 	is_shown = {
@@ -382,19 +195,6 @@ anp_spawn_BIC_BENGAL = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.15 }
-	}
-}
-
-anp_spawn_opm_BIC_BENGAL = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:BIC }
-	}
-	is_valid = {
-		NOT = { exists = c:BIC }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.15 }
 	}
 }
 
@@ -412,20 +212,6 @@ anp_spawn_BNT_VOIVODESHIP = {
 	}
 }
 
-anp_spawn_opm_BNT_VOIVODESHIP = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:BNT }
-	}
-	is_valid = {
-		NOT = { exists = c:BNT }
-		exists = c:AUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm.16 }
-	}
-}
-
 anp_spawn_CAM_KHMER = {
 	scope = country
 	is_shown = {
@@ -436,19 +222,6 @@ anp_spawn_CAM_KHMER = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.17 }
-	}
-}
-
-anp_spawn_opm_CAM_KHMER = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:CAM }
-	}
-	is_valid = {
-		NOT = { exists = c:CAM }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.17 }
 	}
 }
 
@@ -465,19 +238,6 @@ anp_spawn_SIC_REPUBLIC = {
 	}
 }
 
-anp_spawn_opm_SIC_REPUBLIC = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SIC }
-	}
-	is_valid = {
-		NOT = { exists = c:SIC }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.18 }
-	}
-}
-
 anp_spawn_SIC_TWO_SICILIES = {
 	scope = country
 	is_shown = {
@@ -491,19 +251,6 @@ anp_spawn_SIC_TWO_SICILIES = {
 	}
 }
 
-anp_spawn_opm_SIC_TWO_SICILIES = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SIC }
-	}
-	is_valid = {
-		NOT = { exists = c:SIC }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.19 }
-	}
-}
-
 anp_spawn_VEN_REPUBLIC = {
 	scope = country
 	is_shown = {
@@ -514,19 +261,6 @@ anp_spawn_VEN_REPUBLIC = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.20 }
-	}
-}
-
-anp_spawn_opm_VEN_REPUBLIC = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:VEN }
-	}
-	is_valid = {
-		NOT = { exists = c:VEN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.20 }
 	}
 }
 
@@ -544,20 +278,6 @@ anp_spawn_HBC_COMPANY = {
 	}
 }
 
-anp_spawn_opm_HBC_COMPANY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:HBC }
-	}
-	is_valid = {
-		NOT = { exists = c:HBC }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.21 }
-	}
-}
-
 anp_spawn_SAF_CAPE = {
 	scope = country
 	is_shown = {
@@ -569,20 +289,6 @@ anp_spawn_SAF_CAPE = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.22 }
-	}
-}
-
-anp_spawn_opm_SAF_CAPE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SAF }
-	}
-	is_valid = {
-		NOT = { exists = c:SAF }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.22 }
 	}
 }
 
@@ -599,19 +305,6 @@ anp_spawn_TRN_SUID_AFRIKA = {
 	}
 }
 
-anp_spawn_opm_TRN_SUID_AFRIKA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:TRN }
-	}
-	is_valid = {
-		NOT = { exists = c:TRN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.23 }
-	}
-}
-
 anp_spawn_TRN_ZAR = {
 	scope = country
 	is_shown = {
@@ -625,19 +318,6 @@ anp_spawn_TRN_ZAR = {
 	}
 }
 
-anp_spawn_opm_TRN_ZAR = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:TRN }
-	}
-	is_valid = {
-		NOT = { exists = c:TRN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.24 }
-	}
-}
-
 anp_spawn_AFS_ORANGE = {
 	scope = country
 	is_shown = {
@@ -648,19 +328,6 @@ anp_spawn_AFS_ORANGE = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.25 }
-	}
-}
-
-anp_spawn_opm_AFS_ORANGE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:AFS }
-	}
-	is_valid = {
-		NOT = { exists = c:AFS }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.25 }
 	}
 }
 
@@ -678,20 +345,6 @@ anp_spawn_ORA_SOVEREIGNTY = {
 	}
 }
 
-anp_spawn_opm_ORA_SOVEREIGNTY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ORA }
-	}
-	is_valid = {
-		NOT = { exists = c:ORA }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.26 }
-	}
-}
-
 anp_spawn_ORG_COLUMBIA = {
 	scope = country
 	is_shown = {
@@ -703,20 +356,6 @@ anp_spawn_ORG_COLUMBIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.27 }
-	}
-}
-
-anp_spawn_opm_ORG_COLUMBIA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ORG }
-	}
-	is_valid = {
-		NOT = { exists = c:ORG }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.27 }
 	}
 }
 
@@ -733,19 +372,6 @@ anp_spawn_IDN_MAJAPAHIT = {
 	}
 }
 
-anp_spawn_opm_IDN_MAJAPAHIT = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:IDN }
-	}
-	is_valid = {
-		NOT = { exists = c:IDN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.28 }
-	}
-}
-
 anp_spawn_IDN_SRIVIJAYA = {
 	scope = country
 	is_shown = {
@@ -756,19 +382,6 @@ anp_spawn_IDN_SRIVIJAYA = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.29 }
-	}
-}
-
-anp_spawn_opm_IDN_SRIVIJAYA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:IDN }
-	}
-	is_valid = {
-		NOT = { exists = c:IDN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.29 }
 	}
 }
 
@@ -786,20 +399,6 @@ anp_spawn_LAT_COURLAND = {
 	}
 }
 
-anp_spawn_opm_LAT_COURLAND = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:LAT }
-	}
-	is_valid = {
-		NOT = { exists = c:LAT }
-		exists = c:GER
-	}
-	effect = {
-		trigger_event = { id = anp_opm.30 }
-	}
-}
-
 anp_spawn_NEJ_SAUDI = {
 	scope = country
 	is_shown = {
@@ -810,19 +409,6 @@ anp_spawn_NEJ_SAUDI = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.31 }
-	}
-}
-
-anp_spawn_opm_NEJ_SAUDI = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:NEJ }
-	}
-	is_valid = {
-		NOT = { exists = c:NEJ }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.31 }
 	}
 }
 
@@ -839,19 +425,6 @@ anp_spawn_UNL_1815 = {
 	}
 }
 
-anp_spawn_opm_UNL_1815 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:UNL }
-	}
-	is_valid = {
-		NOT = { exists = c:UNL }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.32 }
-	}
-}
-
 anp_spawn_UNL_BURGUNDY = {
 	scope = country
 	is_shown = {
@@ -862,19 +435,6 @@ anp_spawn_UNL_BURGUNDY = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.33 }
-	}
-}
-
-anp_spawn_opm_UNL_BURGUNDY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:UNL }
-	}
-	is_valid = {
-		NOT = { exists = c:UNL }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.33 }
 	}
 }
 
@@ -891,19 +451,6 @@ anp_spawn_PAP_ROMAN_REPUBLIC = {
 	}
 }
 
-anp_spawn_opm_PAP_ROMAN_REPUBLIC = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:PAP }
-	}
-	is_valid = {
-		NOT = { exists = c:PAP }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.34 }
-	}
-}
-
 anp_spawn_SCH_1848 = {
 	scope = country
 	is_shown = {
@@ -914,19 +461,6 @@ anp_spawn_SCH_1848 = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.35 }
-	}
-}
-
-anp_spawn_opm_SCH_1848 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SCH }
-	}
-	is_valid = {
-		NOT = { exists = c:SCH }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.35 }
 	}
 }
 
@@ -943,19 +477,6 @@ anp_spawn_PRU_PROPER = {
 	}
 }
 
-anp_spawn_opm_PRU_PROPER = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:PRU }
-	}
-	is_valid = {
-		NOT = { exists = c:PRU }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.36 }
-	}
-}
-
 anp_spawn_BYZ_565 = {
 	scope = country
 	is_shown = {
@@ -969,19 +490,6 @@ anp_spawn_BYZ_565 = {
 	}
 }
 
-anp_spawn_opm_BYZ_565 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:BYZ }
-	}
-	is_valid = {
-		NOT = { exists = c:BYZ }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.37 }
-	}
-}
-
 anp_spawn_BYZ_1180 = {
 	scope = country
 	is_shown = {
@@ -992,19 +500,6 @@ anp_spawn_BYZ_1180 = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.38 }
-	}
-}
-
-anp_spawn_opm_BYZ_1180 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:BYZ }
-	}
-	is_valid = {
-		NOT = { exists = c:BYZ }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.38 }
 	}
 }
 
@@ -1022,20 +517,6 @@ anp_spawn_BYZ_HELLENES = {
 	}
 }
 
-anp_spawn_opm_BYZ_HELLENES = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:BYZ }
-	}
-	is_valid = {
-		NOT = { exists = c:BYZ }
-		exists = c:RUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm.39 }
-	}
-}
-
 anp_spawn_ZAN_1856 = {
 	scope = country
 	is_shown = {
@@ -1046,19 +527,6 @@ anp_spawn_ZAN_1856 = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.40 }
-	}
-}
-
-anp_spawn_opm_ZAN_1856 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ZAN }
-	}
-	is_valid = {
-		NOT = { exists = c:ZAN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.40 }
 	}
 }
 
@@ -1075,19 +543,6 @@ anp_spawn_PRC_1871 = {
 	}
 }
 
-anp_spawn_opm_PRC_1871 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:PRC }
-	}
-	is_valid = {
-		NOT = { exists = c:PRC }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.41 }
-	}
-}
-
 anp_spawn_MCH_CLIQUE = {
 	scope = country
 	is_shown = {
@@ -1098,19 +553,6 @@ anp_spawn_MCH_CLIQUE = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.42 }
-	}
-}
-
-anp_spawn_opm_MCH_CLIQUE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:MCH }
-	}
-	is_valid = {
-		NOT = { exists = c:MCH }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.42 }
 	}
 }
 
@@ -1127,19 +569,6 @@ anp_spawn_ZHI_CLIQUE = {
 	}
 }
 
-anp_spawn_opm_ZHI_CLIQUE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ZHI }
-	}
-	is_valid = {
-		NOT = { exists = c:ZHI }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.43 }
-	}
-}
-
 anp_spawn_AHU_CLIQUE = {
 	scope = country
 	is_shown = {
@@ -1150,19 +579,6 @@ anp_spawn_AHU_CLIQUE = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.44 }
-	}
-}
-
-anp_spawn_opm_AHU_CLIQUE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:AHU }
-	}
-	is_valid = {
-		NOT = { exists = c:AHU }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.44 }
 	}
 }
 
@@ -1179,19 +595,6 @@ anp_spawn_SHN_CLIQUE = {
 	}
 }
 
-anp_spawn_opm_SHN_CLIQUE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SHN }
-	}
-	is_valid = {
-		NOT = { exists = c:SHN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.45 }
-	}
-}
-
 anp_spawn_SHA_CLIQUE = {
 	scope = country
 	is_shown = {
@@ -1202,19 +605,6 @@ anp_spawn_SHA_CLIQUE = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.46 }
-	}
-}
-
-anp_spawn_opm_SHA_CLIQUE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SHA }
-	}
-	is_valid = {
-		NOT = { exists = c:SHA }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.46 }
 	}
 }
 
@@ -1231,19 +621,6 @@ anp_spawn_GNG_CLIQUE = {
 	}
 }
 
-anp_spawn_opm_GNG_CLIQUE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:GNG }
-	}
-	is_valid = {
-		NOT = { exists = c:GNG }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.47 }
-	}
-}
-
 anp_spawn_YUE_CLIQUE = {
 	scope = country
 	is_shown = {
@@ -1254,19 +631,6 @@ anp_spawn_YUE_CLIQUE = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.48 }
-	}
-}
-
-anp_spawn_opm_YUE_CLIQUE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:YUE }
-	}
-	is_valid = {
-		NOT = { exists = c:YUE }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.48 }
 	}
 }
 
@@ -1283,19 +647,6 @@ anp_spawn_YUN_CLIQUE = {
 	}
 }
 
-anp_spawn_opm_YUN_CLIQUE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:YUN }
-	}
-	is_valid = {
-		NOT = { exists = c:YUN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.49 }
-	}
-}
-
 anp_spawn_GUI_CLIQUE = {
 	scope = country
 	is_shown = {
@@ -1306,19 +657,6 @@ anp_spawn_GUI_CLIQUE = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.50 }
-	}
-}
-
-anp_spawn_opm_GUI_CLIQUE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:GUI }
-	}
-	is_valid = {
-		NOT = { exists = c:GUI }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.50 }
 	}
 }
 
@@ -1335,19 +673,6 @@ anp_spawn_SIH_CLIQUE = {
 	}
 }
 
-anp_spawn_opm_SIH_CLIQUE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SIH }
-	}
-	is_valid = {
-		NOT = { exists = c:SIH }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.51 }
-	}
-}
-
 anp_spawn_HNA_CLIQUE = {
 	scope = country
 	is_shown = {
@@ -1358,19 +683,6 @@ anp_spawn_HNA_CLIQUE = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.52 }
-	}
-}
-
-anp_spawn_opm_HNA_CLIQUE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:HNA }
-	}
-	is_valid = {
-		NOT = { exists = c:HNA }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.52 }
 	}
 }
 
@@ -1387,19 +699,6 @@ anp_spawn_XIN_CLIQUE = {
 	}
 }
 
-anp_spawn_opm_XIN_CLIQUE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:XIN }
-	}
-	is_valid = {
-		NOT = { exists = c:XIN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.53 }
-	}
-}
-
 anp_spawn_COM_COMANCHERIA = {
 	scope = country
 	is_shown = {
@@ -1410,19 +709,6 @@ anp_spawn_COM_COMANCHERIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.54 }
-	}
-}
-
-anp_spawn_opm_COM_COMANCHERIA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:COM }
-	}
-	is_valid = {
-		NOT = { exists = c:COM }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.54 }
 	}
 }
 
@@ -1439,19 +725,6 @@ anp_spawn_HRO_MAHARERO = {
 	}
 }
 
-anp_spawn_opm_HRO_MAHARERO = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:HRO }
-	}
-	is_valid = {
-		NOT = { exists = c:HRO }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.55 }
-	}
-}
-
 anp_spawn_TSW_BOTSWANA = {
 	scope = country
 	is_shown = {
@@ -1462,19 +735,6 @@ anp_spawn_TSW_BOTSWANA = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.56 }
-	}
-}
-
-anp_spawn_opm_TSW_BOTSWANA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:TSW }
-	}
-	is_valid = {
-		NOT = { exists = c:TSW }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.56 }
 	}
 }
 
@@ -1491,19 +751,6 @@ anp_spawn_RUS_USSR = {
 	}
 }
 
-anp_spawn_opm_RUS_USSR = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:RUS }
-	}
-	is_valid = {
-		NOT = { exists = c:RUS }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.57 }
-	}
-}
-
 anp_spawn_CHI_PRC = {
 	scope = country
 	is_shown = {
@@ -1514,19 +761,6 @@ anp_spawn_CHI_PRC = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.58 }
-	}
-}
-
-anp_spawn_opm_CHI_PRC = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:CHI }
-	}
-	is_valid = {
-		NOT = { exists = c:CHI }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.58 }
 	}
 }
 
@@ -1545,21 +779,6 @@ anp_spawn_KAZ_ALASH = {
 	}
 }
 
-anp_spawn_opm_KAZ_ALASH = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:KAZ }
-	}
-	is_valid = {
-		NOT = { exists = c:KAZ }
-		exists = c:RUS
-		c:RUS ?= { NOT = { country_has_monarchy_law = yes } NOT = { has_law_or_variant = law_type:law_council_republic } }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.59 }
-	}
-}
-
 anp_spawn_POR_UK = {
 	scope = country
 	is_shown = {
@@ -1573,19 +792,6 @@ anp_spawn_POR_UK = {
 	}
 }
 
-anp_spawn_opm_POR_UK = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:POR }
-	}
-	is_valid = {
-		NOT = { exists = c:POR }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.60 }
-	}
-}
-
 anp_spawn_FRA_BOURBON = {
 	scope = country
 	is_shown = {
@@ -1596,19 +802,6 @@ anp_spawn_FRA_BOURBON = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.61 }
-	}
-}
-
-anp_spawn_opm_FRA_BOURBON = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:FRA }
-	}
-	is_valid = {
-		NOT = { exists = c:FRA }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.61 }
 	}
 }
 
@@ -1626,20 +819,6 @@ anp_spawn_LOM_1815 = {
 	}
 }
 
-anp_spawn_opm_LOM_1815 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:LOM }
-	}
-	is_valid = {
-		NOT = { exists = c:LOM }
-		exists = c:AUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm.62 }
-	}
-}
-
 anp_spawn_POL_CONGRESS = {
 	scope = country
 	is_shown = {
@@ -1651,20 +830,6 @@ anp_spawn_POL_CONGRESS = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.63 }
-	}
-}
-
-anp_spawn_opm_POL_CONGRESS = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:POL }
-	}
-	is_valid = {
-		NOT = { exists = c:POL }
-		exists = c:RUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm.63 }
 	}
 }
 
@@ -1682,20 +847,6 @@ anp_spawn_FIN_GRAND_DUCHY = {
 	}
 }
 
-anp_spawn_opm_FIN_GRAND_DUCHY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:FIN }
-	}
-	is_valid = {
-		NOT = { exists = c:FIN }
-		exists = c:RUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm.64 }
-	}
-}
-
 anp_spawn_TSW_BECHUANALAND = {
 	scope = country
 	is_shown = {
@@ -1707,20 +858,6 @@ anp_spawn_TSW_BECHUANALAND = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.65 }
-	}
-}
-
-anp_spawn_opm_TSW_BECHUANALAND = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:TSW }
-	}
-	is_valid = {
-		NOT = { exists = c:TSW }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.65 }
 	}
 }
 
@@ -1737,19 +874,6 @@ anp_spawn_FND_UNITED_PROVINCES = {
 	}
 }
 
-anp_spawn_opm_FND_UNITED_PROVINCES = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:FND }
-	}
-	is_valid = {
-		NOT = { exists = c:FND }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.66 }
-	}
-}
-
 anp_spawn_ALD_REGENCY = {
 	scope = country
 	is_shown = {
@@ -1760,19 +884,6 @@ anp_spawn_ALD_REGENCY = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.67 }
-	}
-}
-
-anp_spawn_opm_ALD_REGENCY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ALD }
-	}
-	is_valid = {
-		NOT = { exists = c:ALD }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.67 }
 	}
 }
 
@@ -1789,19 +900,6 @@ anp_spawn_BUL_1230 = {
 	}
 }
 
-anp_spawn_opm_BUL_1230 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:BUL }
-	}
-	is_valid = {
-		NOT = { exists = c:BUL }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.68 }
-	}
-}
-
 anp_spawn_SRK_MATARAM = {
 	scope = country
 	is_shown = {
@@ -1815,19 +913,6 @@ anp_spawn_SRK_MATARAM = {
 	}
 }
 
-anp_spawn_opm_SRK_MATARAM = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SRK }
-	}
-	is_valid = {
-		NOT = { exists = c:SRK }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.69 }
-	}
-}
-
 anp_spawn_GEO_KARTLI = {
 	scope = country
 	is_shown = {
@@ -1838,19 +923,6 @@ anp_spawn_GEO_KARTLI = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.70 }
-	}
-}
-
-anp_spawn_opm_GEO_KARTLI = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:GEO }
-	}
-	is_valid = {
-		NOT = { exists = c:GEO }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.70 }
 	}
 }
 
@@ -1868,20 +940,6 @@ anp_spawn_KAS_1822 = {
 	}
 }
 
-anp_spawn_opm_KAS_1822 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:KAS }
-	}
-	is_valid = {
-		NOT = { exists = c:KAS }
-		exists = c:PAN
-	}
-	effect = {
-		trigger_event = { id = anp_opm.71 }
-	}
-}
-
 anp_spawn_AUS_1934 = {
 	scope = country
 	is_shown = {
@@ -1892,19 +950,6 @@ anp_spawn_AUS_1934 = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.72 }
-	}
-}
-
-anp_spawn_opm_AUS_1934 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:AUS }
-	}
-	is_valid = {
-		NOT = { exists = c:AUS }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.72 }
 	}
 }
 
@@ -1921,19 +966,6 @@ anp_spawn_GER_WEST = {
 	}
 }
 
-anp_spawn_opm_GER_WEST = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:GER }
-	}
-	is_valid = {
-		NOT = { exists = c:GER }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.73 }
-	}
-}
-
 anp_spawn_GER_REUNIFIED = {
 	scope = country
 	is_shown = {
@@ -1944,19 +976,6 @@ anp_spawn_GER_REUNIFIED = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.74 }
-	}
-}
-
-anp_spawn_opm_GER_REUNIFIED = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:GER }
-	}
-	is_valid = {
-		NOT = { exists = c:GER }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.74 }
 	}
 }
 
@@ -1973,19 +992,6 @@ anp_spawn_POL_PRL = {
 	}
 }
 
-anp_spawn_opm_POL_PRL = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:POL }
-	}
-	is_valid = {
-		NOT = { exists = c:POL }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.75 }
-	}
-}
-
 anp_spawn_POL_1922 = {
 	scope = country
 	is_shown = {
@@ -1996,19 +1002,6 @@ anp_spawn_POL_1922 = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.76 }
-	}
-}
-
-anp_spawn_opm_POL_1922 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:POL }
-	}
-	is_valid = {
-		NOT = { exists = c:POL }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.76 }
 	}
 }
 
@@ -2025,19 +1018,6 @@ anp_spawn_PLC_1619 = {
 	}
 }
 
-anp_spawn_opm_PLC_1619 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:PLC }
-	}
-	is_valid = {
-		NOT = { exists = c:PLC }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.77 }
-	}
-}
-
 anp_spawn_SER_2003 = {
 	scope = country
 	is_shown = {
@@ -2048,19 +1028,6 @@ anp_spawn_SER_2003 = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.78 }
-	}
-}
-
-anp_spawn_opm_SER_2003 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SER }
-	}
-	is_valid = {
-		NOT = { exists = c:SER }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.78 }
 	}
 }
 
@@ -2078,20 +1045,6 @@ anp_spawn_SAF_UNION = {
 	}
 }
 
-anp_spawn_opm_SAF_UNION = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SAF }
-	}
-	is_valid = {
-		NOT = { exists = c:SAF }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.79 }
-	}
-}
-
 anp_spawn_TRN_COLONY = {
 	scope = country
 	is_shown = {
@@ -2103,20 +1056,6 @@ anp_spawn_TRN_COLONY = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.80 }
-	}
-}
-
-anp_spawn_opm_TRN_COLONY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:TRN }
-	}
-	is_valid = {
-		NOT = { exists = c:TRN }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.80 }
 	}
 }
 
@@ -2134,20 +1073,6 @@ anp_spawn_TAS_VDL = {
 	}
 }
 
-anp_spawn_opm_TAS_VDL = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:TAS }
-	}
-	is_valid = {
-		NOT = { exists = c:TAS }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.81 }
-	}
-}
-
 anp_spawn_SAR_SARDINIA = {
 	scope = country
 	is_shown = {
@@ -2158,19 +1083,6 @@ anp_spawn_SAR_SARDINIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.82 }
-	}
-}
-
-anp_spawn_opm_SAR_SARDINIA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SAR }
-	}
-	is_valid = {
-		NOT = { exists = c:SAR }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.82 }
 	}
 }
 
@@ -2187,19 +1099,6 @@ anp_spawn_DAL_DALMATIA = {
 	}
 }
 
-anp_spawn_opm_DAL_DALMATIA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:DAL }
-	}
-	is_valid = {
-		NOT = { exists = c:DAL }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.83 }
-	}
-}
-
 anp_spawn_FEO_THEODORO = {
 	scope = country
 	is_shown = {
@@ -2210,19 +1109,6 @@ anp_spawn_FEO_THEODORO = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.84 }
-	}
-}
-
-anp_spawn_opm_FEO_THEODORO = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:FEO }
-	}
-	is_valid = {
-		NOT = { exists = c:FEO }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.84 }
 	}
 }
 
@@ -2240,20 +1126,6 @@ anp_spawn_FLK_FALKLANDS = {
 	}
 }
 
-anp_spawn_opm_FLK_FALKLANDS = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:FLK }
-	}
-	is_valid = {
-		NOT = { exists = c:FLK }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.85 }
-	}
-}
-
 anp_spawn_FLK_MALVINAS = {
 	scope = country
 	is_shown = {
@@ -2268,20 +1140,6 @@ anp_spawn_FLK_MALVINAS = {
 	}
 }
 
-anp_spawn_opm_FLK_MALVINAS = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:FLK }
-	}
-	is_valid = {
-		NOT = { exists = c:FLK }
-		exists = c:ARG
-	}
-	effect = {
-		trigger_event = { id = anp_opm.86 }
-	}
-}
-
 anp_spawn_GEN_REPUBLIC = {
 	scope = country
 	is_shown = {
@@ -2292,19 +1150,6 @@ anp_spawn_GEN_REPUBLIC = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.87 }
-	}
-}
-
-anp_spawn_opm_GEN_REPUBLIC = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:GEN }
-	}
-	is_valid = {
-		NOT = { exists = c:GEN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.87 }
 	}
 }
 
@@ -2322,20 +1167,6 @@ anp_spawn_GEN_LIGURIAN = {
 	}
 }
 
-anp_spawn_opm_GEN_LIGURIAN = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:GEN }
-	}
-	is_valid = {
-		NOT = { exists = c:GEN }
-		exists = c:FRA
-	}
-	effect = {
-		trigger_event = { id = anp_opm.88 }
-	}
-}
-
 anp_spawn_GUY_BRITISH = {
 	scope = country
 	is_shown = {
@@ -2347,20 +1178,6 @@ anp_spawn_GUY_BRITISH = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.89 }
-	}
-}
-
-anp_spawn_opm_GUY_BRITISH = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:GUY }
-	}
-	is_valid = {
-		NOT = { exists = c:GUY }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.89 }
 	}
 }
 
@@ -2378,20 +1195,6 @@ anp_spawn_GUY_ESEQUIBA = {
 	}
 }
 
-anp_spawn_opm_GUY_ESEQUIBA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:GUY }
-	}
-	is_valid = {
-		NOT = { exists = c:GUY }
-		exists = c:VNZ
-	}
-	effect = {
-		trigger_event = { id = anp_opm.90 }
-	}
-}
-
 anp_spawn_HRZ_EYALET = {
 	scope = country
 	is_shown = {
@@ -2403,20 +1206,6 @@ anp_spawn_HRZ_EYALET = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.91 }
-	}
-}
-
-anp_spawn_opm_HRZ_EYALET = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:HRZ }
-	}
-	is_valid = {
-		NOT = { exists = c:HRZ }
-		exists = c:TUR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.91 }
 	}
 }
 
@@ -2433,19 +1222,6 @@ anp_spawn_LIV_ORDER = {
 	}
 }
 
-anp_spawn_opm_LIV_ORDER = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:LIV }
-	}
-	is_valid = {
-		NOT = { exists = c:LIV }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.92 }
-	}
-}
-
 anp_spawn_MCD_MACEDON = {
 	scope = country
 	is_shown = {
@@ -2459,19 +1235,6 @@ anp_spawn_MCD_MACEDON = {
 	}
 }
 
-anp_spawn_opm_MCD_MACEDON = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:MCD }
-	}
-	is_valid = {
-		NOT = { exists = c:MCD }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.93 }
-	}
-}
-
 anp_spawn_MOV_GREAT_MORAVIA = {
 	scope = country
 	is_shown = {
@@ -2482,19 +1245,6 @@ anp_spawn_MOV_GREAT_MORAVIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.94 }
-	}
-}
-
-anp_spawn_opm_MOV_GREAT_MORAVIA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:MOV }
-	}
-	is_valid = {
-		NOT = { exists = c:MOV }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.94 }
 	}
 }
 
@@ -2512,20 +1262,6 @@ anp_spawn_NOL_NORTHUMBERLAND = {
 	}
 }
 
-anp_spawn_opm_NOL_NORTHUMBERLAND = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:NOL }
-	}
-	is_valid = {
-		NOT = { exists = c:NOL }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.95 }
-	}
-}
-
 anp_spawn_NOL_REPUBLIC = {
 	scope = country
 	is_shown = {
@@ -2539,19 +1275,6 @@ anp_spawn_NOL_REPUBLIC = {
 	}
 }
 
-anp_spawn_opm_NOL_REPUBLIC = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:NOL }
-	}
-	is_valid = {
-		NOT = { exists = c:NOL }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.96 }
-	}
-}
-
 anp_spawn_PRO_COUNTY = {
 	scope = country
 	is_shown = {
@@ -2562,19 +1285,6 @@ anp_spawn_PRO_COUNTY = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.97 }
-	}
-}
-
-anp_spawn_opm_PRO_COUNTY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:PRO }
-	}
-	is_valid = {
-		NOT = { exists = c:PRO }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.97 }
 	}
 }
 
@@ -2592,20 +1302,6 @@ anp_spawn_SAA_PROTECTORATE = {
 	}
 }
 
-anp_spawn_opm_SAA_PROTECTORATE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SAA }
-	}
-	is_valid = {
-		NOT = { exists = c:SAA }
-		exists = c:FRA
-	}
-	effect = {
-		trigger_event = { id = anp_opm.98 }
-	}
-}
-
 anp_spawn_SLA_DUCHY = {
 	scope = country
 	is_shown = {
@@ -2616,19 +1312,6 @@ anp_spawn_SLA_DUCHY = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.99 }
-	}
-}
-
-anp_spawn_opm_SLA_DUCHY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SLA }
-	}
-	is_valid = {
-		NOT = { exists = c:SLA }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.99 }
 	}
 }
 
@@ -2645,19 +1328,6 @@ anp_spawn_TBZ_EMPIRE = {
 	}
 }
 
-anp_spawn_opm_TBZ_EMPIRE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:TBZ }
-	}
-	is_valid = {
-		NOT = { exists = c:TBZ }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.100 }
-	}
-}
-
 anp_spawn_VRD_PRINCIPALITY = {
 	scope = country
 	is_shown = {
@@ -2668,19 +1338,6 @@ anp_spawn_VRD_PRINCIPALITY = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.101 }
-	}
-}
-
-anp_spawn_opm_VRD_PRINCIPALITY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:VRD }
-	}
-	is_valid = {
-		NOT = { exists = c:VRD }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.101 }
 	}
 }
 
@@ -2697,19 +1354,6 @@ anp_spawn_VRD_REPUBLIC = {
 	}
 }
 
-anp_spawn_opm_VRD_REPUBLIC = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:VRD }
-	}
-	is_valid = {
-		NOT = { exists = c:VRD }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.102 }
-	}
-}
-
 anp_spawn_VRM_REPUBLIC = {
 	scope = country
 	is_shown = {
@@ -2720,19 +1364,6 @@ anp_spawn_VRM_REPUBLIC = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.103 }
-	}
-}
-
-anp_spawn_opm_VRM_REPUBLIC = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:VRM }
-	}
-	is_valid = {
-		NOT = { exists = c:VRM }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.103 }
 	}
 }
 
@@ -2750,20 +1381,6 @@ anp_spawn_TUS_ETRURIA = {
 	}
 }
 
-anp_spawn_opm_TUS_ETRURIA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:TUS }
-	}
-	is_valid = {
-		NOT = { exists = c:TUS }
-		exists = c:FRA
-	}
-	effect = {
-		trigger_event = { id = anp_opm.104 }
-	}
-}
-
 anp_spawn_UKR_FREE_TERRITORY = {
 	scope = country
 	is_shown = {
@@ -2774,19 +1391,6 @@ anp_spawn_UKR_FREE_TERRITORY = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.105 }
-	}
-}
-
-anp_spawn_opm_UKR_FREE_TERRITORY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:UKR }
-	}
-	is_valid = {
-		NOT = { exists = c:UKR }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.105 }
 	}
 }
 
@@ -2803,19 +1407,6 @@ anp_spawn_SCA_KALMAR = {
 	}
 }
 
-anp_spawn_opm_SCA_KALMAR = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SCA }
-	}
-	is_valid = {
-		NOT = { exists = c:SCA }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.106 }
-	}
-}
-
 anp_spawn_SAV_LYON = {
 	scope = country
 	is_shown = {
@@ -2826,19 +1417,6 @@ anp_spawn_SAV_LYON = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.107 }
-	}
-}
-
-anp_spawn_opm_SAV_LYON = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SAV }
-	}
-	is_valid = {
-		NOT = { exists = c:SAV }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.107 }
 	}
 }
 
@@ -2855,19 +1433,6 @@ anp_spawn_SAV_ROMANDY = {
 	}
 }
 
-anp_spawn_opm_SAV_ROMANDY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SAV }
-	}
-	is_valid = {
-		NOT = { exists = c:SAV }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.108 }
-	}
-}
-
 anp_spawn_PNI_RIOGRANDENSE = {
 	scope = country
 	is_shown = {
@@ -2881,19 +1446,6 @@ anp_spawn_PNI_RIOGRANDENSE = {
 	}
 }
 
-anp_spawn_opm_PNI_RIOGRANDENSE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:PNI }
-	}
-	is_valid = {
-		NOT = { exists = c:PNI }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.109 }
-	}
-}
-
 anp_spawn_CTR_JULIANA = {
 	scope = country
 	is_shown = {
@@ -2904,19 +1456,6 @@ anp_spawn_CTR_JULIANA = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.110 }
-	}
-}
-
-anp_spawn_opm_CTR_JULIANA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:CTR }
-	}
-	is_valid = {
-		NOT = { exists = c:CTR }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.110 }
 	}
 }
 
@@ -2934,20 +1473,6 @@ anp_spawn_ARG_RIVER_PLATE = {
 	}
 }
 
-anp_spawn_opm_ARG_RIVER_PLATE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ARG }
-	}
-	is_valid = {
-		NOT = { exists = c:ARG }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.111 }
-	}
-}
-
 anp_spawn_ECU_QUITO = {
 	scope = country
 	is_shown = {
@@ -2959,20 +1484,6 @@ anp_spawn_ECU_QUITO = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.112 }
-	}
-}
-
-anp_spawn_opm_ECU_QUITO = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ECU }
-	}
-	is_valid = {
-		NOT = { exists = c:ECU }
-		exists = c:SPA
-	}
-	effect = {
-		trigger_event = { id = anp_opm.112 }
 	}
 }
 
@@ -2990,20 +1501,6 @@ anp_spawn_URU_CISPLATINA = {
 	}
 }
 
-anp_spawn_opm_URU_CISPLATINA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:URU }
-	}
-	is_valid = {
-		NOT = { exists = c:URU }
-		exists = c:BRZ
-	}
-	effect = {
-		trigger_event = { id = anp_opm.113 }
-	}
-}
-
 anp_spawn_URU_BANDA_ORIENTAL = {
 	scope = country
 	is_shown = {
@@ -3015,20 +1512,6 @@ anp_spawn_URU_BANDA_ORIENTAL = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.114 }
-	}
-}
-
-anp_spawn_opm_URU_BANDA_ORIENTAL = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:URU }
-	}
-	is_valid = {
-		NOT = { exists = c:URU }
-		exists = c:SPA
-	}
-	effect = {
-		trigger_event = { id = anp_opm.114 }
 	}
 }
 
@@ -3046,20 +1529,6 @@ anp_spawn_BOL_CHARCAS = {
 	}
 }
 
-anp_spawn_opm_BOL_CHARCAS = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:BOL }
-	}
-	is_valid = {
-		NOT = { exists = c:BOL }
-		exists = c:SPA
-	}
-	effect = {
-		trigger_event = { id = anp_opm.115 }
-	}
-}
-
 anp_spawn_PEU_VICEROYALTY = {
 	scope = country
 	is_shown = {
@@ -3071,20 +1540,6 @@ anp_spawn_PEU_VICEROYALTY = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.116 }
-	}
-}
-
-anp_spawn_opm_PEU_VICEROYALTY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:PEU }
-	}
-	is_valid = {
-		NOT = { exists = c:PEU }
-		exists = c:SPA
-	}
-	effect = {
-		trigger_event = { id = anp_opm.116 }
 	}
 }
 
@@ -3103,21 +1558,6 @@ anp_spawn_BOL_UPPER_PERU = {
 	}
 }
 
-anp_spawn_opm_BOL_UPPER_PERU = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:BOL }
-	}
-	is_valid = {
-		NOT = { exists = c:BOL }
-		exists = c:PEU
-		c:PEU ?= { is_direct_subject_of = c:SPA }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.117 }
-	}
-}
-
 anp_spawn_VNZ_KLEIN_VENEDIG = {
 	scope = country
 	is_shown = {
@@ -3129,20 +1569,6 @@ anp_spawn_VNZ_KLEIN_VENEDIG = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.118 }
-	}
-}
-
-anp_spawn_opm_VNZ_KLEIN_VENEDIG = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:VNZ }
-	}
-	is_valid = {
-		NOT = { exists = c:VNZ }
-		exists = c:AUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm.118 }
 	}
 }
 
@@ -3159,19 +1585,6 @@ anp_spawn_ALK_ALYASKA = {
 	}
 }
 
-anp_spawn_opm_ALK_ALYASKA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ALK }
-	}
-	is_valid = {
-		NOT = { exists = c:ALK }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.119 }
-	}
-}
-
 anp_spawn_ALK_YANKEE = {
 	scope = country
 	is_shown = {
@@ -3182,19 +1595,6 @@ anp_spawn_ALK_YANKEE = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.120 }
-	}
-}
-
-anp_spawn_opm_ALK_YANKEE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ALK }
-	}
-	is_valid = {
-		NOT = { exists = c:ALK }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.120 }
 	}
 }
 
@@ -3212,20 +1612,6 @@ anp_spawn_ALK_RAC = {
 	}
 }
 
-anp_spawn_opm_ALK_RAC = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ALK }
-	}
-	is_valid = {
-		NOT = { exists = c:ALK }
-		exists = c:RUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm.121 }
-	}
-}
-
 anp_spawn_CRO_SLAVONIA = {
 	scope = country
 	is_shown = {
@@ -3237,20 +1623,6 @@ anp_spawn_CRO_SLAVONIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.122 }
-	}
-}
-
-anp_spawn_opm_CRO_SLAVONIA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:CRO }
-	}
-	is_valid = {
-		NOT = { exists = c:CRO }
-		exists = c:AUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm.122 }
 	}
 }
 
@@ -3268,20 +1640,6 @@ anp_spawn_UBD_GOVERNORATES = {
 	}
 }
 
-anp_spawn_opm_UBD_GOVERNORATES = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:UBD }
-	}
-	is_valid = {
-		NOT = { exists = c:UBD }
-		exists = c:RUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm.123 }
-	}
-}
-
 anp_spawn_YUG_ILLYRIA = {
 	scope = country
 	is_shown = {
@@ -3293,20 +1651,6 @@ anp_spawn_YUG_ILLYRIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.124 }
-	}
-}
-
-anp_spawn_opm_YUG_ILLYRIA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:YUG }
-	}
-	is_valid = {
-		NOT = { exists = c:YUG }
-		exists = c:FRA
-	}
-	effect = {
-		trigger_event = { id = anp_opm.124 }
 	}
 }
 
@@ -3323,19 +1667,6 @@ anp_spawn_AZB_SHIRVAN = {
 	}
 }
 
-anp_spawn_opm_AZB_SHIRVAN = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:AZB }
-	}
-	is_valid = {
-		NOT = { exists = c:AZB }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.125 }
-	}
-}
-
 anp_spawn_MSH_ROZVI = {
 	scope = country
 	is_shown = {
@@ -3346,19 +1677,6 @@ anp_spawn_MSH_ROZVI = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.126 }
-	}
-}
-
-anp_spawn_opm_MSH_ROZVI = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:MSH }
-	}
-	is_valid = {
-		NOT = { exists = c:MSH }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.126 }
 	}
 }
 
@@ -3375,19 +1693,6 @@ anp_spawn_MSH_1836 = {
 	}
 }
 
-anp_spawn_opm_MSH_1836 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:MSH }
-	}
-	is_valid = {
-		NOT = { exists = c:MSH }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.127 }
-	}
-}
-
 anp_spawn_TPG_1853 = {
 	scope = country
 	is_shown = {
@@ -3398,19 +1703,6 @@ anp_spawn_TPG_1853 = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.128 }
-	}
-}
-
-anp_spawn_opm_TPG_1853 = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:TPG }
-	}
-	is_valid = {
-		NOT = { exists = c:TPG }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.128 }
 	}
 }
 
@@ -3427,19 +1719,6 @@ anp_spawn_TRN_POTCHEFSTROOM = {
 	}
 }
 
-anp_spawn_opm_TRN_POTCHEFSTROOM = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:TRN }
-	}
-	is_valid = {
-		NOT = { exists = c:TRN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.129 }
-	}
-}
-
 anp_spawn_ORA_WINBURG = {
 	scope = country
 	is_shown = {
@@ -3450,19 +1729,6 @@ anp_spawn_ORA_WINBURG = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.130 }
-	}
-}
-
-anp_spawn_opm_ORA_WINBURG = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ORA }
-	}
-	is_valid = {
-		NOT = { exists = c:ORA }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.130 }
 	}
 }
 
@@ -3479,19 +1745,6 @@ anp_spawn_LAN_BONI = {
 	}
 }
 
-anp_spawn_opm_LAN_BONI = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:LAN }
-	}
-	is_valid = {
-		NOT = { exists = c:LAN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.131 }
-	}
-}
-
 anp_spawn_PAN_SIKH = {
 	scope = country
 	is_shown = {
@@ -3502,19 +1755,6 @@ anp_spawn_PAN_SIKH = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.132 }
-	}
-}
-
-anp_spawn_opm_PAN_SIKH = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:PAN }
-	}
-	is_valid = {
-		NOT = { exists = c:PAN }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.132 }
 	}
 }
 
@@ -3531,19 +1771,6 @@ anp_spawn_SUD_MAHDIST = {
 	}
 }
 
-anp_spawn_opm_SUD_MAHDIST = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SUD }
-	}
-	is_valid = {
-		NOT = { exists = c:SUD }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.133 }
-	}
-}
-
 anp_spawn_SUD_FUNJ = {
 	scope = country
 	is_shown = {
@@ -3554,19 +1781,6 @@ anp_spawn_SUD_FUNJ = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.134 }
-	}
-}
-
-anp_spawn_opm_SUD_FUNJ = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SUD }
-	}
-	is_valid = {
-		NOT = { exists = c:SUD }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.134 }
 	}
 }
 
@@ -3583,19 +1797,6 @@ anp_spawn_ZAI_QASIMID = {
 	}
 }
 
-anp_spawn_opm_ZAI_QASIMID = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ZAI }
-	}
-	is_valid = {
-		NOT = { exists = c:ZAI }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.135 }
-	}
-}
-
 anp_spawn_CHC_IMAMATE = {
 	scope = country
 	is_shown = {
@@ -3606,19 +1807,6 @@ anp_spawn_CHC_IMAMATE = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.136 }
-	}
-}
-
-anp_spawn_opm_CHC_IMAMATE = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:CHC }
-	}
-	is_valid = {
-		NOT = { exists = c:CHC }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.136 }
 	}
 }
 
@@ -3635,19 +1823,6 @@ anp_spawn_ALD_BARBARY = {
 	}
 }
 
-anp_spawn_opm_ALD_BARBARY = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:ALD }
-	}
-	is_valid = {
-		NOT = { exists = c:ALD }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.137 }
-	}
-}
-
 anp_spawn_AFG_DURRANI = {
 	scope = country
 	is_shown = {
@@ -3658,19 +1833,6 @@ anp_spawn_AFG_DURRANI = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.138 }
-	}
-}
-
-anp_spawn_opm_AFG_DURRANI = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:AFG }
-	}
-	is_valid = {
-		NOT = { exists = c:AFG }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.138 }
 	}
 }
 
@@ -3687,19 +1849,6 @@ anp_spawn_AFG_PERISTAN = {
 	}
 }
 
-anp_spawn_opm_AFG_PERISTAN = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:AFG }
-	}
-	is_valid = {
-		NOT = { exists = c:AFG }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.139 }
-	}
-}
-
 anp_spawn_KAF_NURISTAN = {
 	scope = country
 	is_shown = {
@@ -3710,19 +1859,6 @@ anp_spawn_KAF_NURISTAN = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.140 }
-	}
-}
-
-anp_spawn_opm_KAF_NURISTAN = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:KAF }
-	}
-	is_valid = {
-		NOT = { exists = c:KAF }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.140 }
 	}
 }
 
@@ -3740,20 +1876,6 @@ anp_spawn_KAS_JAMMU = {
 	}
 }
 
-anp_spawn_opm_KAS_JAMMU = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:KAS }
-	}
-	is_valid = {
-		NOT = { exists = c:KAS }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.141 }
-	}
-}
-
 anp_spawn_SHS_FEDERATED = {
 	scope = country
 	is_shown = {
@@ -3765,20 +1887,6 @@ anp_spawn_SHS_FEDERATED = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.142 }
-	}
-}
-
-anp_spawn_opm_SHS_FEDERATED = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SHS }
-	}
-	is_valid = {
-		NOT = { exists = c:SHS }
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm.142 }
 	}
 }
 
@@ -3795,19 +1903,6 @@ anp_spawn_MTB_MTHWAKAZI = {
 	}
 }
 
-anp_spawn_opm_MTB_MTHWAKAZI = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:MTB }
-	}
-	is_valid = {
-		NOT = { exists = c:MTB }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.143 }
-	}
-}
-
 anp_spawn_SAK_SUMATRA = {
 	scope = country
 	is_shown = {
@@ -3821,19 +1916,6 @@ anp_spawn_SAK_SUMATRA = {
 	}
 }
 
-anp_spawn_opm_SAK_SUMATRA = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:SAK }
-	}
-	is_valid = {
-		NOT = { exists = c:SAK }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.144 }
-	}
-}
-
 anp_spawn_KLT_KALIMANTAN = {
 	scope = country
 	is_shown = {
@@ -3844,19 +1926,6 @@ anp_spawn_KLT_KALIMANTAN = {
 	}
 	effect = {
 		trigger_event = { id = anp_panel.145 }
-	}
-}
-
-anp_spawn_opm_KLT_KALIMANTAN = {
-	scope = country
-	is_shown = {
-		NOT = { exists = c:KLT }
-	}
-	is_valid = {
-		NOT = { exists = c:KLT }
-	}
-	effect = {
-		trigger_event = { id = anp_opm.145 }
 	}
 }
 
@@ -23370,16 +21439,6 @@ anp_override_GER_RELEASE = {
 	}
 }
 
-anp_override_opm_GER_RELEASE = {
-	scope = country
-	is_valid = {
-		exists = c:GER
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.1 }
-	}
-}
-
 anp_override_WAL_1859 = {
 	scope = country
 	is_valid = {
@@ -23387,16 +21446,6 @@ anp_override_WAL_1859 = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.2 }
-	}
-}
-
-anp_override_opm_WAL_1859 = {
-	scope = country
-	is_valid = {
-		exists = c:WAL
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.2 }
 	}
 }
 
@@ -23410,16 +21459,6 @@ anp_override_MOL_MOLDOVA = {
 	}
 }
 
-anp_override_opm_MOL_MOLDOVA = {
-	scope = country
-	is_valid = {
-		exists = c:MOL
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.3 }
-	}
-}
-
 anp_override_ARM_CILICIA = {
 	scope = country
 	is_valid = {
@@ -23427,16 +21466,6 @@ anp_override_ARM_CILICIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.4 }
-	}
-}
-
-anp_override_opm_ARM_CILICIA = {
-	scope = country
-	is_valid = {
-		exists = c:ARM
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.4 }
 	}
 }
 
@@ -23450,16 +21479,6 @@ anp_override_ARM_TIGRANES = {
 	}
 }
 
-anp_override_opm_ARM_TIGRANES = {
-	scope = country
-	is_valid = {
-		exists = c:ARM
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.5 }
-	}
-}
-
 anp_override_AZB_COMMUNE = {
 	scope = country
 	is_valid = {
@@ -23467,16 +21486,6 @@ anp_override_AZB_COMMUNE = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.6 }
-	}
-}
-
-anp_override_opm_AZB_COMMUNE = {
-	scope = country
-	is_valid = {
-		exists = c:AZB
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.6 }
 	}
 }
 
@@ -23491,17 +21500,6 @@ anp_override_AZB_CENTROCASPIAN = {
 	}
 }
 
-anp_override_opm_AZB_CENTROCASPIAN = {
-	scope = country
-	is_valid = {
-		exists = c:AZB
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.7 }
-	}
-}
-
 anp_override_AZB_ADR = {
 	scope = country
 	is_valid = {
@@ -23512,16 +21510,6 @@ anp_override_AZB_ADR = {
 	}
 }
 
-anp_override_opm_AZB_ADR = {
-	scope = country
-	is_valid = {
-		exists = c:AZB
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.8 }
-	}
-}
-
 anp_override_FRA_EMPIRE = {
 	scope = country
 	is_valid = {
@@ -23529,16 +21517,6 @@ anp_override_FRA_EMPIRE = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.9 }
-	}
-}
-
-anp_override_opm_FRA_EMPIRE = {
-	scope = country
-	is_valid = {
-		exists = c:FRA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.9 }
 	}
 }
 
@@ -23553,17 +21531,6 @@ anp_override_RHN_1806 = {
 	}
 }
 
-anp_override_opm_RHN_1806 = {
-	scope = country
-	is_valid = {
-		exists = c:RHN
-		exists = c:FRA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.10 }
-	}
-}
-
 anp_override_CAU_1918 = {
 	scope = country
 	is_valid = {
@@ -23571,16 +21538,6 @@ anp_override_CAU_1918 = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.11 }
-	}
-}
-
-anp_override_opm_CAU_1918 = {
-	scope = country
-	is_valid = {
-		exists = c:CAU
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.11 }
 	}
 }
 
@@ -23595,17 +21552,6 @@ anp_override_AFS_CONGO = {
 	}
 }
 
-anp_override_opm_AFS_CONGO = {
-	scope = country
-	is_valid = {
-		exists = c:AFS
-		exists = c:BEL
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.12 }
-	}
-}
-
 anp_override_BIC_RAJ = {
 	scope = country
 	is_valid = {
@@ -23614,17 +21560,6 @@ anp_override_BIC_RAJ = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.13 }
-	}
-}
-
-anp_override_opm_BIC_RAJ = {
-	scope = country
-	is_valid = {
-		exists = c:BIC
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.13 }
 	}
 }
 
@@ -23639,17 +21574,6 @@ anp_override_BIC_EIC = {
 	}
 }
 
-anp_override_opm_BIC_EIC = {
-	scope = country
-	is_valid = {
-		exists = c:BIC
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.14 }
-	}
-}
-
 anp_override_BIC_BENGAL = {
 	scope = country
 	is_valid = {
@@ -23657,16 +21581,6 @@ anp_override_BIC_BENGAL = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.15 }
-	}
-}
-
-anp_override_opm_BIC_BENGAL = {
-	scope = country
-	is_valid = {
-		exists = c:BIC
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.15 }
 	}
 }
 
@@ -23681,17 +21595,6 @@ anp_override_BNT_VOIVODESHIP = {
 	}
 }
 
-anp_override_opm_BNT_VOIVODESHIP = {
-	scope = country
-	is_valid = {
-		exists = c:BNT
-		exists = c:AUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.16 }
-	}
-}
-
 anp_override_CAM_KHMER = {
 	scope = country
 	is_valid = {
@@ -23699,16 +21602,6 @@ anp_override_CAM_KHMER = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.17 }
-	}
-}
-
-anp_override_opm_CAM_KHMER = {
-	scope = country
-	is_valid = {
-		exists = c:CAM
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.17 }
 	}
 }
 
@@ -23722,16 +21615,6 @@ anp_override_SIC_REPUBLIC = {
 	}
 }
 
-anp_override_opm_SIC_REPUBLIC = {
-	scope = country
-	is_valid = {
-		exists = c:SIC
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.18 }
-	}
-}
-
 anp_override_SIC_TWO_SICILIES = {
 	scope = country
 	is_valid = {
@@ -23742,16 +21625,6 @@ anp_override_SIC_TWO_SICILIES = {
 	}
 }
 
-anp_override_opm_SIC_TWO_SICILIES = {
-	scope = country
-	is_valid = {
-		exists = c:SIC
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.19 }
-	}
-}
-
 anp_override_VEN_REPUBLIC = {
 	scope = country
 	is_valid = {
@@ -23759,16 +21632,6 @@ anp_override_VEN_REPUBLIC = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.20 }
-	}
-}
-
-anp_override_opm_VEN_REPUBLIC = {
-	scope = country
-	is_valid = {
-		exists = c:VEN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.20 }
 	}
 }
 
@@ -23783,17 +21646,6 @@ anp_override_HBC_COMPANY = {
 	}
 }
 
-anp_override_opm_HBC_COMPANY = {
-	scope = country
-	is_valid = {
-		exists = c:HBC
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.21 }
-	}
-}
-
 anp_override_SAF_CAPE = {
 	scope = country
 	is_valid = {
@@ -23802,17 +21654,6 @@ anp_override_SAF_CAPE = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.22 }
-	}
-}
-
-anp_override_opm_SAF_CAPE = {
-	scope = country
-	is_valid = {
-		exists = c:SAF
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.22 }
 	}
 }
 
@@ -23826,16 +21667,6 @@ anp_override_TRN_SUID_AFRIKA = {
 	}
 }
 
-anp_override_opm_TRN_SUID_AFRIKA = {
-	scope = country
-	is_valid = {
-		exists = c:TRN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.23 }
-	}
-}
-
 anp_override_TRN_ZAR = {
 	scope = country
 	is_valid = {
@@ -23846,16 +21677,6 @@ anp_override_TRN_ZAR = {
 	}
 }
 
-anp_override_opm_TRN_ZAR = {
-	scope = country
-	is_valid = {
-		exists = c:TRN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.24 }
-	}
-}
-
 anp_override_AFS_ORANGE = {
 	scope = country
 	is_valid = {
@@ -23863,16 +21684,6 @@ anp_override_AFS_ORANGE = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.25 }
-	}
-}
-
-anp_override_opm_AFS_ORANGE = {
-	scope = country
-	is_valid = {
-		exists = c:AFS
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.25 }
 	}
 }
 
@@ -23887,17 +21698,6 @@ anp_override_ORA_SOVEREIGNTY = {
 	}
 }
 
-anp_override_opm_ORA_SOVEREIGNTY = {
-	scope = country
-	is_valid = {
-		exists = c:ORA
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.26 }
-	}
-}
-
 anp_override_ORG_COLUMBIA = {
 	scope = country
 	is_valid = {
@@ -23906,17 +21706,6 @@ anp_override_ORG_COLUMBIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.27 }
-	}
-}
-
-anp_override_opm_ORG_COLUMBIA = {
-	scope = country
-	is_valid = {
-		exists = c:ORG
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.27 }
 	}
 }
 
@@ -23930,16 +21719,6 @@ anp_override_IDN_MAJAPAHIT = {
 	}
 }
 
-anp_override_opm_IDN_MAJAPAHIT = {
-	scope = country
-	is_valid = {
-		exists = c:IDN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.28 }
-	}
-}
-
 anp_override_IDN_SRIVIJAYA = {
 	scope = country
 	is_valid = {
@@ -23947,16 +21726,6 @@ anp_override_IDN_SRIVIJAYA = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.29 }
-	}
-}
-
-anp_override_opm_IDN_SRIVIJAYA = {
-	scope = country
-	is_valid = {
-		exists = c:IDN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.29 }
 	}
 }
 
@@ -23971,17 +21740,6 @@ anp_override_LAT_COURLAND = {
 	}
 }
 
-anp_override_opm_LAT_COURLAND = {
-	scope = country
-	is_valid = {
-		exists = c:LAT
-		exists = c:GER
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.30 }
-	}
-}
-
 anp_override_NEJ_SAUDI = {
 	scope = country
 	is_valid = {
@@ -23989,16 +21747,6 @@ anp_override_NEJ_SAUDI = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.31 }
-	}
-}
-
-anp_override_opm_NEJ_SAUDI = {
-	scope = country
-	is_valid = {
-		exists = c:NEJ
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.31 }
 	}
 }
 
@@ -24012,16 +21760,6 @@ anp_override_UNL_1815 = {
 	}
 }
 
-anp_override_opm_UNL_1815 = {
-	scope = country
-	is_valid = {
-		exists = c:UNL
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.32 }
-	}
-}
-
 anp_override_UNL_BURGUNDY = {
 	scope = country
 	is_valid = {
@@ -24029,16 +21767,6 @@ anp_override_UNL_BURGUNDY = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.33 }
-	}
-}
-
-anp_override_opm_UNL_BURGUNDY = {
-	scope = country
-	is_valid = {
-		exists = c:UNL
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.33 }
 	}
 }
 
@@ -24052,16 +21780,6 @@ anp_override_PAP_ROMAN_REPUBLIC = {
 	}
 }
 
-anp_override_opm_PAP_ROMAN_REPUBLIC = {
-	scope = country
-	is_valid = {
-		exists = c:PAP
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.34 }
-	}
-}
-
 anp_override_SCH_1848 = {
 	scope = country
 	is_valid = {
@@ -24069,16 +21787,6 @@ anp_override_SCH_1848 = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.35 }
-	}
-}
-
-anp_override_opm_SCH_1848 = {
-	scope = country
-	is_valid = {
-		exists = c:SCH
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.35 }
 	}
 }
 
@@ -24092,16 +21800,6 @@ anp_override_PRU_PROPER = {
 	}
 }
 
-anp_override_opm_PRU_PROPER = {
-	scope = country
-	is_valid = {
-		exists = c:PRU
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.36 }
-	}
-}
-
 anp_override_BYZ_565 = {
 	scope = country
 	is_valid = {
@@ -24112,16 +21810,6 @@ anp_override_BYZ_565 = {
 	}
 }
 
-anp_override_opm_BYZ_565 = {
-	scope = country
-	is_valid = {
-		exists = c:BYZ
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.37 }
-	}
-}
-
 anp_override_BYZ_1180 = {
 	scope = country
 	is_valid = {
@@ -24129,16 +21817,6 @@ anp_override_BYZ_1180 = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.38 }
-	}
-}
-
-anp_override_opm_BYZ_1180 = {
-	scope = country
-	is_valid = {
-		exists = c:BYZ
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.38 }
 	}
 }
 
@@ -24153,17 +21831,6 @@ anp_override_BYZ_HELLENES = {
 	}
 }
 
-anp_override_opm_BYZ_HELLENES = {
-	scope = country
-	is_valid = {
-		exists = c:BYZ
-		exists = c:RUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.39 }
-	}
-}
-
 anp_override_ZAN_1856 = {
 	scope = country
 	is_valid = {
@@ -24171,16 +21838,6 @@ anp_override_ZAN_1856 = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.40 }
-	}
-}
-
-anp_override_opm_ZAN_1856 = {
-	scope = country
-	is_valid = {
-		exists = c:ZAN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.40 }
 	}
 }
 
@@ -24194,16 +21851,6 @@ anp_override_PRC_1871 = {
 	}
 }
 
-anp_override_opm_PRC_1871 = {
-	scope = country
-	is_valid = {
-		exists = c:PRC
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.41 }
-	}
-}
-
 anp_override_MCH_CLIQUE = {
 	scope = country
 	is_valid = {
@@ -24211,16 +21858,6 @@ anp_override_MCH_CLIQUE = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.42 }
-	}
-}
-
-anp_override_opm_MCH_CLIQUE = {
-	scope = country
-	is_valid = {
-		exists = c:MCH
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.42 }
 	}
 }
 
@@ -24234,16 +21871,6 @@ anp_override_ZHI_CLIQUE = {
 	}
 }
 
-anp_override_opm_ZHI_CLIQUE = {
-	scope = country
-	is_valid = {
-		exists = c:ZHI
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.43 }
-	}
-}
-
 anp_override_AHU_CLIQUE = {
 	scope = country
 	is_valid = {
@@ -24251,16 +21878,6 @@ anp_override_AHU_CLIQUE = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.44 }
-	}
-}
-
-anp_override_opm_AHU_CLIQUE = {
-	scope = country
-	is_valid = {
-		exists = c:AHU
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.44 }
 	}
 }
 
@@ -24274,16 +21891,6 @@ anp_override_SHN_CLIQUE = {
 	}
 }
 
-anp_override_opm_SHN_CLIQUE = {
-	scope = country
-	is_valid = {
-		exists = c:SHN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.45 }
-	}
-}
-
 anp_override_SHA_CLIQUE = {
 	scope = country
 	is_valid = {
@@ -24291,16 +21898,6 @@ anp_override_SHA_CLIQUE = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.46 }
-	}
-}
-
-anp_override_opm_SHA_CLIQUE = {
-	scope = country
-	is_valid = {
-		exists = c:SHA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.46 }
 	}
 }
 
@@ -24314,16 +21911,6 @@ anp_override_GNG_CLIQUE = {
 	}
 }
 
-anp_override_opm_GNG_CLIQUE = {
-	scope = country
-	is_valid = {
-		exists = c:GNG
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.47 }
-	}
-}
-
 anp_override_YUE_CLIQUE = {
 	scope = country
 	is_valid = {
@@ -24331,16 +21918,6 @@ anp_override_YUE_CLIQUE = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.48 }
-	}
-}
-
-anp_override_opm_YUE_CLIQUE = {
-	scope = country
-	is_valid = {
-		exists = c:YUE
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.48 }
 	}
 }
 
@@ -24354,16 +21931,6 @@ anp_override_YUN_CLIQUE = {
 	}
 }
 
-anp_override_opm_YUN_CLIQUE = {
-	scope = country
-	is_valid = {
-		exists = c:YUN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.49 }
-	}
-}
-
 anp_override_GUI_CLIQUE = {
 	scope = country
 	is_valid = {
@@ -24371,16 +21938,6 @@ anp_override_GUI_CLIQUE = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.50 }
-	}
-}
-
-anp_override_opm_GUI_CLIQUE = {
-	scope = country
-	is_valid = {
-		exists = c:GUI
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.50 }
 	}
 }
 
@@ -24394,16 +21951,6 @@ anp_override_SIH_CLIQUE = {
 	}
 }
 
-anp_override_opm_SIH_CLIQUE = {
-	scope = country
-	is_valid = {
-		exists = c:SIH
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.51 }
-	}
-}
-
 anp_override_HNA_CLIQUE = {
 	scope = country
 	is_valid = {
@@ -24411,16 +21958,6 @@ anp_override_HNA_CLIQUE = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.52 }
-	}
-}
-
-anp_override_opm_HNA_CLIQUE = {
-	scope = country
-	is_valid = {
-		exists = c:HNA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.52 }
 	}
 }
 
@@ -24434,16 +21971,6 @@ anp_override_XIN_CLIQUE = {
 	}
 }
 
-anp_override_opm_XIN_CLIQUE = {
-	scope = country
-	is_valid = {
-		exists = c:XIN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.53 }
-	}
-}
-
 anp_override_COM_COMANCHERIA = {
 	scope = country
 	is_valid = {
@@ -24451,16 +21978,6 @@ anp_override_COM_COMANCHERIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.54 }
-	}
-}
-
-anp_override_opm_COM_COMANCHERIA = {
-	scope = country
-	is_valid = {
-		exists = c:COM
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.54 }
 	}
 }
 
@@ -24474,16 +21991,6 @@ anp_override_HRO_MAHARERO = {
 	}
 }
 
-anp_override_opm_HRO_MAHARERO = {
-	scope = country
-	is_valid = {
-		exists = c:HRO
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.55 }
-	}
-}
-
 anp_override_TSW_BOTSWANA = {
 	scope = country
 	is_valid = {
@@ -24491,16 +21998,6 @@ anp_override_TSW_BOTSWANA = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.56 }
-	}
-}
-
-anp_override_opm_TSW_BOTSWANA = {
-	scope = country
-	is_valid = {
-		exists = c:TSW
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.56 }
 	}
 }
 
@@ -24514,16 +22011,6 @@ anp_override_RUS_USSR = {
 	}
 }
 
-anp_override_opm_RUS_USSR = {
-	scope = country
-	is_valid = {
-		exists = c:RUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.57 }
-	}
-}
-
 anp_override_CHI_PRC = {
 	scope = country
 	is_valid = {
@@ -24531,16 +22018,6 @@ anp_override_CHI_PRC = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.58 }
-	}
-}
-
-anp_override_opm_CHI_PRC = {
-	scope = country
-	is_valid = {
-		exists = c:CHI
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.58 }
 	}
 }
 
@@ -24556,18 +22033,6 @@ anp_override_KAZ_ALASH = {
 	}
 }
 
-anp_override_opm_KAZ_ALASH = {
-	scope = country
-	is_valid = {
-		exists = c:KAZ
-		exists = c:RUS
-		c:RUS ?= { NOT = { country_has_monarchy_law = yes } NOT = { has_law_or_variant = law_type:law_council_republic } }
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.59 }
-	}
-}
-
 anp_override_POR_UK = {
 	scope = country
 	is_valid = {
@@ -24578,16 +22043,6 @@ anp_override_POR_UK = {
 	}
 }
 
-anp_override_opm_POR_UK = {
-	scope = country
-	is_valid = {
-		exists = c:POR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.60 }
-	}
-}
-
 anp_override_FRA_BOURBON = {
 	scope = country
 	is_valid = {
@@ -24595,16 +22050,6 @@ anp_override_FRA_BOURBON = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.61 }
-	}
-}
-
-anp_override_opm_FRA_BOURBON = {
-	scope = country
-	is_valid = {
-		exists = c:FRA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.61 }
 	}
 }
 
@@ -24619,17 +22064,6 @@ anp_override_LOM_1815 = {
 	}
 }
 
-anp_override_opm_LOM_1815 = {
-	scope = country
-	is_valid = {
-		exists = c:LOM
-		exists = c:AUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.62 }
-	}
-}
-
 anp_override_POL_CONGRESS = {
 	scope = country
 	is_valid = {
@@ -24638,17 +22072,6 @@ anp_override_POL_CONGRESS = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.63 }
-	}
-}
-
-anp_override_opm_POL_CONGRESS = {
-	scope = country
-	is_valid = {
-		exists = c:POL
-		exists = c:RUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.63 }
 	}
 }
 
@@ -24663,17 +22086,6 @@ anp_override_FIN_GRAND_DUCHY = {
 	}
 }
 
-anp_override_opm_FIN_GRAND_DUCHY = {
-	scope = country
-	is_valid = {
-		exists = c:FIN
-		exists = c:RUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.64 }
-	}
-}
-
 anp_override_TSW_BECHUANALAND = {
 	scope = country
 	is_valid = {
@@ -24682,17 +22094,6 @@ anp_override_TSW_BECHUANALAND = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.65 }
-	}
-}
-
-anp_override_opm_TSW_BECHUANALAND = {
-	scope = country
-	is_valid = {
-		exists = c:TSW
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.65 }
 	}
 }
 
@@ -24706,16 +22107,6 @@ anp_override_FND_UNITED_PROVINCES = {
 	}
 }
 
-anp_override_opm_FND_UNITED_PROVINCES = {
-	scope = country
-	is_valid = {
-		exists = c:FND
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.66 }
-	}
-}
-
 anp_override_ALD_REGENCY = {
 	scope = country
 	is_valid = {
@@ -24723,16 +22114,6 @@ anp_override_ALD_REGENCY = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.67 }
-	}
-}
-
-anp_override_opm_ALD_REGENCY = {
-	scope = country
-	is_valid = {
-		exists = c:ALD
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.67 }
 	}
 }
 
@@ -24746,16 +22127,6 @@ anp_override_BUL_1230 = {
 	}
 }
 
-anp_override_opm_BUL_1230 = {
-	scope = country
-	is_valid = {
-		exists = c:BUL
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.68 }
-	}
-}
-
 anp_override_SRK_MATARAM = {
 	scope = country
 	is_valid = {
@@ -24766,16 +22137,6 @@ anp_override_SRK_MATARAM = {
 	}
 }
 
-anp_override_opm_SRK_MATARAM = {
-	scope = country
-	is_valid = {
-		exists = c:SRK
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.69 }
-	}
-}
-
 anp_override_GEO_KARTLI = {
 	scope = country
 	is_valid = {
@@ -24783,16 +22144,6 @@ anp_override_GEO_KARTLI = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.70 }
-	}
-}
-
-anp_override_opm_GEO_KARTLI = {
-	scope = country
-	is_valid = {
-		exists = c:GEO
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.70 }
 	}
 }
 
@@ -24807,17 +22158,6 @@ anp_override_KAS_1822 = {
 	}
 }
 
-anp_override_opm_KAS_1822 = {
-	scope = country
-	is_valid = {
-		exists = c:KAS
-		exists = c:PAN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.71 }
-	}
-}
-
 anp_override_AUS_1934 = {
 	scope = country
 	is_valid = {
@@ -24825,16 +22165,6 @@ anp_override_AUS_1934 = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.72 }
-	}
-}
-
-anp_override_opm_AUS_1934 = {
-	scope = country
-	is_valid = {
-		exists = c:AUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.72 }
 	}
 }
 
@@ -24848,16 +22178,6 @@ anp_override_GER_WEST = {
 	}
 }
 
-anp_override_opm_GER_WEST = {
-	scope = country
-	is_valid = {
-		exists = c:GER
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.73 }
-	}
-}
-
 anp_override_GER_REUNIFIED = {
 	scope = country
 	is_valid = {
@@ -24865,16 +22185,6 @@ anp_override_GER_REUNIFIED = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.74 }
-	}
-}
-
-anp_override_opm_GER_REUNIFIED = {
-	scope = country
-	is_valid = {
-		exists = c:GER
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.74 }
 	}
 }
 
@@ -24888,16 +22198,6 @@ anp_override_POL_PRL = {
 	}
 }
 
-anp_override_opm_POL_PRL = {
-	scope = country
-	is_valid = {
-		exists = c:POL
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.75 }
-	}
-}
-
 anp_override_POL_1922 = {
 	scope = country
 	is_valid = {
@@ -24905,16 +22205,6 @@ anp_override_POL_1922 = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.76 }
-	}
-}
-
-anp_override_opm_POL_1922 = {
-	scope = country
-	is_valid = {
-		exists = c:POL
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.76 }
 	}
 }
 
@@ -24928,16 +22218,6 @@ anp_override_PLC_1619 = {
 	}
 }
 
-anp_override_opm_PLC_1619 = {
-	scope = country
-	is_valid = {
-		exists = c:PLC
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.77 }
-	}
-}
-
 anp_override_SER_2003 = {
 	scope = country
 	is_valid = {
@@ -24945,16 +22225,6 @@ anp_override_SER_2003 = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.78 }
-	}
-}
-
-anp_override_opm_SER_2003 = {
-	scope = country
-	is_valid = {
-		exists = c:SER
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.78 }
 	}
 }
 
@@ -24969,17 +22239,6 @@ anp_override_SAF_UNION = {
 	}
 }
 
-anp_override_opm_SAF_UNION = {
-	scope = country
-	is_valid = {
-		exists = c:SAF
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.79 }
-	}
-}
-
 anp_override_TRN_COLONY = {
 	scope = country
 	is_valid = {
@@ -24988,17 +22247,6 @@ anp_override_TRN_COLONY = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.80 }
-	}
-}
-
-anp_override_opm_TRN_COLONY = {
-	scope = country
-	is_valid = {
-		exists = c:TRN
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.80 }
 	}
 }
 
@@ -25013,17 +22261,6 @@ anp_override_TAS_VDL = {
 	}
 }
 
-anp_override_opm_TAS_VDL = {
-	scope = country
-	is_valid = {
-		exists = c:TAS
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.81 }
-	}
-}
-
 anp_override_SAR_SARDINIA = {
 	scope = country
 	is_valid = {
@@ -25031,16 +22268,6 @@ anp_override_SAR_SARDINIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.82 }
-	}
-}
-
-anp_override_opm_SAR_SARDINIA = {
-	scope = country
-	is_valid = {
-		exists = c:SAR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.82 }
 	}
 }
 
@@ -25054,16 +22281,6 @@ anp_override_DAL_DALMATIA = {
 	}
 }
 
-anp_override_opm_DAL_DALMATIA = {
-	scope = country
-	is_valid = {
-		exists = c:DAL
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.83 }
-	}
-}
-
 anp_override_FEO_THEODORO = {
 	scope = country
 	is_valid = {
@@ -25071,16 +22288,6 @@ anp_override_FEO_THEODORO = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.84 }
-	}
-}
-
-anp_override_opm_FEO_THEODORO = {
-	scope = country
-	is_valid = {
-		exists = c:FEO
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.84 }
 	}
 }
 
@@ -25095,17 +22302,6 @@ anp_override_FLK_FALKLANDS = {
 	}
 }
 
-anp_override_opm_FLK_FALKLANDS = {
-	scope = country
-	is_valid = {
-		exists = c:FLK
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.85 }
-	}
-}
-
 anp_override_FLK_MALVINAS = {
 	scope = country
 	is_valid = {
@@ -25117,17 +22313,6 @@ anp_override_FLK_MALVINAS = {
 	}
 }
 
-anp_override_opm_FLK_MALVINAS = {
-	scope = country
-	is_valid = {
-		exists = c:FLK
-		exists = c:ARG
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.86 }
-	}
-}
-
 anp_override_GEN_REPUBLIC = {
 	scope = country
 	is_valid = {
@@ -25135,16 +22320,6 @@ anp_override_GEN_REPUBLIC = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.87 }
-	}
-}
-
-anp_override_opm_GEN_REPUBLIC = {
-	scope = country
-	is_valid = {
-		exists = c:GEN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.87 }
 	}
 }
 
@@ -25159,17 +22334,6 @@ anp_override_GEN_LIGURIAN = {
 	}
 }
 
-anp_override_opm_GEN_LIGURIAN = {
-	scope = country
-	is_valid = {
-		exists = c:GEN
-		exists = c:FRA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.88 }
-	}
-}
-
 anp_override_GUY_BRITISH = {
 	scope = country
 	is_valid = {
@@ -25178,17 +22342,6 @@ anp_override_GUY_BRITISH = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.89 }
-	}
-}
-
-anp_override_opm_GUY_BRITISH = {
-	scope = country
-	is_valid = {
-		exists = c:GUY
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.89 }
 	}
 }
 
@@ -25203,17 +22356,6 @@ anp_override_GUY_ESEQUIBA = {
 	}
 }
 
-anp_override_opm_GUY_ESEQUIBA = {
-	scope = country
-	is_valid = {
-		exists = c:GUY
-		exists = c:VNZ
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.90 }
-	}
-}
-
 anp_override_HRZ_EYALET = {
 	scope = country
 	is_valid = {
@@ -25222,17 +22364,6 @@ anp_override_HRZ_EYALET = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.91 }
-	}
-}
-
-anp_override_opm_HRZ_EYALET = {
-	scope = country
-	is_valid = {
-		exists = c:HRZ
-		exists = c:TUR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.91 }
 	}
 }
 
@@ -25246,16 +22377,6 @@ anp_override_LIV_ORDER = {
 	}
 }
 
-anp_override_opm_LIV_ORDER = {
-	scope = country
-	is_valid = {
-		exists = c:LIV
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.92 }
-	}
-}
-
 anp_override_MCD_MACEDON = {
 	scope = country
 	is_valid = {
@@ -25266,16 +22387,6 @@ anp_override_MCD_MACEDON = {
 	}
 }
 
-anp_override_opm_MCD_MACEDON = {
-	scope = country
-	is_valid = {
-		exists = c:MCD
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.93 }
-	}
-}
-
 anp_override_MOV_GREAT_MORAVIA = {
 	scope = country
 	is_valid = {
@@ -25283,16 +22394,6 @@ anp_override_MOV_GREAT_MORAVIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.94 }
-	}
-}
-
-anp_override_opm_MOV_GREAT_MORAVIA = {
-	scope = country
-	is_valid = {
-		exists = c:MOV
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.94 }
 	}
 }
 
@@ -25307,17 +22408,6 @@ anp_override_NOL_NORTHUMBERLAND = {
 	}
 }
 
-anp_override_opm_NOL_NORTHUMBERLAND = {
-	scope = country
-	is_valid = {
-		exists = c:NOL
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.95 }
-	}
-}
-
 anp_override_NOL_REPUBLIC = {
 	scope = country
 	is_valid = {
@@ -25328,16 +22418,6 @@ anp_override_NOL_REPUBLIC = {
 	}
 }
 
-anp_override_opm_NOL_REPUBLIC = {
-	scope = country
-	is_valid = {
-		exists = c:NOL
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.96 }
-	}
-}
-
 anp_override_PRO_COUNTY = {
 	scope = country
 	is_valid = {
@@ -25345,16 +22425,6 @@ anp_override_PRO_COUNTY = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.97 }
-	}
-}
-
-anp_override_opm_PRO_COUNTY = {
-	scope = country
-	is_valid = {
-		exists = c:PRO
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.97 }
 	}
 }
 
@@ -25369,17 +22439,6 @@ anp_override_SAA_PROTECTORATE = {
 	}
 }
 
-anp_override_opm_SAA_PROTECTORATE = {
-	scope = country
-	is_valid = {
-		exists = c:SAA
-		exists = c:FRA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.98 }
-	}
-}
-
 anp_override_SLA_DUCHY = {
 	scope = country
 	is_valid = {
@@ -25387,16 +22446,6 @@ anp_override_SLA_DUCHY = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.99 }
-	}
-}
-
-anp_override_opm_SLA_DUCHY = {
-	scope = country
-	is_valid = {
-		exists = c:SLA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.99 }
 	}
 }
 
@@ -25410,16 +22459,6 @@ anp_override_TBZ_EMPIRE = {
 	}
 }
 
-anp_override_opm_TBZ_EMPIRE = {
-	scope = country
-	is_valid = {
-		exists = c:TBZ
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.100 }
-	}
-}
-
 anp_override_VRD_PRINCIPALITY = {
 	scope = country
 	is_valid = {
@@ -25427,16 +22466,6 @@ anp_override_VRD_PRINCIPALITY = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.101 }
-	}
-}
-
-anp_override_opm_VRD_PRINCIPALITY = {
-	scope = country
-	is_valid = {
-		exists = c:VRD
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.101 }
 	}
 }
 
@@ -25450,16 +22479,6 @@ anp_override_VRD_REPUBLIC = {
 	}
 }
 
-anp_override_opm_VRD_REPUBLIC = {
-	scope = country
-	is_valid = {
-		exists = c:VRD
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.102 }
-	}
-}
-
 anp_override_VRM_REPUBLIC = {
 	scope = country
 	is_valid = {
@@ -25467,16 +22486,6 @@ anp_override_VRM_REPUBLIC = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.103 }
-	}
-}
-
-anp_override_opm_VRM_REPUBLIC = {
-	scope = country
-	is_valid = {
-		exists = c:VRM
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.103 }
 	}
 }
 
@@ -25491,17 +22500,6 @@ anp_override_TUS_ETRURIA = {
 	}
 }
 
-anp_override_opm_TUS_ETRURIA = {
-	scope = country
-	is_valid = {
-		exists = c:TUS
-		exists = c:FRA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.104 }
-	}
-}
-
 anp_override_UKR_FREE_TERRITORY = {
 	scope = country
 	is_valid = {
@@ -25509,16 +22507,6 @@ anp_override_UKR_FREE_TERRITORY = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.105 }
-	}
-}
-
-anp_override_opm_UKR_FREE_TERRITORY = {
-	scope = country
-	is_valid = {
-		exists = c:UKR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.105 }
 	}
 }
 
@@ -25532,16 +22520,6 @@ anp_override_SCA_KALMAR = {
 	}
 }
 
-anp_override_opm_SCA_KALMAR = {
-	scope = country
-	is_valid = {
-		exists = c:SCA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.106 }
-	}
-}
-
 anp_override_SAV_LYON = {
 	scope = country
 	is_valid = {
@@ -25549,16 +22527,6 @@ anp_override_SAV_LYON = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.107 }
-	}
-}
-
-anp_override_opm_SAV_LYON = {
-	scope = country
-	is_valid = {
-		exists = c:SAV
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.107 }
 	}
 }
 
@@ -25572,16 +22540,6 @@ anp_override_SAV_ROMANDY = {
 	}
 }
 
-anp_override_opm_SAV_ROMANDY = {
-	scope = country
-	is_valid = {
-		exists = c:SAV
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.108 }
-	}
-}
-
 anp_override_PNI_RIOGRANDENSE = {
 	scope = country
 	is_valid = {
@@ -25592,16 +22550,6 @@ anp_override_PNI_RIOGRANDENSE = {
 	}
 }
 
-anp_override_opm_PNI_RIOGRANDENSE = {
-	scope = country
-	is_valid = {
-		exists = c:PNI
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.109 }
-	}
-}
-
 anp_override_CTR_JULIANA = {
 	scope = country
 	is_valid = {
@@ -25609,16 +22557,6 @@ anp_override_CTR_JULIANA = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.110 }
-	}
-}
-
-anp_override_opm_CTR_JULIANA = {
-	scope = country
-	is_valid = {
-		exists = c:CTR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.110 }
 	}
 }
 
@@ -25633,17 +22571,6 @@ anp_override_ARG_RIVER_PLATE = {
 	}
 }
 
-anp_override_opm_ARG_RIVER_PLATE = {
-	scope = country
-	is_valid = {
-		exists = c:ARG
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.111 }
-	}
-}
-
 anp_override_ECU_QUITO = {
 	scope = country
 	is_valid = {
@@ -25652,17 +22579,6 @@ anp_override_ECU_QUITO = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.112 }
-	}
-}
-
-anp_override_opm_ECU_QUITO = {
-	scope = country
-	is_valid = {
-		exists = c:ECU
-		exists = c:SPA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.112 }
 	}
 }
 
@@ -25677,17 +22593,6 @@ anp_override_URU_CISPLATINA = {
 	}
 }
 
-anp_override_opm_URU_CISPLATINA = {
-	scope = country
-	is_valid = {
-		exists = c:URU
-		exists = c:BRZ
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.113 }
-	}
-}
-
 anp_override_URU_BANDA_ORIENTAL = {
 	scope = country
 	is_valid = {
@@ -25696,17 +22601,6 @@ anp_override_URU_BANDA_ORIENTAL = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.114 }
-	}
-}
-
-anp_override_opm_URU_BANDA_ORIENTAL = {
-	scope = country
-	is_valid = {
-		exists = c:URU
-		exists = c:SPA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.114 }
 	}
 }
 
@@ -25721,17 +22615,6 @@ anp_override_BOL_CHARCAS = {
 	}
 }
 
-anp_override_opm_BOL_CHARCAS = {
-	scope = country
-	is_valid = {
-		exists = c:BOL
-		exists = c:SPA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.115 }
-	}
-}
-
 anp_override_PEU_VICEROYALTY = {
 	scope = country
 	is_valid = {
@@ -25740,17 +22623,6 @@ anp_override_PEU_VICEROYALTY = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.116 }
-	}
-}
-
-anp_override_opm_PEU_VICEROYALTY = {
-	scope = country
-	is_valid = {
-		exists = c:PEU
-		exists = c:SPA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.116 }
 	}
 }
 
@@ -25766,18 +22638,6 @@ anp_override_BOL_UPPER_PERU = {
 	}
 }
 
-anp_override_opm_BOL_UPPER_PERU = {
-	scope = country
-	is_valid = {
-		exists = c:BOL
-		exists = c:PEU
-		c:PEU ?= { is_direct_subject_of = c:SPA }
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.117 }
-	}
-}
-
 anp_override_VNZ_KLEIN_VENEDIG = {
 	scope = country
 	is_valid = {
@@ -25786,17 +22646,6 @@ anp_override_VNZ_KLEIN_VENEDIG = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.118 }
-	}
-}
-
-anp_override_opm_VNZ_KLEIN_VENEDIG = {
-	scope = country
-	is_valid = {
-		exists = c:VNZ
-		exists = c:AUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.118 }
 	}
 }
 
@@ -25810,16 +22659,6 @@ anp_override_ALK_ALYASKA = {
 	}
 }
 
-anp_override_opm_ALK_ALYASKA = {
-	scope = country
-	is_valid = {
-		exists = c:ALK
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.119 }
-	}
-}
-
 anp_override_ALK_YANKEE = {
 	scope = country
 	is_valid = {
@@ -25827,16 +22666,6 @@ anp_override_ALK_YANKEE = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.120 }
-	}
-}
-
-anp_override_opm_ALK_YANKEE = {
-	scope = country
-	is_valid = {
-		exists = c:ALK
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.120 }
 	}
 }
 
@@ -25851,17 +22680,6 @@ anp_override_ALK_RAC = {
 	}
 }
 
-anp_override_opm_ALK_RAC = {
-	scope = country
-	is_valid = {
-		exists = c:ALK
-		exists = c:RUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.121 }
-	}
-}
-
 anp_override_CRO_SLAVONIA = {
 	scope = country
 	is_valid = {
@@ -25870,17 +22688,6 @@ anp_override_CRO_SLAVONIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.122 }
-	}
-}
-
-anp_override_opm_CRO_SLAVONIA = {
-	scope = country
-	is_valid = {
-		exists = c:CRO
-		exists = c:AUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.122 }
 	}
 }
 
@@ -25895,17 +22702,6 @@ anp_override_UBD_GOVERNORATES = {
 	}
 }
 
-anp_override_opm_UBD_GOVERNORATES = {
-	scope = country
-	is_valid = {
-		exists = c:UBD
-		exists = c:RUS
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.123 }
-	}
-}
-
 anp_override_YUG_ILLYRIA = {
 	scope = country
 	is_valid = {
@@ -25914,17 +22710,6 @@ anp_override_YUG_ILLYRIA = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.124 }
-	}
-}
-
-anp_override_opm_YUG_ILLYRIA = {
-	scope = country
-	is_valid = {
-		exists = c:YUG
-		exists = c:FRA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.124 }
 	}
 }
 
@@ -25938,16 +22723,6 @@ anp_override_AZB_SHIRVAN = {
 	}
 }
 
-anp_override_opm_AZB_SHIRVAN = {
-	scope = country
-	is_valid = {
-		exists = c:AZB
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.125 }
-	}
-}
-
 anp_override_MSH_ROZVI = {
 	scope = country
 	is_valid = {
@@ -25955,16 +22730,6 @@ anp_override_MSH_ROZVI = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.126 }
-	}
-}
-
-anp_override_opm_MSH_ROZVI = {
-	scope = country
-	is_valid = {
-		exists = c:MSH
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.126 }
 	}
 }
 
@@ -25978,16 +22743,6 @@ anp_override_MSH_1836 = {
 	}
 }
 
-anp_override_opm_MSH_1836 = {
-	scope = country
-	is_valid = {
-		exists = c:MSH
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.127 }
-	}
-}
-
 anp_override_TPG_1853 = {
 	scope = country
 	is_valid = {
@@ -25995,16 +22750,6 @@ anp_override_TPG_1853 = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.128 }
-	}
-}
-
-anp_override_opm_TPG_1853 = {
-	scope = country
-	is_valid = {
-		exists = c:TPG
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.128 }
 	}
 }
 
@@ -26018,16 +22763,6 @@ anp_override_TRN_POTCHEFSTROOM = {
 	}
 }
 
-anp_override_opm_TRN_POTCHEFSTROOM = {
-	scope = country
-	is_valid = {
-		exists = c:TRN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.129 }
-	}
-}
-
 anp_override_ORA_WINBURG = {
 	scope = country
 	is_valid = {
@@ -26035,16 +22770,6 @@ anp_override_ORA_WINBURG = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.130 }
-	}
-}
-
-anp_override_opm_ORA_WINBURG = {
-	scope = country
-	is_valid = {
-		exists = c:ORA
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.130 }
 	}
 }
 
@@ -26058,16 +22783,6 @@ anp_override_LAN_BONI = {
 	}
 }
 
-anp_override_opm_LAN_BONI = {
-	scope = country
-	is_valid = {
-		exists = c:LAN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.131 }
-	}
-}
-
 anp_override_PAN_SIKH = {
 	scope = country
 	is_valid = {
@@ -26075,16 +22790,6 @@ anp_override_PAN_SIKH = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.132 }
-	}
-}
-
-anp_override_opm_PAN_SIKH = {
-	scope = country
-	is_valid = {
-		exists = c:PAN
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.132 }
 	}
 }
 
@@ -26098,16 +22803,6 @@ anp_override_SUD_MAHDIST = {
 	}
 }
 
-anp_override_opm_SUD_MAHDIST = {
-	scope = country
-	is_valid = {
-		exists = c:SUD
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.133 }
-	}
-}
-
 anp_override_SUD_FUNJ = {
 	scope = country
 	is_valid = {
@@ -26115,16 +22810,6 @@ anp_override_SUD_FUNJ = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.134 }
-	}
-}
-
-anp_override_opm_SUD_FUNJ = {
-	scope = country
-	is_valid = {
-		exists = c:SUD
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.134 }
 	}
 }
 
@@ -26138,16 +22823,6 @@ anp_override_ZAI_QASIMID = {
 	}
 }
 
-anp_override_opm_ZAI_QASIMID = {
-	scope = country
-	is_valid = {
-		exists = c:ZAI
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.135 }
-	}
-}
-
 anp_override_CHC_IMAMATE = {
 	scope = country
 	is_valid = {
@@ -26155,16 +22830,6 @@ anp_override_CHC_IMAMATE = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.136 }
-	}
-}
-
-anp_override_opm_CHC_IMAMATE = {
-	scope = country
-	is_valid = {
-		exists = c:CHC
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.136 }
 	}
 }
 
@@ -26178,16 +22843,6 @@ anp_override_ALD_BARBARY = {
 	}
 }
 
-anp_override_opm_ALD_BARBARY = {
-	scope = country
-	is_valid = {
-		exists = c:ALD
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.137 }
-	}
-}
-
 anp_override_AFG_DURRANI = {
 	scope = country
 	is_valid = {
@@ -26195,16 +22850,6 @@ anp_override_AFG_DURRANI = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.138 }
-	}
-}
-
-anp_override_opm_AFG_DURRANI = {
-	scope = country
-	is_valid = {
-		exists = c:AFG
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.138 }
 	}
 }
 
@@ -26218,16 +22863,6 @@ anp_override_AFG_PERISTAN = {
 	}
 }
 
-anp_override_opm_AFG_PERISTAN = {
-	scope = country
-	is_valid = {
-		exists = c:AFG
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.139 }
-	}
-}
-
 anp_override_KAF_NURISTAN = {
 	scope = country
 	is_valid = {
@@ -26235,16 +22870,6 @@ anp_override_KAF_NURISTAN = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.140 }
-	}
-}
-
-anp_override_opm_KAF_NURISTAN = {
-	scope = country
-	is_valid = {
-		exists = c:KAF
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.140 }
 	}
 }
 
@@ -26259,17 +22884,6 @@ anp_override_KAS_JAMMU = {
 	}
 }
 
-anp_override_opm_KAS_JAMMU = {
-	scope = country
-	is_valid = {
-		exists = c:KAS
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.141 }
-	}
-}
-
 anp_override_SHS_FEDERATED = {
 	scope = country
 	is_valid = {
@@ -26278,17 +22892,6 @@ anp_override_SHS_FEDERATED = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.142 }
-	}
-}
-
-anp_override_opm_SHS_FEDERATED = {
-	scope = country
-	is_valid = {
-		exists = c:SHS
-		exists = c:GBR
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.142 }
 	}
 }
 
@@ -26302,16 +22905,6 @@ anp_override_MTB_MTHWAKAZI = {
 	}
 }
 
-anp_override_opm_MTB_MTHWAKAZI = {
-	scope = country
-	is_valid = {
-		exists = c:MTB
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.143 }
-	}
-}
-
 anp_override_SAK_SUMATRA = {
 	scope = country
 	is_valid = {
@@ -26322,16 +22915,6 @@ anp_override_SAK_SUMATRA = {
 	}
 }
 
-anp_override_opm_SAK_SUMATRA = {
-	scope = country
-	is_valid = {
-		exists = c:SAK
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.144 }
-	}
-}
-
 anp_override_KLT_KALIMANTAN = {
 	scope = country
 	is_valid = {
@@ -26339,16 +22922,6 @@ anp_override_KLT_KALIMANTAN = {
 	}
 	effect = {
 		trigger_event = { id = anp_override.145 }
-	}
-}
-
-anp_override_opm_KLT_KALIMANTAN = {
-	scope = country
-	is_valid = {
-		exists = c:KLT
-	}
-	effect = {
-		trigger_event = { id = anp_opm_override.145 }
 	}
 }
 
