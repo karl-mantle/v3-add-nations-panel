@@ -1,6 +1,6 @@
 # Plan: Buildings-style Nations panel
 
-Status: phase 1 (layout) built, not yet tested in game. Phases 2-5 to do. This file is a `.md`, so `deploy.ps1`
+Status: phase 1 (layout) done and tested in game; phase 2 (Nations filters) built, not yet tested in game. Phases 3-5 to do. This file is a `.md`, so `deploy.ps1`
 leaves it out of the release.
 
 ## Goal
@@ -155,7 +155,16 @@ Each phase ends with a regenerate, a diff and report check, and an in-game test 
 - Both pages' row tooltips show the capital's strategic region under the capital, the one the Region sort uses
   (the user's request).
 
-### Phase 2: Nations filters
+### Phase 2: Nations filters (built, not yet tested in game)
+
+Built as below, with these choices: filter values are numbers in global variables (`anp_f_<filter>`; 0 or unset is
+All), each sort order's fill is a scripted effect, and the current order is the global variable `anp_pn_order`. A
+period goes by the subtitle's last year, as the theme does (the first year made "Empire of the 130 departments, 1812"
+medieval). Icons: status `lens_toolbar_icons/offer_recognition` and `ask_for_recognition`; rank `flag/power_rank_04`
+(great) to `_01`; period `generic_icons/levels1-3` and `cultural_fervor` (fictional); subject `lens_toolbar_icons/
+guarantee_independence`, `protectorate`, `puppet`, `colony`, `personal_union` (the 30-pixel diplomatic action icons
+were too small); availability `generic_icons/green_checkmark` and `map_list_lock`.
+
 
 - `nations.py`: a `"period"` key where the subtitle has no year and the entry isn't fantasy; the generator asserts
   every entry gets a period.

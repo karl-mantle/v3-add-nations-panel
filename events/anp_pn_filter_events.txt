@@ -1,0 +1,221 @@
+﻿namespace = anp_pn_filter
+
+# status: all
+anp_pn_filter.1 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_status value = 0 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# status: recognised
+anp_pn_filter.2 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_status value = 1 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# status: unrecognised
+anp_pn_filter.3 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_status value = 2 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# rank: all
+anp_pn_filter.4 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_rank value = 0 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# rank: great
+anp_pn_filter.5 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_rank value = 1 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# rank: major
+anp_pn_filter.6 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_rank value = 2 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# rank: minor
+anp_pn_filter.7 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_rank value = 3 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# rank: insignificant
+anp_pn_filter.8 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_rank value = 4 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# period: all
+anp_pn_filter.9 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_period value = 0 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# period: medieval
+anp_pn_filter.10 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_period value = 1 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# period: early_modern
+anp_pn_filter.11 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_period value = 2 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# period: post_1836
+anp_pn_filter.12 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_period value = 3 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# period: fictional
+anp_pn_filter.13 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_period value = 4 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# subject: all
+anp_pn_filter.14 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_subject value = 0 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# subject: independent
+anp_pn_filter.15 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_subject value = 1 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# subject: protectorate
+anp_pn_filter.16 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_subject value = 2 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# subject: puppet
+anp_pn_filter.17 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_subject value = 3 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# subject: colonial
+anp_pn_filter.18 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_subject value = 4 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# subject: personal_union
+anp_pn_filter.19 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_subject value = 5 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# avail: all
+anp_pn_filter.20 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_avail value = 0 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# avail: available
+anp_pn_filter.21 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_avail value = 1 }
+		anp_pn_list_refill = yes
+	}
+}
+
+# avail: in_use
+anp_pn_filter.22 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_f_avail value = 2 }
+		anp_pn_list_refill = yes
+	}
+}

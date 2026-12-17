@@ -21,7 +21,8 @@ import os, re, sys, glob, colorsys, hashlib, collections, shutil, unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nations import (KINDS, ALL_TAGS_LAWS, ALL_TAGS_REPUBLICS, ALL_TAGS_SLAVERY_FROM_VANILLA,   # noqa: E402
-                     SLAVERY_OVERRIDES, POTENTIAL_NATIONS, ALL_TAGS, THEMES, NEW_TAGS, DYNAMIC_NAMES)
+                     SLAVERY_OVERRIDES, POTENTIAL_NATIONS, ALL_TAGS, THEMES, NEW_TAGS, DYNAMIC_NAMES,
+                     PERIODS)
 
 # ----------------------------------------------------------------- settings
 # An observer's scripted GUI commands are ignored, so for observers a row runs its spawn event from
@@ -197,6 +198,26 @@ def entry_theme(v):
 
 for _v in POTENTIAL_NATIONS:
     assert entry_theme(_v) in THEME_KEYS, "%s: theme must be one of %s" % (_v["id"], THEME_KEYS)
+
+
+def entry_period(v):
+    """a potential nation's period for the Nations page's Period filter (PERIODS in nations.py): fantasy
+    nations are fictional, any other goes by its subtitle's (last) year, as its theme does, else its "period" """
+    if v.get("theme") == "fantasy":
+        assert "period" not in v, "%s: a fantasy nation's period is fictional" % v["id"]
+        return "fictional"
+    if "period" in v:
+        assert v["period"] in PERIODS, "%s: period must be one of %s" % (v["id"], PERIODS)
+        return v["period"]
+    years = [-int(y) if bc else int(y)
+             for y, bc in re.findall(r"\b(\d{1,4})( BC)?\b", v.get("subtitle", ""))
+             if bc or len(y) >= 3]
+    assert years, "%s: its subtitle has no year, so it needs a \"period\"" % v["id"]
+    return "medieval" if years[-1] < 1650 else "early_modern" if years[-1] < 1836 else "post_1836"
+
+
+for _v in POTENTIAL_NATIONS:
+    entry_period(_v)
 
 
 formation = {}       # tag -> dict(major, culture_states, states)
@@ -668,6 +689,16 @@ for group, entries in (("potential", POTENTIAL_NATIONS), ("tag", ALL_TAGS)):
 # whole land, anp_spawn_opm_<id> / anp_opm.N and anp_override_opm_<id> / anp_opm_override.N for one
 # province (an observer's console cannot pass the checkbox's state, so they are separate events).
 LAND_EVENTS = {"": ("anp_panel", "anp_override"), "_opm": ("anp_opm", "anp_opm_override")}
+# a placing event's last effect: while the Nations page's Availability filter is on, refill its list
+# (event anp_pn_list.99), as the tag just placed is now in use
+AVAIL_REFILL = """
+			if = {
+				limit = {
+					has_global_variable = anp_f_avail
+					NOT = { global_var:anp_f_avail = 0 }
+				}
+				trigger_event = { id = anp_pn_list.99 }
+			}"""
 LAND_SGUI = {"": "", "_opm": "opm_"}
 sgui, sgui_override = [], []
 event_files = {ns: ["namespace = %s" % ns, ""] for pair in LAND_EVENTS.values() for ns in pair}
@@ -815,7 +846,7 @@ for vid, e in panel_rows.items():
 		}
 	}
 }
-""" % (ev, e["tag"], need.replace("\n\t\t", "\n\t\t\t\t"), body))
+""" % (ev, e["tag"], need.replace("\n\t\t", "\n\t\t\t\t"), body + AVAIL_REFILL))
 write("common/scripted_guis/zz_anp_spawn_sguis.txt", "\n".join(sgui + sgui_override))
 
 # The mod's own coats of arms (_tools/anp_coat_of_arms.txt, hand-edited), and a flag definition for
@@ -1427,6 +1458,91 @@ def page_visible(t):
 #    (flag:AZB_commune, Scope.GetFlagName), its flag image is ours (gfx/interface/anp_flags/<id>.dds)
 #    and its map colour is its tag's, from a global variable per entry (anp_cd_<id> = cd:TAG) that the
 #    list's events set.
+# ---------------------------------------------------------------- the Nations page's filters
+# Hidden rows leave gaps in a fixedgridbox, so a filter rebuilds the list in script instead: each
+# filter is a global variable (anp_f_<filter>: 0, or unset, for All, else the number of its value),
+# and each sort order's fill (a scripted effect) adds an entry only if it passes them all, each
+# entry's values worked out here (anp_f_is in common/scripted_triggers). A filter button sets its
+# variable and refills the list in the current order (global variable anp_pn_order, the sort event's
+# number): the event anp_pn_filter.N, run by a scripted GUI for players and from the console for
+# observers (it moves nothing on the map, so no relay is needed). Availability changes as nations
+# are placed, so the placing events refill the list too while it is on. Being global variables,
+# filters are shared by every player and kept in the save, as the list's order already was.
+# filter -> (label, [(value, icon)]); a value's number is its place in the list, from 1
+_ICONS = "gfx/interface/icons/"
+FILTER_ALL_ICON = _ICONS + "building_icons/building_browser_filter_icons/filter_icons_all.dds"
+FILTERS = collections.OrderedDict([
+    ("status", ("ANP_F_STATUS", [("recognised", _ICONS + "lens_toolbar_icons/offer_recognition.dds"),
+                                 ("unrecognised", _ICONS + "lens_toolbar_icons/ask_for_recognition.dds")])),
+    ("rank", ("ANP_F_RANK", [("great", "gfx/interface/flag/power_rank_04.dds"),
+                             ("major", "gfx/interface/flag/power_rank_03.dds"),
+                             ("minor", "gfx/interface/flag/power_rank_02.dds"),
+                             ("insignificant", "gfx/interface/flag/power_rank_01.dds")])),
+    ("period", ("ANP_F_PERIOD", [("medieval", _ICONS + "generic_icons/levels1.dds"),
+                                 ("early_modern", _ICONS + "generic_icons/levels2.dds"),
+                                 ("post_1836", _ICONS + "generic_icons/levels3.dds"),
+                                 ("fictional", _ICONS + "generic_icons/cultural_fervor.dds")])),
+    ("subject", ("ANP_F_SUBJECT", [("independent", _ICONS + "lens_toolbar_icons/guarantee_independence.dds"),
+                                   ("protectorate", _ICONS + "lens_toolbar_icons/protectorate.dds"),
+                                   ("puppet", _ICONS + "lens_toolbar_icons/puppet.dds"),
+                                   ("colonial", _ICONS + "lens_toolbar_icons/colony.dds"),
+                                   ("personal_union", _ICONS + "lens_toolbar_icons/personal_union.dds")])),
+    ("avail", ("ANP_F_AVAIL", [("available", _ICONS + "generic_icons/green_checkmark.dds"),
+                               ("in_use", _ICONS + "generic_icons/map_list_lock.dds")])),
+])
+assert [v for v, _ in FILTERS["period"][1]] == PERIODS
+for _f, (_l, _vals) in FILTERS.items():
+    for _v, _icon in _vals + [("all", FILTER_ALL_ICON)]:
+        assert os.path.exists(os.path.join(GAME, _icon)), "filter icon missing after a patch: " + _icon
+# vanilla's ranks merged (recognised and unrecognised alike: the Status filter tells them apart)
+RANK_GROUP = {"great_power": "great", "major_power": "major", "unrecognized_major_power": "major",
+              "minor_power": "minor", "unrecognized_regional_power": "minor",
+              "insignificant_power": "insignificant", "unrecognized_power": "insignificant"}
+# vanilla's subject types in the Subject filter's groups, by autonomy
+SUBJECT_GROUP = {"protectorate": "protectorate", "dominion": "protectorate", "tributary": "protectorate",
+                 "puppet": "puppet", "vassal": "puppet", "crown_land": "puppet",
+                 "colony": "colonial", "chartered_company": "colonial", "personal_union": "personal_union"}
+
+
+def filter_values(e):
+    """a Nations row's value for each filter but Availability (which script checks as it fills)"""
+    v = e["v"]
+    assert e["kind"] in ("recognised", "unrecognised"), "%s: kind %s" % (v["id"], e["kind"])
+    rank = expected_rank(e)
+    assert rank in RANK_GROUP, "%s: rank %s" % (v["id"], rank)
+    sub = v.get("subject_type", "protectorate") if v.get("overlord") else None
+    assert sub is None or sub in SUBJECT_GROUP, "%s: subject type %s" % (v["id"], sub)
+    return dict(status=e["kind"], rank=RANK_GROUP[rank], period=entry_period(v),
+                subject=SUBJECT_GROUP[sub] if sub else "independent")
+
+
+def filter_num(f, value):
+    return [x for x, _ in FILTERS[f][1]].index(value) + 1
+
+
+def filter_value_gui(f):
+    """the GUI's view of a filter's number (0 while unset)"""
+    return "GetGlobalVariable('anp_f_%s').GetValueWithDefault('(CFixedPoint)0')" % f
+
+
+def filter_is_gui(f, n):
+    return "EqualTo_CFixedPoint(%s, '(CFixedPoint)%d')" % (filter_value_gui(f), n)
+
+
+def or_all(conds):
+    """Or of any number of conditions (Or takes exactly two)"""
+    out = conds[0]
+    for c in conds[1:]:
+        out = "Or(%s, %s)" % (out, c)
+    return out
+
+
+FILTER_EVENTS = []      # (filter, number): the event anp_pn_filter.<its place + 1> sets it
+for _f, (_l, _vals) in FILTERS.items():
+    for _n in range(len(_vals) + 1):
+        FILTER_EVENTS.append((_f, _n))
+
+
 LISTS = collections.OrderedDict()
 LISTS["all"] = dict(list="anp_all_list", show="ANP_ALL_SHOW",
                     rows=[(vid, e) for vid, e in panel_rows.items() if e["tab"] == "all"],
@@ -1458,24 +1574,93 @@ def list_order(rows, key, d):
     return sorted(order, key=lambda kv: keyf(kv[1]), reverse=(d == "desc"))
 
 
-list_sguis = []
+# Each sort order's fill is a scripted effect (<list>_fill_N), run by its event (<list>.N, which also
+# keeps the order in anp_<tab>_order) and by <list>_refill, which refills the list in the current
+# order (the filters, and the placing events while Availability is on, through the event <list>.99).
+# The Nations fill adds an entry only if it passes the filters.
+LIST_REFILL_EVENT = 99
+list_sguis, list_effects = [], []
 for tab, L in LISTS.items():
     evs = ["namespace = %s" % L["list"], ""]
+    order_var = "anp_%s_order" % tab
     for key, d in ORDERS:
         n = list_event(key, d)
         lines = ["clear_global_variable_list = %s" % L["list"]]
+        if tab == "pn":     # unset filters are All (set, so the checks below never read a missing variable)
+            lines += ["if = { limit = { NOT = { has_global_variable = anp_f_%s } } "
+                      "set_global_variable = { name = anp_f_%s value = 0 } }" % (f, f) for f in FILTERS]
         if L["extra"]:
             lines += [L["extra"](vid, e) for vid, e in L["rows"]]
-        lines += ["add_to_global_variable_list = { name = %s target = %s }" % (L["list"], L["item"](vid, e))
-                  for vid, e in list_order(L["rows"], key, d)]
-        evs.append("# sorted by %s, %s\n%s.%d = {\n\ttype = country_event\n\thidden = yes\n\timmediate = {\n%s\n\t}\n}\n"
-                   % (key, d, L["list"], n, "\n".join("\t\t" + x for x in lines)))
+        for vid, e in list_order(L["rows"], key, d):
+            add = "add_to_global_variable_list = { name = %s target = %s }" % (L["list"], L["item"](vid, e))
+            if tab == "pn":
+                fv = filter_values(e)
+                add = "if = {\n\tlimit = {\n%s\n\t\tanp_f_avail = { TAG = %s }\n\t}\n\t%s\n}" % (
+                    "\n".join("\t\tanp_f_is = { F = %s V = %d }" % (f, filter_num(f, fv[f])) for f in fv),
+                    e["tag"], add)
+            lines += add.split("\n")
+        list_effects.append("# sorted by %s, %s\n%s_fill_%d = {\n%s\n}\n"
+                            % (key, d, L["list"], n, "\n".join("\t" + x for x in lines)))
+        evs.append("# sorted by %s, %s\n%s.%d = {\n\ttype = country_event\n\thidden = yes\n\timmediate = {\n"
+                   "\t\tset_global_variable = { name = %s value = %d }\n\t\t%s_fill_%d = yes\n\t}\n}\n"
+                   % (key, d, L["list"], n, order_var, n, L["list"], n))
         list_sguis.append("%s_%s_%s = {\n\tscope = country\n\teffect = {\n\t\ttrigger_event = { id = %s.%d }\n\t}\n}\n"
                           % (L["list"], key, d, L["list"], n))
+    refill = ["if = {\n\tlimit = {\n\t\tNOT = { has_global_variable = %s }\n\t}\n\tset_global_variable = { name = %s value = 1 }\n}"
+              % (order_var, order_var)]
+    for key, d in ORDERS:
+        n = list_event(key, d)
+        refill.append("%s = {\n\tlimit = {\n\t\tglobal_var:%s = %d\n\t}\n\t%s_fill_%d = yes\n}"
+                      % ("if" if n == 1 else "else_if", order_var, n, L["list"], n))
+    list_effects.append("# refill in the current order\n%s_refill = {\n%s\n}\n"
+                        % (L["list"], "\n".join("\t" + x for r in refill for x in r.split("\n"))))
+    if L["list"] == "anp_pn_list":  # only placing a nation refills, and only the Nations list (Availability)
+        evs.append("# refill in the current order\n%s.%d = {\n\ttype = country_event\n\thidden = yes\n\timmediate = {\n"
+                   "\t\t%s_refill = yes\n\t}\n}\n" % (L["list"], LIST_REFILL_EVENT, L["list"]))
     write("events/%s_events.txt" % L["list"], "\n".join(evs))
+# the filters: their events and scripted GUIs, and the triggers the Nations fill uses
+_fev = ["namespace = anp_pn_filter", ""]
+for _i, (_f, _n) in enumerate(FILTER_EVENTS, 1):
+    _fev.append("# %s: %s\nanp_pn_filter.%d = {\n\ttype = country_event\n\thidden = yes\n\timmediate = {\n"
+                "\t\tset_global_variable = { name = anp_f_%s value = %d }\n\t\tanp_pn_list_refill = yes\n\t}\n}\n"
+                % (_f, FILTERS[_f][1][_n - 1][0] if _n else "all", _i, _f, _n))
+    list_sguis.append("anp_pn_filter_%s_%d = {\n\tscope = country\n\teffect = {\n\t\ttrigger_event = { id = anp_pn_filter.%d }\n\t}\n}\n"
+                      % (_f, _n, _i))
+write("events/anp_pn_filter_events.txt", "\n".join(_fev))
 write("common/scripted_guis/zz_anp_list_sguis.txt",
-      "# Generated by _tools/generate_nations_panel.py: refill a page's list in a sort order "
-      "(players; observers run <list>.N from the console)\n" + "\n".join(list_sguis))
+      "# Generated by _tools/generate_nations_panel.py: refill a page's list in a sort order, and set the "
+      "Nations page's filters (players; observers run the events from the console)\n" + "\n".join(list_sguis))
+write("common/scripted_effects/anp_list_effects.txt",
+      "# Generated by _tools/generate_nations_panel.py: fill each page's list in each sort order\n"
+      + "\n".join(list_effects))
+write("common/scripted_triggers/anp_filter_triggers.txt",
+      """# Generated by _tools/generate_nations_panel.py: the Nations page's filters (global variables
+# anp_f_<filter>: unset or 0 for All, else the number of the value shown)
+# F: the filter, V: the entry's value for it
+anp_f_is = {
+	OR = {
+		NOT = { has_global_variable = anp_f_$F$ }
+		global_var:anp_f_$F$ = 0
+		global_var:anp_f_$F$ = $V$
+	}
+}
+
+# Availability: 1 while the tag is not in use, 2 while it is
+anp_f_avail = {
+	OR = {
+		NOT = { has_global_variable = anp_f_avail }
+		global_var:anp_f_avail = 0
+		AND = {
+			global_var:anp_f_avail = 1
+			NOT = { exists = c:$TAG$ }
+		}
+		AND = {
+			global_var:anp_f_avail = 2
+			exists = c:$TAG$
+		}
+	}
+}
+""")
 
 
 def list_fill(tab, key, d, observer):
@@ -1664,14 +1849,71 @@ def checkbox(var, label):
 					}""" % dict(v=var, l=label)
 
 
+def filter_line(f):
+    """A filter's line on the Nations page, vanilla's building_browser_filter_line: its label, lit while
+    the filter is on, then a round icon button for All and each value, the one chosen ringed. Each
+    button sets the filter (a scripted GUI for players, the console for observers) and refills the list."""
+    label, vals = FILTERS[f]
+    buttons = []
+    for n, (value, icon) in enumerate([("all", FILTER_ALL_ICON)] + vals):
+        tt = "ANP_F_%s_%s_TT" % (f.upper(), value.upper())
+        b = []
+        for obs, who in ((False, PLAYER), (True, OBSERVER)):
+            run = ("ExecuteConsoleCommands('event anp_pn_filter.%d')" % (FILTER_EVENTS.index((f, n)) + 1) if obs else
+                   "GetScriptedGui('anp_pn_filter_%s_%d').Execute( GuiScope.SetRoot( %s.MakeScope ).End )"
+                   % (f, n, ROOT))
+            b.append("""								building_browser_filter_line_button = {
+									size = { 100%% 100%% }
+									visible = "[%s]"
+									blockoverride "line_button_onclick" {
+										onclick = "[%s]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "%s"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "%s"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[%s]"
+									}
+								}""" % (who, run, icon, tt, filter_is_gui(f, n)))
+        buttons.append("""							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+%s
+							}""" % "\n".join(b))
+    return """					building_browser_filter_line = {
+						blockoverride "line_size" {
+							size = { 540 38 }
+						}
+						blockoverride "filter_line_label" {
+							text = "%s"
+						}
+						blockoverride "filter_line_active_visible" {
+							visible = "[Not(%s)]"
+						}
+						blockoverride "filter_line_buttons" {
+%s
+						}
+					}""" % (label, filter_is_gui(f, 0), "\n".join(buttons))
+
+
+# any Nations filter on (the section header then says so)
+FILTERS_ON = or_all(["Not(%s)" % filter_is_gui(f, 0) for f in FILTERS])
+
+
 def filter_section(tab):
     """Under the search bar, like the Buildings panel: a header that opens and closes the section (open
     by default) with a summary on its right, then its lines. The Nations page's Filters hide rows; the
     All Tags page's Options change how a nation is placed. Phase 1 has only the checkboxes: the icon
     lines come with phases 2 and 3 (PLAN_panel_redesign.md)."""
     closed = "GetVariableSystem.Exists( 'anp_%s_closed' )" % tab
-    label, summary = {"pn": ("ANP_FILTERS", "ANP_FILTERS_NONE"), "all": ("ANP_OPTIONS", "ANP_OPTIONS_DEFAULT")}[tab]
-    lines = [checkbox("anp_override", "ANP_OVERRIDE_MODE")]
+    label, summary = {"pn": ("ANP_FILTERS", "[Localize(Select_CString(%s, 'ANP_FILTERS_ON', 'ANP_FILTERS_NONE'))]"
+                             % FILTERS_ON),
+                      "all": ("ANP_OPTIONS", "ANP_OPTIONS_DEFAULT")}[tab]
+    lines = [filter_line(f) for f in FILTERS] if tab == "pn" else []
+    lines.append(checkbox("anp_override", "ANP_OVERRIDE_MODE"))
     if tab == "all":
         lines.append(checkbox("anp_opm", "ANP_OPM_MODE"))
     return """				section_header_button = {
@@ -1741,12 +1983,26 @@ def list_load(tab):
 						text = "%s"
 					}
 				}""" % (who, list_fill(tab, "name", "asc", obs), LISTS[tab]["show"]))
-    return """			widget = {
+    empty = "And(And(%s, %s), IsDataModelEmpty(GetGlobalList('%s')))" % (page_visible(tab), HAS_ROOT, LISTS[tab]["list"])
+    never = ("EqualTo_CFixedPoint(GetGlobalVariable('anp_%s_order').GetValueWithDefault('(CFixedPoint)0'), "
+             "'(CFixedPoint)0')" % tab)
+    out = """			widget = {
 				size = { 240 40 }
 				parentanchor = center
-				visible = "[And(And(%s, %s), IsDataModelEmpty(GetGlobalList('%s')))]"
+				visible = "[%s]"
 %s
-			}""" % (page_visible(tab), HAS_ROOT, LISTS[tab]["list"], "\n".join(buttons))
+			}""" % ("And(%s, %s)" % (empty, never) if tab == "pn" else empty, "\n".join(buttons))
+    if tab == "pn":     # filled before, so empty because no entry passes the filters
+        out += """
+			textbox = {
+				size = { 400 60 }
+				parentanchor = center
+				align = center|nobaseline
+				multiline = yes
+				visible = "[And(%s, Not(%s))]"
+				text = "ANP_PN_NONE_MATCH"
+			}""" % (empty, never)
+    return out
 
 
 # Shown while its variable is set and no vanilla side panel or Ledger is open; when one opens, ours
@@ -1999,6 +2255,35 @@ panel_loc = ["l_english:",
              ' ANP_SEARCH_SOON: "Search is not working yet."',
              ' ANP_FILTERS: "Filters"',
              ' ANP_FILTERS_NONE: "All Nations"',
+             ' ANP_FILTERS_ON: "Filtered"',
+             ' ANP_PN_NONE_MATCH: "No nations match these filters."',
+             ' ANP_F_STATUS: "Status"',
+             ' ANP_F_STATUS_ALL_TT: "All nations, recognised or not"',
+             ' ANP_F_STATUS_RECOGNISED_TT: "#b Recognised#!\\nOnly nations placed as recognised countries."',
+             ' ANP_F_STATUS_UNRECOGNISED_TT: "#b Unrecognised#!\\nOnly nations placed as unrecognised countries."',
+             ' ANP_F_RANK: "Rank"',
+             ' ANP_F_RANK_ALL_TT: "All ranks"',
+             ' ANP_F_RANK_GREAT_TT: "#b Great Power#!\\nOnly nations that would rank as a Great Power. Ranks are estimated from the 1836 population of its land."',
+             ' ANP_F_RANK_MAJOR_TT: "#b Major Power#!\\nOnly nations that would rank as a Major Power or, unrecognised, an Unrecognized Major Power. Ranks are estimated from the 1836 population of its land."',
+             ' ANP_F_RANK_MINOR_TT: "#b Minor Power#!\\nOnly nations that would rank as a Minor Power or, unrecognised, an Unrecognized Regional Power. Ranks are estimated from the 1836 population of its land."',
+             ' ANP_F_RANK_INSIGNIFICANT_TT: "#b Insignificant Power#!\\nOnly nations that would rank as an Insignificant Power or, unrecognised, an Unrecognized Power. Ranks are estimated from the 1836 population of its land."',
+             ' ANP_F_PERIOD: "Period"',
+             ' ANP_F_PERIOD_ALL_TT: "All periods"',
+             ' ANP_F_PERIOD_MEDIEVAL_TT: "#b Ancient and Medieval#!\\nOnly nations from before about 1650: antiquity, the Middle Ages and the first age of exploration."',
+             ' ANP_F_PERIOD_EARLY_MODERN_TT: "#b Early Modern#!\\nOnly nations from about 1650 to the 1836 start: the age of the Enlightenment, Revolution and Napoleon."',
+             ' ANP_F_PERIOD_POST_1836_TT: "#b After 1836#!\\nOnly nations from the 1836 start onwards."',
+             ' ANP_F_PERIOD_FICTIONAL_TT: "#b Fictional#!\\nOnly fantasy nations: ones that never existed in this form."',
+             ' ANP_F_SUBJECT: "Subject"',
+             ' ANP_F_SUBJECT_ALL_TT: "All nations, independent or subjects"',
+             ' ANP_F_SUBJECT_INDEPENDENT_TT: "#b Independent#!\\nOnly nations placed without an overlord."',
+             ' ANP_F_SUBJECT_PROTECTORATE_TT: "#b Protectorate#!\\nOnly nations placed as a subject with high autonomy: a protectorate, dominion or tributary."',
+             ' ANP_F_SUBJECT_PUPPET_TT: "#b Puppet#!\\nOnly nations placed as a subject with low autonomy: a puppet, vassal or crown land."',
+             ' ANP_F_SUBJECT_COLONIAL_TT: "#b Colonial#!\\nOnly nations placed as a colony or chartered company."',
+             ' ANP_F_SUBJECT_PERSONAL_UNION_TT: "#b Personal Union#!\\nOnly nations placed in personal union with another country."',
+             ' ANP_F_AVAIL: "Availability"',
+             ' ANP_F_AVAIL_ALL_TT: "All nations, whether or not their tag is in use"',
+             ' ANP_F_AVAIL_AVAILABLE_TT: "#b Available#!\\nOnly nations whose tag is not in use, so they can be placed."',
+             ' ANP_F_AVAIL_IN_USE_TT: "#b Tag in use#!\\nOnly nations whose tag is already in use: they can be placed only with Overwrite tag."',
              ' ANP_OPTIONS: "Options"',
              ' ANP_OPTIONS_DEFAULT: "As Released"',
              ' ANP_NO_COUNTRY: "Play as or observe a country to place nations."',
@@ -2044,6 +2329,11 @@ for vid, e in panel_rows.items():
         rep.append("  %-18s %-4s %s  %-12s %-7s %-24s %s  %3d states %4d provinces  %s  %d claims" % (
             vid + (" opm" if sfx else ""), e["tab"], e["tag"], e["kind"], tech, ld["cap"], ld["cap_p"],
             len(ld["by_state"]), len(ld["provs"]), fmt_pop(ld["pop"]), len(ld["claims"])))
+rep.append("")
+rep.append("Nations page filters (id: status, rank, period, subject; Availability is checked in game):")
+for vid, e in LISTS["pn"]["rows"]:
+    rep.append("  %-22s %s" % (vid, ", ".join(filter_values(e).values())))
+rep.append("")
 if all_tags_landless:
     rep.append("  No land in v3-all-tags-releasable, so placed on their one province either way: "
                + ", ".join(all_tags_landless))

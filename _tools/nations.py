@@ -445,6 +445,12 @@ NEW_TAGS = [
      "tier": "principality", "cultures": ["yankee"], "capital": "STATE_VERMONT"},
 ]
 
+# The Nations page's Period filter puts each potential nation in one of PERIODS: a fantasy nation is
+# "fictional", any other by its subtitle's (last) year, as for its theme: before 1650 (before the New
+# World mattered, the user's line) "medieval", before 1836 "early_modern", else "post_1836". An
+# entry whose subtitle has no year must give its "period".
+PERIODS = ["medieval", "early_modern", "post_1836", "fictional"]
+
 # Each potential nation's tooltip also shows its theme, last: its "theme" (a key below), else the
 # first historical period whose end year is after its subtitle's (last) year ("70 BC" counts as
 # -70); an entry with no year must give its "theme". The periods take historians' usual names, the
@@ -1330,7 +1336,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_mercantilism",                  # trade_policy
      ]},
-    {"id": "LAT_COURLAND", "theme": "enlightenment", "tag": "LAT", "name": "Courland", "subtitle": "Duchy of Courland and Semigallia",
+    {"id": "LAT_COURLAND", "period": "early_modern", "theme": "enlightenment", "tag": "LAT", "name": "Courland", "subtitle": "Duchy of Courland and Semigallia",
      "description": "The Baltic German dukes of Courland ruled the Latvian lands south and west of the Daugava from Mitau, a Polish fief from 1561 that even founded colonies on Tobago and the Gambia. In 1918 its German knighthood revived the duchy under the Kaiser.",
      "flag": "RUS_courland", "overlord": "GER", "subject_type": "puppet", "cultures": ["east_german", "latvian"],
      "kind": "recognised", "tech_tier": 3, "territory": {"states": ["STATE_COURLAND"]},
@@ -2995,7 +3001,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_free_trade",                    # trade_policy
      ]},
-    {"id": "GUY_ESEQUIBA", "tag": "GUY", "name": "Guayana Esequiba", "subtitle": "Venezuela's claim west of the Essequibo",
+    {"id": "GUY_ESEQUIBA", "period": "post_1836", "tag": "GUY", "name": "Guayana Esequiba", "subtitle": "Venezuela's claim west of the Essequibo",
      "description": "Venezuela has claimed everything west of the Essequibo river since the 1840s, as the old Spanish border. An arbitral award gave almost all of it to Britain in 1899, which Venezuela rejected in 1962; the Geneva Agreement of 1966 left the dispute open, and it remains so.",
      "flag_of": "VNZ", "overlord": "VNZ", "subject_type": "colony", "theme": "cold_war",
      "kind": "recognised", "tech_tier": 3,   # Venezuela's
@@ -3537,7 +3543,7 @@ POTENTIAL_NATIONS = [
          "law_land_based_taxation",           # taxation
          "law_free_trade",                    # trade_policy
      ]},
-    {"id": "ECU_QUITO", "theme": "enlightenment", "tag": "ECU", "name": "Quito", "subtitle": "Royal Audiencia of Quito",
+    {"id": "ECU_QUITO", "period": "early_modern", "theme": "enlightenment", "tag": "ECU", "name": "Quito", "subtitle": "Royal Audiencia of Quito",
      "description": "Spain ruled the northern Andes from Quito through a royal audiencia from 1563, reaching from Pasto and Popayán in the north to the Amazon missions of Maynas, a land of highland haciendas and Indian tribute.",
      "flag": "ECU_subject", "flag_canton": "SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised", "tech_tier": 3,
      "territory": {"states": ["STATE_ECUADOR", "STATE_PASTAZA", "STATE_CAUCA"]},
@@ -3581,7 +3587,7 @@ POTENTIAL_NATIONS = [
          "law_per_capita_based_taxation",     # taxation
          "law_mercantilism",                  # trade_policy
      ]},
-    {"id": "URU_BANDA_ORIENTAL", "theme": "enlightenment", "tag": "URU", "name": "Banda Oriental", "subtitle": "Spanish east bank of the Uruguay",
+    {"id": "URU_BANDA_ORIENTAL", "period": "early_modern", "theme": "enlightenment", "tag": "URU", "name": "Banda Oriental", "subtitle": "Spanish east bank of the Uruguay",
      "description": "The east bank of the Uruguay river was a Spanish borderland against Portuguese Brazil, ruled from Montevideo, founded in 1724, and under the 1777 treaty of San Ildefonso it reached north over the plains of the Ibicuí to the Jesuit Seven Missions, until Portugal took them in 1801.",
      "flag": "URU_subject_SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised", "tech_tier": 3,
      "territory": {"states": ["STATE_URUGUAY"], "provinces": [   # the Seven Missions, Sao Borja to Santo Angelo
@@ -3610,7 +3616,7 @@ POTENTIAL_NATIONS = [
          "law_per_capita_based_taxation",     # taxation
          "law_mercantilism",                  # trade_policy
      ]},
-    {"id": "BOL_CHARCAS", "theme": "enlightenment", "tag": "BOL", "name": "Charcas", "subtitle": "Royal Audiencia of Charcas",
+    {"id": "BOL_CHARCAS", "period": "early_modern", "theme": "enlightenment", "tag": "BOL", "name": "Charcas", "subtitle": "Royal Audiencia of Charcas",
      "description": "From La Plata (Sucre) the Audiencia of Charcas governed Upper Peru and the silver mountain of Potosí, the richest mine in the world, with the Tucumán country to the south under its rule until 1783.",
      "flag": "BOL_subject_SPA", "overlord": "SPA", "subject_type": "colony", "kind": "recognised", "tech_tier": 3,
      "territory": {"vanilla_1836": "BOL", "states": ["STATE_TUCUMAN", "STATE_JUJUY"]},
@@ -3654,7 +3660,7 @@ POTENTIAL_NATIONS = [
          "law_per_capita_based_taxation",     # taxation
          "law_mercantilism",                  # trade_policy
      ]},
-    {"id": "BOL_UPPER_PERU", "theme": "spanish_american_independence", "tag": "BOL", "name": "Upper Peru", "subtitle": "Highlands under Lima",
+    {"id": "BOL_UPPER_PERU", "period": "early_modern", "theme": "spanish_american_independence", "tag": "BOL", "name": "Upper Peru", "subtitle": "Highlands under Lima",
      "description": "The Spanish called the highlands of Charcas Upper Peru, ruled from Lima until 1776 and again during the wars of independence, when royalist armies from Peru held La Paz and Potosí until Sucre's victory in 1825.",
      "flag": "BOL_subject", "flag_canton": "PEU", "overlord": "PEU", "subject_type": "colony",
      "kind": "recognised", "tech_tier": 3,
@@ -3833,7 +3839,7 @@ POTENTIAL_NATIONS = [
          "law_protectionism",                 # trade_policy
      ]},
     # ---- unrecognised
-    {"id": "AZB_SHIRVAN", "tag": "AZB", "theme": "high_middle_ages", "name": "Shirvan", "subtitle": "Realm of the Shirvanshahs",
+    {"id": "AZB_SHIRVAN", "period": "medieval", "tag": "AZB", "theme": "high_middle_ages", "name": "Shirvan", "subtitle": "Realm of the Shirvanshahs",
      "flag": "AZB_shirvan",
      "description": "For a thousand years the Shirvanshahs ruled the land between the Kura and the Caucasus from Shamakhi and Baku, a crossroads of the silk and oil trades of the Caspian.",
      "kind": "unrecognised", "tech_tier": 4, "territory": {"states": ["STATE_AZERBAIJAN"]},
