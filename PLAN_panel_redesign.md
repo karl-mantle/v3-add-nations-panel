@@ -1,6 +1,6 @@
 # Plan: Buildings-style Nations panel
 
-Status: phase 1 (layout) done and tested in game; phase 2 (Nations filters) built, not yet tested in game. Phases 3-5 to do. This file is a `.md`, so `deploy.ps1`
+Status: phase 1 (layout) done and tested in game; phase 2 (Nations filters) done and tested in game. Phases 3-5 to do. This file is a `.md`, so `deploy.ps1`
 leaves it out of the release.
 
 ## Goal
@@ -155,7 +155,7 @@ Each phase ends with a regenerate, a diff and report check, and an in-game test 
 - Both pages' row tooltips show the capital's strategic region under the capital, the one the Region sort uses
   (the user's request).
 
-### Phase 2: Nations filters (built, not yet tested in game)
+### Phase 2: Nations filters (done, tested in game)
 
 Built as below, with these choices: filter values are numbers in global variables (`anp_f_<filter>`; 0 or unset is
 All), each sort order's fill is a scripted effect, and the current order is the global variable `anp_pn_order`. A
