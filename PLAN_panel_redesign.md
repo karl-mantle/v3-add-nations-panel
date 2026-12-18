@@ -1,13 +1,13 @@
 # Plan: Buildings-style Nations panel
 
-Status: phase 1 (layout) done and tested in game; phase 2 (Nations filters) done and tested in game; phase 3 (All Tags options) done and tested in game. Phases 4-5 to do. This file is a `.md`, so `deploy.ps1`
+Status: phase 1 (layout) done and tested in game; phase 2 (Nations filters) done and tested in game; phase 3 (All Tags options) done and tested in game; phase 4 (search) dropped: it cannot work (see Phase 4). Phase 5 to do. This file is a `.md`, so `deploy.ps1`
 leaves it out of the release.
 
 ## Goal
 
 Replace the three tabs (Nations, Empires, All Tags) with two pages laid out like vanilla's Buildings panel:
 
-- **Nations page** (the panel's first page): search bar, a **Filters** section that opens and closes, four sort
+- **Nations page** (the panel's first page): a search bar (dropped, see Phase 4), a **Filters** section that opens and closes, four sort
   columns, the scrolling list of rows (unchanged), and at the bottom a **View all tags** button.
 - **All Tags page**: the same layout, but an **Options** section instead of Filters. Options don't hide rows: they
   change how the nation is placed (or overwritten). A back arrow in the header returns to the Nations page, and the
@@ -118,7 +118,7 @@ Rules the generator applies (tell me if any is wrong):
   the nation (a republican HRE, for example); the tooltip warns of this. Working out every tag's name under every
   government is left for later.
 
-### Search (last, and may be dropped)
+### Search (dropped: see Phase 4)
 
 The data types dump has `PdxGuiEditboxGetText`, so the typed text can be read, likely as
 `ontextedited = "[GetVariableSystem.Set('anp_q', PdxGuiEditboxGetText(PdxGuiWidget.AccessSelf))]"`. There is no
@@ -211,10 +211,18 @@ Built as planned, with these choices:
 - Icons: `icons/law_icons/monarchy`, `parliamentary_republic`, `presidential_republic`, `council_republic`,
   `anarchy`, `single_party_state`, `theocracy`; subject icons as in phase 2. Status and territory need picking.
 
-### Phase 4: Search (optional)
+### Phase 4: Search (dropped, as it cannot work in 1.15)
 
-- Prototype with the Nations list first: the editbox, the prefix loc keys, `dynamicgridbox`.
-- If All Tags is too slow with it, search only the Nations page or drop search.
+Built and tried in game over four rounds, then dropped with the search bar itself (the user's choice over leaving a
+bar that does nothing). What the tests showed:
+
+- `PdxGuiEditboxGetText` returns a `CUTF8String`. A property can display it (a tooltip with
+  `[PdxGuiEditboxGetText(PdxGuiWidget.FindChild('...'))]` showed the typed text), but nothing else takes it:
+  `EqualTo_string` on it failed every frame ("FetchData failed" in `error.log`), and `GetVariableSystem.Set` with it,
+  with `.GetString` or with `Concatenate('x', ...)` stored nothing, though the same `onclick` stored a fixed string.
+- The editbox's `ontextedited` fires, but `PdxGuiEditboxGetText` gives nothing there, whichever widget it names.
+- So no row can be matched against what is typed. Only a function that turns a `CUTF8String` into a `CString`,
+  should a later data types dump show one, would make the prefix-key plan above work.
 
 ### Phase 5: Docs
 
@@ -229,5 +237,5 @@ Built as planned, with these choices:
 2. **Reading an option in the GUI**: is `EqualTo_string(GetGlobalVariable('anp_o_gov').GetFlagName, 'monarchy')`
    usable for the selected ring? Fallback: one existence variable per option value.
 3. **Decentralised tags** given other laws or a subject: confirm the "becomes unrecognised" rule behaves.
-4. **Search**: `PdxGuiEditboxGetText(PdxGuiWidget.AccessSelf)`, `Localize` of a missing key, `dynamicgridbox` speed.
+4. **Search**: settled, it cannot work (see Phase 4).
 5. **Multiplayer**: filters and options are shared by all players (accepted, like sorting).
