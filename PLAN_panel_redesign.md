@@ -1,6 +1,6 @@
 # Plan: Buildings-style Nations panel
 
-Status: phase 1 (layout) done and tested in game; phase 2 (Nations filters) done and tested in game; phase 3 (All Tags options) done and tested in game; phase 4 (search) dropped: it cannot work (see Phase 4). Phase 5 to do. This file is a `.md`, so `deploy.ps1`
+Status: phase 1 (layout) done and tested in game; phase 2 (Nations filters) done and tested in game; phase 3 (All Tags options) done and tested in game; phase 4 (search) dropped: it cannot work (see Phase 4); phase 5 (docs) done. The redesign is complete. This file is a `.md`, so `deploy.ps1`
 leaves it out of the release.
 
 ## Goal
@@ -224,9 +224,11 @@ bar that does nothing). What the tests showed:
 - So no row can be matched against what is typed. Only a function that turns a `CUTF8String` into a `CString`,
   should a later data types dump show one, would make the prefix-key plan above work.
 
-### Phase 5: Docs
+### Phase 5: Docs (done)
 
-- Rewrite CLAUDE.md's design rules for the new panel (tabs, categories, OPM and the `_opm` events all change).
+- CLAUDE.md's design rules were kept up to date phase by phase; phase 5 cleared what was left of the old panel
+  (the All Tags tab, the Nations page's region categories and the Place as OPM checkbox in `nations.py`'s comments
+  and the generator's header) and moved the fantasy nations list to the potential nations rule.
 
 ## In-game tests that decide details
 

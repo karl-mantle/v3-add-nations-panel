@@ -8,8 +8,10 @@ Edit these lists, then rerun _tools/render_flags.py (if panel entries changed) a
 
 The panel, opened by the button under the Ledger, is meant for observers. It places the
 POTENTIAL_NATIONS (with their own borders) and the ALL_TAGS (on their releasable land from the
-v3-all-tags-releasable mod, copied to _tools/all_tags_releasable.txt). With the panel's "Place as OPM" checkbox, any of them is placed on one
-province instead.
+v3-all-tags-releasable mod, copied to _tools/all_tags_releasable.txt, or _tools/anp_releasable.txt for the
+mod's own tags). The All Tags page's options (Status, Territory, Government, Subject) change how an All Tags
+nation is placed, e.g. on one province with Territory on Capital province; potential nations always take
+their whole land.
 
 "technologies": every technology an All Tags nation of that kind gets when it is placed. Potential nations
         give a vanilla tier instead ("tech_tier", below).
@@ -257,9 +259,6 @@ ILLYRIAN_PROVINCES = [
 ]
 
 # ---------------------------------------------------------------- the spawn panel
-# The Nations tab's categories are vanilla's strategic regions (common/strategic_regions): each
-# potential nation is in the one holding its capital state, worked out by the generator; the
-# dropdown shows All, then each region that has a nation, A to Z.
 # The mod's own dynamic names (vanilla's common/dynamic_country_names), by tag. The generator writes them
 # with the tag's vanilla names (common/dynamic_country_names/zz_anp_dynamic_country_names.txt) and their
 # names and adjectives (localization/english/anp_dynamic_names_l_english.yml). "trigger" is vanilla
@@ -486,8 +485,8 @@ THEMES = [("fantasy", "Fantasy nation", None),
         ("second_world_war", "Second World War", 1945),
         ("cold_war", "Cold War", 1991),
         ("modern", "Modern Era", 9999)]
-# The panel opened by the button under the Ledger lists these; clicking a row places it. Tabs:
-# Nations (POTENTIAL_NATIONS), Empires (nothing yet) and All Tags (ALL_TAGS).
+# The panel opened by the button under the Ledger lists these; clicking a row places it. Two pages:
+# Nations (POTENTIAL_NATIONS, with filters) and All Tags (ALL_TAGS, with options).
 # One entry per variant, so a tag can be listed more than once (1836 Russia and the USSR). A row is
 # greyed out while its tag exists.
 #   "id":        unique key (letters, digits and _). A placed potential nation gets the variable
@@ -539,9 +538,9 @@ THEMES = [("fantasy", "Fantasy nation", None),
 #       "states":   [...]        whole state regions
 #       "provinces": [...]       single provinces ("x1A2B3C"), e.g. one culture's part of a state
 #       "exclude_states": [...], "exclude_provinces": [...]
-#                All Tags nations get their land in the v3-all-tags-releasable mod. With Place as OPM, a
-#                potential nation gets only its capital province, an All Tags nation its own 1836
-#                province in its capital state, city hub first (or "province": "x1A2B3C").
+#                All Tags nations get their land in the v3-all-tags-releasable mod; with the Territory
+#                option on Capital province, their own 1836 province in their capital state, city hub
+#                first (or "province": "x1A2B3C").
 #   "variables": optional country variables set when placed, e.g. ["ROM_united_principality"],
 #                which vanilla's dynamic names and flags of WAL test for "United Principalities"
 #   "global_variables": optional global variables set when placed, for dynamic names that test one
@@ -4370,8 +4369,8 @@ POTENTIAL_NATIONS = [
      ]},
 ]
 
-# All Tags nations: the All Tags tab, in the same format (no territory): placed on their releasable land from
-# v3-all-tags-releasable, or with Place as OPM on one province.
+# All Tags nations: the All Tags page, in the same format (no territory): placed on their releasable land from
+# v3-all-tags-releasable (or _tools/anp_releasable.txt), or on the land the Territory option picks.
 # Their kind is vanilla's (country_type: recognized or colonial -> recognised, else unrecognised);
 # give "kind" to override it.
 ALL_TAGS = [

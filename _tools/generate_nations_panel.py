@@ -14,8 +14,9 @@ Potential nations get one of vanilla's starting technology tiers ("tech_tier") p
 It only places nations: their land, laws and technology. It adds no decisions or buildings.
 The panel lists POTENTIAL_NATIONS, placed with their own borders (taking that land whoever holds
 it), and ALL_TAGS, placed on their releasable land. It works on the vanilla map and on map mods that
-keep vanilla's states and provinces. On the All Tags page, its "Place as single province" checkbox
-places a nation on one province instead, to colonise from.
+keep vanilla's states and provinces. The Nations page filters its list; the All Tags page's options
+change how a tag is placed (Status, Territory, Government, Subject), e.g. on one province, to
+colonise from.
 """
 import os, re, sys, glob, colorsys, hashlib, collections, shutil, unicodedata
 
