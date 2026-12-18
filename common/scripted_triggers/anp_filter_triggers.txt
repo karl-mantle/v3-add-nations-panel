@@ -9,6 +9,19 @@ anp_f_is = {
 	}
 }
 
+# the All Tags page's options (global variables anp_o_<option>: unset or 0 for Original, else the
+# number of the value shown): O on value V
+anp_o_is = {
+	has_global_variable = anp_o_$O$
+	global_var:anp_o_$O$ = $V$
+}
+
+# O on anything but Original
+anp_o_set = {
+	has_global_variable = anp_o_$O$
+	NOT = { global_var:anp_o_$O$ = 0 }
+}
+
 # Availability: 1 while the tag is not in use, 2 while it is
 anp_f_avail = {
 	OR = {

@@ -1,0 +1,176 @@
+﻿namespace = anp_option
+
+# status: original
+anp_option.1 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_status value = 0 }
+	}
+}
+
+# status: recognised
+anp_option.2 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_status value = 1 }
+	}
+}
+
+# status: unrecognised
+anp_option.3 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_status value = 2 }
+	}
+}
+
+# territory: original
+anp_option.4 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_territory value = 0 }
+		anp_all_list_refill = yes
+	}
+}
+
+# territory: 1836
+anp_option.5 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_territory value = 1 }
+		anp_all_list_refill = yes
+	}
+}
+
+# territory: capital_state
+anp_option.6 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_territory value = 2 }
+		anp_all_list_refill = yes
+	}
+}
+
+# territory: capital_province
+anp_option.7 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_territory value = 3 }
+		anp_all_list_refill = yes
+	}
+}
+
+# gov: original
+anp_option.8 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_gov value = 0 }
+	}
+}
+
+# gov: monarchy
+anp_option.9 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_gov value = 1 }
+	}
+}
+
+# gov: democratic
+anp_option.10 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_gov value = 2 }
+	}
+}
+
+# gov: presidential
+anp_option.11 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_gov value = 3 }
+	}
+}
+
+# gov: council
+anp_option.12 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_gov value = 4 }
+	}
+}
+
+# gov: anarchist
+anp_option.13 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_gov value = 5 }
+	}
+}
+
+# gov: fascist
+anp_option.14 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_gov value = 6 }
+	}
+}
+
+# gov: theocracy
+anp_option.15 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_gov value = 7 }
+	}
+}
+
+# subject: independent
+anp_option.16 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_subject value = 0 }
+	}
+}
+
+# subject: protectorate
+anp_option.17 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_subject value = 1 }
+	}
+}
+
+# subject: puppet
+anp_option.18 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_subject value = 2 }
+	}
+}
+
+# subject: personal_union
+anp_option.19 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = anp_o_subject value = 3 }
+	}
+}

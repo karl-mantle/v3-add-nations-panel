@@ -264,3 +264,136 @@ anp_pn_filter_avail_2 = {
 		trigger_event = { id = anp_pn_filter.22 }
 	}
 }
+
+anp_option_status_0 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.1 }
+	}
+}
+
+anp_option_status_1 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.2 }
+	}
+}
+
+anp_option_status_2 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.3 }
+	}
+}
+
+anp_option_territory_0 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.4 }
+	}
+}
+
+anp_option_territory_1 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.5 }
+	}
+}
+
+anp_option_territory_2 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.6 }
+	}
+}
+
+anp_option_territory_3 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.7 }
+	}
+}
+
+anp_option_gov_0 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.8 }
+	}
+}
+
+anp_option_gov_1 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.9 }
+	}
+}
+
+anp_option_gov_2 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.10 }
+	}
+}
+
+anp_option_gov_3 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.11 }
+	}
+}
+
+anp_option_gov_4 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.12 }
+	}
+}
+
+anp_option_gov_5 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.13 }
+	}
+}
+
+anp_option_gov_6 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.14 }
+	}
+}
+
+anp_option_gov_7 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.15 }
+	}
+}
+
+anp_option_subject_0 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.16 }
+	}
+}
+
+anp_option_subject_1 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.17 }
+	}
+}
+
+anp_option_subject_2 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.18 }
+	}
+}
+
+anp_option_subject_3 = {
+	scope = country
+	effect = {
+		trigger_event = { id = anp_option.19 }
+	}
+}

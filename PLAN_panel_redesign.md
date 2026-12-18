@@ -1,6 +1,6 @@
 # Plan: Buildings-style Nations panel
 
-Status: phase 1 (layout) done and tested in game; phase 2 (Nations filters) done and tested in game. Phases 3-5 to do. This file is a `.md`, so `deploy.ps1`
+Status: phase 1 (layout) done and tested in game; phase 2 (Nations filters) done and tested in game; phase 3 (All Tags options) done and tested in game. Phases 4-5 to do. This file is a `.md`, so `deploy.ps1`
 leaves it out of the release.
 
 ## Goal
@@ -175,7 +175,30 @@ were too small); availability `generic_icons/green_checkmark` and `map_list_lock
   `puppet_15`, `personal_union_15`, `dominion_15` for subjects; `offer_recognition` / `request_recognition` for status.
   Period and availability need picking.
 
-### Phase 3: All Tags options
+### Phase 3: All Tags options (done, tested in game)
+
+Built as planned, with these choices:
+
+- **Fascist** is the corporate state with a single-party state and ethnostate: vanilla's fascist flags need the
+  corporate state (`coa_fascist_trigger`). **Anarchist** is the council republic with anarchy and cooperative
+  ownership, as anarchy needs cooperative ownership and that needs a council republic.
+- A tag's own law that a government leaves without a law it needs is replaced by its group's `LAW_FALLBACK`
+  (Subjecthood by National Supremacy, an elder council by Autocracy); every tag under every government is
+  checked when generating.
+- Each tag has a setup effect (`anp_setup_<tag>`), run by its placing and override events, built from shared
+  effects (each status's technology, each government's laws, the subject pact), so the events stay one per tag.
+- **Capital state** is the whole of the tag's capital state, whoever holds it.
+- Icons: Original uses the filters' All icon; Territory uses the clock (1836), the state icon (capital state) and
+  the establish-colony icon (capital province); Government the law icons; Status and Subject as on the Nations page.
+- The Government and Status notes (renaming, decentralised tags) are in the option buttons' tooltips, not each
+  row's.
+- **Observers:** the console fires the relay with no target, then on each fallback tag. Only the first relay to run
+  now queues its event (a two-day global variable, cleared when the event runs), so the overlord is the observed
+  country and an override is applied once. To test: observing, place a tag as a protectorate.
+- **Observers only while paused:** the first test crashed the game when Trucial States was placed while it ran (the
+  console racing the game's update). Every observer button (rows, filters, options, sorts, Load) is now greyed out
+  while the game runs, with a tooltip saying to pause.
+
 
 - Generator: options as global variables; one placing and one override event per tag with option branches; remove
   `LAND_EVENTS`' `_opm` set and its scripted GUIs, console commands and loc.

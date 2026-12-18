@@ -25,10 +25,17 @@ types anp_spawn_panel_types {
 				button = {
 					using = clean_button
 					size = { 100% 100% }
-					visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
+					visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), IsGamePaused)]"
 					block "anp_valid" {}
 					block "anp_console" {}
 					block "anp_tooltip" {}
+				}
+				button = {
+					using = clean_button
+					size = { 100% 100% }
+					visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(IsGamePaused))]"
+					enabled = no
+					tooltip = "ANP_PAUSE_TT"
 				}
 		}
 		# override mode on: place it while its tag is free, else apply it to that country
@@ -49,10 +56,17 @@ types anp_spawn_panel_types {
 				button = {
 					using = clean_button
 					size = { 100% 100% }
-					visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
+					visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), IsGamePaused)]"
 					block "anp_valid" {}
 					block "anp_console" {}
 					block "anp_tooltip" {}
+				}
+				button = {
+					using = clean_button
+					size = { 100% 100% }
+					visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(IsGamePaused))]"
+					enabled = no
+					tooltip = "ANP_PAUSE_TT"
 				}
 			}
 			widget = {
@@ -69,10 +83,17 @@ types anp_spawn_panel_types {
 				button = {
 					using = clean_button
 					size = { 100% 100% }
-					visible = "[And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid)]"
+					visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), IsGamePaused)]"
 					block "anp_ovalid" {}
 					block "anp_oconsole" {}
 					block "anp_tooltip" {}
+				}
+				button = {
+					using = clean_button
+					size = { 100% 100% }
+					visible = "[And(And(GetMetaPlayer.IsObserver, GetMetaPlayer.GetPlayedOrObservedCountry.IsValid), Not(IsGamePaused))]"
+					enabled = no
+					tooltip = "ANP_PAUSE_TT"
 				}
 			}
 		}
@@ -138,8 +159,8 @@ types anp_spawn_panel_types {
 	}
 
 	# under the name: a potential nation's subtitle (weak), an All Tags nation's capital state (plain,
-	# like the rank under a name in Diplomacy's Release Subject tab); _full and _opm are an All Tags
-	# row's two lands, shown by the Place as single province checkbox
+	# like the rank under a name in Diplomacy's Release Subject tab); an All Tags row's texts are those
+	# of the land its Territory option picks
 	type anp_row_sub = textbox {
 		position = { 80 29 }
 		size = { 360 20 }
@@ -149,18 +170,6 @@ types anp_spawn_panel_types {
 	}
 	type anp_row_sub_weak = anp_row_sub {
 		default_format = "#weak"
-	}
-	type anp_row_sub_weak_full = anp_row_sub_weak {
-		visible = "[Not(GetVariableSystem.Exists('anp_opm'))]"
-	}
-	type anp_row_sub_weak_opm = anp_row_sub_weak {
-		visible = "[GetVariableSystem.Exists('anp_opm')]"
-	}
-	type anp_row_sub_full = anp_row_sub {
-		visible = "[Not(GetVariableSystem.Exists('anp_opm'))]"
-	}
-	type anp_row_sub_opm = anp_row_sub {
-		visible = "[GetVariableSystem.Exists('anp_opm')]"
 	}
 	# its state count
 	type anp_row_count = textbox {
@@ -172,12 +181,6 @@ types anp_spawn_panel_types {
 		default_format = "#bold"
 		alwaystransparent = yes
 		tooltip = "ANP_STATES_TT"
-	}
-	type anp_row_count_full = anp_row_count {
-		visible = "[Not(GetVariableSystem.Exists('anp_opm'))]"
-	}
-	type anp_row_count_opm = anp_row_count {
-		visible = "[GetVariableSystem.Exists('anp_opm')]"
 	}
 
 	# the shared tooltip, laid out like vanilla's country tooltip (FancyTooltipWidgetType): flag, name
@@ -231,12 +234,6 @@ types anp_spawn_panel_types {
 		multiline = yes
 		maximumsize = { 400 -1 }
 	}
-	type anp_tt_text_full = anp_tt_text {
-		visible = "[Not(GetVariableSystem.Exists('anp_opm'))]"
-	}
-	type anp_tt_text_opm = anp_tt_text {
-		visible = "[GetVariableSystem.Exists('anp_opm')]"
-	}
 	type anp_tt_story = flowcontainer {
 		direction = vertical
 		tooltip_divider = {}
@@ -277,34 +274,32 @@ types anp_spawn_panel_types {
 			text = "[Localize(Concatenate('anp_pn_', CountryDefinition.GetCustom('anp_id')))]"
 		}
 		blockoverride "anp_lands" {
-			anp_row_sub_full = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_sub'))]" }
-			anp_row_count_full = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_states'))]" }
-			anp_row_sub_opm = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_sub_opm'))]" }
-			anp_row_count_opm = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_states_opm'))]" }
+			anp_row_sub = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), Select_CString(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1'), '_sub_1836', Select_CString(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2'), '_sub_cs', Select_CString(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)3'), '_sub_cp', '_sub')))))]" }
+			anp_row_count = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), Select_CString(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1'), '_states_1836', Select_CString(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2'), '_states_cs', Select_CString(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)3'), '_states_cp', '_states')))))]" }
 		}
 		blockoverride "anp_valid" {
-			enabled = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_spawn_opm_', 'anp_spawn_'), CountryDefinition.GetCustom('anp_id'))).IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			enabled = "[GetScriptedGui(Concatenate('anp_spawn_', CountryDefinition.GetCustom('anp_id'))).IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_execute" {
-			onclick = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_spawn_opm_', 'anp_spawn_'), CountryDefinition.GetCustom('anp_id'))).Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			onclick = "[GetScriptedGui(Concatenate('anp_spawn_', CountryDefinition.GetCustom('anp_id'))).Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_console" {
-			onclick = "[ExecuteConsoleCommands(Localize(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_console_opm_', 'anp_console_'), CountryDefinition.GetCustom('anp_id'))))]"
+			onclick = "[ExecuteConsoleCommands(Localize(Concatenate('anp_console_', CountryDefinition.GetCustom('anp_id'))))]"
 		}
 		blockoverride "anp_ovalid" {
-			enabled = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_override_opm_', 'anp_override_'), CountryDefinition.GetCustom('anp_id'))).IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			enabled = "[GetScriptedGui(Concatenate('anp_override_', CountryDefinition.GetCustom('anp_id'))).IsValid( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_oexecute" {
-			onclick = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_override_opm_', 'anp_override_'), CountryDefinition.GetCustom('anp_id'))).Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			onclick = "[GetScriptedGui(Concatenate('anp_override_', CountryDefinition.GetCustom('anp_id'))).Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_oconsole" {
-			onclick = "[ExecuteConsoleCommands(Localize(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_oconsole_opm_', 'anp_oconsole_'), CountryDefinition.GetCustom('anp_id'))))]"
+			onclick = "[ExecuteConsoleCommands(Localize(Concatenate('anp_oconsole_', CountryDefinition.GetCustom('anp_id'))))]"
 		}
 		blockoverride "anp_shown" {
-			visible = "[GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_spawn_opm_', 'anp_spawn_'), CountryDefinition.GetCustom('anp_id'))).IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+			visible = "[GetScriptedGui(Concatenate('anp_spawn_', CountryDefinition.GetCustom('anp_id'))).IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 		}
 		blockoverride "anp_taken" {
-			visible = "[Not(GetScriptedGui(Concatenate(Select_CString(GetVariableSystem.Exists('anp_opm'), 'anp_spawn_opm_', 'anp_spawn_'), CountryDefinition.GetCustom('anp_id'))).IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
+			visible = "[Not(GetScriptedGui(Concatenate('anp_spawn_', CountryDefinition.GetCustom('anp_id'))).IsShown( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End ))]"
 		}
 		blockoverride "anp_tooltip" {
 			tooltipwidget = { anp_all_tooltip = {} }
@@ -327,8 +322,7 @@ types anp_spawn_panel_types {
 			framesize = "[GetMediumFlagFrameSize]"
 		}
 		blockoverride "anp_body" {
-			anp_tt_text_full = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_tt'))]" }
-			anp_tt_text_opm = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), '_tt_opm'))]" }
+			anp_tt_text = { text = "[Localize(Concatenate3('anp_pn_', CountryDefinition.GetCustom('anp_id'), Select_CString(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1'), '_tt_1836', Select_CString(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2'), '_tt_cs', Select_CString(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)3'), '_tt_cp', '_tt')))))]" }
 		}
 	}
 
@@ -594,6 +588,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_status_0').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -610,6 +605,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.1')]"
 									}
@@ -617,7 +613,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_STATUS_ALL_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_STATUS_ALL_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_status').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
@@ -630,6 +626,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_status_1').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -646,6 +643,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.2')]"
 									}
@@ -653,7 +651,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/lens_toolbar_icons/offer_recognition.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_STATUS_RECOGNISED_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_STATUS_RECOGNISED_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_status').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
@@ -666,6 +664,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_status_2').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -682,6 +681,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.3')]"
 									}
@@ -689,7 +689,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/lens_toolbar_icons/ask_for_recognition.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_STATUS_UNRECOGNISED_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_STATUS_UNRECOGNISED_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_status').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
@@ -715,6 +715,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_rank_0').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -731,6 +732,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.4')]"
 									}
@@ -738,7 +740,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_RANK_ALL_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_RANK_ALL_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_rank').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
@@ -751,6 +753,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_rank_1').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -767,6 +770,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.5')]"
 									}
@@ -774,7 +778,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/flag/power_rank_04.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_RANK_GREAT_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_RANK_GREAT_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_rank').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
@@ -787,6 +791,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_rank_2').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -803,6 +808,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.6')]"
 									}
@@ -810,7 +816,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/flag/power_rank_03.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_RANK_MAJOR_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_RANK_MAJOR_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_rank').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
@@ -823,6 +829,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_rank_3').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -839,6 +846,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.7')]"
 									}
@@ -846,7 +854,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/flag/power_rank_02.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_RANK_MINOR_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_RANK_MINOR_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_rank').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)3')]"
@@ -859,6 +867,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_rank_4').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -875,6 +884,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.8')]"
 									}
@@ -882,7 +892,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/flag/power_rank_01.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_RANK_INSIGNIFICANT_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_RANK_INSIGNIFICANT_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_rank').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)4')]"
@@ -908,6 +918,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_period_0').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -924,6 +935,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.9')]"
 									}
@@ -931,7 +943,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_PERIOD_ALL_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_PERIOD_ALL_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_period').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
@@ -944,6 +956,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_period_1').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -960,6 +973,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.10')]"
 									}
@@ -967,7 +981,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/generic_icons/levels1.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_PERIOD_MEDIEVAL_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_PERIOD_MEDIEVAL_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_period').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
@@ -980,6 +994,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_period_2').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -996,6 +1011,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.11')]"
 									}
@@ -1003,7 +1019,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/generic_icons/levels2.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_PERIOD_EARLY_MODERN_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_PERIOD_EARLY_MODERN_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_period').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
@@ -1016,6 +1032,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_period_3').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -1032,6 +1049,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.12')]"
 									}
@@ -1039,7 +1057,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/generic_icons/levels3.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_PERIOD_POST_1836_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_PERIOD_POST_1836_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_period').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)3')]"
@@ -1052,6 +1070,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_period_4').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -1068,6 +1087,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.13')]"
 									}
@@ -1075,7 +1095,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/generic_icons/cultural_fervor.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_PERIOD_FICTIONAL_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_PERIOD_FICTIONAL_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_period').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)4')]"
@@ -1101,6 +1121,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_subject_0').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -1117,6 +1138,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.14')]"
 									}
@@ -1124,7 +1146,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_SUBJECT_ALL_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_SUBJECT_ALL_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
@@ -1137,6 +1159,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_subject_1').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -1153,6 +1176,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.15')]"
 									}
@@ -1160,7 +1184,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/lens_toolbar_icons/guarantee_independence.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_SUBJECT_INDEPENDENT_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_SUBJECT_INDEPENDENT_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
@@ -1173,6 +1197,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_subject_2').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -1189,6 +1214,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.16')]"
 									}
@@ -1196,7 +1222,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/lens_toolbar_icons/protectorate.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_SUBJECT_PROTECTORATE_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_SUBJECT_PROTECTORATE_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
@@ -1209,6 +1235,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_subject_3').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -1225,6 +1252,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.17')]"
 									}
@@ -1232,7 +1260,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/lens_toolbar_icons/puppet.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_SUBJECT_PUPPET_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_SUBJECT_PUPPET_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)3')]"
@@ -1245,6 +1273,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_subject_4').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -1261,6 +1290,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.18')]"
 									}
@@ -1268,7 +1298,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/lens_toolbar_icons/colony.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_SUBJECT_COLONIAL_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_SUBJECT_COLONIAL_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)4')]"
@@ -1281,6 +1311,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_subject_5').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -1297,6 +1328,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.19')]"
 									}
@@ -1304,7 +1336,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/lens_toolbar_icons/personal_union.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_SUBJECT_PERSONAL_UNION_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_SUBJECT_PERSONAL_UNION_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)5')]"
@@ -1330,6 +1362,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_avail_0').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -1346,6 +1379,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.20')]"
 									}
@@ -1353,7 +1387,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_AVAIL_ALL_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_AVAIL_ALL_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_avail').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
@@ -1366,6 +1400,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_avail_1').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -1382,6 +1417,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.21')]"
 									}
@@ -1389,7 +1425,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/generic_icons/green_checkmark.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_AVAIL_AVAILABLE_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_AVAIL_AVAILABLE_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_avail').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
@@ -1402,6 +1438,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
 									blockoverride "line_button_onclick" {
 										onclick = "[GetScriptedGui('anp_pn_filter_avail_2').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
 									}
@@ -1418,6 +1455,7 @@ types anp_spawn_panel_types {
 								building_browser_filter_line_button = {
 									size = { 100% 100% }
 									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
 									blockoverride "line_button_onclick" {
 										onclick = "[ExecuteConsoleCommands('event anp_pn_filter.22')]"
 									}
@@ -1425,7 +1463,7 @@ types anp_spawn_panel_types {
 										texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
 									}
 									blockoverride "line_button_tooltip" {
-										tooltip = "ANP_F_AVAIL_IN_USE_TT"
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_F_AVAIL_IN_USE_TT', 'ANP_PAUSE_TT'))]"
 									}
 									blockoverride "line_button_selected" {
 										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_f_avail').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
@@ -1463,7 +1501,7 @@ types anp_spawn_panel_types {
 					}
 					blockoverride "right_text" {
 						section_header_right_text = {
-							text = "ANP_OPTIONS_DEFAULT"
+							text = "[Localize(Select_CString(Or(Or(Or(Not(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_status').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')), Not(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0'))), Not(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0'))), Not(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0'))), 'ANP_OPTIONS_ON', 'ANP_OPTIONS_DEFAULT'))]"
 						}
 					}
 					blockoverride "onclick" {
@@ -1483,6 +1521,780 @@ types anp_spawn_panel_types {
 					margin_top = 5
 					direction = vertical
 					minimumsize = { 554 -1 }
+					building_browser_filter_line = {
+						blockoverride "line_size" {
+							size = { 540 38 }
+						}
+						blockoverride "filter_line_label" {
+							text = "ANP_O_STATUS"
+						}
+						blockoverride "filter_line_active_visible" {
+							visible = "[Not(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_status').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0'))]"
+						}
+						blockoverride "filter_line_buttons" {
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_status_0').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_STATUS_ORIGINAL_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_status').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.1')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_STATUS_ORIGINAL_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_status').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_status_1').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/offer_recognition.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_STATUS_RECOGNISED_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_status').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.2')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/offer_recognition.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_STATUS_RECOGNISED_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_status').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_status_2').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/ask_for_recognition.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_STATUS_UNRECOGNISED_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_status').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.3')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/ask_for_recognition.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_STATUS_UNRECOGNISED_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_status').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
+									}
+								}
+							}
+						}
+					}
+					building_browser_filter_line = {
+						blockoverride "line_size" {
+							size = { 540 38 }
+						}
+						blockoverride "filter_line_label" {
+							text = "ANP_O_TERRITORY"
+						}
+						blockoverride "filter_line_active_visible" {
+							visible = "[Not(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0'))]"
+						}
+						blockoverride "filter_line_buttons" {
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_territory_0').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_TERRITORY_ORIGINAL_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.4')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_TERRITORY_ORIGINAL_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_territory_1').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/generic_icons/clock.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_TERRITORY_1836_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.5')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/generic_icons/clock.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_TERRITORY_1836_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_territory_2').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/generic_icons/state.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_TERRITORY_CAPITAL_STATE_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.6')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/generic_icons/state.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_TERRITORY_CAPITAL_STATE_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_territory_3').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/establish_colony.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_TERRITORY_CAPITAL_PROVINCE_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)3')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.7')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/establish_colony.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_TERRITORY_CAPITAL_PROVINCE_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_territory').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)3')]"
+									}
+								}
+							}
+						}
+					}
+					building_browser_filter_line = {
+						blockoverride "line_size" {
+							size = { 540 38 }
+						}
+						blockoverride "filter_line_label" {
+							text = "ANP_O_GOV"
+						}
+						blockoverride "filter_line_active_visible" {
+							visible = "[Not(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0'))]"
+						}
+						blockoverride "filter_line_buttons" {
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_gov_0').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_GOV_ORIGINAL_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.8')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_all.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_GOV_ORIGINAL_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_gov_1').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/monarchy.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_GOV_MONARCHY_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.9')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/monarchy.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_GOV_MONARCHY_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_gov_2').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/parliamentary_republic.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_GOV_DEMOCRATIC_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.10')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/parliamentary_republic.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_GOV_DEMOCRATIC_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_gov_3').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/presidential_republic.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_GOV_PRESIDENTIAL_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)3')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.11')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/presidential_republic.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_GOV_PRESIDENTIAL_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)3')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_gov_4').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/council_republic.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_GOV_COUNCIL_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)4')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.12')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/council_republic.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_GOV_COUNCIL_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)4')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_gov_5').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/anarchy.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_GOV_ANARCHIST_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)5')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.13')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/anarchy.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_GOV_ANARCHIST_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)5')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_gov_6').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/single_party_state.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_GOV_FASCIST_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)6')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.14')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/single_party_state.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_GOV_FASCIST_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)6')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_gov_7').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/theocracy.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_GOV_THEOCRACY_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)7')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.15')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/law_icons/theocracy.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_GOV_THEOCRACY_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_gov').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)7')]"
+									}
+								}
+							}
+						}
+					}
+					building_browser_filter_line = {
+						blockoverride "line_size" {
+							size = { 540 38 }
+						}
+						blockoverride "filter_line_label" {
+							text = "ANP_O_SUBJECT"
+						}
+						blockoverride "filter_line_active_visible" {
+							visible = "[Not(EqualTo_CFixedPoint(GetGlobalVariable('anp_o_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0'))]"
+						}
+						blockoverride "filter_line_buttons" {
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_subject_0').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/guarantee_independence.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_SUBJECT_INDEPENDENT_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.16')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/guarantee_independence.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_SUBJECT_INDEPENDENT_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)0')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_subject_1').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/protectorate.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_SUBJECT_PROTECTORATE_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.17')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/protectorate.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_SUBJECT_PROTECTORATE_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)1')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_subject_2').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/puppet.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_SUBJECT_PUPPET_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.18')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/puppet.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_SUBJECT_PUPPET_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)2')]"
+									}
+								}
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[Not(GetMetaPlayer.IsObserver)]"
+									
+									blockoverride "line_button_onclick" {
+										onclick = "[GetScriptedGui('anp_option_subject_3').Execute( GuiScope.SetRoot( GetMetaPlayer.GetPlayedOrObservedCountry.MakeScope ).End )]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/personal_union.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "ANP_O_SUBJECT_PERSONAL_UNION_TT"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)3')]"
+									}
+								}
+								building_browser_filter_line_button = {
+									size = { 100% 100% }
+									visible = "[GetMetaPlayer.IsObserver]"
+									enabled = "[IsGamePaused]"
+									blockoverride "line_button_onclick" {
+										onclick = "[ExecuteConsoleCommands('event anp_option.19')]"
+									}
+									blockoverride "line_button_icon_texture" {
+										texture = "gfx/interface/icons/lens_toolbar_icons/personal_union.dds"
+									}
+									blockoverride "line_button_tooltip" {
+										tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_O_SUBJECT_PERSONAL_UNION_TT', 'ANP_PAUSE_TT'))]"
+									}
+									blockoverride "line_button_selected" {
+										visible = "[EqualTo_CFixedPoint(GetGlobalVariable('anp_o_subject').GetValueWithDefault('(CFixedPoint)0'), '(CFixedPoint)3')]"
+									}
+								}
+							}
+						}
+					}
 					widget = {
 						size = { 540 38 }
 						button_checkbox_label = {
@@ -1495,21 +2307,6 @@ types anp_spawn_panel_types {
 							}
 							blockoverride "text" {
 								text = "ANP_OVERRIDE_MODE"
-							}
-						}
-					}
-					widget = {
-						size = { 540 38 }
-						button_checkbox_label = {
-							position = { 12 0 }
-							parentanchor = vcenter
-							tooltip = "ANP_OPM_MODE_TT"
-							onclick = "[GetVariableSystem.Toggle( 'anp_opm' )]"
-							blockoverride "checkbox" {
-								checked = "[GetVariableSystem.Exists( 'anp_opm' )]"
-							}
-							blockoverride "text" {
-								text = "ANP_OPM_MODE"
 							}
 						}
 					}
@@ -1547,10 +2344,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_NAME"
-						tooltip = "ANP_COL_NAME_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_NAME_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_desc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.2')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
@@ -1559,10 +2357,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_NAME"
-						tooltip = "ANP_COL_NAME_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_NAME_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort')))), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.1')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(Or(GetVariableSystem.HasValue('anp_pn_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_pn_sort'))), GetVariableSystem.HasValue('anp_pn_sort', 'name_desc'))]"
@@ -1598,10 +2397,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_TAG"
-						tooltip = "ANP_COL_TAG_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_TAG_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_desc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.4')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
@@ -1610,10 +2410,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_TAG"
-						tooltip = "ANP_COL_TAG_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_TAG_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc')), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'tag_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.3')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'tag_desc'))]"
@@ -1649,10 +2450,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_CULTURE"
-						tooltip = "ANP_COL_CULTURE_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_CULTURE_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'culture_asc'), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'culture_desc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'culture_desc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.6')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'culture_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'culture_desc'))]"
@@ -1661,10 +2463,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_CULTURE"
-						tooltip = "ANP_COL_CULTURE_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_CULTURE_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'culture_asc')), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'culture_asc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'culture_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.5')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'culture_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'culture_desc'))]"
@@ -1700,10 +2503,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_REGION"
-						tooltip = "ANP_COL_REGION_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_REGION_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(GetVariableSystem.HasValue('anp_pn_sort', 'region_asc'), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'region_desc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'region_desc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.8')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'region_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'region_desc'))]"
@@ -1712,10 +2516,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_REGION"
-						tooltip = "ANP_COL_REGION_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_REGION_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(Not(GetVariableSystem.HasValue('anp_pn_sort', 'region_asc')), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'region_asc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'region_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.7')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(GetVariableSystem.HasValue('anp_pn_sort', 'region_asc'), GetVariableSystem.HasValue('anp_pn_sort', 'region_desc'))]"
@@ -1755,10 +2560,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_NAME"
-						tooltip = "ANP_COL_NAME_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_NAME_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(Or(GetVariableSystem.HasValue('anp_all_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_all_sort'))), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'name_desc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'name_desc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_all_list.2')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(Or(GetVariableSystem.HasValue('anp_all_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_all_sort'))), GetVariableSystem.HasValue('anp_all_sort', 'name_desc'))]"
@@ -1767,10 +2573,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_NAME"
-						tooltip = "ANP_COL_NAME_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_NAME_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(Not(Or(GetVariableSystem.HasValue('anp_all_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_all_sort')))), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'name_asc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'name_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_all_list.1')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(Or(GetVariableSystem.HasValue('anp_all_sort', 'name_asc'), Not(GetVariableSystem.Exists('anp_all_sort'))), GetVariableSystem.HasValue('anp_all_sort', 'name_desc'))]"
@@ -1806,10 +2613,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_TAG"
-						tooltip = "ANP_COL_TAG_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_TAG_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(GetVariableSystem.HasValue('anp_all_sort', 'tag_asc'), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'tag_desc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'tag_desc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_all_list.4')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(GetVariableSystem.HasValue('anp_all_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_all_sort', 'tag_desc'))]"
@@ -1818,10 +2626,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_TAG"
-						tooltip = "ANP_COL_TAG_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_TAG_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(Not(GetVariableSystem.HasValue('anp_all_sort', 'tag_asc')), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'tag_asc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'tag_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_all_list.3')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(GetVariableSystem.HasValue('anp_all_sort', 'tag_asc'), GetVariableSystem.HasValue('anp_all_sort', 'tag_desc'))]"
@@ -1857,10 +2666,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_CULTURE"
-						tooltip = "ANP_COL_CULTURE_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_CULTURE_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(GetVariableSystem.HasValue('anp_all_sort', 'culture_asc'), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'culture_desc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'culture_desc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_all_list.6')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(GetVariableSystem.HasValue('anp_all_sort', 'culture_asc'), GetVariableSystem.HasValue('anp_all_sort', 'culture_desc'))]"
@@ -1869,10 +2679,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_CULTURE"
-						tooltip = "ANP_COL_CULTURE_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_CULTURE_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(Not(GetVariableSystem.HasValue('anp_all_sort', 'culture_asc')), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'culture_asc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'culture_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_all_list.5')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(GetVariableSystem.HasValue('anp_all_sort', 'culture_asc'), GetVariableSystem.HasValue('anp_all_sort', 'culture_desc'))]"
@@ -1908,10 +2719,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_REGION"
-						tooltip = "ANP_COL_REGION_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_REGION_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(GetVariableSystem.HasValue('anp_all_sort', 'region_asc'), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'region_desc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'region_desc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_all_list.8')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(GetVariableSystem.HasValue('anp_all_sort', 'region_asc'), GetVariableSystem.HasValue('anp_all_sort', 'region_desc'))]"
@@ -1920,10 +2732,11 @@ types anp_spawn_panel_types {
 					sort_button = {
 						size = { 100% 100% }
 						text = "ANP_COL_REGION"
-						tooltip = "ANP_COL_REGION_TT"
+						tooltip = "[Localize(Select_CString(IsGamePaused, 'ANP_COL_REGION_TT', 'ANP_PAUSE_TT'))]"
 						align = nobaseline
 						visible = "[And(Not(GetVariableSystem.HasValue('anp_all_sort', 'region_asc')), GetMetaPlayer.IsObserver)]"
-						onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'region_asc' )]"
+						enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'region_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_all_list.7')]"
 						blockoverride "selected_visibility" {
 							visible = "[Or(GetVariableSystem.HasValue('anp_all_sort', 'region_asc'), GetVariableSystem.HasValue('anp_all_sort', 'region_desc'))]"
@@ -2045,7 +2858,8 @@ types anp_spawn_panel_types {
 				button_standard = {
 					size = { 100% 100% }
 					visible = "[GetMetaPlayer.IsObserver]"
-					onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'name_asc' )]"
+					enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_all_sort', 'name_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_all_list.1')]"
 					textbox = {
 						size = { 100% 100% }
@@ -2074,7 +2888,8 @@ types anp_spawn_panel_types {
 				button_standard = {
 					size = { 100% 100% }
 					visible = "[GetMetaPlayer.IsObserver]"
-					onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
+					enabled = "[IsGamePaused]"
+							onclick = "[GetVariableSystem.Set( 'anp_pn_sort', 'name_asc' )]"
 							onclick = "[ExecuteConsoleCommands('event anp_pn_list.1')]"
 					textbox = {
 						size = { 100% 100% }
