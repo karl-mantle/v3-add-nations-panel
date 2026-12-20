@@ -1,6 +1,5 @@
-# The mod's own tags (NEW_TAGS) as releasable countries, hand-edited in vanilla's format: the generator
-# copies it to common/country_creation/anp_releasable_countries.txt (so they can be released through
-# Diplomacy) and adds it to v3-all-tags-releasable's list (_tools/all_tags_releasable.txt) for the All Tags list.
+﻿# Added Flavour's own countries (af_countries.txt) as releasable countries, so they can be released through
+# Diplomacy. Hand-edited. Add Nations Panel copies this file in and adds it to v3-all-tags-releasable's list.
 # A tag's land is its own core land (its Nations entry's, or the states named), not its greatest extent.
 
 # DAL Dalmatia: Dalmatia with Ragusa, and Kotor

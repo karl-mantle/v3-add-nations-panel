@@ -26,7 +26,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nations import POTENTIAL_NATIONS, ALL_TAGS, ALL_TAGS_LAWS, ALL_TAGS_REPUBLICS, NEW_TAGS   # noqa: E402
+from nations import POTENTIAL_NATIONS, ALL_TAGS, ALL_TAGS_LAWS, ALL_TAGS_REPUBLICS   # noqa: E402
 
 W, H = 144, 96                       # 3:2 like vanilla flags; a multiple of 4 for DXT5
 FALLBACK_COA = "SPA_anarchist"       # drawn for entries with no coat of arms: a black and red diagonal
@@ -92,9 +92,10 @@ def get_all(items, key):
 # ---------------------------------------------------------------- vanilla data
 variables = {}
 coas = {}
-# vanilla's, then the mod's own (_tools/anp_coat_of_arms.txt, for entries vanilla has no flag for)
+# vanilla's, then Added Flavour's (copied into common/ by the generator: its own countries' and the
+# panel's coats of arms vanilla has none for, and its extra flags)
 for f in sorted(glob.glob(os.path.join(C, "coat_of_arms", "coat_of_arms", "*.txt"))) + \
-        [os.path.join(MOD, "_tools", "anp_coat_of_arms.txt")]:
+        sorted(glob.glob(os.path.join(MOD, "common", "coat_of_arms", "coat_of_arms", "*.txt"))):
     text = open(f, encoding="utf-8-sig").read()
     # @variables, at the top of a file or inside a coat of arms (treated as global: names are unique)
     for name, val in re.findall(r"@(\w+)\s*=\s*(@\[[^\]]*\]|[^\s{}#]+)", re.sub(r"#[^\n]*", "", text)):
@@ -149,9 +150,11 @@ def script(f):
 
 flag_defs = {}       # tag -> [(priority, trigger or None, coa)]
 subject_cantons = {}  # coa -> the canton a country with that flag puts on its subjects' flags
-# vanilla's, then the mod's own (_tools/anp_flag_definitions.txt, for its NEW_TAGS)
-for f in sorted(glob.glob(os.path.join(C, "flag_definitions", "*.txt"))) + \
-        [os.path.join(MOD, "_tools", "anp_flag_definitions.txt")]:
+# vanilla's, each replaced by Added Flavour's file of the same name if it has one (copied into common/ by
+# the generator; its 00_flag_definitions.txt holds vanilla's with its own countries' flags added), as in game
+_fd_files = {os.path.basename(f): f for f in glob.glob(os.path.join(C, "flag_definitions", "*.txt"))}
+_fd_files.update({os.path.basename(f): f for f in glob.glob(os.path.join(MOD, "common", "flag_definitions", "*.txt"))})
+for f in [_fd_files[n] for n in sorted(_fd_files)]:
     for k, v in script(f):
         if k and isinstance(v, list):
             defs = [d for d in get_all(v, "flag_definition") if isinstance(d, list)]
@@ -175,13 +178,12 @@ for f in glob.glob(os.path.join(C, "laws", "*.txt")):
             if get(v, "parent"):
                 law_parent[k] = get(v, "parent")
 country_def = {}
-for f in glob.glob(os.path.join(C, "country_definitions", "*.txt")):
+# vanilla's, then Added Flavour's own countries (copied into common/ by the generator)
+for f in glob.glob(os.path.join(C, "country_definitions", "*.txt")) + \
+        glob.glob(os.path.join(MOD, "common", "country_definitions", "*.txt")):
     for k, v in script(f):
         if k and isinstance(v, list):
             country_def[k] = v
-for t in NEW_TAGS:   # the mod's own tags, as the generator defines them
-    country_def[t["tag"]] = [("country_type", t["country_type"]), ("cultures", list(t["cultures"]))] + \
-        ([("religion", t["religion"])] if t.get("religion") else [])
 
 # Vanilla's 1836 start, for the canton an overlord puts on its subjects' flags (its flag as it was at
 # the start, e.g. GBR's 1801 Union Flag, as it holds Irish land): each country's laws (its history's

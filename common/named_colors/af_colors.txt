@@ -1,0 +1,8 @@
+﻿# Flag colours used by this mod that vanilla does not define.
+colors = {
+	green_vibrant = hsv360 { 120 100 65 }
+	mauve = hsv360 { 172 64 54 }
+	estonia_violet = hsv360 { 272 60 50 }
+	karelia_fascist_red = rgb { 184 0 0 }
+	karelia_fascist_green = rgb { 50 101 72 }
+}

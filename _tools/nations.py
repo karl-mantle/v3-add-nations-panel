@@ -259,202 +259,11 @@ ILLYRIAN_PROVINCES = [
 ]
 
 # ---------------------------------------------------------------- the spawn panel
-# The mod's own dynamic names (vanilla's common/dynamic_country_names), by tag. The generator writes them
-# with the tag's vanilla names (common/dynamic_country_names/zz_anp_dynamic_country_names.txt) and their
-# names and adjectives (localization/english/anp_dynamic_names_l_english.yml). "trigger" is vanilla
-# script, as in vanilla's file. An optional "flag" (a coat of arms) is flown whenever the trigger holds;
-# or "flag_of" (a tag) flies that country's own flag, as its laws give it (the generator copies its vanilla
-# flag definitions with their triggers tested on it: the Malvinas and Guayana Esequiba fly their overlord's).
-DYNAMIC_NAMES = {
-    "LIV": [
-        # the user's rules: a theocratic Livonia is the Livonian Order, Germany's subject Livland, and
-        # Russia's subject the Governorate of Livonia (the Russian Empire's Livland governorate; the
-        # user had suggested Latgale, but that was Polish Livonia, in Vitebsk governorate under Russia)
-        {"key": "anp_dyn_c_livonian_order", "name": "Livonian Order", "adjective": "Livonian", "priority": 10,
-         "trigger": """exists = scope:actor
-scope:actor ?= { has_law_or_variant = law_type:law_theocracy }"""},
-        {"key": "anp_dyn_c_livland", "name": "Livland", "adjective": "Livlandish", "priority": 20,
-         "trigger": """exists = scope:actor
-scope:actor ?= { is_subject_of = c:GER }"""},
-        {"key": "anp_dyn_c_livonia_governorate", "name": "Governorate of Livonia", "adjective": "Livonian", "priority": 20,
-         "trigger": """exists = scope:actor
-scope:actor ?= { is_subject_of = c:RUS }"""},
-    ],
-    "MOV": [
-        # the user's rule: Moravia holding land beyond Moravia is Great Moravia
-        {"key": "anp_dyn_c_great_moravia", "name": "Great Moravia", "adjective": "Great Moravian", "priority": 10,
-         "trigger": """exists = scope:actor
-scope:actor ?= {
-	any_scope_state = {
-		NOT = { state_region = s:STATE_MORAVIA }
-	}
-}"""},
-    ],
-    "VRD": [
-        # the user's rule: Vardaria is Macedonia unless Greek Macedonia (MCD) exists
-        {"key": "anp_dyn_c_vardar_macedonia", "name": "Macedonia", "adjective": "Macedonian", "priority": 10,
-         "trigger": """exists = scope:actor
-scope:actor ?= {
-	NOT = { exists = c:MCD }
-}"""},
-    ],
-    "GEN": [
-        # the user's: Genoa as France's subject republic is the Ligurian Republic (1797-1805)
-        {"key": "anp_dyn_c_ligurian_republic", "name": "Ligurian Republic", "adjective": "Ligurian", "priority": 10,
-         "flag": "GEN_ligurian",
-         "trigger": """exists = scope:actor
-scope:actor ?= {
-	is_subject_of = c:FRA
-	country_has_monarchy_law = no
-}"""},
-    ],
-    "SAA": [
-        # the user's: the Saar as France's subject is the Saar Protectorate (1947-1956)
-        {"key": "anp_dyn_c_saar_protectorate", "name": "Saar Protectorate", "adjective": "Saarlander", "priority": 10,
-         "trigger": """exists = scope:actor
-scope:actor ?= { is_subject_of = c:FRA }"""},
-    ],
-    "QUE": [
-        # the user's rule: Quebec as France's subject is Canada, as the St Lawrence colony of New France was
-        {"key": "anp_dyn_c_french_canada", "name": "Canada", "adjective": "Canadian", "priority": 10,
-         "trigger": """exists = scope:actor
-scope:actor ?= { is_subject_of = c:FRA }"""},
-    ],
-    "NEW": [
-        # the user's rule: Newfoundland as France's subject is Terre-Neuve, the French colony of Plaisance's island
-        {"key": "anp_dyn_c_terre_neuve", "name": "Terre-Neuve", "adjective": "Terre-Neuvien", "priority": 10,
-         "trigger": """exists = scope:actor
-scope:actor ?= { is_subject_of = c:FRA }"""},
-    ],
-    "NOL": [
-        # the user's rule: Northumbria as Britain's subject is Northumberland
-        {"key": "anp_dyn_c_northumberland", "name": "Northumberland", "adjective": "Northumbrian", "priority": 10,
-         "trigger": """exists = scope:actor
-scope:actor ?= { is_subject_of = c:GBR }"""},
-    ],
-    "GER": [
-        # the user's rule: a German republic holding none of the states that made up East Germany
-        {"key": "anp_dyn_c_west_germany", "name": "West Germany", "adjective": "West German", "priority": 10,
-         "trigger": """scope:actor ?= {
-	country_has_monarchy_law = no
-	NOT = {
-		any_scope_state = {
-			OR = {
-				state_region = s:STATE_SAXONY
-				state_region = s:STATE_ANHALT
-				state_region = s:STATE_MECKLENBURG
-				state_region = s:STATE_BRANDENBURG
-			}
-		}
-	}
-}"""},
-    ],
-    "SAR": [
-        # the user's rule, like vanilla's Sicily and Naples for the Two Sicilies: the island alone is
-        # Sardinia (with the island's modern flag), the mainland alone Piedmont
-        {"key": "anp_dyn_c_sardinia", "name": "Sardinia", "adjective": "Sardinian", "priority": 0,
-         "flag": "anp_SAR_sardinia",
-         "trigger": """exists = scope:actor
-scope:actor ?= {
-	owns_entire_state_region = STATE_SARDINIA
-	NOT = { owns_entire_state_region = STATE_PIEDMONT }
-}"""},
-        {"key": "anp_dyn_c_piedmont", "name": "Piedmont", "adjective": "Piedmontese", "priority": 0,
-         "trigger": """exists = scope:actor
-scope:actor ?= {
-	NOT = { owns_entire_state_region = STATE_SARDINIA }
-	owns_entire_state_region = STATE_PIEDMONT
-}"""},
-    ],
-    "FLK": [
-        # the user's rule: the Falklands as Argentina's or Spain's subject are the Islas Malvinas, flying
-        # their overlord's flag (Buenos Aires' Malvinas of 1829-33, Spain's Puerto Soledad of 1767-1811)
-        {"key": "anp_dyn_c_malvinas", "name": "Islas Malvinas", "adjective": "Malvinense", "priority": 10, "flag_of": "ARG",
-         "trigger": """exists = scope:actor
-scope:actor ?= { is_subject_of = c:ARG }"""},
-        {"key": "anp_dyn_c_malvinas_spa", "name": "Islas Malvinas", "adjective": "Malvinense", "priority": 10, "flag_of": "SPA",
-         "trigger": """exists = scope:actor
-scope:actor ?= { is_subject_of = c:SPA }"""},
-    ],
-    "GUY": [
-        # the user's rule: British Guiana as Venezuela's or Spain's subject is Guayana Esequiba, flying its
-        # overlord's own flag, whichever its laws give it (as the Malvinas)
-        {"key": "anp_dyn_c_guayana_esequiba", "name": "Guayana Esequiba", "adjective": "Esequibano", "priority": 10,
-         "flag_of": "VNZ",
-         "trigger": """exists = scope:actor
-scope:actor ?= { is_subject_of = c:VNZ }"""},
-        {"key": "anp_dyn_c_guayana_esequiba_spa", "name": "Guayana Esequiba", "adjective": "Esequibano", "priority": 10,
-         "flag_of": "SPA",
-         "trigger": """exists = scope:actor
-scope:actor ?= { is_subject_of = c:SPA }"""},
-    ],
-}
-
-# The mod's own tags, ones vanilla does not define. The generator writes each one's country definition
-# (common/country_definitions/anp_countries.txt) and its names (localization/english/
-# anp_countries_l_english.yml), and checks the tag is unused in vanilla and its culture, religion,
-# capital, tier and country type exist. After that a new tag is used like a vanilla one: give it a
-# POTENTIAL_NATIONS entry to place it ("tag": its tag), its coat of arms in _tools/anp_coat_of_arms.txt
-# and its flag definitions in _tools/anp_flag_definitions.txt (both hand-edited in vanilla's format and
-# copied into the mod; without a flag definition the game makes one up). To make it releasable through
-# Diplomacy, v3-all-tags-releasable needs its own copy of the definition (the two mods stay independent).
-#   "tag": three capitals or digits, e.g. "XAB"     "name": its name, e.g. "Aberdeen"
-#   "adjective": e.g. "Aberdonian"                   "formal_name": optional, its _DEF name
-#   "color": (r, g, b), 0-255                        "country_type": recognized, unrecognized, decentralized,
-#   "tier": city_state, principality, grand_principality, kingdom, empire or hegemony   colonial or company
-#   "cultures": [...]                                "religion": optional (else its first culture's)
-#   "capital": a state region, e.g. "STATE_ABERDEENSHIRE"
-NEW_TAGS = [
-    # the user's: a fantasy Italo-Dalmatian principality
-    {"tag": "DAL", "name": "Dalmatia", "adjective": "Dalmatian", "color": (46, 128, 188), "country_type": "recognized",
-     "tier": "principality", "cultures": ["north_italian", "croat"], "capital": "STATE_DALMATIA"},
-    # the user's: a fantasy Gothic principality in the Crimea (the Crimean Goths were Orthodox)
-    {"tag": "FEO", "name": "Theodoro", "adjective": "Theodorite", "color": (61, 8, 81), "country_type": "recognized",
-     "tier": "principality", "cultures": ["east_german"], "religion": "orthodox", "capital": "STATE_CRIMEA"},
-    # the user's: the Falklands, a British colony (Islas Malvinas under Argentina or Spain, DYNAMIC_NAMES)
-    {"tag": "FLK", "name": "Falkland Islands", "adjective": "Falklands", "color": (50, 50, 200), "country_type": "colonial",
-     "tier": "city_state", "cultures": ["british"], "capital": "STATE_SOUTH_ATLANTIC_ISLANDS"},
-    # the user's: the Genoese trading republic
-    {"tag": "GEN", "name": "Genoa", "adjective": "Genoese", "color": (218, 215, 56), "country_type": "recognized",
-     "tier": "city_state", "cultures": ["north_italian"], "capital": "STATE_PIEDMONT"},
-    # the user's: British Guiana (Guayana Esequiba as Venezuela's or Spain's subject, DYNAMIC_NAMES)
-    {"tag": "GUY", "name": "Guyana", "adjective": "Guyanese", "color": (250, 120, 20), "country_type": "colonial",
-     "tier": "principality", "cultures": ["afro_caribbean", "afro_antillean"], "capital": "STATE_GUAYANA"},
-    # the user's: Herzegovina
-    {"tag": "HRZ", "name": "Herzegovina", "adjective": "Herzegovinian", "color": (72, 113, 160), "country_type": "recognized",
-     "tier": "principality", "cultures": ["bosniak"], "capital": "STATE_BOSNIA"},
-    # the user's: Livonia (the Livonian Order as a theocracy, Livland or the Governorate of Livonia as
-    # Germany's or Russia's subject, DYNAMIC_NAMES); vanilla has no STATE_LATVIA, so Riga's state
-    {"tag": "LIV", "name": "Livonia", "adjective": "Livonian", "color": (20, 14, 150), "country_type": "recognized",
-     "tier": "principality", "cultures": ["east_german", "latvian"], "capital": "STATE_RIGA"},
-    # the user's: Greek Macedonia
-    {"tag": "MCD", "name": "Macedonia", "adjective": "Macedonian", "color": (230, 0, 38), "country_type": "recognized",
-     "tier": "principality", "cultures": ["greek"], "capital": "STATE_MACEDONIA"},
-    # the user's: a Moravian principality
-    {"tag": "MOV", "name": "Moravia", "adjective": "Moravian", "color": (232, 149, 18), "country_type": "recognized",
-     "tier": "principality", "cultures": ["czech"], "capital": "STATE_MORAVIA"},
-    # the user's: a fantasy Northumbria (Northumberland as Britain's subject, DYNAMIC_NAMES)
-    {"tag": "NOL", "name": "Northumbria", "adjective": "Northumbrian", "color": (83, 149, 105), "country_type": "recognized",
-     "tier": "principality", "cultures": ["british", "scottish"], "capital": "STATE_YORKSHIRE"},
-    # the user's: an independent Provence (vanilla's Franco-Provencal culture is francoprovencal)
-    {"tag": "PRO", "name": "Provence", "adjective": "Provencal", "color": (93, 160, 163), "country_type": "recognized",
-     "tier": "principality", "cultures": ["francoprovencal", "occitan"], "capital": "STATE_PROVENCE"},
-    # the user's: the Saar (vanilla has no plain german culture; the Saar's homeland culture is north_german)
-    {"tag": "SAA", "name": "Saarland", "adjective": "Saarlander", "color": (0, 0, 150), "country_type": "recognized",
-     "tier": "city_state", "cultures": ["french", "north_german"], "capital": "STATE_RHINELAND"},
-    # the user's: a Silesia (vanilla has no STATE_SILESIA, so Lower Silesia's, with Breslau)
-    {"tag": "SLA", "name": "Silesia", "adjective": "Silesian", "color": (84, 166, 93), "country_type": "recognized",
-     "tier": "principality", "cultures": ["polish", "north_german"], "capital": "STATE_LOWER_SILESIA"},
-    # the user's: Trebizond (Orthodox; not named from its capital, which would make it Trabzon)
-    {"tag": "TBZ", "name": "Trebizond", "adjective": "Trapezuntine", "color": (40, 164, 157), "country_type": "recognized",
-     "tier": "kingdom", "cultures": ["greek"], "religion": "orthodox", "capital": "STATE_TRABZON"},
-    # the user's: Vardaria, a Bulgarian principality on the Vardar
-    {"tag": "VRD", "name": "Vardaria", "adjective": "Vardarian", "color": (230, 191, 0), "country_type": "recognized",
-     "tier": "principality", "cultures": ["bulgarian"], "capital": "STATE_SKOPIA"},
-    # the user's: Vermont
-    {"tag": "VRM", "name": "Vermont", "adjective": "Vermonter", "color": (50, 120, 10), "country_type": "colonial",
-     "tier": "principality", "cultures": ["yankee"], "capital": "STATE_VERMONT"},
-]
+# The mod's own countries (their definitions, releasable land, names and coats of arms), its dynamic
+# names and the flags they and "flag_in_game" entries fly live in Added Flavour (mod/v3-added-flavour),
+# hand-edited in vanilla's format; the generator copies them in first (ADDED_FLAVOUR). A new tag is used
+# like a vanilla one: define it there (country definition, releasable land, name, coat of arms, flag
+# definitions), then give it a POTENTIAL_NATIONS entry here and add it to ALL_TAGS.
 
 # The Nations page's Period filter puts each potential nation in one of PERIODS: a fantasy nation is
 # "fictional", any other by its subtitle's (last) year, as for its theme: before 1650 (before the New
@@ -514,11 +323,11 @@ THEMES = [("fantasy", "Fantasy nation", None),
 #                allow_overlord_canton = yes, and the flag is then its coa_with_overlord_canton
 #                (e.g. the British Raj: "flag": "BIC_subject", "flag_canton": "GBR")
 #   "flag_canton_scale": optional: the definition's overlord_canton_scale, default [0.5, 0.5]
-#   "flag_in_game": optional (POTENTIAL_NATIONS): for a tag vanilla gives no such flag, the generator
-#                writes a flag definition so the nation placed from this entry flies its "flag" in game
-#                too (with the overlord's canton if "flag_canton"), keyed to its anp_nation_<id> variable.
-#                Its "flag" may be one of the mod's own coats of arms, _tools/anp_coat_of_arms.txt (real
-#                flags only: an entry with no real flag keeps the one the game makes up for its tag)
+#   "flag_in_game": optional (POTENTIAL_NATIONS): the nation placed from this entry flies its "flag" in game
+#                too: Added Flavour's flag definitions give its tag that flag under a real trigger (its
+#                government, overlord or the like, not a panel variable; the generator checks the tag's
+#                block uses it). Its "flag" may be one of Added Flavour's coats of arms (real flags only:
+#                an entry with no real flag keeps the one the game makes up for its tag)
 #   "name":      the name shown in the list
 #   "theme":     (POTENTIAL_NATIONS) a key of THEMES, shown in its tooltip; by default worked out
 #                from its subtitle's year (see THEMES), needed if it has none; "fantasy": a nation that
@@ -629,7 +438,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "MOL_MOLDOVA", "theme": "cold_war", "tag": "MOL", "name": "Moldova", "subtitle": "Republic of Moldova, 1994",
      "description": "Bessarabia, the land between the Prut and the Dniester that Russia took from Moldavia in 1812, declared its independence from the Soviet Union in 1991 and adopted its constitution in 1994. It holds Bessarabia without the southern Budjak, Izmail, Bolhrad and Akkerman, which went to Ukraine.",
-     "flag": "anp_MOL_moldova", "flag_in_game": True,   # its 1990 flag, flown in game too
+     "flag": "MOL_republic", "flag_in_game": True,   # its 1990 flag, flown in game too (as a republic)
      "kind": "recognised", "tech_tier": 3, "capital_state": "STATE_BESSARABIA",
      "territory": {"states": ["STATE_BESSARABIA"],
                    # the Budjak, Ukraine's: Sarata and Artsyz, Akkerman, Kiliya and Tatarbunary, Izmail with Reni and
@@ -2201,7 +2010,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "TSW_BOTSWANA", "tag": "TSW", "name": "Botswana", "subtitle": "Republic of Botswana, 1966",
      "description": "The Bechuanaland Protectorate, which Khama III and the Tswana chiefs had asked Britain for in 1885 to keep out the Boers and Rhodes, became independent as the Republic of Botswana in 1966 under Seretse Khama, a multiracial democracy that found diamonds a year later.",
-     "flag": "anp_TSW_botswana", "flag_in_game": True, "kind": "recognised", "tech_tier": 7,
+     "flag": "TSW_botswana", "flag_in_game": True, "kind": "recognised", "tech_tier": 7,
      "capital_state": "STATE_BOTSWANA",
      "territory": {"states": ["STATE_BOTSWANA"],   # without the Caprivi Strip (Katima Mulilo), South West Africa's
                    "exclude_provinces": ["x3D4350", "x773A13", "x4401C5", "x6001D0", "xF92485", "x0DDFB8"]},
@@ -2479,7 +2288,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "TSW_BECHUANALAND", "theme": "scramble_for_africa", "tag": "TSW", "name": "Bechuanaland", "subtitle": "British protectorate, 1885",
      "description": "To keep out the Transvaal Boers and Rhodes's companies, Khama III of the Bangwato and the other Tswana chiefs asked for British protection, and Britain declared the Bechuanaland Protectorate in 1885. The chiefs kept their own rule under a light British hand until independence as Botswana in 1966.",
-     "flag": "anp_TSW_bechuanaland", "flag_canton": "GBR", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 7, "overlord": "GBR", "subject_type": "protectorate",
+     "flag": "TSW_bechuanaland", "flag_canton": "GBR", "flag_in_game": True, "kind": "unrecognised", "tech_tier": 7, "overlord": "GBR", "subject_type": "protectorate",
      "capital_state": "STATE_BOTSWANA",
      "territory": {"states": ["STATE_BOTSWANA"],   # without the Caprivi Strip (Katima Mulilo), South West Africa's
                    "exclude_provinces": ["x3D4350", "x773A13", "x4401C5", "x6001D0", "xF92485", "x0DDFB8"]},
@@ -2963,7 +2772,7 @@ POTENTIAL_NATIONS = [
      ]},
     {"id": "SAR_SARDINIA", "theme": "napoleonic", "tag": "SAR", "name": "Sardinia", "subtitle": "The court at Cagliari, 1799",
      "description": "When France took Piedmont in 1798, King Charles Emmanuel IV fled to his island of Sardinia, the one part of his realm the French never reached. The House of Savoy ruled from Cagliari under British naval protection until Napoleon's fall restored it to Turin in 1814.",
-     "flag": "anp_SAR_sardinia", "kind": "recognised", "tech_tier": 2, "territory": {"states": ["STATE_SARDINIA"]},
+     "flag": "SAR_sardinia", "kind": "recognised", "tech_tier": 2, "territory": {"states": ["STATE_SARDINIA"]},
      "laws": [
          "law_professional_army",             # army_model
          "law_hereditary_bureaucrats",        # bureaucracy

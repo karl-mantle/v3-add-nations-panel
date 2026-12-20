@@ -1,0 +1,114 @@
+﻿# Flags for vanilla tags that vanilla 1.15 has no coat of arms for.
+# MRV, TUV and RWD otherwise get a random flag. Vanilla's flag definitions already point at
+# BUN_subject but never define it, so this fills that gap. TSW_botswana and SAH_sadr are flown only once the Tswana
+# and Sahrawi are no longer decentralised (their flag definitions); decentralised, they keep the flag the game makes up.
+
+### Orchha
+BUN_subject = {
+	pattern = "pattern_solid.tga"
+	color1 = "saffron"
+	
+	colored_emblem = {
+		texture = "ce_shield_heater_large_per_fess.dds"
+		color1 = "red"
+		color2 = "yellow"		
+		instance = { scale = { 0.5 0.5 } position = { 0.75 0.5 } }			
+	}				
+}
+
+### Maravi
+MRV = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_bicolor_right.dds"
+		color1 = "mauve"
+	}
+}
+
+### Rwanda
+RWD = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue_light"
+	color2 = "yellow"
+	color3 = "green"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal.dds"
+		color1 = color2
+		color2 = color3
+		instance = { scale = { 2.0 0.8 } position = { 0.5 0.6 }  }
+	}
+		colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.4 0.4 } position = { 0.8 0.2 } }
+	}
+}
+
+### Sahrawi
+# The Sahrawi Arab Democratic Republic's flag, flown only once the Sahrawi are no longer decentralised
+SAH_sadr = {
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+	color2 = "white"
+	color3 = "green"
+	
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal.dds"
+		color1 = "white"
+		color2 = "green"
+	}
+	colored_emblem = {
+		texture = "ce_rhombus.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_crescent_star_05.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 0.4 0.4 } position = { 0.7 0.5 } }
+	}	
+}
+
+### Botswana
+# Botswana, 1966: light blue, with a black band edged in white (heights 9:1:4:1:9)
+TSW_botswana = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 117 170 219 }
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 1 0.25 } position = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { scale = { 1 0.1667 } position = { 0.5 0.5 } }
+	}
+}
+
+### Tuva
+TUV = { # Republic?
+	pattern = "pattern_solid.tga"
+	color1 = "blue_light"
+	color2 = "white"
+	color3 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_rhombus.dds"
+		color1 = "yellow"
+		instance = { position = { 0 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_pall_frimbriated_thin.dds"
+		color1 = "white"
+		color2 = "blue_light"
+		color3 = "white"
+	}
+}

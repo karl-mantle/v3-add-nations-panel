@@ -22,7 +22,7 @@ import os, re, sys, glob, colorsys, hashlib, collections, shutil, unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nations import (KINDS, ALL_TAGS_LAWS, ALL_TAGS_REPUBLICS, ALL_TAGS_SLAVERY_FROM_VANILLA,   # noqa: E402
-                     SLAVERY_OVERRIDES, POTENTIAL_NATIONS, ALL_TAGS, THEMES, NEW_TAGS, DYNAMIC_NAMES,
+                     SLAVERY_OVERRIDES, POTENTIAL_NATIONS, ALL_TAGS, THEMES,
                      PERIODS)
 
 # ----------------------------------------------------------------- settings
@@ -40,10 +40,18 @@ RELAY_DAYS = 1
 # this repo; refresh the copy when that mod changes. The All Tags page's Territory option places it on
 # its 1836 land, its capital state or one province instead (see OPTIONS).
 ALL_TAGS_RELEASABLE_FILE = "_tools/all_tags_releasable.txt"
-# The mod's own tags (NEW_TAGS) as releasable countries, hand-edited in vanilla's format: copied to
-# common/country_creation/anp_releasable_countries.txt, so they can be released through Diplomacy, and
-# combined with the file above for the All Tags list.
-ANP_RELEASABLE_FILE = "_tools/anp_releasable.txt"
+# Added Flavour (the user's v3-added-flavour mod, relative to this mod folder) holds the countries this
+# panel adds (its own tags), their releasable land, names, coats of arms, colours and emblems, and the
+# copies of vanilla's flag definitions and dynamic names that both mods ship (each replaces vanilla's file,
+# as the game keeps a tag's first block). The first step copies its game files in (ADDED_FLAVOUR_FOLDERS);
+# later steps read those copies as they read vanilla's. Edit them there, never here.
+ADDED_FLAVOUR = "../v3-added-flavour"
+ADDED_FLAVOUR_FOLDERS = ("common", "gfx", "localization")
+# its own tags as releasable countries (in the copy): added to the file above for the All Tags list
+AF_RELEASABLE_FILE = "common/country_creation/af_releasable_countries.txt"
+# its copies of vanilla's files, each with a "vanilla-sha256:" line naming the vanilla file it was made from
+AF_VANILLA_COPIES = ("common/flag_definitions/00_flag_definitions.txt",
+                     "common/dynamic_country_names/00_dynamic_country_names.txt")
 # the repo is the staging copy: its .metadata/metadata.json is named after the repo, and the release
 # metadata (the Workshop name) is .metadata/metadata.deploy.json, hand-edited, which deploy.ps1 uses
 MOD_SLUG = "v3-add-nations-panel"
@@ -150,6 +158,32 @@ def parse_color(b):
         rgb = [x / 255.0 for x in v]
     return "%d %d %d" % tuple(round(min(max(x, 0.0), 1.0) * 255) for x in rgb)
 
+
+# ---------------------------------------------------------------- dependencies
+# Added Flavour's game files, copied in as they are (common/ and localization/ were cleared above;
+# gfx/coat_of_arms/ holds only its emblems, so it is cleared too)
+AF = os.path.normpath(os.path.join(MOD, ADDED_FLAVOUR))
+assert os.path.isdir(AF), "Added Flavour not found at %s (ADDED_FLAVOUR)" % AF
+shutil.rmtree(os.path.join(MOD, "gfx", "coat_of_arms"), ignore_errors=True)
+af_copied = []
+for _d in ADDED_FLAVOUR_FOLDERS:
+    for _root, _dirs, _files in os.walk(os.path.join(AF, _d)):
+        for _f in _files:
+            _rel = os.path.relpath(os.path.join(_root, _f), AF)
+            os.makedirs(os.path.dirname(os.path.join(MOD, _rel)), exist_ok=True)
+            shutil.copyfile(os.path.join(AF, _rel), os.path.join(MOD, _rel))
+            written.add(os.path.normpath(_rel))
+            af_copied.append(_rel.replace("\\", "/"))
+# its copies of vanilla's files go stale when a patch changes vanilla's: warn, as they are hand-edited there
+af_stale = []
+for _rel in AF_VANILLA_COPIES:
+    _m = re.search(r"vanilla-sha256:\s*(\w+)", read(os.path.join(MOD, _rel)))
+    with open(os.path.join(GAME, _rel), "rb") as _f:
+        _sha = hashlib.sha256(_f.read()).hexdigest()
+    if not _m or _m.group(1) != _sha:
+        af_stale.append(_rel)
+        print("WARNING: vanilla's %s has changed since Added Flavour's copy was made: merge the patch's "
+              "changes into that mod's copy, then update its vanilla-sha256 line to %s" % (_rel, _sha))
 
 defs = {}
 for f in sorted(glob.glob(os.path.join(C, "country_definitions", "*.txt"))):
@@ -285,42 +319,31 @@ for f in glob.glob(os.path.join(C, "cultures", "*.txt")):
         if rl:
             culture_religion[k] = rl.group(1)
 
-# The mod's own tags (NEW_TAGS in nations.py): their country definitions and names are written here,
-# and they join vanilla's definitions, so entries use them like any vanilla tag
+# The mod's own tags: Added Flavour's countries (copied in above), read like vanilla's and joined to its
+# definitions, so entries use them like any vanilla tag
 _cultures = set(k for f in glob.glob(os.path.join(C, "cultures", "*.txt")) for k, _ in blocks(strip_comments(read(f))))
 _religions = set(k for f in glob.glob(os.path.join(C, "religions", "*.txt")) for k, _ in blocks(strip_comments(read(f))))
 _tiers = {d["tier"] for d in defs.values() if d["tier"]}
 _types = {d["type"] for d in defs.values() if d["type"]}
-new_tag_loc = {}         # loc key -> text
-_new_defs = ["# Generated by _tools/generate_nations_panel.py: the mod's own tags (NEW_TAGS in _tools/nations.py)", ""]
-for _t in NEW_TAGS:
-    _tag = _t["tag"]
-    assert re.fullmatch(r"[A-Z][A-Z0-9]{2}", _tag), "NEW_TAGS: bad tag %r" % _tag
-    assert _tag not in defs, "NEW_TAGS: %s is already defined (vanilla or twice)" % _tag
-    assert _t["country_type"] in _types, "NEW_TAGS %s: country_type %s is not vanilla's" % (_tag, _t["country_type"])
-    assert _t["tier"] in _tiers, "NEW_TAGS %s: tier %s is not vanilla's" % (_tag, _t["tier"])
-    assert _t["capital"] in regions, "NEW_TAGS %s: capital %s is no state region" % (_tag, _t["capital"])
-    assert _t["cultures"], "NEW_TAGS %s: needs cultures" % _tag
-    _bad = [c for c in _t["cultures"] if c not in _cultures]
-    assert not _bad, "NEW_TAGS %s: unknown cultures %s" % (_tag, _bad)
-    assert not _t.get("religion") or _t["religion"] in _religions, "NEW_TAGS %s: unknown religion %s" % (_tag, _t["religion"])
-    assert len(_t["color"]) == 3 and all(0 <= x <= 255 for x in _t["color"]), "NEW_TAGS %s: color is (r, g, b), 0-255" % _tag
-    _color = "%d %d %d" % tuple(_t["color"])
-    _new_defs += ["%s = {  # %s" % (_tag, _t["name"]), "\tcolor = { %s }" % _color,
-                  "\tcountry_type = %s" % _t["country_type"], "\ttier = %s" % _t["tier"],
-                  "\tcultures = { %s }" % " ".join(_t["cultures"])] + \
-        (["\treligion = %s" % _t["religion"]] if _t.get("religion") else []) + \
-        ["\tcapital = %s" % _t["capital"], "}", ""]
-    defs[_tag] = dict(type=_t["country_type"], capital=_t["capital"], tier=_t["tier"], religion=_t.get("religion"),
-                      color=_color, cultures=list(_t["cultures"]))
-    new_tag_loc[_tag] = _t["name"]
-    new_tag_loc[_tag + "_ADJ"] = _t["adjective"]
-    if _t.get("formal_name"):
-        new_tag_loc[_tag + "_DEF"] = _t["formal_name"]
-if NEW_TAGS:
-    write("common/country_definitions/anp_countries.txt", "\n".join(_new_defs))
-    write("localization/english/anp_countries_l_english.yml",
-          "l_english:\n" + "".join(' %s: "%s"\n' % kv for kv in new_tag_loc.items()))
+NEW_TAG_SET = set()
+for f in sorted(glob.glob(os.path.join(MOD, "common", "country_definitions", "*.txt"))):
+    for _tag, b in blocks(strip_comments(read(f))):
+        st = dict(statements(b))
+        cu = re.search(r"cultures\s*=\s*\{([^}]*)\}", b)
+        _t = dict(type=st.get("country_type"), capital=st.get("capital"), tier=st.get("tier"),
+                  religion=st.get("religion"), color=parse_color(b), cultures=cu.group(1).split() if cu else [])
+        _where = "Added Flavour's %s: %s" % (os.path.basename(f), _tag)
+        assert re.fullmatch(r"[A-Z][A-Z0-9]{2}", _tag), "%s is no tag" % _where
+        assert _tag not in defs, "%s is already defined (vanilla or twice)" % _where
+        assert _t["type"] in _types, "%s: country_type %s is not vanilla's" % (_where, _t["type"])
+        assert _t["tier"] in _tiers, "%s: tier %s is not vanilla's" % (_where, _t["tier"])
+        assert _t["capital"] in regions, "%s: capital %s is no state region" % (_where, _t["capital"])
+        assert _t["cultures"], "%s: needs cultures" % _where
+        _bad = [c for c in _t["cultures"] if c not in _cultures]
+        assert not _bad, "%s: unknown cultures %s" % (_where, _bad)
+        assert not _t["religion"] or _t["religion"] in _religions, "%s: unknown religion %s" % (_where, _t["religion"])
+        defs[_tag] = _t
+        NEW_TAG_SET.add(_tag)
 
 # ---------------------------------------------------------------- placed nations' setup
 COUNTRY_TYPE = {"recognised": "recognized", "unrecognised": "unrecognized", "decentralised": "decentralized"}
@@ -445,7 +468,11 @@ vanilla_loc = {}
 for f in glob.glob(os.path.join(GAME, "localization", "english", "**", "*.yml"), recursive=True):
     for m in re.finditer(r'^\s*([\w.]+):\d*\s*"(.*)"', read(f), re.M):
         vanilla_loc.setdefault(m.group(1), m.group(2))
-vanilla_loc.update(new_tag_loc)       # the mod's own tags' names
+for f in sorted(glob.glob(os.path.join(MOD, "localization", "english", "**", "*.yml"), recursive=True)):
+    for m in re.finditer(r'^\s*([\w.]+):\d*\s*"(.*)"', read(f), re.M):   # Added Flavour's names (copied in)
+        vanilla_loc[m.group(1)] = m.group(2)
+_bad = [t for t in sorted(NEW_TAG_SET) if t not in vanilla_loc or t + "_ADJ" not in vanilla_loc]
+assert not _bad, "Added Flavour's own tags need a name and adjective (af_countries_l_english.yml): %s" % _bad
 
 
 # ---------------------------------------------------------------- the spawn panel
@@ -584,18 +611,16 @@ def territory(v):
 all_tags_path = os.path.normpath(os.path.join(MOD, ALL_TAGS_RELEASABLE_FILE))
 assert os.path.exists(all_tags_path), "the copy of v3-all-tags-releasable's file is missing: %s (ALL_TAGS_RELEASABLE_FILE)" % all_tags_path
 all_tags_land = {}       # tag -> provinces
-anp_releasable = read(os.path.join(MOD, ANP_RELEASABLE_FILE))
+anp_releasable = read(os.path.join(MOD, AF_RELEASABLE_FILE))
 _atr_tags = set(k for k, _ in blocks(strip_comments(read(all_tags_path))))
 _anp_tags = [k for k, _ in blocks(strip_comments(anp_releasable))]
-NEW_TAG_SET = set(t["tag"] for t in NEW_TAGS)
 assert not _atr_tags & set(_anp_tags), "in both releasable lists: %s" % sorted(_atr_tags & set(_anp_tags))
-assert set(_anp_tags) <= NEW_TAG_SET, "%s: only the mod's own tags (NEW_TAGS) go in %s" % (
-    sorted(set(_anp_tags) - NEW_TAG_SET), ANP_RELEASABLE_FILE)
-assert NEW_TAG_SET <= set(_anp_tags), "%s: give the mod's own tags releasable land in %s" % (
-    sorted(NEW_TAG_SET - set(_anp_tags)), ANP_RELEASABLE_FILE)
+assert set(_anp_tags) <= NEW_TAG_SET, "%s: only Added Flavour's own tags go in its %s" % (
+    sorted(set(_anp_tags) - NEW_TAG_SET), AF_RELEASABLE_FILE)
+assert NEW_TAG_SET <= set(_anp_tags), "%s: give Added Flavour's own tags releasable land in its %s" % (
+    sorted(NEW_TAG_SET - set(_anp_tags)), AF_RELEASABLE_FILE)
 assert NEW_TAG_SET <= set(v["tag"] for v in ALL_TAGS), "%s: add the mod's own tags to ALL_TAGS" % (
     sorted(NEW_TAG_SET - set(v["tag"] for v in ALL_TAGS)))
-write("common/country_creation/anp_releasable_countries.txt", anp_releasable)
 for k, b in blocks(strip_comments(read(all_tags_path))) + blocks(strip_comments(anp_releasable)):
     pv = re.search(r"\bprovinces\s*=\s*\{([^}]*)\}", b)
     sl = re.search(r"\bstates\s*=\s*\{([^}]*)\}", b)
@@ -1096,191 +1121,14 @@ for _t in sorted(_tiers_used):
 write("common/scripted_effects/anp_option_effects.txt", "\n".join(option_effects))
 write("common/scripted_effects/anp_setup_effects.txt", "\n".join(setup_effects))
 
-# The mod's own coats of arms (_tools/anp_coat_of_arms.txt, hand-edited), and a flag definition for
-# each entry with "flag_in_game", so the nation it places flies its panel flag (its "flag", with the
-# overlord's canton if it has "flag_canton"), keyed to its anp_nation_<id> variable so only nations
-# placed from the panel get it. A tag's vanilla definitions are copied in with ours, whether the game
-# merges a tag's definitions across files or takes the last file's (ours sorts after vanilla's).
-write("common/coat_of_arms/coat_of_arms/anp_coat_of_arms.txt",
-      read(os.path.join(MOD, "_tools", "anp_coat_of_arms.txt")))
-# the mod's own flag definitions (_tools/anp_flag_definitions.txt, hand-edited; for NEW_TAGS), copied
-# in like the coats of arms; they replace vanilla's for a tag in the flag_in_game file below
-_own_fd_text = read(os.path.join(MOD, "_tools", "anp_flag_definitions.txt"))
-_fd_text = read(os.path.join(C, "flag_definitions", "00_flag_definitions.txt"))
-_fd_blocks = {}
-for _src in (_fd_text, _own_fd_text):
-    _fd_clean = strip_comments(_src)
-    _i = 0
-    while True:
-        _m = re.compile(r"^(\w+)\s*=\s*\{", re.M).search(_fd_clean, _i)
-        if not _m:
-            break
-        _j, _d = _m.end(), 1
-        while _d:
-            _d += {"{": 1, "}": -1}.get(_fd_clean[_j], 0)
-            _j += 1
-        _fd_blocks[_m.group(1)] = _fd_clean[_m.end():_j - 1]
-        _i = _j
-_own_fd_tags = re.findall(r"^(\w+)\s*=\s*\{", strip_comments(_own_fd_text), re.M)
-_bad = [t for t in _own_fd_tags if t not in defs]
-assert not _bad, "anp_flag_definitions.txt: tags neither vanilla's nor in NEW_TAGS: %s" % _bad
-_game_flags = {}     # tag -> our flag definitions for it
-for _v in POTENTIAL_NATIONS:
-    if _v.get("flag_in_game"):
-        assert _v.get("flag"), "%s: flag_in_game needs a flag" % _v["id"]
-        _canton = ("\t\tallow_overlord_canton = yes\n" if _v.get("flag_canton") else "")
-        if _v.get("flag_canton_scale"):
-            _canton += "\t\toverlord_canton_scale = { %s %s }\n" % tuple(_v["flag_canton_scale"])
-        _game_flags.setdefault(_v["tag"], []).append(
-            "\tflag_definition = {  # %s\n\t\tcoa = %s\n%s\t\tpriority = 500\n"
-            "\t\ttrigger = {\n\t\t\texists = scope:actor\n\t\t\tscope:actor ?= { has_variable = anp_nation_%s }\n"
-            "\t\t}\n\t}" % (_v["name"], _v["flag"], _canton, _v["id"].lower()))
-# a dynamic name of ours with a "flag": that flag whenever the name's trigger holds (priority 100: over
-# vanilla's republic and ensign flags, under its communist and fascist ones and the panel's own)
-for _tag, _names in DYNAMIC_NAMES.items():
-    for _n in _names:
-        if _n.get("flag"):
-            _game_flags.setdefault(_tag, []).append(
-                "\tflag_definition = {  # %s\n\t\tcoa = %s\n\t\tsubject_canton = %s\n\t\tpriority = 100\n"
-                "\t\ttrigger = {\n%s\n\t\t}\n\t}" % (_n["name"], _n["flag"], _n["flag"],
-                "\n".join("\t\t\t" + l for l in _n["trigger"].splitlines())))
-# a dynamic name's "flag_of" (a tag): that country's own flag, as its laws give it. Its vanilla flag
-# definitions are copied with the name's trigger, priority 100 + theirs (so their order holds and they win
-# over the tag's own), and their triggers tested on that country: vanilla's coa_def_*_flag_trigger that
-# only test scope:actor are written out for it, and a definition with any other (the ensigns, which test
-# its own overlord) or another scope is left out.
-_coa_trig_text = strip_comments(read(os.path.join(C, "scripted_triggers", "00_coa_triggers.txt")))
-_coa_simple = {}
-for _m in re.finditer(r"^(coa_def_\w+)\s*=\s*\{", _coa_trig_text, re.M):
-    _j, _d = _m.end(), 1
-    while _d:
-        _d += {"{": 1, "}": -1}.get(_coa_trig_text[_j], 0)
-        _j += 1
-    _mm = re.fullmatch(r"\s*exists\s*=\s*scope:actor\s+scope:actor\s*\?=\s*\{(.*)\}\s*",
-                       _coa_trig_text[_m.end():_j - 1], re.S)
-    if _mm and "scope:" not in _mm.group(1):
-        _coa_simple[_m.group(1)] = " ".join(_mm.group(1).split())
-
-
-def _sub_blocks(text, key):
-    """The bodies of each `key = { ... }` directly in text."""
-    out, i = [], 0
-    while True:
-        m = re.compile(r"\b%s\s*=\s*\{" % key).search(text, i)
-        if not m:
-            return out
-        j, d = m.end(), 1
-        while d:
-            d += {"{": 1, "}": -1}.get(text[j], 0)
-            j += 1
-        out.append(text[m.end():j - 1])
-        i = j
-
-
-def _mirror_flags(of, label, trigger):
-    assert of in _fd_blocks, "flag_of: %s has no flag definitions" % of
-    out = []
-    for fd in _sub_blocks(_fd_blocks[of], "flag_definition"):
-        coa = re.search(r"\bcoa\s*=\s*(\w+)", fd)
-        if not coa or coa.group(1) == "list":
-            continue
-        sc = re.search(r"\bsubject_canton\s*=\s*(\w+)", fd)
-        pr = re.search(r"\bpriority\s*=\s*(\d+)", fd)
-        trig = _sub_blocks(fd, "trigger")
-        trig = trig[0] if trig else ""
-        bad = []
-
-        def _inline(m):
-            if m.group(1) not in _coa_simple:
-                bad.append(m.group(1))
-                return m.group(0)
-            x = "c:%s ?= { %s }" % (of, _coa_simple[m.group(1)])
-            return x if m.group(2) == "yes" else "NOT = { %s }" % x
-        trig = re.sub(r"\b(coa_def_\w+)\s*=\s*(yes|no)\b", _inline, trig)
-        if bad or re.search(r"scope:(?!actor\b)", trig):
-            continue
-        trig = " ".join(trig.replace("scope:actor", "c:" + of).split())
-        out.append("\tflag_definition = {  # %s, %s's %s\n\t\tcoa = %s\n\t\tsubject_canton = %s\n"
-                   "\t\tpriority = %d\n\t\ttrigger = {\n%s%s\n\t\t}\n\t}"
-                   % (label, of, coa.group(1), coa.group(1), sc.group(1) if sc else coa.group(1),
-                      100 + int(pr.group(1) if pr else 1),
-                      "\n".join("\t\t\t" + l for l in trigger.splitlines()),
-                      ("\n\t\t\t" + trig) if trig else ""))
-    assert out, "flag_of: no flag definition of %s could be copied" % of
-    return out
-
-
-for _tag, _names in DYNAMIC_NAMES.items():
-    for _n in _names:
-        if _n.get("flag_of"):
-            assert not _n.get("flag"), "DYNAMIC_NAMES %s: flag or flag_of, not both" % _tag
-            _game_flags.setdefault(_tag, []).extend(_mirror_flags(_n["flag_of"], _n["name"], _n["trigger"]))
-# All of it goes into one copy of vanilla's 00_flag_definitions.txt, under its name, so it replaces
-# vanilla's: the game keeps a tag's first block and drops any later one ("Duplicated key ... will not be
-# created" in error.log), so a tag defined in two files lost our definitions (MOL, SAR, TSW behind
-# vanilla's, and FLK, GEN, GUY's dynamic-name flags behind the mod's own file). Each tag's block is
-# vanilla's, the mod's own (_tools/anp_flag_definitions.txt) or empty, with ours added at its end.
-_out = ["# Generated by _tools/generate_nations_panel.py: vanilla's flag definitions, the mod's own for",
-        "# its new tags (_tools/anp_flag_definitions.txt) and the flags vanilla does not give (entries",
-        "# with \"flag_in_game\", DYNAMIC_NAMES with a \"flag\" or \"flag_of\"), in one file named as",
-        "# vanilla's so it replaces it: the game drops a tag's second block.",
-        "\n".join(re.findall(r"^@\w+\s*=.*$", _fd_text, re.M)), ""]
-for _tag in list(_fd_blocks) + sorted(set(_game_flags) - set(_fd_blocks)):   # then tags with none (the cliques)
-    _out.append("%s = {%s%s\n}" % (_tag, _fd_blocks.get(_tag, "").rstrip(),
-                                    "".join("\n" + x for x in _game_flags.get(_tag, []))))
-write("common/flag_definitions/00_flag_definitions.txt", "\n".join(_out) + "\n")
-# The mod's own dynamic names (DYNAMIC_NAMES in nations.py) go into a copy of vanilla's own file, under
-# its name, so it replaces vanilla's: added to a separate file, GER's West Germany never showed in game
-# (the game kept vanilla's GER block and ignored ours). Each name is put at the end of its tag's vanilla
-# block, or in a new block; rebuilt from vanilla every run, so it follows patches.
-_dn_file = os.path.join(C, "dynamic_country_names", "00_dynamic_country_names.txt")
-_dn_raw = read(_dn_file)
-
-
-def _block_end(text, start):
-    """the index of the closing brace of the block opening at text[start] ('{'), skipping comments"""
-    d, k = 0, start
-    while k < len(text):
-        ch = text[k]
-        if ch == "#":
-            k = text.find("\n", k)
-            if k < 0:
-                break
-            continue
-        if ch == "{":
-            d += 1
-        elif ch == "}":
-            d -= 1
-            if d == 0:
-                return k
-        k += 1
-    raise AssertionError("unclosed block in %s" % _dn_file)
-
-
-if DYNAMIC_NAMES:
-    _dn_loc = ["l_english:"]
-    _dn_out = _dn_raw
-    for _tag in sorted(DYNAMIC_NAMES):
-        assert _tag in defs, "DYNAMIC_NAMES: unknown tag %s" % _tag
-        _names = []
-        for _n in DYNAMIC_NAMES[_tag]:
-            assert _n["key"].startswith("anp_"), "DYNAMIC_NAMES %s: keys start with anp_" % _tag
-            _names.append("\tdynamic_country_name = {  # %s (Add Nations Panel)\n\t\tname = %s\n\t\tadjective = %s_adj\n"
-                          "\t\tis_main_tag_only = yes\n\t\tpriority = %d\n\t\ttrigger = {\n%s\n\t\t}\n\t}"
-                          % (_n["name"], _n["key"], _n["key"], _n["priority"],
-                             "\n".join("\t\t\t" + l for l in _n["trigger"].splitlines())))
-            _dn_loc += [' %s: "%s"' % (_n["key"], _n["name"]), ' %s_adj: "%s"' % (_n["key"], _n["adjective"])]
-            vanilla_loc[_n["key"]] = _n["name"]
-        _m = re.search(r"^%s\s*=\s*\{" % _tag, _dn_out, re.M)
-        if _m:
-            _e = _block_end(_dn_out, _m.end() - 1)
-            _dn_out = _dn_out[:_e] + "\n".join(_names) + "\n" + _dn_out[_e:]
-        else:
-            _dn_out = _dn_out.rstrip("\n") + "\n\n%s = {  # Add Nations Panel\n%s\n}\n" % (_tag, "\n".join(_names))
-    write("common/dynamic_country_names/00_dynamic_country_names.txt",
-          "# Vanilla's file with Add Nations Panel's dynamic names added (DYNAMIC_NAMES in _tools/nations.py),\n"
-          "# generated by _tools/generate_nations_panel.py from the game's own copy\n" + _dn_out)
-    write("localization/english/anp_dynamic_names_l_english.yml", "\n".join(_dn_loc) + "\n")
+# Coats of arms, flag definitions and dynamic names are Added Flavour's (copied in above). An entry with
+# "flag_in_game" flies its flag in game too: check Added Flavour's flag definitions give its tag that flag
+# (under a real trigger: its government, overlord and so on).
+_fd_tag_blocks = dict(blocks(strip_comments(read(os.path.join(MOD, "common", "flag_definitions", "00_flag_definitions.txt")))))
+_missing = [v["id"] for v in POTENTIAL_NATIONS if v.get("flag_in_game") and not re.search(
+    r"\bcoa\s*=\s*%s\b" % v["flag"], _fd_tag_blocks.get(v["tag"], ""))]
+assert not _missing, ("flag_in_game: Added Flavour's 00_flag_definitions.txt gives these entries' tags no flag "
+                      "definition with their \"flag\": %s" % _missing)
 for ns, fname in (("anp_panel", "anp_panel_spawn_events"), ("anp_override", "anp_override_events")):
     write("events/%s.txt" % fname, "\n".join(event_files[ns]))
 
@@ -2621,6 +2469,9 @@ rep.append("")
 if all_tags_landless:
     rep.append("  No land in v3-all-tags-releasable, so placed on their one province by Original too: "
                + ", ".join(all_tags_landless))
+if af_stale:
+    rep.append("  Added Flavour's copies of vanilla's files are older than the game's (see the warning): "
+               + ", ".join(af_stale))
 if panel_no_flag:
     rep.append("  No flag drawn (a colour swatch instead; give a \"flag\" or run _tools/render_flags.py): "
                + ", ".join(panel_no_flag))

@@ -1,0 +1,751 @@
+﻿# Extra government-type and subject flags for vanilla tags.
+# Taken from victoria-3-cenj (2023); none of these exist in vanilla 1.15.
+
+### Alaska
+ALK_fascist = {
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "white"
+		instance = { scale = { 0.1 0.1 } position = { 0.21 0.59 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.34 0.62 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.41 0.69 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.48 0.76 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.68 0.78 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.5 0.89 } }
+		instance = { scale = { 0.1 0.1 } position = { 0.65 0.91 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.82 0.13 } }
+	}
+}
+
+### Aragon
+ARN_communist = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_stripes_11.dds"
+		color1 = "yellow"
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_hammer_and_sickle.dds"
+		color1 = "white"
+		instance = { scale = { 0.5 0.5 } }
+	}
+}
+
+ARN_fascist = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_stripes_11.dds"
+		color1 = "yellow"
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "yellow"
+	}
+	colored_emblem = {
+		texture = "ce_cross_wheel.dds"
+		color1 = "black"
+		instance = { scale = { 0.67 0.67 } }
+	}
+}
+
+ARN_monarchy = {
+	pattern = "pattern_solid.tga"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_stripes_10.dds"
+		color1 = "red"
+		instance = { rotation = 90 scale = { 1 1.3 } position = { 0.45 0.5 } }
+	}
+}
+
+### Asturias
+ASU_communist = {
+
+	pattern = "pattern_solid.tga"
+	color1 = "asturian_blue"
+
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "red"
+	}
+}
+
+ASU_fascist = {
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+
+	colored_emblem = {
+		texture = "ce_asturian_cross.dds"
+		color1 = "yellow"
+	}
+}
+
+ASU_monarchy = {
+	# Kingdom of Asturias: Victory Cross on red, with its inscription. Rebuilt from the old ATR.tga.
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_asturian_cross.dds"
+		color1 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 0.78 0.78 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_h.dds"
+		color1 = "yellow"
+		instance = { position = { 0.1548 0.09 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_o.dds"
+		color1 = "yellow"
+		instance = { position = { 0.1939 0.09 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.4342 0.09 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_c.dds"
+		color1 = "yellow"
+		instance = { position = { 0.2333 0.09 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_s.dds"
+		color1 = "yellow"
+		instance = { position = { 0.2994 0.09 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.8465 0.09 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_i.dds"
+		color1 = "yellow"
+		instance = { position = { 0.3274 0.09 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.7781 0.09 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_g.dds"
+		color1 = "yellow"
+		instance = { position = { 0.3566 0.09 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_n.dds"
+		color1 = "yellow"
+		instance = { position = { 0.3948 0.09 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_t.dds"
+		color1 = "yellow"
+		instance = { position = { 0.4989 0.09 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.6091 0.09 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_v.dds"
+		color1 = "yellow"
+		instance = { position = { 0.5370 0.09 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.6472 0.09 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.8066 0.09 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_e.dds"
+		color1 = "yellow"
+		instance = { position = { 0.5726 0.09 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_r.dds"
+		color1 = "yellow"
+		instance = { position = { 0.6854 0.09 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_p.dds"
+		color1 = "yellow"
+		instance = { position = { 0.7488 0.09 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_h.dds"
+		color1 = "yellow"
+		instance = { position = { 0.0743 0.91 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_o.dds"
+		color1 = "yellow"
+		instance = { position = { 0.1134 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.3537 0.91 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_c.dds"
+		color1 = "yellow"
+		instance = { position = { 0.1529 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.5139 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.8477 0.91 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_s.dds"
+		color1 = "yellow"
+		instance = { position = { 0.2189 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.9270 0.91 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_i.dds"
+		color1 = "yellow"
+		instance = { position = { 0.2469 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.4483 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.5426 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.7010 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.7567 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.8199 0.91 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_g.dds"
+		color1 = "yellow"
+		instance = { position = { 0.2762 0.91 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_n.dds"
+		color1 = "yellow"
+		instance = { position = { 0.3143 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.4760 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.7287 0.91 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_v.dds"
+		color1 = "yellow"
+		instance = { position = { 0.4198 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.6080 0.91 } scale = { 0.0997 0.0997 } }
+		instance = { position = { 0.8871 0.91 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_t.dds"
+		color1 = "yellow"
+		instance = { position = { 0.5698 0.91 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_r.dds"
+		color1 = "yellow"
+		instance = { position = { 0.6461 0.91 } scale = { 0.0997 0.0997 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_m.dds"
+		color1 = "yellow"
+		instance = { position = { 0.7883 0.91 } scale = { 0.0997 0.0997 } }
+	}
+}
+
+### Brazil
+BRZ_dictatorship = {
+	# 1889 flag (with canton stars rearranged)
+	
+	pattern = "pattern_solid.tga"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_stripes_13.dds"
+		color1 = "green"
+		color2 = "green"
+	}
+    sub = {
+        parent = "sub_BRZ_canton_21" 
+        instance = { scale = { 0.5 @[ 1 / 13 * 7 ] } }
+    }
+}
+
+BRZ_theocracy = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	color2 = "blue_light"
+	
+	colored_emblem = {
+		texture = "ce_cross_england.dds"
+		color1 = color2
+		color2 = color2
+	}
+}
+
+### Transcaucasia
+CAU_subject_RUS = {
+	pattern = "pattern_solid.tga"
+	color1 = "yellow"
+	color2 = "red"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal.dds"
+		color1 = color3
+		color2 = color2
+		color3 = color3
+	}
+	textured_emblem = {
+		texture = "te_coa_transcaucasian_viceroyalty.dds"
+		instance = { scale = { 1.0 1.0 } position = { 0.5 0.5 } }
+	}	
+}
+
+### Cornwall
+CNW_communist = {
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+
+	colored_emblem = {
+		texture = "ce_cross_england.dds"
+		color1 = "white"
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "black"
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		instance = { scale = { 0.8 0.8 } }
+	}
+	colored_emblem = {
+		texture = "ce_hammer_and_sickle.dds"
+		color1 = "black"
+		instance = { scale = { 0.4 0.4 } }
+	}
+}
+
+CNW_fascist = {
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.2 0.2 } position = { 0.3 0.25 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.4 0.25 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.5 0.25 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.6 0.25 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.7 0.25 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.35 0.38 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.45 0.38 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.55 0.38 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.65 0.38 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.4 0.5 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.5 0.5 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.6 0.5 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.45 0.6 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.55 0.6 } }
+		instance = { scale = { 0.2 0.2 } position = { 0.5 0.72 } }
+	}
+}
+
+### Cyprus
+CYP_republic = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_emblem_cyprus.dds"
+		color1 = "yellow"
+		instance = { scale = { 0.65 0.65 } position = { 0.55 0.35 } rotation = 5 }
+	}
+	colored_emblem = {
+		texture = "ce_emblem_olive_branch_crossed.dds"
+		color1 = "green"
+		instance = { scale = { 0.65 0.65 } position = { 0.5 0.75 } }
+	}
+}
+
+CYP_subject_GBR = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		color1 = "white"
+		instance = { scale = { 0.5 0.5 } position = { 0.75 0.5 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_letter_c.dds"
+		color1 = "black"
+		instance = { scale = { 0.25 0.25 } position = { 0.64 0.5 } }
+		instance = { scale = { 0.25 0.25 } position = { 0.86 0.5 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_letter_h.dds"
+		color1 = "black"
+		instance = { scale = { 0.25 0.25 } position = { 0.75 0.5 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		color1 = "black"
+		instance = { scale = { 0.03 0.03 } position = { 0.695 0.5 } }
+		instance = { scale = { 0.03 0.03 } position = { 0.805 0.5 } }
+	}
+}
+
+### Ecuador
+ECU_subject_SPA = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	color2 = "white"
+	
+	colored_emblem = {
+		texture = "ce_cross_burgundy.dds"
+		color1 = color2
+		color2 = color2
+	}
+}
+
+### Estonia
+EST_subject_RUS = {
+	pattern = "pattern_solid.tga"
+	color1 = "green_vibrant"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal.dds"
+		color1 = "estonia_violet"
+		color2 = "white"
+	}
+}
+
+### Japan
+JAP_theocracy = {
+	
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "red"
+		color2 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_logograms_japan.dds"
+		color1 = "black"
+		color2 = "black"
+        instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }				
+	}	
+}
+
+### Karelia
+KRL_fascist = {
+	# Rebuilt from the background of the old KRL_fascist.tga, without the emblem.
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "karelia_fascist_red"
+		color2 = "karelia_fascist_red"
+		instance = { position = { 0.5 0.7656 } scale = { 1.0 0.0938 } }
+		instance = { position = { 0.0484 0.6719 } scale = { 0.0968 0.0938 } }
+		instance = { position = { 0.1989 0.6719 } scale = { 0.0968 0.0938 } }
+		instance = { position = { 0.3495 0.6719 } scale = { 0.0968 0.0938 } }
+		instance = { position = { 0.5000 0.6719 } scale = { 0.0968 0.0938 } }
+		instance = { position = { 0.6505 0.6719 } scale = { 0.0968 0.0938 } }
+		instance = { position = { 0.8011 0.6719 } scale = { 0.0968 0.0938 } }
+		instance = { position = { 0.9516 0.6719 } scale = { 0.0968 0.0938 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "karelia_fascist_green"
+		color2 = "karelia_fascist_green"
+		instance = { position = { 0.5 0.9063 } scale = { 1.0 0.1875 } }
+	}
+}
+
+KRL_subject_RUS = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal.dds"
+		color1 = "blue_light"
+		color2 = "green"
+	}
+}
+
+### Lebanon
+LEB_subject_FRA = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	
+	colored_emblem = {
+		texture = "ce_tricolor_vertical.dds"
+		color1 = "white"
+		color2 = "red"
+		instance = { scale = { 1 1 } position = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_cedar_lebanon.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { scale = { 0.6 0.6 } position = { 0.5 0.5 } }
+	}
+}
+
+LEB_subject_GBR = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		color1 = "black"
+		instance = { scale = { 0.5 0.5 } position = { 0.75 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		color1 = "white"
+		instance = { scale = { 0.485 0.485 } position = { 0.75 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_cedar_lebanon.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { scale = { 0.5 0.5 } position = { 0.75 0.52 } }
+	}
+}
+
+### Mali
+MAL_republic = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_tricolor_vertical.dds"
+		color1 = "yellow"
+		color2 = "red"
+	}
+}
+
+MAL_subject_FRA = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_tricolor_vertical.dds"
+		color1 = "white"
+		color2 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_kanaga.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } position = { 0.5 0.5 } }
+	}	
+}
+
+### Malta
+MLT_subject_GBR = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		color1 = "white"
+		instance = { scale = { 0.5 0.5 } position = { 0.75 0.5 } }
+	}
+
+	colored_emblem = {
+		texture = "ce_seal_malta.dds"
+		color1 = "white"
+		color2 = "red"
+		color3 = "yellow"
+		instance = { scale = { 0.47 0.47 } position = { 0.75 0.5 } }
+	}
+}
+
+### Moldova
+# Moldova, 1990 (the Republic of Moldova's flag in 1994): blue, yellow and red with the arms on the
+# yellow, a golden-brown eagle holding a cross over a red and blue shield with the aurochs head; flown as a republic
+MOL_republic = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_tricolor_vertical.dds"
+		color1 = "yellow"
+		color2 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_eagle_wallachia.dds"
+		color1 = "brown_light"
+		color2 = "yellow_dark"
+		color3 = "red"
+		instance = { scale = { 0.62 0.62 } position = { 0.5 0.46 } }
+	}
+	colored_emblem = {
+		texture = "ce_shield_heater_fess.dds"
+		color1 = "red"
+		color2 = "blue"
+		instance = { scale = { 0.24 0.28 } position = { 0.5 0.58 } }
+	}
+	colored_emblem = {
+		texture = "ce_aurochs_head.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "yellow"
+		instance = { scale = { 0.15 0.15 } position = { 0.5 0.565 } }
+	}
+}
+
+### Morocco
+MOR_subject_GBR = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		color1 = "red"
+		instance = { scale = { 0.5 0.5 } position = { 0.75 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05_morocco.dds"
+		color1 = "green"
+		color2 = "red"
+		instance = { scale = { 0.55 0.55 } position = { 0.75 0.5 } }
+	}
+}
+
+### Ryukyu
+RYU_communist = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	colored_emblem = {
+		texture = "ce_hammer_sickle_wreath.dds"
+		color1 = "black"
+		instance = {
+			scale = { 0.7 0.7 }
+			position = { 0.5 0.35 }
+		}
+	}
+	colored_emblem = {
+		texture = "ce_bicolor_bottom.dds"
+		color1 = "black"
+		instance = {
+			scale = { 1 0.66 }
+			position = { 0.5 0.67 }
+		}
+	}
+	colored_emblem = {
+		texture = "ce_bicolor_bottom.dds"
+		color1 = "red_light"
+		instance = {
+			scale = { 1 0.22 }
+			position = { 0.5 0.78 }
+		}
+	}
+}
+
+### Cape of Good Hope / South Africa
+SAF_subject_GBR = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+
+	textured_emblem = {
+		texture = "te_seal_cape_colony.dds"
+		instance = { scale = { 0.5 0.5 } position = { 0.75 0.5 } }
+	}
+}
+
+### Sahrawi
+SAH_subject = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	textured_emblem = {
+		texture = "te_seal_west_sahara.dds"
+		instance = { scale = { 0.5 0.5 } position = { 0.75 0.5 } }
+	}
+}
+
+### Sardinia
+# Sardinia's modern flag (the Four Moors, official since 1999): white, St George's red cross, a Moor's
+# head with a white band on its forehead in each quarter, facing away from the hoist
+SAR_sardinia = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	colored_emblem = {
+		texture = "ce_cross_england.dds"
+		color1 = "red"
+		color2 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_moors_head.dds"
+		color1 = "black_light"
+		color2 = "white"
+		color3 = "white"
+		instance = { scale = { -0.36 0.36 } position = { 0.22 0.23 } }
+		instance = { scale = { -0.36 0.36 } position = { 0.78 0.23 } }
+		instance = { scale = { -0.36 0.36 } position = { 0.22 0.77 } }
+		instance = { scale = { -0.36 0.36 } position = { 0.78 0.77 } }
+	}
+}
+
+### Tripolitania
+TRI_dictatorship = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+}
+
+### Botswana
+# The Bechuanaland Protectorate, 1885: it had no badge of its own, so a plain British blue ensign,
+# the overlord's canton drawn over it by its flag definition (as vanilla's British subjects)
+TSW_bechuanaland = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+}
+
+### Tunis
+TUN_monarchy = { # Tunis
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	color2 = "red"
+	color3 = "green"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 @[1/5*3] } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 @[1/5] } }
+	}	
+}
+
+TUN_subject_GBR = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		color1 = "white"
+		instance = { scale = { 0.5 0.5 } position = { 0.75 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_crescent.dds"
+		color1 = "red"
+		instance = { scale = { 0.48 0.48 } position = { 0.73 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05_tilted.dds"
+		color1 = "red"
+		instance = { scale = { 0.25 0.25 } position = { 0.78 0.5 } }
+	}
+}
+
+### Zimbabwe
+ZIM_subject_GBR = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+
+	textured_emblem = {
+		texture = "te_seal_southern_rhodesia.dds"
+		instance = { scale = { 0.5 0.5 } position = { 0.75 0.5 } }
+	}
+}
