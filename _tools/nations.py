@@ -314,6 +314,18 @@ scope:actor ?= {
          "trigger": """exists = scope:actor
 scope:actor ?= { is_subject_of = c:FRA }"""},
     ],
+    "QUE": [
+        # the user's rule: Quebec as France's subject is Canada, as the St Lawrence colony of New France was
+        {"key": "anp_dyn_c_french_canada", "name": "Canada", "adjective": "Canadian", "priority": 10,
+         "trigger": """exists = scope:actor
+scope:actor ?= { is_subject_of = c:FRA }"""},
+    ],
+    "NEW": [
+        # the user's rule: Newfoundland as France's subject is Terre-Neuve, the French colony of Plaisance's island
+        {"key": "anp_dyn_c_terre_neuve", "name": "Terre-Neuve", "adjective": "Terre-Neuvien", "priority": 10,
+         "trigger": """exists = scope:actor
+scope:actor ?= { is_subject_of = c:FRA }"""},
+    ],
     "NOL": [
         # the user's rule: Northumbria as Britain's subject is Northumberland
         {"key": "anp_dyn_c_northumberland", "name": "Northumberland", "adjective": "Northumbrian", "priority": 10,
@@ -1283,6 +1295,137 @@ POTENTIAL_NATIONS = [
          "law_slavery_banned",                # slavery
          "law_per_capita_based_taxation",     # taxation
          "law_mercantilism",                  # trade_policy
+     ]},
+    # Upper and Lower Canada: vanilla 1836 has both as Britain's colonies (ONT and QUE, named so while they
+    # are), with these laws (common/history/countries) and exactly this land.
+    {"id": "ONT_UPPER_CANADA", "theme": "british_empire", "tag": "ONT", "name": "Upper Canada", "subtitle": "Province of Upper Canada, 1791",
+     "description": "The Constitutional Act of 1791 split the old Province of Quebec at the Ottawa River, giving the Loyalist settlements of the upper St Lawrence and the lakes an English province of their own, ruled from York by a lieutenant governor and the Family Compact until the rebellion of 1837 and union with Lower Canada in 1841.",
+     "flag": "ONT_subject", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony",
+     "kind": "recognised", "tech_tier": 2, "territory": {"vanilla_1836": "ONT"},
+     "laws": [
+         "law_national_militia",              # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_racial_segregation",            # citizenship
+         "law_landed_voting",                 # distribution_of_power: the elected assembly of the Constitutional Act
+         "law_interventionism",               # economic_system
+         "law_religious_schools",             # education_system
+         "law_right_of_assembly",             # free_speech
+         "law_colonial_administration",       # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_homesteading",                  # land_reform
+         "law_migration_controls",            # migration
+         "law_dedicated_police",              # policing
+         "law_women_own_property",            # rights_of_women
+         "law_slavery_banned",                # slavery: the Slavery Abolition Act, 1834
+         "law_per_capita_based_taxation",     # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "QUE_LOWER_CANADA", "theme": "british_empire", "tag": "QUE", "name": "Lower Canada", "subtitle": "Province of Lower Canada, 1791",
+     "description": "Below the Ottawa River, the French Canadian heartland of the St Lawrence kept its seigneuries, Catholic Church and French civil law as the Province of Lower Canada, ruled from Quebec by a British governor against an elected assembly led by Papineau's Patriotes, who rose in 1837 before the union of 1841.",
+     "flag": "QUE_subject", "flag_canton": "GBR", "overlord": "GBR", "subject_type": "colony",
+     "kind": "recognised", "tech_tier": 2, "territory": {"vanilla_1836": "QUE"},
+     "laws": [
+         "law_national_militia",              # army_model
+         "law_appointed_bureaucrats",         # bureaucracy
+         "law_freedom_of_conscience",         # church_and_state
+         "law_racial_segregation",            # citizenship
+         "law_landed_voting",                 # distribution_of_power: the elected assembly of the Constitutional Act
+         "law_interventionism",               # economic_system
+         "law_religious_schools",             # education_system
+         "law_right_of_assembly",             # free_speech
+         "law_colonial_administration",       # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_homesteading",                  # land_reform
+         "law_migration_controls",            # migration
+         "law_dedicated_police",              # policing
+         "law_women_own_property",            # rights_of_women
+         "law_slavery_banned",                # slavery: the Slavery Abolition Act, 1834
+         "law_per_capita_based_taxation",     # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "QUE_NEW_FRANCE", "tag": "QUE", "name": "Canada", "subtitle": "Canada, New France, 1750",
+     "description": "Before the Conquest, the St Lawrence valley from Gaspe to Montreal was Canada, the heart of New France: a royal colony ruled from Quebec by a governor and an intendant for the King, with its seigneuries, Catholic clergy and fur trade, until Wolfe took Quebec in 1759 and the Treaty of Paris gave it to Britain in 1763.",
+     "flag": "QUE_subject_FRA", "overlord": "FRA", "subject_type": "colony",
+     "kind": "recognised", "tech_tier": 2, "territory": {"vanilla_1836": "QUE"},
+     "laws": [
+         "law_national_militia",              # army_model: the Canadian militia
+         "law_appointed_bureaucrats",         # bureaucracy: the governor and the intendant
+         "law_state_religion",                # church_and_state: Catholic only
+         "law_cultural_exclusion",            # citizenship
+         "law_autocracy",                     # distribution_of_power: no assembly
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech: no printing press
+         "law_colonial_administration",       # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform: the seigneurial system
+         "law_migration_controls",            # migration: no Huguenots
+         "law_local_police",                  # policing
+         "law_colonial_slavery",              # slavery: legal in the colonies, on a small scale here
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "NEW_TERRE_NEUVE", "tag": "NEW", "theme": "fantasy", "name": "Terre-Neuve", "subtitle": "French Newfoundland",
+     "description": "From 1662 France held Newfoundland's south coast from Plaisance, its fortified harbour on Placentia Bay, and in 1696 d'Iberville burned nearly every English settlement on the Avalon; had Utrecht gone the other way in 1713, the whole island and its fisheries might have stayed French.",
+     "flag": "NEW_subject", "flag_canton": "FRA", "overlord": "FRA", "subject_type": "colony", "kind": "recognised", "tech_tier": 2,
+     # the whole island (the user's choice, a fantasy entry): STATE_NEWFOUNDLAND without Labrador,
+     # picked on the province map (locate.py's fit is poor here); its capital Plaisance, on the Avalon's west shore
+     "capital_province": "x74E14D",
+     "territory": {"provinces": ["x087678", "x0C0CCC", "x0DB516", "x10A000", "x1FA5AC", "x23500D", "x24AD62", "x2D3204", "x326D52", "x37D0BC",
+                                 "x48F357", "x563A89", "x68F55E", "x74E14D", "x798C8E", "x79AB95", "x7C0D56", "x7FA89F", "x818D9D", "x8588BF",
+                                 "x8C6B34", "x8D790B", "xA148A8", "xA82803", "xBACEF7", "xC6E552", "xCB412F", "xD1D79F", "xD6143F", "xDE7BE8",
+                                 "xDE7D17", "xEB2540", "xEE4F4F", "xF7CF7E"]},
+     "laws": [
+         "law_national_militia",              # army_model
+         "law_appointed_bureaucrats",         # bureaucracy: the governor at Plaisance
+         "law_state_religion",                # church_and_state: Catholic only
+         "law_cultural_exclusion",            # citizenship
+         "law_autocracy",                     # distribution_of_power: no assembly
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_colonial_administration",       # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_tenant_farmers",                # land_reform
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_colonial_slavery",              # slavery: legal in the colonies
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy
+     ]},
+    {"id": "SAF_DUTCH", "tag": "SAF", "name": "Cape of Good Hope", "subtitle": "Dutch Cape Colony, 1795",
+     "description": "The Dutch East India Company's refreshment station at Table Bay grew into a colony of free burghers, slaves and Khoikhoi servants, its trekboers pushing out to the Buffels River, the Nieuwveld and the Great Fish River, where they met the Xhosa. Britain took it in 1795, gave it back to the Batavian Republic in 1803, and took it for good in 1806.",
+     "flag": "SAF_ensign", "flag_canton": "NET", "overlord": "NET", "subject_type": "colony",
+     "kind": "recognised", "tech_tier": 2, "cultures": ["boer"],
+     "territory": {"states": [
+],
+                   "provinces": [   # the held parts of Cape Colony, Eastern Cape, Northern Cape (_tools/borders/split.py)
+         "x0D23B6", "x10CCF3", "x1F8B77", "x2392F9", "x306050", "x31E050", "x3560D3", "x39A19A", "x3D70BA",
+         "x407453", "x43FDEA", "x55A52C", "x59D2D7", "x6ABC89", "x6C917D", "x826376", "x8A5F5F", "x8C303E",
+         "x964401", "xA18690", "xA4187E", "xB06050", "xC400D3", "xC9BCA7", "xCA52E6", "xD13AD2", "xD497D5",
+         "xE156BB", "xEF2B27", "xEF4150", "x1A6FE4", "x23F468", "x3160D0", "x3DB9B6", "x527410", "x641309",
+         "x6E36BF", "x91C345", "xA25B89", "xC84364", "xCE073B", "xD8C05A", "xFBBD05", "xFC7DA6", "x0214EF",
+         "x085035", "x249AFA", "x42408D", "x42E06B", "x60DD97", "x7040D0", "x70C050", "x81E032", "x8CB7F1",
+         "xB0E050", "xB1E8B2", "xB86E73", "xB99A59", "xBD4BDE", "xC4DD4E", "xD355EF", "xD7C096", "xE03EC5",
+         "xF153FA"]},
+     "laws": [
+         "law_national_militia",              # army_model: the burgher commandos
+         "law_appointed_bureaucrats",         # bureaucracy: the Company's governor and Council of Policy
+         "law_state_religion",                # church_and_state: the Dutch Reformed Church
+         "law_racial_segregation",            # citizenship
+         "law_autocracy",                     # distribution_of_power: Company rule
+         "law_traditionalism",                # economic_system
+         "law_religious_schools",             # education_system
+         "law_censorship",                    # free_speech
+         "law_colonial_administration",       # governance_principles
+         "law_no_home_affairs",               # internal_security
+         "law_homesteading",                  # land_reform: the trekboers' loan farms
+         "law_migration_controls",            # migration
+         "law_local_police",                  # policing
+         "law_slave_trade",                   # slavery: slaves shipped in until 1807
+         "law_land_based_taxation",           # taxation
+         "law_mercantilism",                  # trade_policy: the Company's monopoly
      ]},
     {"id": "IDN_MAJAPAHIT", "tag": "IDN", "name": "Majapahit", "subtitle": "Kingdom of Majapahit, c. 1350",
      "description": "From Trowulan in East Java, the Hindu-Buddhist kings of Majapahit and their minister Gajah Mada brought Bali, Madura and Palembang under their rule in the 14th century and claimed tribute from across the archipelago.",

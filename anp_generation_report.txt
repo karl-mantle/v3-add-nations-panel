@@ -1,6 +1,6 @@
 Add Nations Panel - generation report
 
-Placed from the panel: 145 potential nations, 750 All Tags nations
+Placed from the panel: 150 potential nations, 750 All Tags nations
 
 Panel rows (id, tab, tag, kind, tech (vanilla tier or the kind's list), capital, capital province,
 states, provinces, ~pops, claims): potential nations on their territory; All Tags nations once per
@@ -33,6 +33,11 @@ state (cs) and capital province (cp):
   AFS_ORANGE         pn   AFS  recognised   tier 3  STATE_VRYSTAAT           xF95B36    2 states   33 provinces  112k  0 claims
   ORA_SOVEREIGNTY    pn   ORA  recognised   tier 3  STATE_VRYSTAAT           xF95B36    1 states   30 provinces  102k  0 claims
   ORG_COLUMBIA       pn   ORG  recognised   tier 2  STATE_OREGON             x87ED27    4 states  421 provinces  157k  0 claims
+  ONT_UPPER_CANADA   pn   ONT  recognised   tier 2  STATE_ONTARIO            xB000C0    1 states   94 provinces  117k  0 claims
+  QUE_LOWER_CANADA   pn   QUE  recognised   tier 2  STATE_QUEBEC             xB9DD91    1 states  220 provinces  208k  0 claims
+  QUE_NEW_FRANCE     pn   QUE  recognised   tier 2  STATE_QUEBEC             xB9DD91    1 states  220 provinces  208k  0 claims
+  NEW_TERRE_NEUVE    pn   NEW  recognised   tier 2  STATE_NEWFOUNDLAND       x74E14D    1 states   34 provinces  19k  0 claims
+  SAF_DUTCH          pn   SAF  recognised   tier 2  STATE_CAPE_COLONY        x826376    3 states   64 provinces  481k  0 claims
   IDN_MAJAPAHIT      pn   IDN  recognised   tier 4  STATE_EAST_JAVA          x1D38B7    5 states   75 provinces  9.9M  0 claims
   IDN_SRIVIJAYA      pn   IDN  recognised   tier 4  STATE_SOUTH_SUMATRA      x3099D2    6 states  136 provinces  6.9M  0 claims
   LAT_COURLAND       pn   LAT  recognised   tier 3  STATE_COURLAND           xF4B54B    1 states   13 provinces  468k  0 claims
@@ -2879,6 +2884,11 @@ Nations page filters (id: status, rank, period, subject; Availability is checked
   AFS_ORANGE             recognised, insignificant, post_1836, independent
   ORA_SOVEREIGNTY        recognised, insignificant, post_1836, colonial
   ORG_COLUMBIA           recognised, insignificant, early_modern, colonial
+  ONT_UPPER_CANADA       recognised, insignificant, early_modern, colonial
+  QUE_LOWER_CANADA       recognised, insignificant, early_modern, colonial
+  QUE_NEW_FRANCE         recognised, insignificant, early_modern, colonial
+  NEW_TERRE_NEUVE        recognised, insignificant, fictional, colonial
+  SAF_DUTCH              recognised, insignificant, early_modern, colonial
   IDN_MAJAPAHIT          recognised, major, medieval, independent
   IDN_SRIVIJAYA          recognised, minor, medieval, independent
   LAT_COURLAND           recognised, insignificant, early_modern, puppet

@@ -15,6 +15,24 @@ import sys
 from common import MOD, load_regions
 from locate import province_ll
 
+def dutch_cape(la, lo):
+    """The VOC Cape's 1795-1798 border (SAF_DUTCH)."""
+    if lo < 19.5:
+        return la < -30.0      # Namaqualand to the Kamiesberg, short of the Buffels River
+    if lo < 23.0:
+        return la < -31.3      # the Hantam and Roggeveld
+    if lo < 25.5:
+        return la < -31.0      # the Nieuwveld and Sneeuberg, to Plettenberg's beacon
+    if la > -32.0:
+        return False           # the Tarka and Stormberg were beyond
+    # west of the Great Fish River: Cradock (-32.2, 25.6), Fort Brown (-33.1, 26.6), its mouth (-33.49, 27.13)
+    if la > -33.1:
+        river = 25.6 + (-32.2 - la) / 0.9 * 1.0
+    else:
+        river = 26.6 + (-33.1 - la) / 0.39 * 0.53
+    return lo < river
+
+
 RULES = {
  "BYZ_565": {
   # Spania: Asido and Cadiz, Malaca, Basti and Carthago Spartaria; Seville, Cordoba and the
@@ -106,6 +124,15 @@ RULES = {
   # 1866); from the Northern Cape only Boshof, Jacobsdal-Koffiefontein and Luckhoff, not Kimberley's
   # Griqualand West (British from 1871) or anything north of the Vaal or south of the Orange
   "STATE_NORTHERN_CAPE": lambda la, lo: -30.0 < la < -28.0 and lo > 24.6 and not (-28.95 < la < -28.4),
+ },
+ "SAF_DUTCH": {
+  # the VOC's Cape at its widest (1795, kept by the Batavian Republic): north to the 1798 line from
+  # the Buffels River through the Kamiesberg, Hantam, Roggeveld and Nieuwveld to Plettenberg's beacon
+  # on the Zeekoe, east to the Great Fish River (Graaff-Reinet's Camdeboo and the Zuurveld); not the
+  # Bushmanland and Upper Karoo to the Orange, the Stormberg, or the Xhosa land beyond the Fish
+  "STATE_CAPE_COLONY": lambda la, lo: dutch_cape(la, lo),
+  "STATE_EASTERN_CAPE": lambda la, lo: dutch_cape(la, lo),
+  "STATE_NORTHERN_CAPE": lambda la, lo: dutch_cape(la, lo),
  },
  "GEO_KARTLI": {
   # Kartli and Kakheti, east of the Likhi range; Imereti, Mingrelia, Guria and Abkhazia were apart

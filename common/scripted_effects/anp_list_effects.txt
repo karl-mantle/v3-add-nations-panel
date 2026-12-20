@@ -13356,6 +13356,11 @@ anp_pn_list_fill_1 = {
 	set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 	set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 	set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+	set_global_variable = { name = anp_cd_ONT_UPPER_CANADA value = cd:ONT }
+	set_global_variable = { name = anp_cd_QUE_LOWER_CANADA value = cd:QUE }
+	set_global_variable = { name = anp_cd_QUE_NEW_FRANCE value = cd:QUE }
+	set_global_variable = { name = anp_cd_NEW_TERRE_NEUVE value = cd:NEW }
+	set_global_variable = { name = anp_cd_SAF_DUTCH value = cd:SAF }
 	set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
 	set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
 	set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
@@ -13687,12 +13692,32 @@ anp_pn_list_fill_1 = {
 	if = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_NEW_FRANCE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 3 }
 			anp_f_is = { F = period V = 3 }
 			anp_f_is = { F = subject V = 4 }
 			anp_f_avail = { TAG = SAF }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_CAPE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = SAF }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_DUTCH }
 	}
 	if = {
 		limit = {
@@ -14217,6 +14242,16 @@ anp_pn_list_fill_1 = {
 	if = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_LOWER_CANADA }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 3 }
 			anp_f_is = { F = period V = 4 }
 			anp_f_is = { F = subject V = 1 }
@@ -14729,6 +14764,16 @@ anp_pn_list_fill_1 = {
 			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 4 }
 			anp_f_is = { F = period V = 4 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = NEW }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:NEW_TERRE_NEUVE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 4 }
 			anp_f_is = { F = subject V = 1 }
 			anp_f_avail = { TAG = FEO }
 		}
@@ -14833,6 +14878,16 @@ anp_pn_list_fill_1 = {
 			anp_f_avail = { TAG = FND }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FND_UNITED_PROVINCES }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = ONT }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ONT_UPPER_CANADA }
 	}
 	if = {
 		limit = {
@@ -14961,6 +15016,11 @@ anp_pn_list_fill_2 = {
 	set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 	set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 	set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+	set_global_variable = { name = anp_cd_ONT_UPPER_CANADA value = cd:ONT }
+	set_global_variable = { name = anp_cd_QUE_LOWER_CANADA value = cd:QUE }
+	set_global_variable = { name = anp_cd_QUE_NEW_FRANCE value = cd:QUE }
+	set_global_variable = { name = anp_cd_NEW_TERRE_NEUVE value = cd:NEW }
+	set_global_variable = { name = anp_cd_SAF_DUTCH value = cd:SAF }
 	set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
 	set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
 	set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
@@ -15172,6 +15232,16 @@ anp_pn_list_fill_2 = {
 	if = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = ONT }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ONT_UPPER_CANADA }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 3 }
 			anp_f_is = { F = period V = 2 }
 			anp_f_is = { F = subject V = 1 }
@@ -15278,6 +15348,16 @@ anp_pn_list_fill_2 = {
 			anp_f_avail = { TAG = FEO }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FEO_THEODORO }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 4 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = NEW }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:NEW_TERRE_NEUVE }
 	}
 	if = {
 		limit = {
@@ -15788,6 +15868,16 @@ anp_pn_list_fill_2 = {
 			anp_f_avail = { TAG = SAV }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAV_LYON }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_LOWER_CANADA }
 	}
 	if = {
 		limit = {
@@ -16312,12 +16402,32 @@ anp_pn_list_fill_2 = {
 	if = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = SAF }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_DUTCH }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 3 }
 			anp_f_is = { F = period V = 3 }
 			anp_f_is = { F = subject V = 4 }
 			anp_f_avail = { TAG = SAF }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_CAPE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_NEW_FRANCE }
 	}
 	if = {
 		limit = {
@@ -16566,6 +16676,11 @@ anp_pn_list_fill_3 = {
 	set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 	set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 	set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+	set_global_variable = { name = anp_cd_ONT_UPPER_CANADA value = cd:ONT }
+	set_global_variable = { name = anp_cd_QUE_LOWER_CANADA value = cd:QUE }
+	set_global_variable = { name = anp_cd_QUE_NEW_FRANCE value = cd:QUE }
+	set_global_variable = { name = anp_cd_NEW_TERRE_NEUVE value = cd:NEW }
+	set_global_variable = { name = anp_cd_SAF_DUTCH value = cd:SAF }
 	set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
 	set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
 	set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
@@ -17457,6 +17572,16 @@ anp_pn_list_fill_3 = {
 	if = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 4 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = NEW }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:NEW_TERRE_NEUVE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 3 }
 			anp_f_is = { F = period V = 4 }
 			anp_f_is = { F = subject V = 2 }
@@ -17473,6 +17598,16 @@ anp_pn_list_fill_3 = {
 			anp_f_avail = { TAG = NOL }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:NOL_REPUBLIC }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = ONT }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ONT_UPPER_CANADA }
 	}
 	if = {
 		limit = {
@@ -17627,6 +17762,26 @@ anp_pn_list_fill_3 = {
 	if = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_NEW_FRANCE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_LOWER_CANADA }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 2 }
 			anp_f_is = { F = period V = 2 }
 			anp_f_is = { F = subject V = 3 }
@@ -17663,6 +17818,16 @@ anp_pn_list_fill_3 = {
 			anp_f_avail = { TAG = SAF }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_CAPE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = SAF }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_DUTCH }
 	}
 	if = {
 		limit = {
@@ -18171,6 +18336,11 @@ anp_pn_list_fill_4 = {
 	set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 	set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 	set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+	set_global_variable = { name = anp_cd_ONT_UPPER_CANADA value = cd:ONT }
+	set_global_variable = { name = anp_cd_QUE_LOWER_CANADA value = cd:QUE }
+	set_global_variable = { name = anp_cd_QUE_NEW_FRANCE value = cd:QUE }
+	set_global_variable = { name = anp_cd_NEW_TERRE_NEUVE value = cd:NEW }
+	set_global_variable = { name = anp_cd_SAF_DUTCH value = cd:SAF }
 	set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
 	set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
 	set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
@@ -18762,6 +18932,16 @@ anp_pn_list_fill_4 = {
 	if = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = SAF }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_DUTCH }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 3 }
 			anp_f_is = { F = period V = 3 }
 			anp_f_is = { F = subject V = 2 }
@@ -18798,6 +18978,26 @@ anp_pn_list_fill_4 = {
 			anp_f_avail = { TAG = RHN }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:RHN_1806 }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_NEW_FRANCE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_LOWER_CANADA }
 	}
 	if = {
 		limit = {
@@ -18952,6 +19152,16 @@ anp_pn_list_fill_4 = {
 	if = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = ONT }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ONT_UPPER_CANADA }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 3 }
 			anp_f_is = { F = period V = 4 }
 			anp_f_is = { F = subject V = 2 }
@@ -18968,6 +19178,16 @@ anp_pn_list_fill_4 = {
 			anp_f_avail = { TAG = NOL }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:NOL_REPUBLIC }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 4 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = NEW }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:NEW_TERRE_NEUVE }
 	}
 	if = {
 		limit = {
@@ -19776,6 +19996,11 @@ anp_pn_list_fill_5 = {
 	set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 	set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 	set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+	set_global_variable = { name = anp_cd_ONT_UPPER_CANADA value = cd:ONT }
+	set_global_variable = { name = anp_cd_QUE_LOWER_CANADA value = cd:QUE }
+	set_global_variable = { name = anp_cd_QUE_NEW_FRANCE value = cd:QUE }
+	set_global_variable = { name = anp_cd_NEW_TERRE_NEUVE value = cd:NEW }
+	set_global_variable = { name = anp_cd_SAF_DUTCH value = cd:SAF }
 	set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
 	set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
 	set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
@@ -19938,6 +20163,26 @@ anp_pn_list_fill_5 = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 4 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = NEW }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:NEW_TERRE_NEUVE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = ONT }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ONT_UPPER_CANADA }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
 			anp_f_is = { F = period V = 1 }
 			anp_f_is = { F = subject V = 1 }
 			anp_f_avail = { TAG = ARM }
@@ -20063,6 +20308,16 @@ anp_pn_list_fill_5 = {
 			anp_f_avail = { TAG = ZAN }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:ZAN_1856 }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = SAF }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_DUTCH }
 	}
 	if = {
 		limit = {
@@ -20403,6 +20658,26 @@ anp_pn_list_fill_5 = {
 			anp_f_avail = { TAG = FIN }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:FIN_GRAND_DUCHY }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_NEW_FRANCE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_LOWER_CANADA }
 	}
 	if = {
 		limit = {
@@ -21381,6 +21656,11 @@ anp_pn_list_fill_6 = {
 	set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 	set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 	set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+	set_global_variable = { name = anp_cd_ONT_UPPER_CANADA value = cd:ONT }
+	set_global_variable = { name = anp_cd_QUE_LOWER_CANADA value = cd:QUE }
+	set_global_variable = { name = anp_cd_QUE_NEW_FRANCE value = cd:QUE }
+	set_global_variable = { name = anp_cd_NEW_TERRE_NEUVE value = cd:NEW }
+	set_global_variable = { name = anp_cd_SAF_DUTCH value = cd:SAF }
 	set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
 	set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
 	set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
@@ -22442,6 +22722,26 @@ anp_pn_list_fill_6 = {
 	if = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_NEW_FRANCE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_LOWER_CANADA }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 3 }
 			anp_f_is = { F = period V = 2 }
 			anp_f_is = { F = subject V = 5 }
@@ -22713,6 +23013,16 @@ anp_pn_list_fill_6 = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = SAF }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_DUTCH }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
 			anp_f_is = { F = period V = 3 }
 			anp_f_is = { F = subject V = 1 }
 			anp_f_avail = { TAG = AFS }
@@ -22921,6 +23231,26 @@ anp_pn_list_fill_6 = {
 	}
 	if = {
 		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 4 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = NEW }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:NEW_TERRE_NEUVE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = ONT }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ONT_UPPER_CANADA }
+	}
+	if = {
+		limit = {
 			anp_f_is = { F = status V = 2 }
 			anp_f_is = { F = rank V = 3 }
 			anp_f_is = { F = period V = 4 }
@@ -22986,6 +23316,11 @@ anp_pn_list_fill_7 = {
 	set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 	set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 	set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+	set_global_variable = { name = anp_cd_ONT_UPPER_CANADA value = cd:ONT }
+	set_global_variable = { name = anp_cd_QUE_LOWER_CANADA value = cd:QUE }
+	set_global_variable = { name = anp_cd_QUE_NEW_FRANCE value = cd:QUE }
+	set_global_variable = { name = anp_cd_NEW_TERRE_NEUVE value = cd:NEW }
+	set_global_variable = { name = anp_cd_SAF_DUTCH value = cd:SAF }
 	set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
 	set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
 	set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
@@ -23337,12 +23672,52 @@ anp_pn_list_fill_7 = {
 	if = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_NEW_FRANCE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 3 }
 			anp_f_is = { F = period V = 2 }
 			anp_f_is = { F = subject V = 4 }
 			anp_f_avail = { TAG = HBC }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:HBC_COMPANY }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_LOWER_CANADA }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 4 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = NEW }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:NEW_TERRE_NEUVE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = ONT }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ONT_UPPER_CANADA }
 	}
 	if = {
 		limit = {
@@ -24223,6 +24598,16 @@ anp_pn_list_fill_7 = {
 			anp_f_avail = { TAG = SAF }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_CAPE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = SAF }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_DUTCH }
 	}
 	if = {
 		limit = {
@@ -24591,6 +24976,11 @@ anp_pn_list_fill_8 = {
 	set_global_variable = { name = anp_cd_AFS_ORANGE value = cd:AFS }
 	set_global_variable = { name = anp_cd_ORA_SOVEREIGNTY value = cd:ORA }
 	set_global_variable = { name = anp_cd_ORG_COLUMBIA value = cd:ORG }
+	set_global_variable = { name = anp_cd_ONT_UPPER_CANADA value = cd:ONT }
+	set_global_variable = { name = anp_cd_QUE_LOWER_CANADA value = cd:QUE }
+	set_global_variable = { name = anp_cd_QUE_NEW_FRANCE value = cd:QUE }
+	set_global_variable = { name = anp_cd_NEW_TERRE_NEUVE value = cd:NEW }
+	set_global_variable = { name = anp_cd_SAF_DUTCH value = cd:SAF }
 	set_global_variable = { name = anp_cd_IDN_MAJAPAHIT value = cd:IDN }
 	set_global_variable = { name = anp_cd_IDN_SRIVIJAYA value = cd:IDN }
 	set_global_variable = { name = anp_cd_LAT_COURLAND value = cd:LAT }
@@ -24978,6 +25368,16 @@ anp_pn_list_fill_8 = {
 			anp_f_avail = { TAG = SAF }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_CAPE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = SAF }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:SAF_DUTCH }
 	}
 	if = {
 		limit = {
@@ -25922,12 +26322,52 @@ anp_pn_list_fill_8 = {
 	if = {
 		limit = {
 			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_NEW_FRANCE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
 			anp_f_is = { F = rank V = 3 }
 			anp_f_is = { F = period V = 2 }
 			anp_f_is = { F = subject V = 4 }
 			anp_f_avail = { TAG = HBC }
 		}
 		add_to_global_variable_list = { name = anp_pn_list target = flag:HBC_COMPANY }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = QUE }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:QUE_LOWER_CANADA }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 4 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = NEW }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:NEW_TERRE_NEUVE }
+	}
+	if = {
+		limit = {
+			anp_f_is = { F = status V = 1 }
+			anp_f_is = { F = rank V = 4 }
+			anp_f_is = { F = period V = 2 }
+			anp_f_is = { F = subject V = 4 }
+			anp_f_avail = { TAG = ONT }
+		}
+		add_to_global_variable_list = { name = anp_pn_list target = flag:ONT_UPPER_CANADA }
 	}
 	if = {
 		limit = {

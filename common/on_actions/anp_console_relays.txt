@@ -87,6 +87,21 @@ anp_console_relays = {
 			has_global_variable = anp_cd_ORG_COLUMBIA
 			is_target_in_global_variable_list = { name = anp_pn_list target = flag:ORG_COLUMBIA }
 			has_variable = anp_nation_org_columbia
+			has_global_variable = anp_cd_ONT_UPPER_CANADA
+			is_target_in_global_variable_list = { name = anp_pn_list target = flag:ONT_UPPER_CANADA }
+			has_variable = anp_nation_ont_upper_canada
+			has_global_variable = anp_cd_QUE_LOWER_CANADA
+			is_target_in_global_variable_list = { name = anp_pn_list target = flag:QUE_LOWER_CANADA }
+			has_variable = anp_nation_que_lower_canada
+			has_global_variable = anp_cd_QUE_NEW_FRANCE
+			is_target_in_global_variable_list = { name = anp_pn_list target = flag:QUE_NEW_FRANCE }
+			has_variable = anp_nation_que_new_france
+			has_global_variable = anp_cd_NEW_TERRE_NEUVE
+			is_target_in_global_variable_list = { name = anp_pn_list target = flag:NEW_TERRE_NEUVE }
+			has_variable = anp_nation_new_terre_neuve
+			has_global_variable = anp_cd_SAF_DUTCH
+			is_target_in_global_variable_list = { name = anp_pn_list target = flag:SAF_DUTCH }
+			has_variable = anp_nation_saf_dutch
 			has_global_variable = anp_cd_IDN_MAJAPAHIT
 			is_target_in_global_variable_list = { name = anp_pn_list target = flag:IDN_MAJAPAHIT }
 			has_variable = anp_nation_idn_majapahit
@@ -1339,6 +1354,11 @@ anp_console_relays = {
 		anp_panel_relay.893
 		anp_panel_relay.894
 		anp_panel_relay.895
+		anp_panel_relay.896
+		anp_panel_relay.897
+		anp_panel_relay.898
+		anp_panel_relay.899
+		anp_panel_relay.900
 		anp_override_relay.1
 		anp_override_relay.2
 		anp_override_relay.3
@@ -2234,5 +2254,10 @@ anp_console_relays = {
 		anp_override_relay.893
 		anp_override_relay.894
 		anp_override_relay.895
+		anp_override_relay.896
+		anp_override_relay.897
+		anp_override_relay.898
+		anp_override_relay.899
+		anp_override_relay.900
 	}
 }

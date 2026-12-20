@@ -2790,6 +2790,16 @@ QUE = { # Quebec
 			}
 		}
 	}
+	dynamic_country_name = {  # Canada (Add Nations Panel)
+		name = anp_dyn_c_french_canada
+		adjective = anp_dyn_c_french_canada_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:FRA }
+		}
+	}
 }
 
 RSR = {
@@ -5777,6 +5787,19 @@ MOV = {  # Add Nations Panel
 					NOT = { state_region = s:STATE_MORAVIA }
 				}
 			}
+		}
+	}
+}
+
+NEW = {  # Add Nations Panel
+	dynamic_country_name = {  # Terre-Neuve (Add Nations Panel)
+		name = anp_dyn_c_terre_neuve
+		adjective = anp_dyn_c_terre_neuve_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { is_subject_of = c:FRA }
 		}
 	}
 }

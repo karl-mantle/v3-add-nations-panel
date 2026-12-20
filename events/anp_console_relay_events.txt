@@ -9847,6 +9847,61 @@ anp_panel_relay.895 = {
 		}
 	}
 }
+anp_panel_relay.896 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_variable = anp_q_anp_panel_896 } }
+			set_global_variable = { name = anp_q_anp_panel_896 days = 2 }
+			trigger_event = { id = anp_panel.896 days = 1 }
+		}
+	}
+}
+anp_panel_relay.897 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_variable = anp_q_anp_panel_897 } }
+			set_global_variable = { name = anp_q_anp_panel_897 days = 2 }
+			trigger_event = { id = anp_panel.897 days = 1 }
+		}
+	}
+}
+anp_panel_relay.898 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_variable = anp_q_anp_panel_898 } }
+			set_global_variable = { name = anp_q_anp_panel_898 days = 2 }
+			trigger_event = { id = anp_panel.898 days = 1 }
+		}
+	}
+}
+anp_panel_relay.899 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_variable = anp_q_anp_panel_899 } }
+			set_global_variable = { name = anp_q_anp_panel_899 days = 2 }
+			trigger_event = { id = anp_panel.899 days = 1 }
+		}
+	}
+}
+anp_panel_relay.900 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_variable = anp_q_anp_panel_900 } }
+			set_global_variable = { name = anp_q_anp_panel_900 days = 2 }
+			trigger_event = { id = anp_panel.900 days = 1 }
+		}
+	}
+}
 
 namespace = anp_override_relay
 anp_override_relay.1 = {
@@ -19691,6 +19746,61 @@ anp_override_relay.895 = {
 			limit = { NOT = { has_global_variable = anp_q_anp_override_895 } }
 			set_global_variable = { name = anp_q_anp_override_895 days = 2 }
 			trigger_event = { id = anp_override.895 days = 1 }
+		}
+	}
+}
+anp_override_relay.896 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_variable = anp_q_anp_override_896 } }
+			set_global_variable = { name = anp_q_anp_override_896 days = 2 }
+			trigger_event = { id = anp_override.896 days = 1 }
+		}
+	}
+}
+anp_override_relay.897 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_variable = anp_q_anp_override_897 } }
+			set_global_variable = { name = anp_q_anp_override_897 days = 2 }
+			trigger_event = { id = anp_override.897 days = 1 }
+		}
+	}
+}
+anp_override_relay.898 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_variable = anp_q_anp_override_898 } }
+			set_global_variable = { name = anp_q_anp_override_898 days = 2 }
+			trigger_event = { id = anp_override.898 days = 1 }
+		}
+	}
+}
+anp_override_relay.899 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_variable = anp_q_anp_override_899 } }
+			set_global_variable = { name = anp_q_anp_override_899 days = 2 }
+			trigger_event = { id = anp_override.899 days = 1 }
+		}
+	}
+}
+anp_override_relay.900 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_variable = anp_q_anp_override_900 } }
+			set_global_variable = { name = anp_q_anp_override_900 days = 2 }
+			trigger_event = { id = anp_override.900 days = 1 }
 		}
 	}
 }
